@@ -1,0 +1,16 @@
+[workspace]
+
+[package]
+name = "tom-rr-a-benchmarks"
+version = "0.1.0"
+license = "Apache-2.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+tom-core = { path = "../crates/tom-core" }
+tom-local = { path = "../crates/tom-local" }
+tom-sdk = { path = "../crates/tom-sdk" }
+serde_json = "1.0.154"
+libc = "0.2.191"
+sha2 = "0.10.9"

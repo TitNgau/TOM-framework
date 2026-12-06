@@ -1,0 +1,162 @@
+[
+  {
+    "profile": {
+      "adapter_version": "1",
+      "block": 512,
+      "buffering": {
+        "capacity": 4096,
+        "drain_callbacks": 2,
+        "high": 4096,
+        "low": 3584,
+        "policy": "SilenceKeepMediaOrder",
+        "prebuffer": 3072,
+        "warm_callbacks": 4
+      },
+      "clock_domain": "BuiltInSpeakerDevice:1835100526",
+      "computation_configuration": "none",
+      "deadline": "hal-output-time-minus-reported-safety-offset",
+      "diagnostics": {
+        "pcm": true,
+        "slots": 256,
+        "stride": 1
+      },
+      "endpoint": {
+        "adapter": "tom.coreaudio.hal",
+        "uid": "BuiltInSpeakerDevice"
+      },
+      "expected_units": 2928128,
+      "format": {
+        "channels": 2,
+        "kind": "audio",
+        "rate": 48000
+      },
+      "input": {
+        "channels": 1,
+        "kind": "audio",
+        "rate": 48000
+      },
+      "mapping": "MonoToStereo",
+      "observed_pcm": true,
+      "peak_limit_bits": 1013276738,
+      "period": 512,
+      "platform": "macos-aarch64/25G342/Mac14,2",
+      "runtime_depth": 2,
+      "safety_offset": 73,
+      "source_condition": "DRT-rated-triangle-marker/1",
+      "stages": []
+    },
+    "minimum_round_seconds": 60,
+    "verified_rounds": 3,
+    "evidence": "docs/validation.md#historical-device-scope (F6 profile A)"
+  },
+  {
+    "profile": {
+      "adapter_version": "1",
+      "block": 512,
+      "buffering": {
+        "capacity": 4096,
+        "drain_callbacks": 2,
+        "high": 4096,
+        "low": 3584,
+        "policy": "SilenceKeepMediaOrder",
+        "prebuffer": 3072,
+        "warm_callbacks": 4
+      },
+      "clock_domain": "BuiltInSpeakerDevice:1835100526",
+      "computation_configuration": "clear-1.1.1-bypass-1",
+      "deadline": "hal-output-time-minus-reported-safety-offset",
+      "diagnostics": {
+        "pcm": true,
+        "slots": 256,
+        "stride": 1
+      },
+      "endpoint": {
+        "adapter": "tom.coreaudio.hal",
+        "uid": "BuiltInSpeakerDevice"
+      },
+      "expected_units": 2928128,
+      "format": {
+        "channels": 2,
+        "kind": "audio",
+        "rate": 48000
+      },
+      "input": {
+        "channels": 1,
+        "kind": "audio",
+        "rate": 48000
+      },
+      "mapping": "MonoToStereo",
+      "observed_pcm": true,
+      "peak_limit_bits": 1013276738,
+      "period": 512,
+      "platform": "macos-aarch64/25G342/Mac14,2",
+      "runtime_depth": 2,
+      "safety_offset": 73,
+      "source_condition": "DRT-rated-triangle-marker/1",
+      "stages": [
+        [
+          "tom.continuous.vst3",
+          "1"
+        ]
+      ]
+    },
+    "minimum_round_seconds": 60,
+    "verified_rounds": 3,
+    "evidence": "docs/validation.md#historical-device-scope (F6 profile B)"
+  },
+  {
+    "profile": {
+      "adapter_version": "1",
+      "block": 512,
+      "buffering": {
+        "capacity": 4096,
+        "drain_callbacks": 2,
+        "high": 4096,
+        "low": 3584,
+        "policy": "SilenceKeepMediaOrder",
+        "prebuffer": 3072,
+        "warm_callbacks": 4
+      },
+      "clock_domain": "BuiltInSpeakerDevice:1835100526",
+      "computation_configuration": "clear-1.1.1-voice-gain-1",
+      "deadline": "hal-output-time-minus-reported-safety-offset",
+      "diagnostics": {
+        "pcm": true,
+        "slots": 256,
+        "stride": 1
+      },
+      "endpoint": {
+        "adapter": "tom.coreaudio.hal",
+        "uid": "BuiltInSpeakerDevice"
+      },
+      "expected_units": 2928128,
+      "format": {
+        "channels": 2,
+        "kind": "audio",
+        "rate": 48000
+      },
+      "input": {
+        "channels": 1,
+        "kind": "audio",
+        "rate": 48000
+      },
+      "mapping": "MonoToStereo",
+      "observed_pcm": true,
+      "peak_limit_bits": 1013276738,
+      "period": 512,
+      "platform": "macos-aarch64/25G342/Mac14,2",
+      "runtime_depth": 2,
+      "safety_offset": 73,
+      "source_condition": "DRT-rated-triangle-marker/1",
+      "stages": [
+        [
+          "tom.continuous.vst3",
+          "1"
+        ]
+      ]
+    },
+    "minimum_round_seconds": 60,
+    "verified_rounds": 3,
+    "evidence": "docs/validation.md#historical-device-scope (F6 profile C)"
+  }
+]

@@ -1,0 +1,96 @@
+//! Public finite-media SDK. Logical operations and the local transport share a single authority.
+#![forbid(unsafe_code)]
+
+mod capability;
+#[cfg(all(feature = "coreaudio", target_os = "macos", target_arch = "aarch64"))]
+mod device_service;
+pub mod exchange;
+
+#[cfg(all(feature = "coreaudio", target_os = "macos", target_arch = "aarch64"))]
+pub use tom_coreaudio::CoreAudio;
+/// Native SDK control and data entry for continuous media.
+pub use tom_media::{continuous, device};
+
+/// Configuration-specific evidence distributed with the internal F6 milestone.
+pub fn f6_local_qualifications() -> Result<device::QualificationCatalog> {
+    Ok(serde_json::from_str(include_str!(
+        "../qualifications/f6.json"
+    ))?)
+}
+mod extension;
+mod graph;
+mod session;
+#[cfg(unix)]
+pub mod transport;
+mod visual;
+pub use capability::{ComputationContract, PcmComparison};
+pub use session::{Access, Session};
+
+use std::{fmt, io};
+
+#[derive(Debug)]
+pub enum Error {
+    Invalid(String),
+    Denied,
+    Conflict,
+    Timeout,
+    ContractMismatch,
+    Io(io::Error),
+    Json(serde_json::Error),
+    Core(tom_core::Error),
+    Local(tom_local::Error),
+    Media(tom_media::Error),
+}
+impl Error {
+    pub(crate) fn invalid(message: impl Into<String>) -> Self {
+        Self::Invalid(message.into())
+    }
+    pub fn code(&self) -> &'static str {
+        match self {
+            Self::Denied => "denied",
+            Self::Timeout => "timeout",
+            Self::ContractMismatch => "contract_mismatch",
+            Self::Media(tom_media::Error::Cancelled) => "cancelled",
+            Self::Conflict
+            | Self::Core(tom_core::Error::Conflict)
+            | Self::Local(tom_local::Error::Core(tom_core::Error::Conflict)) => "conflict",
+            Self::Media(tom_media::Error::Replaced) => "identity",
+            Self::Invalid(_) | Self::Json(_) => "invalid",
+            _ => "failed",
+        }
+    }
+}
+impl fmt::Display for Error {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Invalid(s) => write!(f, "invalid request: {s}"),
+            Self::Denied => f.write_str("permission denied"),
+            Self::Conflict => f.write_str("stale revision or conflicting public identity"),
+            Self::Timeout => f.write_str("capability deadline exceeded"),
+            Self::ContractMismatch => {
+                f.write_str("actual result violates its declared comparison contract")
+            }
+            Self::Io(e) => e.fmt(f),
+            Self::Json(e) => e.fmt(f),
+            Self::Core(e) => e.fmt(f),
+            Self::Local(e) => e.fmt(f),
+            Self::Media(e) => e.fmt(f),
+        }
+    }
+}
+impl std::error::Error for Error {}
+macro_rules! convert {
+    ($variant:ident,$error:path) => {
+        impl From<$error> for Error {
+            fn from(error: $error) -> Self {
+                Self::$variant(error)
+            }
+        }
+    };
+}
+convert!(Io, io::Error);
+convert!(Json, serde_json::Error);
+convert!(Core, tom_core::Error);
+convert!(Local, tom_local::Error);
+convert!(Media, tom_media::Error);
+pub type Result<T> = std::result::Result<T, Error>;
