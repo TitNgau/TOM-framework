@@ -1,8 +1,10 @@
 # TOM Framework
 
+### Theory of Media
+
 [简体中文](README.zh-CN.md)
 
-**An AI-native, unified framework for building media applications.**
+**An AI-native, unified and composable framework for building multimedia applications.**
 
 **Build media products, not media infrastructure.**
 
@@ -30,7 +32,7 @@ AI can understand content, make plans, and help decide how a piece should come t
 
 **This is why we built TOM.**
 
-TOM (Theory of Media) is an AI-native, unified, open, and composable framework. It gives different media products a shared foundation and leaves the shape of the product to its creators.
+TOM is an AI-native, unified, open, and composable framework. It gives different media products a shared foundation and leaves the shape of the product to its creators.
 
 ## Part 02 · The Philosophy of TOM
 

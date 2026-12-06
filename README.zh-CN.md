@@ -1,10 +1,12 @@
 # TOM Framework
 
+### Theory of Media
+
 [English](README.md)
 
-**AI 原生的统一多媒体开发框架。**
+**AI 原生、统一、可组合的多媒体开发框架。**
 
-Build media products, not media infrastructure.
+**Build media products, not media infrastructure.**
 
 专注于创造多媒体产品，而不是重复建设多媒体基础设施。
 
@@ -32,7 +34,7 @@ AI 已经能够理解内容、制定方案和作出决策，却往往被限制�
 
 **这就是我们创建 TOM 的原因。**
 
-TOM（Theory of Media）是一套 AI 原生、统一、开放、可组合的多媒体开发框架。
+TOM 是一套 AI 原生、统一、开放、可组合的多媒体开发框架。
 
 它不规定你的产品应该是什么样子，而是为不同的多媒体产品提供共同的基础。
 
