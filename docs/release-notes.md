@@ -1,8 +1,6 @@
 # TOM Framework 0.5.1 — Initial Public Release
 
-Release text prepared for the planned `v0.5.1` tag.
-
-TOM Framework (Theory of Media) is an AI-native, unified framework for building media applications. It defines shared media rules and public contracts so humans and AI can work with the same tools. Open adapters let developers assemble products from components that can evolve independently. [Foundation](foundation.md)
+TOM Framework (Theory of Media) is an AI-native, unified and composable framework for building multimedia applications. It defines shared media rules and public contracts so humans and AI can work with the same tools. Open adapters let developers assemble products from components that can evolve independently. [Foundation](foundation.md)
 
 - The five concepts are Object, Prompt, Property, Relation, and Computation. Versioned Audio and two-dimensional Visual can be related to independent expressions and precise, qualified media ranges.
 - The local Model owns revisioned state. Non-destructive Editing provides atomic transactions, history, undo and redo. Project schemas 1–3 remain readable and writable. Schema 4 is an explicit verified copy migration.

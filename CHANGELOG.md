@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.1 source candidate
+## 0.5.1
 
 - The first complete framework baseline includes a versioned five-concept model, atomic editing with undo and redo, exact media time and ranges, and shared Rust SDK and local IPC contracts.
 - Finite computation handles local file media, composition and Matroska output. Bounded continuous computation supports Audio and raw RGBA Visual, including external stages and output endpoints.

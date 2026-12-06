@@ -2,7 +2,7 @@
 
 ## Reporting
 
-When maintainers enable GitHub Private Vulnerability Reporting on the public repository, use **Security → Advisories → Report a vulnerability**. The reporting form is pending public launch and activation. Keep vulnerability details, credentials and private material out of public issues and pull requests.
+Use [Report a vulnerability](https://github.com/TitNgau/TOM-framework/security/advisories/new) to contact the maintainers through GitHub Private Vulnerability Reporting. You can also find the form under **Security → Advisories**. Keep vulnerability details, credentials and private material out of public issues and pull requests.
 
 For a private report, include the affected version, platform, enabled features, the smallest reproduction and impact. Include any data or executable only when you have permission to share it.
 
