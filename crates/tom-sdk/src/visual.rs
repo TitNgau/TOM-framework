@@ -1,5 +1,5 @@
 //! Versioned local code resources and bounded visual adapter frames.
-use crate::{Error, Result, exchange::token, extension::Extension};
+use crate::{Error, Result, extension::Extension, protocol::token};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};

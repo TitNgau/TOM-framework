@@ -3,32 +3,41 @@ use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
 use sha2::{Digest, Sha256};
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, BTreeSet},
     fs::{self, File, OpenOptions, TryLockError},
-    io::Write,
+    io::{BufWriter, Read, Seek, SeekFrom, Write},
     path::{Path, PathBuf},
     time::{Duration, Instant},
 };
 use tom_core::{
-    Checkpoint, CompactCheckpoint, Edit, Model, ObjectRef, Query, RestoreTimings, Revision,
+    Checkpoint, Edit, IssuerId, MAX_TEXT_BYTES, Model, ObjectId, ObjectRef, ObjectVersion, Query,
+    RestoreTimings, Revision,
 };
 
-const SCHEMA: u32 = 1;
-const COMPACT_SCHEMA: u32 = 4;
+const FORMAT: &str = "tom.project";
+const MAJOR: u32 = 1;
+const MINOR: u32 = 1;
+const MAX_SNAPSHOT: u64 = 256 * 1024 * 1024;
+const MAX_TEXT_RESOURCES: usize = 256 * 1024 * 1024;
 const SNAPSHOT: &str = "state.json";
 
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Envelope {
-    schema: u32,
-    sha256: String,
-    payload: Box<RawValue>,
+struct Envelope<'a> {
+    format: &'a str,
+    major: u32,
+    minor: u32,
+    sha256: &'a str,
+    #[serde(borrow)]
+    payload: &'a RawValue,
 }
 
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Saved<C> {
-    model: C,
+struct Saved {
+    writer_root: PathBuf,
+    writer_directory: [u64; 2],
+    model: Checkpoint,
     bindings: Vec<(ObjectRef, PathBuf)>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     media: Vec<(ObjectRef, MediaBinding)>,
@@ -45,6 +54,13 @@ pub struct MediaBinding {
 }
 
 impl MediaBinding {
+    fn evidence_key(&self) -> String {
+        format!(
+            "sha256:{}:{}:{:?}",
+            self.container_sha256, self.stream, self.channel
+        )
+    }
+
     fn valid(&self) -> bool {
         self.path.is_absolute()
             && self.path.to_str().is_some()
@@ -65,7 +81,6 @@ pub struct Project {
     bindings: BTreeMap<ObjectRef, PathBuf>,
     media: BTreeMap<ObjectRef, MediaBinding>,
     saved: Option<Revision>,
-    compact_history: bool,
 }
 
 /// Timing breakdown for a fully validated open, including both historical branches.
@@ -82,26 +97,46 @@ pub struct OpenTimings {
 impl Project {
     /// Create a new authority directory. Existing state is never overwritten.
     pub fn create(path: impl AsRef<Path>) -> Result<Self> {
-        Self::create_with_history(path.as_ref(), false)
+        fs::create_dir(path.as_ref())?;
+        let root = path.as_ref().canonicalize()?;
+        let mut project = Self::empty(root, true)?;
+        fs::create_dir(project.root.join("text"))?;
+        project.saved = None;
+        Ok(project)
     }
 
-    /// Explicitly start a new authority that saves using compact checkpoint schema 4.
-    pub fn create_compact(path: impl AsRef<Path>) -> Result<Self> {
-        Self::create_with_history(path.as_ref(), true)
-    }
-
-    fn create_with_history(path: &Path, compact_history: bool) -> Result<Self> {
-        let root = path;
-        fs::create_dir(root)?;
+    fn empty(root: PathBuf, initialize: bool) -> Result<Self> {
         Ok(Self {
-            root: root.canonicalize()?,
-            _lock: lock(root)?,
+            _lock: lock(&root, initialize)?,
+            root,
             model: Model::new()?,
             bindings: BTreeMap::new(),
             media: BTreeMap::new(),
             saved: None,
-            compact_history,
         })
+    }
+
+    pub fn issuer(&self) -> IssuerId {
+        self.model.issuer()
+    }
+
+    pub fn new_object_ref(&self) -> Result<ObjectRef> {
+        Ok(self.model.new_object_ref()?)
+    }
+
+    pub fn next_object_ref(&self, id: ObjectId) -> Result<ObjectRef> {
+        Ok(self.model.next_object_ref(id)?)
+    }
+
+    /// Create an independent writer for a deliberate fork. Existing versions
+    /// retain their original issuer and are read-only in the new authority.
+    pub fn fork(&self, destination: impl AsRef<Path>) -> Result<Self> {
+        let mut project = Self::create(destination)?;
+        project.model = self.model.fork()?;
+        project.bindings = self.bindings.clone();
+        project.media = self.media.clone();
+        project.save()?;
+        Ok(project)
     }
 
     /// Open only an existing valid checkpoint and start a new writer session.
@@ -111,31 +146,54 @@ impl Project {
 
     pub fn open_profiled(path: impl AsRef<Path>) -> Result<(Self, OpenTimings)> {
         let root = path.as_ref().canonicalize()?;
-        let guard = lock(&root)?;
-        let mut project = Self {
-            root,
-            _lock: guard,
-            model: Model::new()?,
-            bindings: BTreeMap::new(),
-            media: BTreeMap::new(),
-            saved: None,
-            compact_history: false,
-        };
+        if !root.join("state.lock").exists() {
+            #[derive(Deserialize)]
+            struct FormatProbe {
+                format: Option<String>,
+            }
+            let bytes = read_bounded(&root.join(SNAPSHOT), MAX_SNAPSHOT)?;
+            let probe: FormatProbe =
+                serde_json::from_slice(&bytes).map_err(|_| Error::InvalidSnapshot)?;
+            return if probe.format.as_deref() == Some(FORMAT) {
+                Err(Error::InvalidSnapshot)
+            } else {
+                Err(Error::UnsupportedFormat)
+            };
+        }
+        let mut project = Self::empty(root, false)?;
         let timings = project.load_snapshot(&project.root.join(SNAPSHOT))?;
         Ok((project, timings))
     }
 
     fn load_snapshot(&mut self, input: &Path) -> Result<OpenTimings> {
         let start = Instant::now();
-        let bytes = fs::read(input)?;
+        let bytes = read_bounded(input, MAX_SNAPSHOT)?;
         let read = start.elapsed();
         let start = Instant::now();
-        let envelope: Envelope =
-            serde_json::from_slice(&bytes).map_err(|_| Error::InvalidSnapshot)?;
+        let envelope: Envelope = match serde_json::from_slice(&bytes) {
+            Ok(envelope) => envelope,
+            Err(_) => {
+                #[derive(Deserialize)]
+                struct FormatProbe {
+                    schema: Option<u32>,
+                }
+                if let Ok(probe) = serde_json::from_slice::<FormatProbe>(&bytes)
+                    && probe.schema.is_some()
+                {
+                    return Err(Error::UnsupportedFormat);
+                }
+                return Err(Error::InvalidSnapshot);
+            }
+        };
         let envelope_parse = start.elapsed();
-        drop(bytes);
-        if !matches!(envelope.schema, SCHEMA | 2 | 3 | COMPACT_SCHEMA) {
-            return Err(Error::UnsupportedSchema(envelope.schema));
+        if envelope.format != FORMAT {
+            return Err(Error::UnsupportedFormat);
+        }
+        if envelope.major != MAJOR {
+            return Err(Error::UnsupportedSchema(envelope.major));
+        }
+        if envelope.minor != MINOR {
+            return Err(Error::UnsupportedMinor(envelope.minor));
         }
         let start = Instant::now();
         let raw = envelope.payload.get();
@@ -144,24 +202,20 @@ impl Project {
         }
         let checksum = start.elapsed();
         let start = Instant::now();
-        let payload: Saved<Checkpoint> = if envelope.schema == COMPACT_SCHEMA {
-            let Saved {
-                model,
-                bindings,
-                media,
-            } = serde_json::from_str::<Saved<CompactCheckpoint>>(raw)
-                .map_err(|_| Error::InvalidSnapshot)?;
-            Saved {
-                model: model.into(),
-                bindings,
-                media,
-            }
-        } else {
-            serde_json::from_str(raw).map_err(|_| Error::InvalidSnapshot)?
-        };
+        let mut payload: Saved = serde_json::from_str(raw).map_err(|_| Error::InvalidSnapshot)?;
+        if payload.writer_root != self.root
+            || payload.writer_directory != directory_identity(&self.root)?
+        {
+            return Err(Error::WriterMoved);
+        }
+        let mut total = 0;
+        payload.model.hydrate_texts(|digest| {
+            let text = self.read_text(digest, MAX_TEXT_RESOURCES - total)?;
+            total += text.len();
+            Ok::<_, Error>(text)
+        })?;
         let payload_parse = start.elapsed();
-        let schema = envelope.schema;
-        drop(envelope);
+        drop(bytes);
         let start = Instant::now();
         let mut bindings = BTreeMap::new();
         for (key, path) in payload.bindings {
@@ -176,16 +230,11 @@ impl Project {
         for (key, binding) in payload.media {
             if !payload.model.knows_object(&key)
                 || !binding.valid()
+                || payload.model.media_resource(&key) != Some(binding.evidence_key().as_str())
                 || media.insert(key, binding).is_some()
             {
                 return Err(Error::InvalidSnapshot);
             }
-        }
-        if schema == 1 && (!media.is_empty() || payload.model.requires_extended_schema()) {
-            return Err(Error::InvalidSnapshot);
-        }
-        if schema < 3 && payload.model.requires_expression_schema() {
-            return Err(Error::InvalidSnapshot);
         }
         let saved = payload.model.revision();
         let bindings_validation = start.elapsed();
@@ -198,7 +247,6 @@ impl Project {
         self.bindings = bindings;
         self.media = media;
         self.saved = Some(saved);
-        self.compact_history = schema == COMPACT_SCHEMA;
         Ok(OpenTimings {
             read,
             envelope_parse,
@@ -234,6 +282,14 @@ impl Project {
         Ok(self.model.commit(expected, edits)?)
     }
 
+    pub fn verify_edits(
+        &mut self,
+        expected: Revision,
+        edits: impl IntoIterator<Item = Edit>,
+    ) -> Result<()> {
+        Ok(self.model.verify_edits(expected, edits)?)
+    }
+
     pub fn undo(&mut self, expected: Revision) -> Result<Revision> {
         Ok(self.model.undo(expected)?)
     }
@@ -257,7 +313,7 @@ impl Project {
             .audio(key)
             .ok_or(tom_core::Error::MissingReference)?;
         verify_pcm(audio, &path)?;
-        self.bindings.insert(key.clone(), path);
+        self.bindings.insert(*key, path);
         Ok(())
     }
 
@@ -277,137 +333,218 @@ impl Project {
 
     /// Record a binding already checked by the media adapter.
     pub fn bind_verified(&mut self, key: ObjectRef, binding: MediaBinding) -> Result<()> {
-        let q = self.model.query();
-        if q.audio(&key).is_none() && q.visual(&key).is_none() {
-            return Err(Error::Core(tom_core::Error::MissingReference));
-        }
+        let query = self.model.query();
+        let resource = match query.object(&key) {
+            Some(ObjectVersion::Audio(audio)) => &audio.resource,
+            Some(ObjectVersion::Visual(visual)) => &visual.resource,
+            _ => return Err(Error::Core(tom_core::Error::MissingReference)),
+        };
         if !binding.valid() {
             return Err(Error::InvalidBindingPath);
+        }
+        if *resource != binding.evidence_key() {
+            return Err(Error::ResourceMismatch);
         }
         self.media.insert(key, binding);
         Ok(())
     }
 
-    /// Publish a complete checkpoint. Until rename succeeds, the existing
-    /// snapshot stays untouched. F1 makes no power-loss durability claim.
-    pub fn save(&mut self) -> Result<Revision> {
-        let model = self.model.checkpoint();
-        let revision = model.revision();
-        let schema = if self.compact_history {
-            COMPACT_SCHEMA
-        } else if model.requires_expression_schema() {
-            3
-        } else if model.requires_extended_schema() || !self.media.is_empty() {
-            2
-        } else {
-            SCHEMA
-        };
-        let payload = Saved {
-            model,
-            media: self
-                .media
-                .iter()
-                .map(|(key, value)| (key.clone(), value.clone()))
-                .collect(),
-            bindings: self
-                .bindings
-                .iter()
-                .map(|(key, path)| (key.clone(), path.clone()))
-                .collect(),
-        };
-        let raw = if schema == COMPACT_SCHEMA {
-            let Saved {
-                model,
-                bindings,
-                media,
-            } = payload;
-            serde_json::to_string(&Saved {
-                model: CompactCheckpoint::from(model),
-                bindings,
-                media,
-            })
-        } else {
-            serde_json::to_string(&payload)
+    /// Commit a verified member and install its binding only after the edits succeed.
+    pub fn register_media(
+        &mut self,
+        expected: Revision,
+        object: ObjectVersion,
+        binding: MediaBinding,
+    ) -> Result<Revision> {
+        if !binding.valid() {
+            return Err(Error::InvalidBindingPath);
         }
-        .map_err(|_| Error::InvalidSnapshot)?;
-        let envelope = Envelope {
-            schema,
-            sha256: checksum(&raw),
-            payload: RawValue::from_string(raw).map_err(|_| Error::InvalidSnapshot)?,
+        let resource = match &object {
+            ObjectVersion::Audio(audio) => &audio.resource,
+            ObjectVersion::Visual(visual) => &visual.resource,
+            ObjectVersion::Text(_) | ObjectVersion::Composite(_) => {
+                return Err(Error::Core(tom_core::Error::InvalidFormat));
+            }
         };
-        let data = serde_json::to_vec(&envelope).map_err(|_| Error::InvalidSnapshot)?;
+        if *resource != binding.evidence_key() {
+            return Err(Error::ResourceMismatch);
+        }
+        let key = *object.key();
+        let revision = self.commit(expected, [Edit::RegisterObject(object)])?;
+        if self.query().object(&key).is_some() {
+            self.media.insert(key, binding);
+        }
+        Ok(revision)
+    }
+
+    /// The host must verify all media before admitting externally issued versions.
+    pub fn import_verified(
+        &mut self,
+        expected: Revision,
+        edits: Vec<Edit>,
+        bindings: Vec<(ObjectRef, MediaBinding)>,
+        check: impl FnMut() -> tom_core::Result<()>,
+    ) -> Result<Revision> {
+        let mut bytes = 0;
+        let mut resources = BTreeSet::new();
+        let incoming_texts = edits.iter().filter_map(|edit| match edit {
+            Edit::AdmitObject(ObjectVersion::Text(text))
+            | Edit::RegisterObject(ObjectVersion::Text(text)) => Some(text),
+            _ => None,
+        });
+        for text in self.query().retained_texts().chain(incoming_texts) {
+            if resources.insert(text.sha256()) {
+                bytes += text.content()?.len();
+                if bytes > MAX_TEXT_RESOURCES {
+                    return Err(Error::ResourceLimit);
+                }
+            }
+        }
+        let mut proposed: BTreeMap<_, _> = edits
+            .iter()
+            .filter_map(|edit| match edit {
+                Edit::AdmitObject(ObjectVersion::Audio(a))
+                | Edit::RegisterObject(ObjectVersion::Audio(a)) => {
+                    Some((a.key, a.resource.as_str()))
+                }
+                Edit::AdmitObject(ObjectVersion::Visual(v))
+                | Edit::RegisterObject(ObjectVersion::Visual(v)) => {
+                    Some((v.key, v.resource.as_str()))
+                }
+                _ => None,
+            })
+            .collect();
+        for (key, binding) in &bindings {
+            if !binding.valid() || proposed.remove(key) != Some(binding.evidence_key().as_str()) {
+                return Err(Error::ResourceMismatch);
+            }
+        }
+        if !proposed.is_empty() {
+            return Err(Error::ResourceMismatch);
+        }
+        let revision = self.model.commit_ingress_checked(expected, edits, check)?;
+        for (key, binding) in bindings {
+            if self.query().object(&key).is_some() {
+                self.media.insert(key, binding);
+            }
+        }
+        Ok(revision)
+    }
+
+    fn exchange_root(&self) -> Result<PathBuf> {
+        let root = self.root.join("exchange");
+        match fs::create_dir(&root) {
+            Ok(()) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {}
+            Err(e) => return Err(e.into()),
+        }
+        if !root.symlink_metadata()?.file_type().is_dir() {
+            return Err(Error::InvalidBindingPath);
+        }
+        Ok(root)
+    }
+
+    pub fn exchange_path(&self, digest: &str) -> Result<PathBuf> {
+        if digest.len() != 64
+            || !digest
+                .bytes()
+                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+        {
+            return Err(Error::InvalidBindingPath);
+        }
+        Ok(self.exchange_root()?.join(format!("{digest}.tom")))
+    }
+    fn text_root(&self) -> Result<PathBuf> {
+        let directory = self.root.join("text");
+        if !directory.symlink_metadata()?.file_type().is_dir() {
+            return Err(Error::InvalidSnapshot);
+        }
+        Ok(directory)
+    }
+
+    fn read_text(&self, digest: [u8; 32], budget: usize) -> Result<String> {
+        let path = self.text_root()?.join(hex_digest(&digest));
+        let bytes = read_bounded(&path, MAX_TEXT_BYTES.min(budget) as u64)?;
+        if Sha256::digest(&bytes)[..] != digest {
+            return Err(Error::ResourceMismatch);
+        }
+        String::from_utf8(bytes).map_err(|_| Error::InvalidSnapshot)
+    }
+
+    fn publish_text(&self, digest: [u8; 32], text: &str) -> Result<()> {
+        let directory = self.text_root()?;
+        let name = hex_digest(&digest);
+        let destination = directory.join(&name);
+        match fs::symlink_metadata(&destination) {
+            Ok(_) => return self.read_text(digest, MAX_TEXT_BYTES).map(|_| ()),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(error.into()),
+        }
+        let session = self.model.revision().to_string().replace(':', "-");
+        let pending = directory.join(format!(".{name}-{session}.pending"));
+        let mut file = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&pending)?;
+        let result = (|| {
+            file.write_all(text.as_bytes())?;
+            file.sync_all()?;
+            fs::hard_link(&pending, &destination)?;
+            Ok::<_, Error>(())
+        })();
+        drop(file);
+        let _ = fs::remove_file(pending);
+        result
+    }
+
+    /// Publish immutable resources first, then replace the last checked checkpoint.
+    pub fn save(&mut self) -> Result<Revision> {
+        let revision = self.model.revision();
+        let mut total = 0;
+        let model = self.model.checkpoint_for_save(|digest, text| {
+            if text.len() > MAX_TEXT_RESOURCES - total {
+                return Err(Error::ResourceLimit);
+            }
+            total += text.len();
+            self.publish_text(digest, text)
+        })?;
+        File::open(self.text_root()?)?.sync_all()?;
+        #[derive(Serialize)]
+        struct SavePayload<'a, M> {
+            writer_root: &'a Path,
+            writer_directory: [u64; 2],
+            model: M,
+            bindings: Vec<(&'a ObjectRef, &'a PathBuf)>,
+            media: Vec<(&'a ObjectRef, &'a MediaBinding)>,
+        }
+        let payload = SavePayload {
+            writer_root: &self.root,
+            writer_directory: directory_identity(&self.root)?,
+            model,
+            bindings: self.bindings.iter().collect(),
+            media: self.media.iter().collect(),
+        };
         let path = self.pending_path();
         let mut temp = OpenOptions::new()
             .write(true)
             .create_new(true)
             .open(&path)?;
         let result = (|| {
-            temp.write_all(&data)?;
+            write_snapshot(&mut temp, &payload)?;
             temp.sync_all()?;
             drop(temp);
-            fs::rename(&path, self.root.join(SNAPSHOT))
+            fs::rename(&path, self.root.join(SNAPSHOT))?;
+            Ok::<_, Error>(())
         })();
         if let Err(error) = result {
             let _ = fs::remove_file(path);
-            return Err(error.into());
+            return Err(error);
         }
         self.saved = Some(revision);
+        File::open(&self.root)
+            .and_then(|directory| directory.sync_all())
+            .map_err(Error::PublishUncertain)?;
         Ok(revision)
-    }
-
-    /// Copy a saved authority, validate it and apply explicitly selected edits.
-    /// The source snapshot and any existing destination remain untouched.
-    pub fn migrate_copy(
-        source: &Path,
-        destination: &Path,
-        select: impl FnOnce(Query<'_>) -> Result<Vec<Edit>>,
-    ) -> Result<Revision> {
-        Self::copy_snapshot(source, destination, select, false)
-    }
-
-    /// Validate a saved authority and write its intact history to an explicitly selected new directory.
-    pub fn compact_history_copy(source: &Path, destination: &Path) -> Result<Revision> {
-        Self::copy_snapshot(source, destination, |_| Ok(Vec::new()), true)
-    }
-
-    fn copy_snapshot(
-        source: &Path,
-        destination: &Path,
-        select: impl FnOnce(Query<'_>) -> Result<Vec<Edit>>,
-        compact_history: bool,
-    ) -> Result<Revision> {
-        let source = File::open(source.join(SNAPSHOT))?;
-        let mut target = Self::create(destination)?;
-        let result = (|| {
-            // Keep the original bytes in a private staging name until they can be validated.
-            let path = target.root.join(".migration-input");
-            let mut input = OpenOptions::new()
-                .write(true)
-                .create_new(true)
-                .open(&path)?;
-            std::io::copy(&mut &source, &mut input)?;
-            input.sync_all()?;
-            drop(input);
-            target.load_snapshot(&path)?;
-            if compact_history {
-                target.compact_history = true;
-            }
-            fs::remove_file(path)?;
-            let edits = select(target.query())?;
-            if !edits.is_empty() {
-                target.commit(target.query().revision(), edits)?;
-            }
-            target.save()
-        })();
-        if result.is_err() {
-            let root = target.root.clone();
-            drop(target);
-            for name in [".migration-input", "state.lock"] {
-                let _ = fs::remove_file(root.join(name));
-            }
-            let _ = fs::remove_dir(root);
-        }
-        result
     }
 
     fn pending_path(&self) -> PathBuf {
@@ -416,17 +553,114 @@ impl Project {
     }
 }
 
+fn write_snapshot(file: &mut File, payload: &impl Serialize) -> Result<()> {
+    struct HashOutput<W> {
+        writer: W,
+        hash: Sha256,
+        remaining: u64,
+    }
+    impl<W: Write> Write for HashOutput<W> {
+        fn write(&mut self, data: &[u8]) -> std::io::Result<usize> {
+            if data.len() as u64 > self.remaining {
+                return Err(std::io::ErrorKind::FileTooLarge.into());
+            }
+            let count = self.writer.write(data)?;
+            self.remaining -= count as u64;
+            self.hash.update(&data[..count]);
+            Ok(count)
+        }
+        fn flush(&mut self) -> std::io::Result<()> {
+            self.writer.flush()
+        }
+    }
+    let header = format!(r#"{{"format":"{FORMAT}","major":{MAJOR},"minor":{MINOR},"sha256":""#);
+    let suffix = b"\",\"payload\":";
+    file.write_all(header.as_bytes())?;
+    file.write_all(&[b'0'; 64])?;
+    file.write_all(suffix)?;
+    // The JSON encoder emits small fragments. Hash each buffered block rather
+    // than invoking SHA-256 for every fragment of the same bounded payload.
+    let mut output = BufWriter::with_capacity(
+        64 * 1024,
+        HashOutput {
+            writer: &mut *file,
+            hash: Sha256::new(),
+            remaining: MAX_SNAPSHOT - (header.len() + 64 + suffix.len() + 1) as u64,
+        },
+    );
+    serde_json::to_writer(&mut output, payload).map_err(|error| {
+        if let Some(kind) = error.io_error_kind() {
+            snapshot_write_error(std::io::Error::new(kind, error))
+        } else {
+            Error::InvalidSnapshot
+        }
+    })?;
+    let output = output
+        .into_inner()
+        .map_err(|error| snapshot_write_error(error.into_error()))?;
+    let digest = hex_digest(&output.hash.finalize().into());
+    file.write_all(b"}")?;
+    file.seek(SeekFrom::Start(header.len() as u64))?;
+    file.write_all(digest.as_bytes())?;
+    Ok(())
+}
+
+fn snapshot_write_error(error: std::io::Error) -> Error {
+    if error.kind() == std::io::ErrorKind::FileTooLarge {
+        Error::ResourceLimit
+    } else {
+        Error::Io(error)
+    }
+}
+
+fn read_bounded(path: &Path, max: u64) -> Result<Vec<u8>> {
+    let metadata = path.symlink_metadata()?;
+    if !metadata.file_type().is_file() {
+        return Err(Error::InvalidSnapshot);
+    }
+    if metadata.len() > max {
+        return Err(Error::ResourceLimit);
+    }
+    let mut bytes = Vec::with_capacity(metadata.len() as usize + 1);
+    File::open(path)?.take(max + 1).read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > max {
+        return Err(Error::ResourceLimit);
+    }
+    Ok(bytes)
+}
+
 fn checksum(raw: &str) -> String {
     hex_digest(&Sha256::digest(raw.as_bytes()).into())
 }
 
-fn lock(root: &Path) -> Result<File> {
+fn directory_identity(path: &Path) -> Result<[u64; 2]> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        let metadata = path.metadata()?;
+        Ok([metadata.dev(), metadata.ino()])
+    }
+    #[cfg(not(unix))]
+    {
+        let created = path
+            .metadata()?
+            .created()?
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_err(|_| Error::InvalidSnapshot)?;
+        Ok([created.as_secs(), u64::from(created.subsec_nanos())])
+    }
+}
+
+fn lock(root: &Path, initialize: bool) -> Result<File> {
+    let path = root.join("state.lock");
+    if !initialize && !path.symlink_metadata()?.file_type().is_file() {
+        return Err(Error::InvalidSnapshot);
+    }
     let file = OpenOptions::new()
         .read(true)
         .write(true)
-        .create(true)
-        .truncate(false)
-        .open(root.join("state.lock"))?;
+        .create_new(initialize)
+        .open(path)?;
     match file.try_lock() {
         Ok(()) => Ok(file),
         Err(TryLockError::WouldBlock) => Err(Error::Busy),
@@ -512,7 +746,7 @@ mod tests {
         drop(project);
         let file = root.join(SNAPSHOT);
         let original = fs::read_to_string(&file).unwrap();
-        let unsupported = original.replacen("\"schema\":1", "\"schema\":99", 1);
+        let unsupported = original.replacen("\"major\":1", "\"major\":99", 1);
         fs::write(&file, &unsupported).unwrap();
         assert!(matches!(
             Project::open(&root),
@@ -520,7 +754,8 @@ mod tests {
         ));
         assert_eq!(fs::read_to_string(&file).unwrap(), unsupported);
         let mut bad: Envelope = serde_json::from_str(&original).unwrap();
-        bad.sha256 = "0".repeat(64);
+        let zeros = "0".repeat(64);
+        bad.sha256 = &zeros;
         let wrong_hash = serde_json::to_vec(&bad).unwrap();
         fs::write(&file, &wrong_hash).unwrap();
         assert!(matches!(Project::open(&root), Err(Error::InvalidSnapshot)));
@@ -532,7 +767,76 @@ mod tests {
     }
 
     #[test]
-    fn compact_copy_preserves_both_branches_and_original_bytes() {
+    fn text_resources_publish_before_checkpoint_and_interruption_preserves_authority() {
+        let temp = Temp::new();
+        let root = temp.0.join("project");
+        let mut project = Project::create(&root).unwrap();
+        let saved = project.save().unwrap();
+        let old = fs::read(root.join(SNAPSHOT)).unwrap();
+        let key = project.new_object_ref().unwrap();
+        let text = tom_core::TextVersion::new(
+            key,
+            "资源独立\n",
+            tom_core::TextOrigin::Human {
+                author: "test".into(),
+            },
+        )
+        .unwrap();
+        let digest = text.sha256();
+        project
+            .commit(saved, [Edit::RegisterObject(ObjectVersion::Text(text))])
+            .unwrap();
+        let blob = root.join("text").join(hex_digest(&digest));
+
+        fs::create_dir(&blob).unwrap();
+        assert!(matches!(project.save(), Err(Error::InvalidSnapshot)));
+        assert_eq!(fs::read(root.join(SNAPSHOT)).unwrap(), old);
+        fs::remove_dir(&blob).unwrap();
+
+        let interrupted = project.pending_path();
+        fs::create_dir(&interrupted).unwrap();
+        assert!(
+            matches!(project.save(), Err(Error::Io(ref io)) if io.kind() == std::io::ErrorKind::AlreadyExists)
+        );
+        assert_eq!(fs::read(&blob).unwrap(), "资源独立\n".as_bytes());
+        assert_eq!(fs::read(root.join(SNAPSHOT)).unwrap(), old);
+        assert_eq!(project.saved_revision(), Some(saved));
+
+        fs::remove_dir(interrupted).unwrap();
+        project.save().unwrap();
+        assert!(
+            !fs::read_to_string(root.join(SNAPSHOT))
+                .unwrap()
+                .contains("资源独立")
+        );
+        drop(project);
+        let project = Project::open(&root).unwrap();
+        assert_eq!(
+            project.query().text_version(&key).unwrap().content(),
+            Ok("资源独立\n")
+        );
+        drop(project);
+        fs::write(&blob, b"wrong").unwrap();
+        assert!(matches!(Project::open(&root), Err(Error::ResourceMismatch)));
+    }
+
+    #[test]
+    fn old_project_without_lock_is_not_mutated() {
+        let temp = Temp::new();
+        let root = temp.0.join("old");
+        fs::create_dir(&root).unwrap();
+        let old = br#"{"schema":4,"sha256":"old","payload":{}}"#;
+        fs::write(root.join(SNAPSHOT), old).unwrap();
+        assert!(matches!(
+            Project::open(&root),
+            Err(Error::UnsupportedFormat)
+        ));
+        assert_eq!(fs::read(root.join(SNAPSHOT)).unwrap(), old);
+        assert_eq!(root.read_dir().unwrap().count(), 1);
+    }
+
+    #[test]
+    fn fork_preserves_both_branches_and_original_bytes() {
         let temp = Temp::new();
         let original = temp.0.join("original");
         let target = temp.0.join("compact");
@@ -554,9 +858,13 @@ mod tests {
         p.save().unwrap();
         drop(p);
         let old = fs::read(original.join(SNAPSHOT)).unwrap();
-        let copied = Project::compact_history_copy(&original, &target).unwrap();
+        let p = Project::open(&original).unwrap();
+        let fork = p.fork(&target).unwrap();
+        let copied = fork.saved_revision().unwrap();
+        assert_ne!(p.issuer(), fork.issuer());
+        drop(fork);
         assert_eq!(fs::read(original.join(SNAPSHOT)).unwrap(), old);
-        assert!(Project::compact_history_copy(&original, &target).is_err());
+        assert!(p.fork(&target).is_err());
         let mut p = Project::open(&target).unwrap();
         assert_eq!(p.saved_revision(), Some(copied));
         assert_ne!(p.query().revision(), copied);
@@ -571,18 +879,23 @@ mod tests {
         p.save().unwrap();
         drop(p);
         let file = target.join(SNAPSHOT);
-        let envelope: Envelope = serde_json::from_slice(&fs::read(&file).unwrap()).unwrap();
-        assert_eq!(envelope.schema, COMPACT_SCHEMA);
+        let initial = fs::read(&file).unwrap();
+        let envelope: Envelope = serde_json::from_slice(&initial).unwrap();
+        assert_eq!((envelope.major, envelope.minor), (MAJOR, MINOR));
         let mut payload: serde_json::Value = serde_json::from_str(envelope.payload.get()).unwrap();
         payload["model"]["undo"][0]["properties"]
             .as_array_mut()
             .unwrap()
             .push(serde_json::json!([["dangling", 1], true]));
         let raw = serde_json::to_string(&payload).unwrap();
+        let digest = checksum(&raw);
+        let payload = RawValue::from_string(raw).unwrap();
         let malformed = Envelope {
-            schema: COMPACT_SCHEMA,
-            sha256: checksum(&raw),
-            payload: RawValue::from_string(raw).unwrap(),
+            format: FORMAT,
+            major: MAJOR,
+            minor: MINOR,
+            sha256: &digest,
+            payload: &payload,
         };
         let bytes = serde_json::to_vec(&malformed).unwrap();
         fs::write(&file, &bytes).unwrap();

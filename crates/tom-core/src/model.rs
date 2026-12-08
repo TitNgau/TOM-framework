@@ -1,21 +1,23 @@
+use crate::computation::{self, ComputationRecord, ComputationRef, Configuration, Definition};
 use crate::{
-    AudioVersion, Description, DescriptionScope, Endpoint, Error, ObjectRef, OpenProperty,
-    OwnedProperty, PromptRef, PromptVersion, PropertyRef, PropertyVersion, Query, RelationKind,
-    Result, SemanticRelation, Time, Use, VisualVersion,
+    AudioVersion, CompositeSpec, Description, DescriptionScope, Domain, Endpoint, Error, Fact,
+    IssuerId, ObjectId, ObjectRef, ObjectVersion, OpenProperty, OwnedProperty, Placement,
+    PlacementSpec, PropertyRef, PropertyVersion, Query, RelationKind, Result, SemanticRelation,
+    TextVersion, Time, Use, VisualVersion,
 };
 use crate::{
     history::Changes,
+    organization::PositionOrder,
+    relation::Axis,
     types::{check_id, validate_source},
     versions::Versions,
 };
-use serde::{
-    Deserialize, Serialize,
-    ser::{SerializeSeq, SerializeStruct},
-};
+use serde::{Deserialize, Serialize};
 use std::{
     collections::{BTreeMap, BTreeSet},
     fmt,
     str::FromStr,
+    sync::{Arc, Mutex},
     time::{Duration, Instant},
 };
 
@@ -69,7 +71,7 @@ impl FromStr for Revision {
             .next()
             .and_then(|part| part.parse().ok())
             .ok_or(Error::InvalidId)?;
-        if parts.next().is_some() {
+        if scope == 0 || session == 0 || parts.next().is_some() {
             return Err(Error::InvalidId);
         }
         Ok(Self {
@@ -94,10 +96,14 @@ impl From<Revision> for String {
     }
 }
 
-fn identity() -> Result<u128> {
+pub(crate) fn identity() -> Result<u128> {
     let mut bytes = [0; 16];
     getrandom::fill(&mut bytes).map_err(|_| Error::IdentityUnavailable)?;
-    Ok(u128::from_be_bytes(bytes))
+    let value = u128::from_be_bytes(bytes);
+    if value == 0 {
+        return Err(Error::IdentityUnavailable);
+    }
+    Ok(value)
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
@@ -105,49 +111,70 @@ pub(crate) enum Relation {
     Use(Use),
     Description(Description),
     Semantic(SemanticRelation),
+    Fact(Arc<Fact>),
 }
 
 #[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct State {
     pub objects: BTreeSet<ObjectRef>,
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub computations: BTreeSet<ComputationRef>,
     pub properties: BTreeSet<PropertyRef>,
     pub relations: BTreeMap<String, Relation>,
-    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
-    pub prompts: BTreeSet<PromptRef>,
+    pub domains: BTreeMap<String, Domain>,
+    pub placements: BTreeMap<String, Placement>,
+    #[serde(skip)]
+    pub placement_index: BTreeSet<(String, PositionOrder, String)>,
+    #[serde(skip)]
+    pub mapping_index: BTreeSet<(ObjectRef, Axis, String, bool)>,
 }
 
 #[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Catalog {
-    pub audio: Versions<AudioVersion>,
+    pub objects: Versions<ObjectVersion>,
     #[serde(default, skip_serializing_if = "Versions::is_empty")]
-    pub visuals: Versions<VisualVersion>,
+    pub computations: Versions<ComputationRecord>,
     pub properties: Versions<PropertyVersion>,
-    #[serde(default, skip_serializing_if = "Versions::is_empty")]
     pub open: Versions<OpenProperty>,
-    #[serde(default, skip_serializing_if = "Versions::is_empty")]
-    pub prompts: Versions<PromptVersion>,
-    #[serde(default, skip_serializing_if = "Versions::is_empty")]
     pub owned: Versions<OwnedProperty>,
 }
 
 impl Catalog {
     pub fn audio(&self, key: &ObjectRef) -> Option<&AudioVersion> {
-        self.audio.get(key)
+        match self.objects.get(key)? {
+            ObjectVersion::Audio(value) => Some(value),
+            _ => None,
+        }
     }
 
     pub fn visual(&self, key: &ObjectRef) -> Option<&VisualVersion> {
-        self.visuals.get(key)
+        match self.objects.get(key)? {
+            ObjectVersion::Visual(value) => Some(value),
+            _ => None,
+        }
     }
 
-    pub fn duration(&self, key: &ObjectRef) -> Result<Time> {
-        if let Some(audio) = self.audio(key) {
-            return audio.pcm.duration();
+    pub fn text(&self, key: &ObjectRef) -> Option<&TextVersion> {
+        match self.objects.get(key)? {
+            ObjectVersion::Text(value) => Some(value),
+            _ => None,
         }
-        self.visual(key)
-            .and_then(|visual| visual.boundaries.last().copied())
-            .ok_or(Error::MissingReference)
+    }
+
+    // The pre-existing finite media rendering port represents stills by one
+    // second. The object metadata and organization APIs never use that value.
+    pub fn render_duration(&self, key: &ObjectRef) -> Result<Time> {
+        match self.objects.get(key).ok_or(Error::MissingReference)? {
+            ObjectVersion::Visual(value) if value.boundaries.is_empty() => Time::new(1, 1),
+            value => value.duration()?.ok_or(Error::IncompatibleRange),
+        }
+    }
+
+    pub fn latest(&self, id: ObjectId) -> Option<&ObjectVersion> {
+        self.objects
+            .last_in(&id.at(1).unwrap(), &id.at(u64::MAX).unwrap())
     }
 
     pub fn property(&self, key: &PropertyRef) -> Option<&PropertyVersion> {
@@ -158,48 +185,199 @@ impl Catalog {
         self.open.get(key)
     }
 
-    pub fn prompt(&self, key: &PromptRef) -> Option<&PromptVersion> {
-        self.prompts.get(key)
-    }
-
     pub fn owned_property(&self, key: &PropertyRef) -> Option<&OwnedProperty> {
         self.owned.get(key)
     }
 
-    pub fn lengths(&self) -> [usize; 6] {
+    pub fn lengths(&self) -> [usize; 5] {
         [
-            self.audio.len(),
-            self.visuals.len(),
+            self.objects.len(),
             self.properties.len(),
             self.open.len(),
-            self.prompts.len(),
             self.owned.len(),
+            self.computations.len(),
         ]
     }
 
-    pub fn truncate(&mut self, [audio, visuals, properties, open, prompts, owned]: [usize; 6]) {
-        self.audio.truncate(audio);
-        self.visuals.truncate(visuals);
+    pub fn truncate(&mut self, [objects, properties, open, owned, computations]: [usize; 5]) {
+        self.objects.truncate(objects);
         self.properties.truncate(properties);
         self.open.truncate(open);
-        self.prompts.truncate(prompts);
         self.owned.truncate(owned);
+        self.computations.truncate(computations);
+    }
+
+    pub fn definition(&self, key: ComputationRef) -> Option<&Definition> {
+        match self.computations.get(&key)? {
+            ComputationRecord::Definition(definition) => Some(definition),
+            _ => None,
+        }
+    }
+
+    pub fn configuration(&self, key: ComputationRef) -> Option<&Configuration> {
+        match self.computations.get(&key)? {
+            ComputationRecord::Configuration(configuration) => Some(configuration),
+            _ => None,
+        }
+    }
+
+    pub fn validate_computation(
+        &self,
+        record: &ComputationRecord,
+        state: Option<&State>,
+    ) -> Result<()> {
+        let active = |key| state.is_none_or(|s| s.computations.contains(&key));
+        let definition = |key| active(key).then(|| self.definition(key)).flatten();
+        match record {
+            ComputationRecord::Definition(def) => {
+                let defaults = Configuration {
+                    key: def.key,
+                    definition: def.key,
+                    parameters: Default::default(),
+                    resources: vec![],
+                };
+                computation::compile(def, &defaults, definition, &|| Ok(()))?;
+            }
+            ComputationRecord::Configuration(config) => {
+                computation::compile(
+                    definition(config.definition).ok_or(Error::MissingReference)?,
+                    config,
+                    definition,
+                    &|| Ok(()),
+                )?;
+            }
+            ComputationRecord::Use(spec) => {
+                let config = active(spec.configuration)
+                    .then(|| self.configuration(spec.configuration))
+                    .flatten()
+                    .ok_or(Error::MissingReference)?;
+                let def = definition(config.definition).ok_or(Error::MissingReference)?;
+                spec.validate(def)?;
+                for (name, input) in &spec.inputs {
+                    if let Some(s) = state {
+                        s.require_object(&input.object)?;
+                    }
+                    let object = self
+                        .objects
+                        .get(&input.object)
+                        .ok_or(Error::MissingReference)?;
+                    def.inputs[name].validate_object(object, input.range.as_ref())?;
+                }
+            }
+        }
+        Ok(())
+    }
+
+    pub fn validate_composite(&self, root: &CompositeSpec) -> Result<()> {
+        fn check(
+            catalog: &Catalog,
+            spec: &CompositeSpec,
+            path: &mut BTreeSet<ObjectRef>,
+            remaining: &mut usize,
+        ) -> Result<()> {
+            if path.len() >= 32 || spec.members.len() > 4096 {
+                return Err(Error::ResourceLimit);
+            }
+            if spec.members.is_empty() || !path.insert(spec.key) {
+                return Err(Error::IncompatibleRange);
+            }
+            spec.domain.validate()?;
+            let mut slots: BTreeMap<&str, Vec<&crate::Position>> = BTreeMap::new();
+            for member in &spec.members {
+                *remaining = remaining.checked_sub(1).ok_or(Error::ResourceLimit)?;
+                check_id(&member.role)?;
+                if member.role.len() > 96
+                    || !member.role.bytes().all(|byte| {
+                        byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'-' | b'_')
+                    })
+                {
+                    return Err(Error::InvalidId);
+                }
+                member.position.validate(&spec.domain)?;
+                let role_slots = slots.entry(&member.role).or_default();
+                if role_slots
+                    .iter()
+                    .any(|position| position.conflicts(&member.position))
+                {
+                    return Err(Error::IncompatibleRange);
+                }
+                role_slots.push(&member.position);
+                let object = catalog
+                    .objects
+                    .get(&member.object)
+                    .ok_or(Error::MissingReference)?;
+                match member.role.as_str() {
+                    "audio" | "left" | "right" if !matches!(object, ObjectVersion::Audio(_)) => {
+                        return Err(Error::ObjectKindMismatch);
+                    }
+                    "picture" if !matches!(object, ObjectVersion::Visual(_)) => {
+                        return Err(Error::ObjectKindMismatch);
+                    }
+                    "subtitle" if !matches!(object, ObjectVersion::Text(_)) => {
+                        return Err(Error::ObjectKindMismatch);
+                    }
+                    "compound" if !matches!(object, ObjectVersion::Composite(_)) => {
+                        return Err(Error::ObjectKindMismatch);
+                    }
+                    _ => {}
+                }
+                if let Some(range) = &member.source {
+                    range.validate(object)?;
+                }
+                if let ObjectVersion::Composite(child) = object {
+                    check(catalog, child, path, remaining)?;
+                }
+            }
+            path.remove(&spec.key);
+            Ok(())
+        }
+        check(self, root, &mut BTreeSet::new(), &mut 4096)
+    }
+
+    fn externalize_texts<E>(
+        &mut self,
+        mut publish: impl FnMut([u8; 32], &str) -> std::result::Result<(), E>,
+    ) -> std::result::Result<(), E>
+    where
+        E: From<Error>,
+    {
+        let mut published = BTreeSet::new();
+        for version in self.objects.iter_mut() {
+            if let ObjectVersion::Text(text) = version {
+                if published.insert(text.sha256()) {
+                    publish(text.sha256(), text.content()?)?;
+                }
+                text.content = None;
+            }
+        }
+        Ok(())
     }
 
     fn validate(&self) -> Result<()> {
-        let mut seen_audio = BTreeSet::new();
-        for version in self.audio.iter() {
-            if !seen_audio.insert(&version.key) {
-                return Err(Error::ImmutableVersion);
+        let mut objects = BTreeMap::new();
+        for version in self.objects.iter() {
+            version.validate()?;
+            if let ObjectVersion::Composite(spec) = version {
+                self.validate_composite(spec)?;
             }
-            check_id(&version.resource)?;
-            version.pcm.byte_len()?;
+            let previous = objects.insert(
+                version.key().identity(),
+                (version.kind(), version.key().version()),
+            );
+            if previous.is_some_and(|(kind, _)| kind != version.kind()) {
+                return Err(Error::InvalidCheckpoint);
+            }
         }
-        for visual in self.visuals.iter() {
-            if !seen_audio.insert(&visual.key) {
-                return Err(Error::ImmutableVersion);
+        let mut kinds = BTreeMap::new();
+        for record in self.computations.iter() {
+            let kind = std::mem::discriminant(record);
+            if kinds
+                .insert(record.key().0.identity(), kind)
+                .is_some_and(|old| old != kind)
+            {
+                return Err(Error::InvalidCheckpoint);
             }
-            visual.validate()?;
+            self.validate_computation(record, None)?;
         }
         let mut seen_properties = BTreeSet::new();
         for version in self.properties.iter() {
@@ -221,21 +399,20 @@ impl Catalog {
             }
             version.validate()?;
         }
-        let mut seen_prompts = BTreeSet::new();
-        for version in self.prompts.iter() {
-            if !seen_prompts.insert(&version.key) {
-                return Err(Error::ImmutableVersion);
-            }
-            version.validate()?;
-        }
         Ok(())
     }
 }
 
 impl State {
+    pub fn require_object(&self, key: &ObjectRef) -> Result<()> {
+        self.objects
+            .contains(key)
+            .then_some(())
+            .ok_or(Error::MissingReference)
+    }
+
     pub fn require_endpoint(&self, endpoint: &Endpoint) -> Result<()> {
         let active = match endpoint {
-            Endpoint::Prompt(key) => self.prompts.contains(key),
             Endpoint::Object(key) => self.objects.contains(key),
             Endpoint::Property(key) => self.properties.contains(key),
         };
@@ -246,20 +423,21 @@ impl State {
         let object = match relation {
             Relation::Use(usage) => &usage.object,
             Relation::Description(description) => &description.object,
+            Relation::Fact(fact) => return self.validate_fact(catalog, fact),
             Relation::Semantic(relation) => {
                 self.require_endpoint(&relation.from)?;
                 self.require_endpoint(&relation.to)?;
                 check_id(&relation.evidence)?;
                 if let RelationKind::Mapping(mapping) = &relation.kind {
-                    let (Endpoint::Prompt(prompt), Endpoint::Object(media)) =
+                    let (Endpoint::Object(text), Endpoint::Object(media)) =
                         (&relation.from, &relation.to)
                     else {
                         return Err(Error::IncompatibleRange);
                     };
                     mapping
                         .anchor
-                        .select(catalog.prompt(prompt).ok_or(Error::MissingReference)?)?;
-                    validate_source(mapping.span, catalog.duration(media)?)?;
+                        .select(catalog.text(text).ok_or(Error::MissingReference)?)?;
+                    validate_source(mapping.span, catalog.render_duration(media)?)?;
                 }
                 return Ok(());
             }
@@ -267,7 +445,7 @@ impl State {
         if !self.objects.contains(object) {
             return Err(Error::MissingReference);
         }
-        let duration = catalog.duration(object)?;
+        let duration = catalog.render_duration(object)?;
         match relation {
             Relation::Use(usage) => usage.validate(duration),
             Relation::Description(description) => {
@@ -279,34 +457,329 @@ impl State {
                 }
                 Ok(())
             }
-            Relation::Semantic(_) => unreachable!(),
+            Relation::Semantic(_) | Relation::Fact(_) => unreachable!(),
         }
     }
 
-    fn validate(&self, catalog: &Catalog) -> Result<()> {
+    pub fn validate_fact(&self, catalog: &Catalog, fact: &Fact) -> Result<()> {
+        let roles = |roles: &[crate::Role]| -> Result<()> {
+            if roles.is_empty() || roles.len() > 64 {
+                return Err(Error::ResourceLimit);
+            }
+            for role in roles {
+                check_id(&role.role)?;
+                self.require_object(&role.object)?;
+            }
+            Ok(())
+        };
+        match fact {
+            Fact::Provenance {
+                inputs,
+                outputs,
+                evidence,
+            } => {
+                roles(inputs)?;
+                roles(outputs)?;
+                evidence.validate()
+            }
+            Fact::Association {
+                ends,
+                predicate,
+                evidence,
+            } => {
+                roles(ends)?;
+                check_id(predicate)?;
+                evidence.validate()
+            }
+            Fact::ContentMap(map) => {
+                for region in [&map.source, &map.target] {
+                    self.require_object(&region.object)?;
+                    region.range.validate(
+                        catalog
+                            .objects
+                            .get(&region.object)
+                            .ok_or(Error::MissingReference)?,
+                    )?;
+                }
+                map.validate_structure()
+            }
+            Fact::Sync {
+                left,
+                right,
+                map,
+                evidence,
+            } => {
+                check_id(&left.id)?;
+                check_id(&right.id)?;
+                if left.id == right.id || left.generation == 0 || right.generation == 0 {
+                    return Err(Error::IncompatibleRange);
+                }
+                if let Some(id) = map {
+                    check_id(id)?;
+                }
+                // Stale pins are valid historical facts; creation checks live pins.
+                evidence.validate()
+            }
+            Fact::OperationBinding {
+                operation,
+                sync,
+                evidence,
+            } => {
+                check_id(operation)?;
+                check_id(sync)?;
+                evidence.validate()
+            }
+            Fact::Annotation {
+                owner,
+                schema,
+                value,
+                evidence,
+            } => {
+                match owner {
+                    crate::AnnotationOwner::Object(key) => self.require_object(key)?,
+                    crate::AnnotationOwner::Computation(key)
+                        if !self.computations.contains(key) =>
+                    {
+                        return Err(Error::MissingReference);
+                    }
+                    crate::AnnotationOwner::Computation(_) => {}
+                    crate::AnnotationOwner::Fact(id) => check_id(id)?,
+                }
+                check_id(schema)?;
+                if value.len() > 65536 {
+                    return Err(Error::ResourceLimit);
+                }
+                evidence.validate()
+            }
+            Fact::ComputationAssociation {
+                ends,
+                predicate,
+                evidence,
+            } => {
+                computation::identifier(predicate)?;
+                if ends.is_empty() || ends.len() > 64 {
+                    return Err(Error::ResourceLimit);
+                }
+                if !ends.iter().all(|key| self.computations.contains(key)) {
+                    return Err(Error::MissingReference);
+                }
+                evidence.validate()
+            }
+            Fact::ResultOrigin {
+                result,
+                definition,
+                configuration,
+                usage,
+                output,
+                run,
+                receipt,
+                inputs,
+                evidence,
+            } => {
+                computation::identifier(run)?;
+                computation::identifier(output)?;
+                computation::digest(receipt)?;
+                self.require_object(result)?;
+                for input in inputs {
+                    self.require_object(input)?;
+                }
+                if !self.computations.contains(definition)
+                    || !self.computations.contains(configuration)
+                    || usage.is_some_and(|id| !self.computations.contains(&id))
+                {
+                    return Err(Error::MissingReference);
+                }
+                let config = catalog
+                    .configuration(*configuration)
+                    .ok_or(Error::MissingReference)?;
+                let def = catalog
+                    .definition(*definition)
+                    .ok_or(Error::MissingReference)?;
+                let port = def.outputs.get(output).ok_or(Error::MissingReference)?;
+                if def.key!=config.definition || usage.is_some_and(|id|!matches!(
+                    catalog.computations.get(&id), Some(ComputationRecord::Use(spec)) if spec.configuration==*configuration && spec.outputs.contains(output))) {
+                    return Err(Error::InvalidFormat);
+                }
+                port.validate_object(
+                    catalog.objects.get(result).ok_or(Error::MissingReference)?,
+                    None,
+                )?;
+                evidence.validate()
+            }
+            Fact::Opaque {
+                document,
+                record,
+                evidence,
+            } => {
+                check_id(document)?;
+                check_id(record)?;
+                evidence.validate()
+            }
+        }
+    }
+
+    pub fn replace_relation(&mut self, id: &str, relation: Option<Relation>) -> Option<Relation> {
+        fn keys(id: &str, relation: &Relation) -> Vec<(ObjectRef, Axis, String, bool)> {
+            if let Relation::Fact(fact) = relation
+                && let Fact::ContentMap(map) = fact.as_ref()
+            {
+                return [&map.source, &map.target]
+                    .into_iter()
+                    .enumerate()
+                    .map(|(side, r)| (r.object, r.range.bounds().1, id.to_owned(), side == 1))
+                    .collect();
+            }
+            Vec::new()
+        }
+        let old = self.relations.remove(id);
+        if let Some(value) = &old {
+            for key in keys(id, value) {
+                self.mapping_index.remove(&key);
+            }
+        }
+        if let Some(value) = relation {
+            self.mapping_index.extend(keys(id, &value));
+            self.relations.insert(id.to_owned(), value);
+        }
+        old
+    }
+
+    pub fn live_sync(&self, id: &str) -> bool {
+        let Some(Relation::Fact(fact)) = self.relations.get(id) else {
+            return false;
+        };
+        let Fact::Sync {
+            left, right, map, ..
+        } = fact.as_ref()
+        else {
+            return false;
+        };
+        let actual = |pin: &crate::PlacementPin| {
+            self.placements
+                .get(&pin.id)
+                .filter(|p| p.generation == pin.generation)
+        };
+        let (Some(a), Some(b)) = (actual(left), actual(right)) else {
+            return false;
+        };
+        if a.spec.domain != b.spec.domain {
+            return false;
+        }
+        match map {
+            None => true,
+            Some(id) => {
+                let matches_pin = |p: &Placement, r: &crate::Region| {
+                    p.spec.object == r.object
+                        && p.spec
+                            .source
+                            .as_ref()
+                            .is_none_or(|scope| scope.overlaps(&r.range))
+                };
+                matches!(self.relations.get(id),Some(Relation::Fact(f)) if matches!(f.as_ref(),Fact::ContentMap(m) if
+                (matches_pin(a, &m.source) && matches_pin(b, &m.target)) ||
+                (matches_pin(a, &m.target) && matches_pin(b, &m.source))))
+            }
+        }
+    }
+
+    pub fn validate_placement(&self, catalog: &Catalog, spec: &PlacementSpec) -> Result<()> {
+        if !self.objects.contains(&spec.object) {
+            return Err(Error::MissingReference);
+        }
+        spec.position.validate(
+            self.domains
+                .get(&spec.domain)
+                .ok_or(Error::MissingReference)?,
+        )?;
+        if let Some(range) = &spec.source {
+            range.validate(
+                catalog
+                    .objects
+                    .get(&spec.object)
+                    .ok_or(Error::MissingReference)?,
+            )?;
+        }
+        Ok(())
+    }
+
+    pub fn replace_placement(
+        &mut self,
+        id: &str,
+        placement: Option<Placement>,
+    ) -> Option<Placement> {
+        let removed = self.placements.remove(id);
+        if let Some(old) = &removed {
+            self.placement_index.remove(&(
+                old.spec.domain.clone(),
+                old.spec.position.order(),
+                id.to_owned(),
+            ));
+        }
+        if let Some(current) = placement {
+            self.placement_index.insert((
+                current.spec.domain.clone(),
+                current.spec.position.order(),
+                id.to_owned(),
+            ));
+            self.placements.insert(id.to_owned(), current);
+        }
+        removed
+    }
+
+    fn validate(&self, catalog: &Catalog, max_generation: u64) -> Result<()> {
         if self
             .objects
             .iter()
-            .any(|key| catalog.duration(key).is_err())
+            .any(|key| catalog.objects.get(key).is_none())
             || self.properties.iter().any(|key| {
                 catalog.property(key).is_none()
                     && catalog.open_property(key).is_none()
                     && catalog.owned_property(key).is_none()
             })
-            || self.prompts.iter().any(|key| catalog.prompt(key).is_none())
         {
             return Err(Error::MissingReference);
+        }
+        for key in &self.objects {
+            if let Some(ObjectVersion::Composite(spec)) = catalog.objects.get(key) {
+                for member in &spec.members {
+                    self.require_object(&member.object)?;
+                }
+            }
+        }
+        for key in &self.computations {
+            catalog.validate_computation(
+                catalog
+                    .computations
+                    .get(key)
+                    .ok_or(Error::MissingReference)?,
+                Some(self),
+            )?;
         }
         for property in self
             .properties
             .iter()
             .filter_map(|key| catalog.owned_property(key))
         {
-            self.require_endpoint(&property.owner)?;
+            self.require_object(&property.owner)?;
         }
         for (id, relation) in &self.relations {
             check_id(id)?;
             self.validate_relation(catalog, relation)?;
+        }
+        for (id, domain) in &self.domains {
+            check_id(id)?;
+            domain.validate()?;
+        }
+        let mut generations = BTreeSet::new();
+        for (id, placement) in &self.placements {
+            check_id(id)?;
+            self.validate_placement(catalog, &placement.spec)?;
+            if placement.generation == 0
+                || placement.generation > max_generation
+                || !generations.insert(placement.generation)
+            {
+                return Err(Error::InvalidCheckpoint);
+            }
         }
         Ok(())
     }
@@ -314,123 +787,15 @@ impl State {
 
 /// Opaque, serializable authority checkpoint for a persistence adapter.
 /// Restore validates it and starts a fresh writer session.
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Checkpoint {
     pub(crate) revision: Revision,
     pub(crate) state: State,
     pub(crate) catalog: Catalog,
     pub(crate) undo: Vec<Changes>,
     pub(crate) redo: Vec<Changes>,
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct LegacyCheckpoint {
-    revision: Revision,
-    state: State,
-    catalog: Catalog,
-    undo: Vec<State>,
-    redo: Vec<State>,
-}
-
-impl<'de> Deserialize<'de> for Checkpoint {
-    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
-        let saved = LegacyCheckpoint::deserialize(d)?;
-        Ok(Self {
-            undo: Changes::from_states(&saved.state, &saved.undo),
-            redo: Changes::from_states(&saved.state, &saved.redo),
-            state: saved.state,
-            catalog: saved.catalog,
-            revision: saved.revision,
-        })
-    }
-}
-
-struct LegacyStates<'a>(&'a State, &'a [Changes]);
-
-impl Serialize for LegacyStates<'_> {
-    fn serialize<S: serde::Serializer>(&self, s: S) -> std::result::Result<S::Ok, S::Error> {
-        let mut seq = s.serialize_seq(Some(self.1.len()))?;
-        if !self.1.is_empty() {
-            let mut state = self.0.clone();
-            let inverse: Vec<_> = self
-                .1
-                .iter()
-                .rev()
-                .cloned()
-                .map(|mut entry| {
-                    entry.swap(&mut state);
-                    entry
-                })
-                .collect();
-            for mut entry in inverse.into_iter().rev() {
-                seq.serialize_element(&state)?;
-                entry.swap(&mut state);
-            }
-        }
-        seq.end()
-    }
-}
-
-impl Serialize for Checkpoint {
-    fn serialize<S: serde::Serializer>(&self, s: S) -> std::result::Result<S::Ok, S::Error> {
-        let mut record = s.serialize_struct("Checkpoint", 5)?;
-        record.serialize_field("revision", &self.revision)?;
-        record.serialize_field("state", &self.state)?;
-        record.serialize_field("catalog", &self.catalog)?;
-        record.serialize_field("undo", &LegacyStates(&self.state, &self.undo))?;
-        record.serialize_field("redo", &LegacyStates(&self.state, &self.redo))?;
-        record.end()
-    }
-}
-
-/// Compact checkpoint serialization for a persistence adapter that explicitly supports it.
-#[derive(Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct CompactCheckpoint {
-    revision: Revision,
-    state: State,
-    catalog: Catalog,
-    undo: Vec<Changes>,
-    redo: Vec<Changes>,
-}
-
-impl From<Checkpoint> for CompactCheckpoint {
-    fn from(value: Checkpoint) -> Self {
-        let Checkpoint {
-            revision,
-            state,
-            catalog,
-            undo,
-            redo,
-        } = value;
-        Self {
-            revision,
-            state,
-            catalog,
-            undo,
-            redo,
-        }
-    }
-}
-
-impl From<CompactCheckpoint> for Checkpoint {
-    fn from(value: CompactCheckpoint) -> Self {
-        let CompactCheckpoint {
-            revision,
-            state,
-            catalog,
-            undo,
-            redo,
-        } = value;
-        Self {
-            revision,
-            state,
-            catalog,
-            undo,
-            redo,
-        }
-    }
+    pub(crate) max_generation: u64,
 }
 
 impl Checkpoint {
@@ -438,41 +803,91 @@ impl Checkpoint {
         self.revision
     }
 
-    /// Includes versions that are currently reachable only from history.
-    pub fn requires_extended_schema(&self) -> bool {
-        !self.catalog.visuals.is_empty() || !self.catalog.open.is_empty()
-    }
-
-    pub fn requires_expression_schema(&self) -> bool {
-        !self.catalog.prompts.is_empty()
-            || !self.catalog.owned.is_empty()
-            || !self.state.prompts.is_empty()
-            || self
-                .state
-                .relations
-                .values()
-                .any(|r| matches!(r, Relation::Semantic(_)))
-            || self.undo.iter().chain(&self.redo).any(|changes| {
-                changes.prompts.values().any(|present| *present)
-                    || changes
-                        .relations
-                        .values()
-                        .any(|r| matches!(r, Some(Relation::Semantic(_))))
-            })
-    }
-
     pub fn knows_object(&self, version: &ObjectRef) -> bool {
-        self.catalog.duration(version).is_ok()
+        self.catalog.objects.get(version).is_some()
+    }
+
+    pub fn media_resource(&self, version: &ObjectRef) -> Option<&str> {
+        match self.catalog.objects.get(version)? {
+            ObjectVersion::Audio(audio) => Some(&audio.resource),
+            ObjectVersion::Visual(visual) => Some(&visual.resource),
+            ObjectVersion::Text(_) | ObjectVersion::Composite(_) => None,
+        }
     }
 
     pub fn knows_audio(&self, version: &ObjectRef) -> bool {
         self.catalog.audio(version).is_some()
+    }
+
+    /// Publish immutable text resources before saving this detached checkpoint.
+    pub fn externalize_texts<E>(
+        &mut self,
+        publish: impl FnMut([u8; 32], &str) -> std::result::Result<(), E>,
+    ) -> std::result::Result<(), E>
+    where
+        E: From<Error>,
+    {
+        self.catalog.externalize_texts(publish)
+    }
+
+    pub fn hydrate_texts<E>(
+        &mut self,
+        mut load: impl FnMut([u8; 32]) -> std::result::Result<String, E>,
+    ) -> std::result::Result<(), E>
+    where
+        E: From<Error>,
+    {
+        let mut resources: BTreeMap<[u8; 32], Arc<str>> = BTreeMap::new();
+        for version in self.catalog.objects.iter_mut() {
+            if let ObjectVersion::Text(text) = version {
+                if text.content.is_some() {
+                    return Err(Error::InvalidCheckpoint.into());
+                }
+                let digest = text.sha256();
+                text.content = Some(match resources.get(&digest) {
+                    Some(content) => Arc::clone(content),
+                    None => {
+                        let content: Arc<str> = load(digest)?.into();
+                        resources.insert(digest, Arc::clone(&content));
+                        content
+                    }
+                });
+                text.validate()?;
+            }
+        }
+        Ok(())
+    }
+}
+
+// File adapters also use an OS writer lock. This lease covers independently
+// restored in-memory authorities in the same process.
+static WRITERS: Mutex<BTreeSet<u128>> = Mutex::new(BTreeSet::new());
+
+struct IssuerLease(u128);
+
+impl IssuerLease {
+    fn claim(scope: u128) -> Result<Self> {
+        let mut writers = WRITERS.lock().unwrap_or_else(|error| error.into_inner());
+        if !writers.insert(scope) {
+            return Err(Error::IssuerBusy);
+        }
+        Ok(Self(scope))
+    }
+}
+
+impl Drop for IssuerLease {
+    fn drop(&mut self) {
+        WRITERS
+            .lock()
+            .unwrap_or_else(|error| error.into_inner())
+            .remove(&self.0);
     }
 }
 
 /// In-memory owner of one logical authority. Persistence and file bindings are external.
 pub struct Model {
     pub(crate) inner: Checkpoint,
+    _issuer_lease: IssuerLease,
 }
 
 /// Work performed before a checkpoint can become an authority.
@@ -485,10 +900,12 @@ pub struct RestoreTimings {
 
 impl Model {
     pub fn new() -> Result<Self> {
+        let scope = identity()?;
         Ok(Self {
+            _issuer_lease: IssuerLease::claim(scope)?,
             inner: Checkpoint {
                 revision: Revision {
-                    scope: identity()?,
+                    scope,
                     session: identity()?,
                     sequence: 0,
                 },
@@ -496,6 +913,7 @@ impl Model {
                 catalog: Catalog::default(),
                 undo: Vec::new(),
                 redo: Vec::new(),
+                max_generation: 0,
             },
         })
     }
@@ -508,21 +926,88 @@ impl Model {
         let current_start = Instant::now();
         let validate_current = || {
             saved.catalog.validate()?;
-            saved.state.validate(&saved.catalog)?;
+            saved.state.validate(&saved.catalog, saved.max_generation)?;
             Ok::<_, Error>(())
         };
+        let mut issued = BTreeMap::new();
+        let historical = saved.undo.iter().chain(&saved.redo).flat_map(|change| {
+            change
+                .placements
+                .iter()
+                .filter_map(|(id, value)| value.as_ref().map(|placement| (id, placement)))
+        });
+        for (id, placement) in saved.state.placements.iter().chain(historical) {
+            let generation = placement.generation;
+            if generation == 0 || generation > saved.max_generation {
+                return Err(Error::InvalidCheckpoint);
+            }
+            if let Some(previous) = issued.insert(generation, (id, &placement.spec))
+                && previous != (id, &placement.spec)
+            {
+                return Err(Error::InvalidCheckpoint);
+            }
+        }
+        drop(issued);
         validate_current().map_err(|_| Error::InvalidCheckpoint)?;
         let current_validation = current_start.elapsed();
+        saved.state.placement_index = saved
+            .state
+            .placements
+            .iter()
+            .map(|(id, p)| (p.spec.domain.clone(), p.spec.position.order(), id.clone()))
+            .collect();
+        for (id, relation) in &saved.state.relations {
+            if let Relation::Fact(fact) = relation
+                && let Fact::ContentMap(map) = fact.as_ref()
+            {
+                saved.state.mapping_index.insert((
+                    map.source.object,
+                    map.source.range.bounds().1,
+                    id.clone(),
+                    false,
+                ));
+                saved.state.mapping_index.insert((
+                    map.target.object,
+                    map.target.range.bounds().1,
+                    id.clone(),
+                    true,
+                ));
+            }
+        }
         let history_start = Instant::now();
-        let validate_history = || {
-            for direction in [&saved.undo, &saved.redo] {
+        let mut validate_history = || {
+            // Walk the checkpoint's own deltas, then reverse them to restore the
+            // original state. A failed walk discards this unopened checkpoint.
+            for direction in [&mut saved.undo, &mut saved.redo] {
                 if direction.is_empty() {
                     continue;
                 }
-                let mut state = saved.state.clone();
-                for mut edit in direction.iter().rev().cloned() {
-                    edit.swap(&mut state);
-                    state.validate(&saved.catalog)?;
+                let state = &mut saved.state;
+                for edit in direction.iter_mut().rev() {
+                    let domains_only = edit.objects.is_empty()
+                        && edit.properties.is_empty()
+                        && edit.computations.is_empty()
+                        && edit.placements.is_empty()
+                        && edit.relations.is_empty();
+                    edit.swap(state);
+                    if domains_only {
+                        for id in edit.domains.keys() {
+                            check_id(id)?;
+                            if let Some(domain) = state.domains.get(id) {
+                                domain.validate()?;
+                            }
+                        }
+                        for placement in state.placements.values() {
+                            if edit.domains.contains_key(&placement.spec.domain) {
+                                state.validate_placement(&saved.catalog, &placement.spec)?;
+                            }
+                        }
+                    } else {
+                        state.validate(&saved.catalog, saved.max_generation)?;
+                    }
+                }
+                for edit in direction {
+                    edit.swap(state);
                 }
             }
             Ok::<_, Error>(())
@@ -532,13 +1017,79 @@ impl Model {
         let session_start = Instant::now();
         saved.revision.session = identity()?;
         Ok((
-            Self { inner: saved },
+            Self {
+                _issuer_lease: IssuerLease::claim(saved.revision.scope)?,
+                inner: saved,
+            },
             RestoreTimings {
                 current_validation,
                 history_validation,
                 writer_session: session_start.elapsed(),
             },
         ))
+    }
+
+    pub fn issuer(&self) -> IssuerId {
+        IssuerId::from_value(self.inner.revision.scope).expect("validated authority issuer")
+    }
+
+    pub fn new_object_ref(&self) -> Result<ObjectRef> {
+        ObjectId::new(self.issuer(), identity()?)?.at(1)
+    }
+
+    pub fn next_object_ref(&self, id: ObjectId) -> Result<ObjectRef> {
+        if id.issuer() != self.issuer() {
+            return Err(Error::ForeignIssuer);
+        }
+        let last = self
+            .inner
+            .catalog
+            .latest(id)
+            .ok_or(Error::MissingReference)?;
+        id.at(last.key().version().checked_add(1).ok_or(Error::Overflow)?)
+    }
+
+    pub fn fork(&self) -> Result<Self> {
+        let mut inner = self.checkpoint();
+        inner.revision = Revision {
+            scope: identity()?,
+            session: identity()?,
+            sequence: 0,
+        };
+        Ok(Self {
+            _issuer_lease: IssuerLease::claim(inner.revision.scope)?,
+            inner,
+        })
+    }
+
+    /// Serialize the authority while keeping its large state and history borrowed.
+    /// The private catalog copy omits Text bytes after the caller publishes them.
+    pub fn checkpoint_for_save<E>(
+        &self,
+        publish: impl FnMut([u8; 32], &str) -> std::result::Result<(), E>,
+    ) -> std::result::Result<impl Serialize + '_, E>
+    where
+        E: From<Error>,
+    {
+        #[derive(Serialize)]
+        struct SavedCheckpoint<'a> {
+            revision: Revision,
+            state: &'a State,
+            catalog: Catalog,
+            undo: &'a [Changes],
+            redo: &'a [Changes],
+            max_generation: u64,
+        }
+        let mut catalog = self.inner.catalog.clone();
+        catalog.externalize_texts(publish)?;
+        Ok(SavedCheckpoint {
+            revision: self.inner.revision,
+            state: &self.inner.state,
+            catalog,
+            undo: &self.inner.undo,
+            redo: &self.inner.redo,
+            max_generation: self.inner.max_generation,
+        })
     }
 
     pub fn checkpoint(&self) -> Checkpoint {
@@ -568,34 +1119,36 @@ impl Model {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{Edit, Precision, PromptOrigin, TextAnchor, TextUnit};
+    use crate::{Edit, Precision, TextAnchor, TextOrigin, TextUnit};
 
     #[test]
-    fn prompt_in_a_media_free_model_and_immutable_version_after_undo() {
+    fn text_in_a_media_free_model_and_immutable_version_after_undo() {
         let mut model = Model::new().unwrap();
-        let key = PromptRef::new("fixture/standalone", 1).unwrap();
-        let mut version = PromptVersion {
-            key: key.clone(),
-            text: "甲é乙".into(),
-            origin: PromptOrigin::Human {
-                author: "fixture".into(),
-            },
+        let key = model.new_object_ref().unwrap();
+        let author = TextOrigin::Human {
+            author: "fixture".into(),
         };
+        let version = TextVersion::new(key, "甲é乙", author.clone()).unwrap();
         model
-            .commit(model.revision(), [Edit::RegisterPrompt(version.clone())])
+            .commit(
+                model.revision(),
+                [Edit::RegisterObject(ObjectVersion::Text(version))],
+            )
             .unwrap();
-        assert!(model.inner.state.objects.is_empty());
         let anchor = TextAnchor {
-            prompt: key,
+            text: key,
             unit: TextUnit::Utf8Scalar,
             start: 1,
             end: 2,
         };
         assert_eq!(model.query().text(&anchor).unwrap(), "é");
         model.undo(model.revision()).unwrap();
-        version.text = "覆盖".into();
+        let alteration = TextVersion::new(key, "覆盖", author).unwrap();
         assert_eq!(
-            model.commit(model.revision(), [Edit::RegisterPrompt(version)]),
+            model.commit(
+                model.revision(),
+                [Edit::RegisterObject(ObjectVersion::Text(alteration))]
+            ),
             Err(Error::ImmutableVersion)
         );
         model.redo(model.revision()).unwrap();

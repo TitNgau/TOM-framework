@@ -1,43 +1,118 @@
 use crate::types::check_id;
-use crate::{Error, ObjectRef, OpenProperty, PromptRef, PropertyRef, Result, Span};
+use crate::{Error, ObjectRef, OpenProperty, PropertyRef, Result, Span};
 use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+use std::sync::Arc;
 
-#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct PromptVersion {
-    pub key: PromptRef,
-    pub text: String,
-    pub origin: PromptOrigin,
+pub const MAX_TEXT_BYTES: usize = 8 * 1024 * 1024;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub enum TextEncoding {
+    Utf8,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub enum PromptOrigin {
+pub struct TextVersion {
+    pub key: ObjectRef,
+    pub origin: TextOrigin,
+    pub encoding: TextEncoding,
+    sha256: [u8; 32],
+    scalars: u32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) content: Option<Arc<str>>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub enum TextOrigin {
+    Unspecified,
     Human { author: String },
     External { capability: String, receipt: String },
-    Legacy { property: PropertyRef },
+    Property { property: PropertyRef },
 }
 
-impl PromptVersion {
+impl TextVersion {
+    pub fn new(key: ObjectRef, content: impl Into<Arc<str>>, origin: TextOrigin) -> Result<Self> {
+        let content = content.into();
+        if content.len() > MAX_TEXT_BYTES {
+            return Err(Error::ResourceLimit);
+        }
+        let version = Self {
+            key,
+            origin,
+            encoding: TextEncoding::Utf8,
+            sha256: Sha256::digest(content.as_bytes()).into(),
+            scalars: content.chars().count() as u32,
+            content: Some(content),
+        };
+        version.validate_origin()?;
+        Ok(version)
+    }
+
+    pub fn scalar_count(&self) -> u32 {
+        self.scalars
+    }
+
+    pub fn sha256(&self) -> [u8; 32] {
+        self.sha256
+    }
+
+    pub fn content(&self) -> Result<&str> {
+        self.content.as_deref().ok_or(Error::MissingReference)
+    }
+
     pub(crate) fn validate(&self) -> Result<()> {
-        check_id(&self.text)?;
+        let content = self.content()?;
+        if content.len() > MAX_TEXT_BYTES {
+            return Err(Error::ResourceLimit);
+        }
+        if Sha256::digest(content.as_bytes())[..] != self.sha256
+            || content.chars().count() != self.scalars as usize
+        {
+            return Err(Error::ImmutableVersion);
+        }
+        self.validate_origin()
+    }
+
+    fn validate_origin(&self) -> Result<()> {
         match &self.origin {
-            PromptOrigin::Human { author } => check_id(author),
-            PromptOrigin::External {
+            TextOrigin::Human { author } => check_id(author),
+            TextOrigin::External {
                 capability,
                 receipt,
             } => {
                 check_id(capability)?;
                 check_id(receipt)
             }
-            PromptOrigin::Legacy { .. } => Ok(()),
+            TextOrigin::Property { .. } | TextOrigin::Unspecified => Ok(()),
         }
+    }
+
+    pub fn select(&self, start: u32, end: u32) -> Result<&str> {
+        if start > end {
+            return Err(Error::IncompatibleRange);
+        }
+        let text = self.content()?;
+        let mut offsets = text
+            .char_indices()
+            .map(|(index, _)| index)
+            .chain([text.len()]);
+        let begin = offsets
+            .nth(start as usize)
+            .ok_or(Error::IncompatibleRange)?;
+        if start == end {
+            return Ok(&text[begin..begin]);
+        }
+        let finish = offsets
+            .nth((end - start - 1) as usize)
+            .ok_or(Error::IncompatibleRange)?;
+        Ok(&text[begin..finish])
     }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub enum Endpoint {
-    Prompt(PromptRef),
     Object(ObjectRef),
     Property(PropertyRef),
 }
@@ -47,16 +122,15 @@ pub enum Endpoint {
 #[serde(deny_unknown_fields)]
 pub struct OwnedProperty {
     pub property: OpenProperty,
-    pub owner: Endpoint,
+    pub owner: ObjectRef,
+    pub provenance: String,
 }
 
 impl OwnedProperty {
     pub(crate) fn validate(&self) -> Result<()> {
         check_id(&self.property.representation)?;
         check_id(&self.property.value)?;
-        if matches!(self.owner, Endpoint::Property(_)) {
-            return Err(Error::InvalidFormat);
-        }
+        check_id(&self.provenance)?;
         Ok(())
     }
 }
@@ -69,31 +143,18 @@ pub enum TextUnit {
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct TextAnchor {
-    pub prompt: PromptRef,
+    pub text: ObjectRef,
     pub unit: TextUnit,
     pub start: u32,
     pub end: u32,
 }
 
 impl TextAnchor {
-    pub fn select<'a>(&self, prompt: &'a PromptVersion) -> Result<&'a str> {
-        if self.prompt != prompt.key || self.start >= self.end {
+    pub fn select<'a>(&self, text: &'a TextVersion) -> Result<&'a str> {
+        if self.text != text.key || self.start >= self.end {
             return Err(Error::IncompatibleRange);
         }
-        let mut indices = prompt.text.char_indices();
-        let start = indices
-            .nth(self.start as usize)
-            .ok_or(Error::IncompatibleRange)?
-            .0;
-        let tail = &prompt.text[start..];
-        let len = (self.end - self.start) as usize;
-        let end = tail
-            .char_indices()
-            .map(|(index, _)| index)
-            .chain([tail.len()])
-            .nth(len)
-            .ok_or(Error::IncompatibleRange)?;
-        Ok(&tail[..end])
+        text.select(self.start, self.end)
     }
 }
 

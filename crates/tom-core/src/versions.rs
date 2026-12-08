@@ -1,8 +1,5 @@
 //! Version registration order is preserved on the wire and in public iteration.
-use crate::{
-    AudioVersion, ObjectRef, OpenProperty, OwnedProperty, PromptRef, PromptVersion, PropertyRef,
-    PropertyVersion, VisualVersion,
-};
+use crate::{ObjectRef, ObjectVersion, OpenProperty, OwnedProperty, PropertyRef, PropertyVersion};
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, fmt::Debug};
 
@@ -21,12 +18,21 @@ macro_rules! version {
         }
     };
 }
-version!(AudioVersion, ObjectRef, key);
-version!(VisualVersion, ObjectRef, key);
+impl Version for ObjectVersion {
+    type Key = ObjectRef;
+    fn key(&self) -> &ObjectRef {
+        self.key()
+    }
+}
+impl Version for crate::computation::ComputationRecord {
+    type Key = crate::computation::ComputationRef;
+    fn key(&self) -> &Self::Key {
+        self.key()
+    }
+}
 version!(PropertyVersion, PropertyRef, key);
 version!(OpenProperty, PropertyRef, key);
 version!(OwnedProperty, PropertyRef, property.key);
-version!(PromptVersion, PromptRef, key);
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub(crate) struct Versions<T: Version> {
@@ -50,6 +56,17 @@ impl<T: Version> Versions<T> {
 
     pub fn iter(&self) -> impl Iterator<Item = &T> {
         self.ordered.iter()
+    }
+
+    pub(crate) fn iter_mut(&mut self) -> impl Iterator<Item = &mut T> {
+        self.ordered.iter_mut()
+    }
+
+    pub(crate) fn last_in(&self, first: &T::Key, last: &T::Key) -> Option<&T> {
+        self.indices
+            .range(first..=last)
+            .next_back()
+            .map(|(_, &i)| &self.ordered[i])
     }
 
     pub fn is_empty(&self) -> bool {

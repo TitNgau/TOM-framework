@@ -1,9 +1,7 @@
-# Contributing to TOM
+# Contributing
 
-Start with the [quick start](docs/quick-start.md). Run the source checks with `bash tools/check-release.sh`. The script checks formatting, strictly lints and builds the workspace, runs default tests and an independent Rust endpoint test, and runs the three media examples plus the compatibility check. Document additional checks for the features you change.
+Start with the [quickstart](docs/1.0/quickstart.md). Run the source validation with `bash tools/check-1.0.sh`. It checks formatting, strictly lints and builds the workspace, runs the default tests, and verifies both quickstart clients.
 
-For a bug report, give the version, operating system, feature flags, precise reproduction commands and observed behavior. Prefer a small generated input and remove local paths, credentials and private assets. Follow [Security](SECURITY.md) for vulnerability reports.
+For a defect report, include the framework version, platform, feature flags, expected and actual behavior, and a small test case using synthetic or shareable data. For an API proposal, identify the missing behavior and how it fits the [foundation](docs/1.0/foundation.md) and [public contracts](docs/1.0/api.md).
 
-For a feature request, describe the missing public behavior, the current integration point and a concrete use case. The [foundation](docs/foundation.md) and [extension guide](docs/extensions.md) explain which constraints apply to submissions. An external extension is a way to test an integration against the same public interfaces used by applications.
-
-For a code change, keep the diff focused. Document effects on SDK contracts, revisions, immutable versions, persisted projects, exchange versions and device grants. Include the actual test commands and results. Provide provenance and redistribution terms for any added dependency or test asset.
+Keep media, credentials, model weights and private project data out of commits. See [SECURITY.md](SECURITY.md) for private vulnerability reporting.

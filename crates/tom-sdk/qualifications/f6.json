@@ -47,7 +47,7 @@
     },
     "minimum_round_seconds": 60,
     "verified_rounds": 3,
-    "evidence": "docs/validation.md#historical-device-scope (F6 profile A)"
+    "evidence": "docs/1.0/support.md#historical-device-scope (F6 profile A)"
   },
   {
     "profile": {
@@ -102,7 +102,7 @@
     },
     "minimum_round_seconds": 60,
     "verified_rounds": 3,
-    "evidence": "docs/validation.md#historical-device-scope (F6 profile B)"
+    "evidence": "docs/1.0/support.md#historical-device-scope (F6 profile B)"
   },
   {
     "profile": {
@@ -157,6 +157,6 @@
     },
     "minimum_round_seconds": 60,
     "verified_rounds": 3,
-    "evidence": "docs/validation.md#historical-device-scope (F6 profile C)"
+    "evidence": "docs/1.0/support.md#historical-device-scope (F6 profile C)"
   }
 ]

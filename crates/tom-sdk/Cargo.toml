@@ -1,11 +1,11 @@
 [package]
 name = "tom-sdk"
 version.workspace = true
-license.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+tom-exchange = { path = "../tom-exchange" }
 tom-core.workspace = true
 tom-local.workspace = true
 tom-media = { path = "../tom-media" }
@@ -19,3 +19,7 @@ coreaudio = ["dep:tom-coreaudio"]
 
 [target.'cfg(all(target_os = "macos", target_arch = "aarch64"))'.dependencies]
 tom-coreaudio = { path = "../tom-coreaudio", optional = true }
+
+[[example]]
+name = "device_acceptance"
+required-features = ["coreaudio"]

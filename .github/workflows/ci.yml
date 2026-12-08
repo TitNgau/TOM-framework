@@ -25,4 +25,4 @@ jobs:
           fi
           python3 --version
       - name: Check the default source package
-        run: bash tools/check-release.sh
+        run: bash tools/check-1.0.sh

@@ -177,7 +177,7 @@ dependencies = [
 
 [[package]]
 name = "tom-cli"
-version = "0.5.1"
+version = "1.0.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -188,23 +188,35 @@ dependencies = [
 
 [[package]]
 name = "tom-core"
-version = "0.5.1"
+version = "1.0.0"
 dependencies = [
  "getrandom",
  "serde",
+ "sha2",
 ]
 
 [[package]]
 name = "tom-coreaudio"
-version = "0.5.1"
+version = "1.0.0"
 dependencies = [
  "serde_json",
  "tom-media",
 ]
 
 [[package]]
+name = "tom-exchange"
+version = "1.0.0"
+dependencies = [
+ "getrandom",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tom-core",
+]
+
+[[package]]
 name = "tom-local"
-version = "0.5.1"
+version = "1.0.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -214,7 +226,7 @@ dependencies = [
 
 [[package]]
 name = "tom-media"
-version = "0.5.1"
+version = "1.0.0"
 dependencies = [
  "getrandom",
  "serde",
@@ -225,7 +237,7 @@ dependencies = [
 
 [[package]]
 name = "tom-sdk"
-version = "0.5.1"
+version = "1.0.0"
 dependencies = [
  "getrandom",
  "serde",
@@ -233,6 +245,7 @@ dependencies = [
  "sha2",
  "tom-core",
  "tom-coreaudio",
+ "tom-exchange",
  "tom-local",
  "tom-media",
 ]

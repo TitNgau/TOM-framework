@@ -16,6 +16,11 @@ pub enum Error {
     Io(io::Error),
     InvalidSnapshot,
     UnsupportedSchema(u32),
+    UnsupportedMinor(u32),
+    UnsupportedFormat,
+    ResourceLimit,
+    WriterMoved,
+    PublishUncertain(io::Error),
     Busy,
     UnboundResource,
     InvalidBindingPath,
@@ -28,7 +33,18 @@ impl fmt::Display for Error {
             Self::Core(error) => error.fmt(f),
             Self::Io(error) => error.fmt(f),
             Self::InvalidSnapshot => f.write_str("snapshot is damaged or violates its schema"),
-            Self::UnsupportedSchema(version) => write!(f, "unsupported snapshot schema {version}"),
+            Self::UnsupportedFormat => {
+                f.write_str("unsupported project format; expected tom.project")
+            }
+            Self::ResourceLimit => f.write_str("project resource budget exceeded"),
+            Self::WriterMoved => f.write_str(
+                "project writer root differs; create an explicit fork from the original",
+            ),
+            Self::PublishUncertain(error) => {
+                write!(f, "checkpoint replaced, directory sync uncertain: {error}")
+            }
+            Self::UnsupportedSchema(version) => write!(f, "unsupported snapshot major {version}"),
+            Self::UnsupportedMinor(version) => write!(f, "unsupported snapshot minor {version}"),
             Self::Busy => f.write_str("project directory already has a writer"),
             Self::UnboundResource => f.write_str("Audio version has no local PCM binding"),
             Self::InvalidBindingPath => f.write_str("local PCM binding requires a UTF-8 path"),
@@ -43,7 +59,7 @@ impl std::error::Error for Error {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Core(error) => Some(error),
-            Self::Io(error) => Some(error),
+            Self::Io(error) | Self::PublishUncertain(error) => Some(error),
             _ => None,
         }
     }

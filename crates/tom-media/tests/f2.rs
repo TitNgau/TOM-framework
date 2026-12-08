@@ -5,7 +5,7 @@ use std::{
     process::{Command, Stdio},
     time::Instant,
 };
-use tom_core::{AudioVersion, Edit, Model, ObjectRef, Pcm, Span, Time, Use, VisualVersion};
+use tom_core::{AudioVersion, Edit, Model, ObjectVersion, Pcm, Span, Time, Use, VisualVersion};
 use tom_media::{
     AudioBlocks, AudioUse, BLOCK, Cancel, Composition, Error, Ffmpeg, Format, Member, Provider,
     VisualUse, render,
@@ -201,8 +201,8 @@ fn f2_04_05_07_08_model_runtime_output_and_compatibility() {
     let av = b.bind(&fixture("av25.mp4"), None, &c).unwrap();
     let ntsc = b.bind(&fixture("ntsc.mp4"), None, &c).unwrap();
     let mut model = Model::new().unwrap();
-    let key = ObjectRef::new("local-mono", 1).unwrap();
-    let visual = ObjectRef::new("local-visual", 1).unwrap();
+    let key = model.new_object_ref().unwrap();
+    let visual = model.new_object_ref().unwrap();
     let id = wav.identity(sound(0, 0), &c).unwrap();
     let vis = ntsc.identity(VISUAL, &c).unwrap();
     let Format::Visual(f) = vis.format else {
@@ -212,23 +212,23 @@ fn f2_04_05_07_08_model_runtime_output_and_compatibility() {
         .commit(
             model.revision(),
             [
-                Edit::RegisterAudio(AudioVersion {
-                    key: key.clone(),
+                Edit::RegisterObject(ObjectVersion::Audio(AudioVersion {
+                    key,
                     resource: "file".into(),
                     pcm: Pcm {
                         sample_rate: 44100,
                         frames: 88200,
                     },
                     sha256: digest(&id.digest),
-                }),
-                Edit::RegisterVisual(VisualVersion {
-                    key: visual.clone(),
+                })),
+                Edit::RegisterObject(ObjectVersion::Visual(VisualVersion {
+                    key: visual,
                     resource: "video".into(),
                     width: f.width,
                     height: f.height,
                     boundaries: f.boundaries,
                     sha256: digest(&vis.digest),
-                }),
+                })),
                 Edit::AddUse {
                     id: "a".into(),
                     usage: Use {

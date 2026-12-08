@@ -1,4 +1,4 @@
-use crate::{Error, Result, Span, Time};
+use crate::{Error, ObjectRef, Result, Span, Time};
 use serde::{Deserialize, Serialize};
 
 macro_rules! version_reference {
@@ -50,16 +50,8 @@ pub(crate) fn check_id(id: &str) -> Result<()> {
 }
 
 version_reference!(
-    /// Identifies an immutable Object version.
-    ObjectRef
-);
-version_reference!(
     /// Identifies an independently versioned Property.
     PropertyRef
-);
-version_reference!(
-    /// Identifies an immutable expression independently of media.
-    PromptRef
 );
 version_reference!(
     /// Identifies a versioned Operation capability. F1 has no executor.
@@ -106,7 +98,7 @@ pub struct VisualVersion {
     pub resource: String,
     pub width: u32,
     pub height: u32,
-    /// Presentation times followed by the exclusive end.
+    /// Presentation times followed by the exclusive end. Empty for a static Visual.
     pub boundaries: Vec<Time>,
     pub sha256: [u8; 32],
 }
@@ -116,8 +108,8 @@ impl VisualVersion {
         check_id(&self.resource)?;
         if self.width == 0
             || self.height == 0
-            || self.boundaries.len() < 2
-            || self.boundaries.first() != Some(&Time::ZERO)
+            || (!self.boundaries.is_empty()
+                && (self.boundaries.len() < 2 || self.boundaries.first() != Some(&Time::ZERO)))
             || self.boundaries.windows(2).any(|w| w[0] >= w[1])
         {
             return Err(Error::InvalidFormat);

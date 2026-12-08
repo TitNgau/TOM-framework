@@ -12,12 +12,12 @@ use std::{
     ops::Range,
     path::{Path, PathBuf},
     process::Command,
-    sync::Mutex,
+    sync::{Arc, Mutex},
 };
 use tom_core::{Span, Time};
 
 const CONTAINER_LIMIT: u64 = 2 * 1024 * 1024 * 1024;
-const DEMUXERS: &str = "mov,wav,flac,png_pipe";
+const DEMUXERS: &str = "mov,wav,flac,png_pipe,matroska";
 const PROBE_LIMIT: usize = 4 * 1024 * 1024;
 const MAX_VIDEO_FRAMES: usize = 18_000;
 
@@ -25,6 +25,7 @@ const MAX_VIDEO_FRAMES: usize = 18_000;
 pub struct Ffmpeg {
     ffmpeg: PathBuf,
     ffprobe: PathBuf,
+    pixel_alpha: Arc<Mutex<Option<BTreeMap<String, bool>>>>,
 }
 
 impl Default for Ffmpeg {
@@ -37,7 +38,41 @@ impl Ffmpeg {
         Self {
             ffmpeg: ffmpeg.into(),
             ffprobe: ffprobe.into(),
+            pixel_alpha: Arc::default(),
         }
+    }
+
+    fn has_alpha(&self, format: &str, cancel: &Cancel) -> Result<bool> {
+        let mut formats = self.pixel_alpha.lock().map_err(|_| Error::Backend)?;
+        if formats.is_none() {
+            #[derive(Deserialize)]
+            struct FormatFlags {
+                alpha: u8,
+            }
+            #[derive(Deserialize)]
+            struct PixelFormat {
+                name: String,
+                flags: FormatFlags,
+            }
+            #[derive(Deserialize)]
+            struct PixelFormats {
+                pixel_formats: Vec<PixelFormat>,
+            }
+            let mut cmd = Command::new(&self.ffprobe);
+            cmd.args(["-v", "error", "-show_pixel_formats", "-of", "json"]);
+            let data: PixelFormats = json(&capture(&mut cmd, PROBE_LIMIT, cancel)?)?;
+            *formats = Some(
+                data.pixel_formats
+                    .into_iter()
+                    .map(|entry| (entry.name, entry.flags.alpha != 0))
+                    .collect(),
+            );
+        }
+        formats
+            .as_ref()
+            .and_then(|formats| formats.get(format))
+            .copied()
+            .ok_or(Error::Unsupported("unknown visual pixel format"))
     }
 
     pub(crate) fn decoder(&self) -> Command {
@@ -113,7 +148,7 @@ impl Ffmpeg {
         let probe: Probe = json(&capture(&mut command, PROBE_LIMIT, cancel)?)?;
         if !matches!(
             probe.format.format_name.as_str(),
-            "mov,mp4,m4a,3gp,3g2,mj2" | "wav" | "flac" | "png_pipe" | "image2"
+            "mov,mp4,m4a,3gp,3g2,mj2" | "wav" | "flac" | "png_pipe" | "image2" | "matroska,webm"
         ) {
             return Err(Error::Unsupported("container format"));
         }
@@ -150,6 +185,9 @@ struct Stream {
     has_b_frames: Option<u32>,
     time_base: Option<String>,
     avg_frame_rate: Option<String>,
+    pix_fmt: Option<String>,
+    #[serde(default)]
+    tags: BTreeMap<String, String>,
 }
 
 pub struct BoundFile {
@@ -255,7 +293,7 @@ impl BoundFile {
             {
                 Ok(s)
             }
-            ("video", "h264" | "png", None) if s.has_b_frames.unwrap_or(0) == 0 => Ok(s),
+            ("video", "h264" | "png" | "ffv1", None) if s.has_b_frames.unwrap_or(0) == 0 => Ok(s),
             _ => Err(Error::Unsupported("member, codec or frame reordering")),
         }
     }
@@ -320,7 +358,7 @@ impl BoundFile {
                 &member.stream.to_string(),
                 "-show_frames",
                 "-show_entries",
-                "frame=best_effort_timestamp",
+                "frame=best_effort_timestamp,pix_fmt",
                 "-of",
                 "json",
                 "-format_whitelist",
@@ -337,6 +375,7 @@ impl BoundFile {
             #[derive(Deserialize)]
             struct Timestamp {
                 best_effort_timestamp: i64,
+                pix_fmt: Option<String>,
             }
             let frames: Frames = json(&capture(&mut cmd, PROBE_LIMIT, cancel)?)?;
             if frames.frames.is_empty() || frames.frames.len() > MAX_VIDEO_FRAMES {
@@ -347,6 +386,9 @@ impl BoundFile {
                 let actual = tick(frame.best_effort_timestamp, tb_n, tb_d)?;
                 if actual != tick(index as i64, fps_d, fps_n)? {
                     return Err(Error::Unsupported("variable or quantized input PTS"));
+                }
+                if frame.pix_fmt != s.pix_fmt {
+                    return Err(Error::Unsupported("variable visual pixel format"));
                 }
                 pts.push(actual);
             }
@@ -362,7 +404,63 @@ impl BoundFile {
         Ok(v)
     }
 
-    fn video_pipe(&self, member: Member, index: Option<usize>) -> Result<Pipe> {
+    /// Recover the actual packed pixels only from the explicitly interpreted finite carrier.
+    pub fn linear_rgba25(&self, member: Member, cancel: &Cancel) -> Result<(Visual, Vec<u8>)> {
+        let stream = self.stream(member)?;
+        let has = |name: &str, value: &str| {
+            stream
+                .tags
+                .iter()
+                .any(|(k, v)| k.eq_ignore_ascii_case(name) && v == value)
+        };
+        if stream.codec_name != "ffv1"
+            || stream.pix_fmt.as_deref() != Some("bgra")
+            || !has("TOM_COLOR", "linear")
+            || !has("TOM_ALPHA", "premultiplied")
+        {
+            return Err(Error::Unsupported("RGBA color or alpha interpretation"));
+        }
+        let actual = self.visual(member, cancel)?;
+        if actual.boundaries.len() != 26
+            || actual
+                .boundaries
+                .iter()
+                .enumerate()
+                .any(|(i, t)| Time::new(i as i64, 25).ok().as_ref() != Some(t))
+        {
+            return Err(Error::Unsupported("RGBA frame grid"));
+        }
+        let size = 100u64 * u64::from(actual.width) * u64::from(actual.height);
+        if size > 64 * 1024 * 1024 {
+            return Err(Error::Limit);
+        }
+        let bytes = capture(
+            self.command(member).args([
+                "-fps_mode",
+                "passthrough",
+                "-an",
+                "-pix_fmt",
+                "rgba",
+                "-f",
+                "rawvideo",
+                "pipe:1",
+            ]),
+            size as usize,
+            cancel,
+        )?;
+        if bytes.len() != size as usize
+            || bytes
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .any(|p| p[..3].iter().any(|v| *v > p[3]))
+        {
+            return Err(Error::Invalid("RGBA output extent or alpha".into()));
+        }
+        Ok((actual, bytes))
+    }
+
+    fn video_pipe(&self, member: Member, index: Option<usize>, pixels: &str) -> Result<Pipe> {
         let mut cmd = self.command(member);
         if let Some(n) = index {
             cmd.args(["-vf", &format!("select=eq(n\\,{n})"), "-frames:v", "1"]);
@@ -372,11 +470,19 @@ impl BoundFile {
             "passthrough",
             "-an",
             "-pix_fmt",
-            "rgb24",
+            pixels,
             "-f",
             "rawvideo",
             "pipe:1",
         ]))
+    }
+}
+
+impl BoundFile {
+    /// True only for a still image recognized by the actual media probe.
+    pub fn is_static_visual(&self, member: Member) -> Result<bool> {
+        let stream = self.stream(member)?;
+        Ok(stream.codec_name == "png")
     }
 }
 
@@ -403,7 +509,7 @@ impl Provider for BoundFile {
             (
                 "sha256:rgb24-pts-zero",
                 Format::Visual(self.visual(member, cancel)?),
-                self.video_pipe(member, None)?,
+                self.video_pipe(member, None, "rgb24")?,
             )
         };
         let mut bytes = [0u8; 65536];
@@ -477,9 +583,39 @@ impl Provider for BoundFile {
             return Err(Error::Unsupported("visual"));
         };
         let index = v.index(time)?;
-        let mut pipe = self.video_pipe(member, Some(index))?;
+        let format = self.stream(member)?.pix_fmt.as_deref().unwrap_or("");
+        let alpha = self.tools.has_alpha(format, cancel)?;
+        if alpha && !matches!(format, "rgba" | "bgra" | "argb" | "abgr" | "pal8" | "ya8") {
+            return Err(Error::Unsupported("explicit alpha interpretation required"));
+        }
+        let mut pipe =
+            self.video_pipe(member, Some(index), if alpha { "rgba" } else { "rgb24" })?;
         let mut rgb = vec![0; v.bytes()?];
-        if pipe.fill(&mut rgb, cancel)? != rgb.len() || pipe.read(&mut [0], cancel)? != 0 {
+        if alpha {
+            // The RGB24 frame interface can represent only opaque pixels. Inspect
+            // input alpha in bounded chunks before exposing any projected frame.
+            let mut rgba = [0; 16 * 1024];
+            for chunk in rgb.chunks_mut(12 * 1024) {
+                let required = chunk.len() / 3 * 4;
+                if pipe.fill(&mut rgba[..required], cancel)? != required {
+                    return Err(Error::Backend);
+                }
+                for (dst, src) in chunk
+                    .as_chunks_mut::<3>()
+                    .0
+                    .iter_mut()
+                    .zip(rgba[..required].as_chunks::<4>().0)
+                {
+                    if src[3] != 255 {
+                        return Err(Error::Unsupported("non-opaque alpha in RGB24 frame"));
+                    }
+                    dst.copy_from_slice(&src[..3]);
+                }
+            }
+        } else if pipe.fill(&mut rgb, cancel)? != rgb.len() {
+            return Err(Error::Backend);
+        }
+        if pipe.read(&mut [0], cancel)? != 0 {
             return Err(Error::Backend);
         }
         Ok(Frame {

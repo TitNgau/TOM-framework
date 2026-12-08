@@ -1,6 +1,6 @@
 use tom_core::{
-    AudioVersion, Description, DescriptionScope, Edit, Error, Model, ObjectRef, Pcm, Precision,
-    PropertyRef, PropertyVersion, Span, Time, Use,
+    AudioVersion, Description, DescriptionScope, Edit, Error, Model, ObjectId, ObjectRef,
+    ObjectVersion, Pcm, Precision, PropertyRef, PropertyVersion, Span, Time, Use,
 };
 
 fn time(n: i64, d: i64) -> Time {
@@ -77,9 +77,9 @@ fn absolute_conversion_preserves_every_cut() {
     }
 }
 
-fn audio(version: u64) -> AudioVersion {
+fn audio(identity: ObjectId, version: u64) -> AudioVersion {
     AudioVersion {
-        key: ObjectRef::new("source", version).unwrap(),
+        key: identity.at(version).unwrap(),
         resource: "fixture".into(),
         pcm: Pcm {
             sample_rate: 48_000,
@@ -89,22 +89,22 @@ fn audio(version: u64) -> AudioVersion {
     }
 }
 
-fn usage(id: &str, version: u64, source: Span, target: Span) -> Edit {
+fn usage(identity: ObjectId, id: &str, version: u64, source: Span, target: Span) -> Edit {
     Edit::AddUse {
         id: id.into(),
         usage: Use {
-            object: audio(version).key,
+            object: identity.at(version).unwrap(),
             source,
             target,
         },
     }
 }
 
-fn description(id: &str, source: DescriptionScope) -> Edit {
+fn description(identity: ObjectId, id: &str, source: DescriptionScope) -> Edit {
     Edit::AddDescription {
         id: id.into(),
         description: Description {
-            object: audio(1).key,
+            object: audio(identity, 1).key,
             property: PropertyRef::new("marker", 1).unwrap(),
             scope: source,
         },
@@ -123,21 +123,22 @@ fn marker() -> Edit {
 #[test]
 fn projection_requires_a_matching_version_and_explicit_scope() {
     let mut model = Model::new().unwrap();
-    let mut second_version = audio(2);
+    let identity = model.new_object_ref().unwrap().identity();
+    let mut second_version = audio(identity, 2);
     second_version.pcm.sample_rate = 44_100; // Same bytes, different media interpretation.
     model
         .commit(
             model.revision(),
             [
                 marker(),
-                Edit::RegisterAudio(audio(1)),
-                Edit::RegisterAudio(second_version),
-                usage("A", 1, span(2, 6), span(0, 4)),
-                usage("B", 1, span(4, 8), span(20, 24)),
-                usage("new-version", 2, span(2, 6), span(0, 4)),
-                usage("adjacent", 1, span(5, 7), span(0, 2)),
-                description("exact", DescriptionScope::Exact(span(3, 5))),
-                description("provenance", DescriptionScope::SourceOnly),
+                Edit::RegisterObject(ObjectVersion::Audio(audio(identity, 1))),
+                Edit::RegisterObject(ObjectVersion::Audio(second_version)),
+                usage(identity, "A", 1, span(2, 6), span(0, 4)),
+                usage(identity, "B", 1, span(4, 8), span(20, 24)),
+                usage(identity, "new-version", 2, span(2, 6), span(0, 4)),
+                usage(identity, "adjacent", 1, span(5, 7), span(0, 2)),
+                description(identity, "exact", DescriptionScope::Exact(span(3, 5))),
+                description(identity, "provenance", DescriptionScope::SourceOnly),
             ],
         )
         .unwrap();
@@ -171,12 +172,13 @@ fn move_a(seconds: i64) -> Edit {
 #[test]
 fn conflicts_and_partial_failures_preserve_state_and_both_history_branches() {
     let mut model = Model::new().unwrap();
+    let identity = model.new_object_ref().unwrap().identity();
     let base = model
         .commit(
             model.revision(),
             [
-                Edit::RegisterAudio(audio(1)),
-                usage("A", 1, span(2, 6), span(0, 4)),
+                Edit::RegisterObject(ObjectVersion::Audio(audio(identity, 1))),
+                usage(identity, "A", 1, span(2, 6), span(0, 4)),
             ],
         )
         .unwrap();
@@ -208,58 +210,81 @@ fn conflicts_and_partial_failures_preserve_state_and_both_history_branches() {
 #[test]
 fn immutable_versions_survive_undo_and_restore() {
     let mut model = Model::new().unwrap();
+    let identity = model.new_object_ref().unwrap().identity();
     let registered = model
-        .commit(model.revision(), [Edit::RegisterAudio(audio(1)), marker()])
+        .commit(
+            model.revision(),
+            [
+                Edit::RegisterObject(ObjectVersion::Audio(audio(identity, 1))),
+                marker(),
+            ],
+        )
         .unwrap();
     let undone = model.undo(registered).unwrap();
-    assert!(model.query().audio(&audio(1).key).is_none());
-    let mut altered = audio(1);
+    assert!(model.query().audio(&audio(identity, 1).key).is_none());
+    let mut altered = audio(identity, 1);
     altered.pcm.sample_rate = 44_100;
     assert_eq!(
-        model.commit(undone, [Edit::RegisterAudio(altered.clone())]),
+        model.commit(
+            undone,
+            [Edit::RegisterObject(ObjectVersion::Audio(altered.clone()))]
+        ),
         Err(Error::ImmutableVersion)
     );
-    let mut restored = Model::restore(model.checkpoint()).unwrap();
+    let checkpoint = model.checkpoint();
+    assert!(matches!(
+        Model::restore(checkpoint.clone()),
+        Err(Error::IssuerBusy)
+    ));
+    drop(model);
+    let mut restored = Model::restore(checkpoint).unwrap();
     let current = restored.revision();
     assert_ne!(undone, current);
     assert_eq!(undone.sequence(), current.sequence());
     assert_eq!(restored.redo(undone), Err(Error::Conflict));
     assert_eq!(
-        restored.commit(current, [Edit::RegisterAudio(altered)]),
+        restored.commit(
+            current,
+            [Edit::RegisterObject(ObjectVersion::Audio(altered))]
+        ),
         Err(Error::ImmutableVersion)
     );
     let redone = restored.redo(current).unwrap();
-    assert_eq!(restored.query().audio(&audio(1).key), Some(&audio(1)));
+    assert_eq!(
+        restored.query().audio(&audio(identity, 1).key),
+        Some(&audio(identity, 1))
+    );
     assert_ne!(redone, registered);
 }
 
 #[test]
 fn state_validates_ids_references_and_media_bounds() {
-    assert_eq!(ObjectRef::new("", 1), Err(Error::InvalidId));
+    assert_eq!("".parse::<ObjectRef>(), Err(Error::InvalidId));
     assert_eq!(PropertyRef::new("caption", 0), Err(Error::InvalidId));
     let mut model = Model::new().unwrap();
+    let identity = model.new_object_ref().unwrap().identity();
     let rev = model.revision();
     assert_eq!(
-        model.commit(rev, [usage("outside", 1, span(0, 9), span(0, 9))]),
+        model.commit(rev, [usage(identity, "outside", 1, span(0, 9), span(0, 9))]),
         Err(Error::MissingReference)
     );
     assert_eq!(
         model.commit(
             rev,
             [
-                Edit::RegisterAudio(audio(1)),
-                usage("outside", 1, span(0, 9), span(0, 9))
+                Edit::RegisterObject(ObjectVersion::Audio(audio(identity, 1))),
+                usage(identity, "outside", 1, span(0, 9), span(0, 9))
             ]
         ),
         Err(Error::IncompatibleRange)
     );
-    assert!(model.query().audio(&audio(1).key).is_none());
+    assert!(model.query().audio(&audio(identity, 1).key).is_none());
     assert_eq!(
         model.commit(
             rev,
             [
-                Edit::RegisterAudio(audio(1)),
-                usage("unequal", 1, span(0, 8), span(0, 1))
+                Edit::RegisterObject(ObjectVersion::Audio(audio(identity, 1))),
+                usage(identity, "unequal", 1, span(0, 8), span(0, 1))
             ]
         ),
         Err(Error::IncompatibleRange)
@@ -268,8 +293,8 @@ fn state_validates_ids_references_and_media_bounds() {
         model.commit(
             rev,
             [
-                Edit::RegisterAudio(audio(1)),
-                usage("empty", 1, span(1, 1), span(1, 1))
+                Edit::RegisterObject(ObjectVersion::Audio(audio(identity, 1))),
+                usage(identity, "empty", 1, span(1, 1), span(1, 1))
             ]
         ),
         Err(Error::IncompatibleRange)

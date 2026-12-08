@@ -102,12 +102,12 @@ impl AnalysisManifest {
         let mut names = std::collections::BTreeSet::new();
         (8000..=192000).contains(&self.rate)
             && matches!(self.precision.as_str(), "Segment" | "Word")
-            && crate::exchange::token(&self.context)
+            && crate::protocol::token(&self.context)
             && !self.model.trim().is_empty()
             && !self.resources.is_empty()
             && self.resources.len() <= 16
             && self.resources.iter().all(|r| {
-                crate::exchange::token(&r.name) && names.insert(&r.name) && valid_digest(&r.sha256)
+                crate::protocol::token(&r.name) && names.insert(&r.name) && valid_digest(&r.sha256)
             })
     }
 }
@@ -138,7 +138,7 @@ impl Coverage {
         context: &str,
         precision: &str,
     ) -> Result<Value> {
-        let owned = crate::exchange::range(&self.range)?;
+        let owned = crate::protocol::range(&self.range)?;
         if !valid_digest(&self.input_sha256) || self.model.trim().is_empty() {
             return Err(Error::invalid("analysis provenance"));
         }
@@ -157,7 +157,7 @@ impl Coverage {
         } else if available < needed {
             "precision_insufficient"
         } else if let Some(common) = owned.intersection(requested) {
-            overlap = Some(crate::exchange::range_json(common));
+            overlap = Some(crate::protocol::range_json(common));
             if common == requested {
                 "compatible"
             } else {

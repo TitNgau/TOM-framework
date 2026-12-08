@@ -1,35 +1,43 @@
 #![forbid(unsafe_code)]
 
-use serde::Deserialize;
 use serde_json::{Value, json};
-use std::{error::Error, fs::File, path::Path, process::ExitCode};
-use tom_core::{Edit, ObjectRef, PromptOrigin, PromptRef, PromptVersion, PropertyRef, Revision};
+use std::{error::Error, fs::File, io::Read, path::Path, process::ExitCode};
+use tom_core::{
+    Edit, ObjectRef, ObjectVersion, PlacementCursor, Revision, TextOrigin, TextVersion,
+};
 use tom_local::{Project, hex_digest, inspect_pcm};
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Selection {
-    property: PropertyRef,
-    prompt: PromptRef,
-    pointer: Option<String>,
-}
-
-const USAGE: &str = "tom init DIR
-tom init DIR --compact-history
-tom compact-history-copy SOURCE DESTINATION
-tom inspect ID VERSION RESOURCE PCM SAMPLE_RATE
+const USAGE: &str = "tom --version
+tom init DIR
+tom status DIR
+tom fork SOURCE DESTINATION
+tom new-ref DIR [PREVIOUS_REF]
+tom text DIR FILE AUTHOR [PREVIOUS_REF]
+tom text-slice DIR REF START END
+tom media DIR RESOURCE_ROOT FILE STREAM CHANNEL_OR_DASH [PREVIOUS_REF]
+tom media-samples DIR RESOURCE_ROOT REF START END
+tom media-frame DIR RESOURCE_ROOT REF [INDEX]
+tom object DIR REF [--retained]
+tom property DIR ID VERSION
+tom placement DIR ID
+tom placements DIR DOMAIN [LIMIT [CURSOR_JSON]]
+tom inspect REF RESOURCE PCM SAMPLE_RATE
 tom apply DIR EDITS.json [EXPECTED_REVISION]
-tom bind DIR ID VERSION PCM
-tom show DIR ID VERSION DESCRIPTION USE
-tom verify DIR ID VERSION
+tom bind DIR REF PCM
+tom show DIR REF DESCRIPTION USE
+tom verify DIR REF
 tom undo DIR
 tom redo DIR
-tom migrate-copy SOURCE DESTINATION MAPPING.json
 tom sdk-serve SOCKET DIR RESOURCES OUTPUTS EXTENSIONS
 tom sdk-serve SOCKET DIR RESOURCES OUTPUTS EXTENSIONS --device-output UID [--output-peak MAX]
-tom sdk-call SOCKET";
+tom sdk-call SOCKET
+tom computation-read PACKAGE
+tom computation-pack INPUT OUTPUT
+tom computation-builtin NATIVE REF PORT_JSON
+tom computation-run PACKAGE CONFIG REQUEST RESOURCE_ROOT
+tom computation-run PACKAGE CONFIG REQUEST RESOURCE_ROOT OUTPUT_PORT OUTPUT_FILE";
 
 fn main() -> ExitCode {
     match run(&std::env::args().skip(1).collect::<Vec<_>>()) {
@@ -48,12 +56,193 @@ fn run(arguments: &[String]) -> Result<Value> {
     let args: Vec<&str> = arguments.iter().map(String::as_str).collect();
     match args.as_slice() {
         ["--help"] => Ok(json!({ "usage": USAGE })),
+        ["--version"] => Ok(json!({"version": env!("CARGO_PKG_VERSION")})),
+        ["computation-builtin", kind, key, format] => {
+            let kind: tom_sdk::computation::Native = serde_json::from_value(json!(kind))?;
+            Ok(json!(
+                kind.definition(key.parse()?, serde_json::from_str(format)?)?
+            ))
+        }
+        ["computation-read", file] => Ok(json!(tom_sdk::computation::Package::read(File::open(
+            file
+        )?)?)),
+        ["computation-pack", source, output] => {
+            let package = tom_sdk::computation::Package::read(File::open(source)?)?;
+            let bytes = package.save(Path::new(output), &tom_sdk::Cancel::default())?;
+            Ok(json!({"bytes":bytes}))
+        }
+        ["computation-run", package, config, request, resources]
+        | ["computation-run", package, config, request, resources, _, _] => {
+            use tom_sdk::computation::{Package, read_request, run_package, write_output};
+            let package = Package::read(File::open(package)?)?;
+            let request = read_request(File::open(request)?)?;
+            let cancel = tom_sdk::Cancel::default();
+            let result = run_package(
+                &package,
+                config.parse()?,
+                request,
+                Path::new(resources),
+                &cancel,
+            )?;
+            if let [port, output] = &args[5..] {
+                write_output(
+                    result.outputs.get(*port).ok_or("unknown output port")?,
+                    Path::new(output),
+                    &cancel,
+                )?;
+            }
+            Ok(json!({"receipt":result.receipt}))
+        }
         ["init", dir] => publish(&mut Project::create(dir)?),
-        ["init", dir, "--compact-history"] => publish(&mut Project::create_compact(dir)?),
-        ["compact-history-copy", source, destination] => {
-            let revision =
-                Project::compact_history_copy(Path::new(source), Path::new(destination))?;
-            Ok(json!({"saved_revision":revision}))
+        ["status", dir] => Ok(status(&Project::open(dir)?)),
+        ["fork", source, destination] => Ok(status(&Project::open(source)?.fork(destination)?)),
+        ["new-ref", dir] | ["new-ref", dir, ..] if args.len() <= 3 => {
+            let project = Project::open(dir)?;
+            Ok(json!({"key": next_ref(&project, args.get(2).copied())?}))
+        }
+        ["text", dir, file, author] | ["text", dir, file, author, _] => {
+            let mut project = Project::open(dir)?;
+            let key = next_ref(&project, args.get(4).copied())?;
+            let mut bytes = Vec::new();
+            let max = tom_core::MAX_TEXT_BYTES;
+            File::open(file)?
+                .take(max as u64 + 1)
+                .read_to_end(&mut bytes)?;
+            if bytes.len() > max {
+                return Err(tom_core::Error::ResourceLimit.into());
+            }
+            let text = TextVersion::new(
+                key,
+                String::from_utf8(bytes)?,
+                TextOrigin::Human {
+                    author: (*author).into(),
+                },
+            )?;
+            let edit = Edit::RegisterObject(ObjectVersion::Text(text));
+            project.commit(project.query().revision(), [edit])?;
+            Ok(json!({"key":key,"status":publish(&mut project)?}))
+        }
+        ["text-slice", dir, reference, start, end] => {
+            let project = Project::open(dir)?;
+            let query = project.query();
+            let text = query
+                .text_version(&reference.parse()?)
+                .ok_or(tom_core::Error::MissingReference)?;
+            Ok(json!({"text":text.select(start.parse()?, end.parse()?)?}))
+        }
+        ["media", dir, resources, file, stream, channel]
+        | ["media", dir, resources, file, stream, channel, _] => {
+            let project = Project::open(dir)?;
+            let key = next_ref(&project, args.get(6).copied())?;
+            let expected = project.query().revision();
+            let root = Path::new(resources);
+            let mut session = tom_sdk::Session::open(project, root, root, root)?;
+            let member = tom_sdk::Member {
+                stream: stream.parse()?,
+                channel: if *channel == "-" {
+                    None
+                } else {
+                    Some(channel.parse()?)
+                },
+            };
+            let receipt = session.register_media(
+                tom_sdk::Access::Full,
+                expected,
+                Some(key),
+                file,
+                member,
+                &tom_sdk::Cancel::default(),
+            )?;
+            let mut project = session.into_project();
+            Ok(json!({"key":key,"media":receipt,"status":publish(&mut project)?}))
+        }
+        ["media-samples", dir, resources, reference, start, end] => {
+            let root = Path::new(resources);
+            let mut session = tom_sdk::Session::open(Project::open(dir)?, root, root, root)?;
+            Ok(session.call(
+                tom_sdk::Access::Read,
+                &json!({
+                    "op":"samples","key":reference.parse::<ObjectRef>()?,
+                    "start":start.parse::<u64>()?,"end":end.parse::<u64>()?
+                }),
+            )?)
+        }
+        ["media-frame", dir, resources, reference]
+        | ["media-frame", dir, resources, reference, _] => {
+            let root = Path::new(resources);
+            let session = tom_sdk::Session::open(Project::open(dir)?, root, root, root)?;
+            let index = args.get(4).map(|index| index.parse()).transpose()?;
+            Ok(json!(session.media_frame(
+                tom_sdk::Access::Read,
+                &reference.parse()?,
+                index,
+                &tom_sdk::Cancel::default()
+            )?))
+        }
+        ["object", dir, reference] | ["object", dir, reference, "--retained"] => {
+            let project = Project::open(dir)?;
+            let query = project.query();
+            let key = reference.parse()?;
+            let value = if args.len() == 4 {
+                query.retained_object(&key)
+            } else {
+                query.object(&key)
+            };
+            Ok(json!(value.ok_or(tom_core::Error::MissingReference)?))
+        }
+        ["property", dir, id, version] => {
+            let project = Project::open(dir)?;
+            let query = project.query();
+            let key = tom_core::PropertyRef::new(*id, version.parse()?)?;
+            Ok(json!(
+                query
+                    .owned_property(&key)
+                    .ok_or(tom_core::Error::MissingReference)?
+            ))
+        }
+        ["placement", dir, id] => {
+            let project = Project::open(dir)?;
+            Ok(json!(
+                project
+                    .query()
+                    .placement(id)
+                    .ok_or(tom_core::Error::MissingReference)?
+            ))
+        }
+        ["placements", dir, domain]
+        | ["placements", dir, domain, _]
+        | ["placements", dir, domain, _, _] => {
+            let project = Project::open(dir)?;
+            let limit = args
+                .get(3)
+                .map(|param| param.parse())
+                .transpose()?
+                .unwrap_or(256);
+            let snapshot = project
+                .saved_revision()
+                .ok_or(tom_core::Error::InvalidCheckpoint)?;
+            let query = project.query();
+            let cursor = args
+                .get(4)
+                .map(|parameter| -> Result<PlacementCursor> {
+                    let mut value: Value = serde_json::from_str(parameter)?;
+                    let published = value
+                        .get("revision")
+                        .and_then(Value::as_str)
+                        .ok_or(tom_core::Error::Conflict)?;
+                    if published.parse::<Revision>()? != snapshot {
+                        return Err(tom_core::Error::Conflict.into());
+                    }
+                    value["revision"] = json!(query.revision());
+                    Ok(serde_json::from_value(value)?)
+                })
+                .transpose()?;
+            let mut page = json!(query.placements(domain, limit, cursor.as_ref())?);
+            page["revision"] = json!(snapshot);
+            if !page["next"].is_null() {
+                page["next"]["revision"] = json!(snapshot);
+            }
+            Ok(page)
         }
         #[cfg(unix)]
         ["sdk-serve", socket, project, resources, outputs, extensions] => {
@@ -115,68 +304,24 @@ fn run(arguments: &[String]) -> Result<Value> {
                 request,
             )?)
         }
-        ["inspect", id, version, resource, pcm, rate] => {
-            let audio = inspect_pcm(key(id, version)?, *resource, pcm, rate.parse()?)?;
+        ["inspect", reference, resource, pcm, rate] => {
+            let audio = inspect_pcm(reference.parse()?, *resource, pcm, rate.parse()?)?;
             Ok(
                 json!({ "audio": audio, "sha256": hex_digest(&audio.sha256), "format": "mono s16le" }),
             )
         }
         ["apply", dir, batch] => apply(dir, batch, None),
         ["apply", dir, batch, expected] => apply(dir, batch, Some(expected.parse()?)),
-        ["migrate-copy", source, destination, mapping] => {
-            let selections: Vec<Selection> = serde_json::from_reader(File::open(mapping)?)?;
-            let revision =
-                Project::migrate_copy(Path::new(source), Path::new(destination), |query| {
-                    selections
-                        .into_iter()
-                        .map(|selection| {
-                            let property = selection.property;
-                            let text = if let Some(pointer) = selection.pointer {
-                                if !pointer.is_empty() && !pointer.starts_with('/') {
-                                    return Err(tom_core::Error::InvalidFormat.into());
-                                }
-                                let old = query
-                                    .open_properties()
-                                    .find(|record| {
-                                        record.key == property
-                                            && record.representation
-                                                == tom_sdk::exchange::REPRESENTATION
-                                    })
-                                    .ok_or(tom_core::Error::MissingReference)?;
-                                let doc: Value = serde_json::from_str(&old.value)
-                                    .map_err(|_| tom_core::Error::InvalidFormat)?;
-                                doc["payload"]
-                                    .pointer(&pointer)
-                                    .and_then(Value::as_str)
-                                    .ok_or(tom_core::Error::InvalidFormat)?
-                                    .to_owned()
-                            } else {
-                                query
-                                    .property(&property)
-                                    .ok_or(tom_core::Error::MissingReference)?
-                                    .text
-                                    .clone()
-                            };
-                            Ok(Edit::RegisterPrompt(PromptVersion {
-                                key: selection.prompt,
-                                text,
-                                origin: PromptOrigin::Legacy { property },
-                            }))
-                        })
-                        .collect()
-                })?;
-            Ok(json!({"saved_revision":revision}))
-        }
-        ["bind", dir, id, version, pcm] => {
+        ["bind", dir, reference, pcm] => {
             let mut project = Project::open(dir)?;
-            project.bind_pcm(&key(id, version)?, pcm)?;
+            project.bind_pcm(&reference.parse()?, pcm)?;
             publish(&mut project)
         }
-        ["show", dir, id, version, description, usage] => {
+        ["show", dir, reference, description, usage] => {
             let project = Project::open(dir)?;
             let query = project.query();
             let audio = query
-                .audio(&key(id, version)?)
+                .audio(&reference.parse()?)
                 .ok_or(tom_core::Error::MissingReference)?;
             Ok(json!({
                 "status": status(&project),
@@ -187,9 +332,9 @@ fn run(arguments: &[String]) -> Result<Value> {
                 "projection": query.project(description, usage)?,
             }))
         }
-        ["verify", dir, id, version] => {
+        ["verify", dir, reference] => {
             let project = Project::open(dir)?;
-            let digest = project.verify_pcm(&key(id, version)?)?;
+            let digest = project.verify_pcm(&reference.parse()?)?;
             Ok(json!({ "status": status(&project), "sha256": hex_digest(&digest) }))
         }
         [action @ ("undo" | "redo"), dir] => {
@@ -234,7 +379,7 @@ fn serve(
                 adapter: "tom.coreaudio.hal".into(),
                 uid: uid.into(),
             };
-            let catalog = tom_sdk::f6_local_qualifications()?;
+            let catalog = tom_sdk::reference_device_qualifications()?;
             if let Some(peak) = peak {
                 session.enable_device_output_with_peak(id, peak, catalog)?;
             } else {
@@ -249,14 +394,30 @@ fn serve(
     Ok(json!({"stopped":true}))
 }
 
-fn key(id: &str, version: &str) -> Result<ObjectRef> {
-    Ok(ObjectRef::new(id, version.parse()?)?)
+fn next_ref(project: &Project, previous: Option<&str>) -> Result<ObjectRef> {
+    if let Some(reference) = previous {
+        Ok(project.next_object_ref(reference.parse::<ObjectRef>()?.identity())?)
+    } else {
+        Ok(project.new_object_ref()?)
+    }
 }
 
 fn apply(dir: &str, batch: &str, expected: Option<Revision>) -> Result<Value> {
-    let edits: Vec<Edit> = serde_json::from_reader(File::open(Path::new(batch))?)?;
+    const LIMIT: u64 = 16 * 1024 * 1024;
+    let mut bytes = Vec::new();
+    File::open(batch)?.take(LIMIT + 1).read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > LIMIT {
+        return Err(tom_core::Error::ResourceLimit.into());
+    }
+    let edits: Vec<Edit> = serde_json::from_slice(&bytes)?;
     let mut project = Project::open(dir)?;
-    let revision = expected.unwrap_or_else(|| project.query().revision());
+    let revision = project.query().revision();
+    if let Some(expected) = expected
+        && expected != revision
+        && project.saved_revision() != Some(expected)
+    {
+        return Err(tom_core::Error::Conflict.into());
+    }
     project.commit(revision, edits)?;
     publish(&mut project)
 }
@@ -269,6 +430,7 @@ fn publish(project: &mut Project) -> Result<Value> {
 fn status(project: &Project) -> Value {
     let revision = project.query().revision();
     json!({
+        "issuer": project.issuer(),
         "current_revision": revision.to_string(),
         "saved_revision": project.saved_revision().map(|saved| saved.to_string()),
         "sequence": revision.sequence(),

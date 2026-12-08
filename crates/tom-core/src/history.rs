@@ -1,6 +1,6 @@
 //! Reversible changes to the authority. Keys are captured once per transaction.
 use crate::{
-    Edit, ObjectRef, PromptRef, PropertyRef,
+    Domain, Edit, ObjectRef, Placement, PropertyRef,
     model::{Relation, State},
 };
 use serde::{Deserialize, Serialize, de::Deserializer, ser::Serializer};
@@ -12,9 +12,13 @@ pub(crate) struct Changes {
     #[serde(with = "pairs", default, skip_serializing_if = "BTreeMap::is_empty")]
     pub objects: BTreeMap<ObjectRef, bool>,
     #[serde(with = "pairs", default, skip_serializing_if = "BTreeMap::is_empty")]
-    pub properties: BTreeMap<PropertyRef, bool>,
+    pub computations: BTreeMap<crate::computation::ComputationRef, bool>,
     #[serde(with = "pairs", default, skip_serializing_if = "BTreeMap::is_empty")]
-    pub prompts: BTreeMap<PromptRef, bool>,
+    pub properties: BTreeMap<PropertyRef, bool>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub domains: BTreeMap<String, Option<Domain>>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub placements: BTreeMap<String, Option<Placement>>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub relations: BTreeMap<String, Option<Relation>>,
 }
@@ -27,15 +31,32 @@ impl Changes {
             }
         }
         match edit {
-            Edit::RegisterAudio(v) => mark(&mut self.objects, &state.objects, &v.key),
-            Edit::RegisterVisual(v) => mark(&mut self.objects, &state.objects, &v.key),
+            Edit::RegisterObject(v) | Edit::AdmitObject(v) => {
+                mark(&mut self.objects, &state.objects, v.key())
+            }
+            Edit::RegisterComputation(v) | Edit::AdmitComputation(v) => {
+                mark(&mut self.computations, &state.computations, v.key());
+            }
+            Edit::ReactivateObject(key) => mark(&mut self.objects, &state.objects, key),
+            Edit::CreateDomain { id, .. } => {
+                self.domains
+                    .entry(id.clone())
+                    .or_insert_with(|| state.domains.get(id).cloned());
+            }
+            Edit::CreatePlacement { id, .. }
+            | Edit::ChangePlacement { id, .. }
+            | Edit::RemovePlacement { id } => {
+                self.placements
+                    .entry(id.clone())
+                    .or_insert_with(|| state.placements.get(id).cloned());
+            }
             Edit::RegisterProperty(v) => mark(&mut self.properties, &state.properties, &v.key),
             Edit::RegisterOpenProperty(v) => mark(&mut self.properties, &state.properties, &v.key),
             Edit::RegisterOwnedProperty(v) => {
                 mark(&mut self.properties, &state.properties, &v.property.key)
             }
-            Edit::RegisterPrompt(v) => mark(&mut self.prompts, &state.prompts, &v.key),
-            Edit::AddUse { id, .. }
+            Edit::PutFact { id, .. }
+            | Edit::AddUse { id, .. }
             | Edit::TrimUse { id, .. }
             | Edit::MoveUse { id, .. }
             | Edit::AddDescription { id, .. }
@@ -50,15 +71,22 @@ impl Changes {
     }
 
     pub fn retain_changed(&mut self, state: &State) -> bool {
+        self.computations
+            .retain(|k, v| *v != state.computations.contains(k));
         self.objects.retain(|k, v| *v != state.objects.contains(k));
         self.properties
             .retain(|k, v| *v != state.properties.contains(k));
-        self.prompts.retain(|k, v| *v != state.prompts.contains(k));
+        self.domains
+            .retain(|k, v| v.as_ref() != state.domains.get(k));
+        self.placements
+            .retain(|k, v| v.as_ref() != state.placements.get(k));
         self.relations
             .retain(|k, v| v.as_ref() != state.relations.get(k));
         !(self.objects.is_empty()
+            && self.computations.is_empty()
             && self.properties.is_empty()
-            && self.prompts.is_empty()
+            && self.domains.is_empty()
+            && self.placements.is_empty()
             && self.relations.is_empty())
     }
 
@@ -74,51 +102,20 @@ impl Changes {
             }
         }
         swap_set(&mut self.objects, &mut state.objects);
+        swap_set(&mut self.computations, &mut state.computations);
         swap_set(&mut self.properties, &mut state.properties);
-        swap_set(&mut self.prompts, &mut state.prompts);
-        for (id, relation) in &mut self.relations {
-            *relation = match relation.take() {
-                Some(value) => state.relations.insert(id.clone(), value),
-                None => state.relations.remove(id),
+        for (id, domain) in &mut self.domains {
+            *domain = match domain.take() {
+                Some(value) => state.domains.insert(id.clone(), value),
+                None => state.domains.remove(id),
             };
         }
-    }
-
-    pub fn between(from: &State, to: &State) -> Self {
-        fn membership<K: Clone + Ord>(from: &BTreeSet<K>, to: &BTreeSet<K>) -> BTreeMap<K, bool> {
-            from.difference(to)
-                .map(|k| (k.clone(), false))
-                .chain(to.difference(from).map(|k| (k.clone(), true)))
-                .collect()
+        for (id, placement) in &mut self.placements {
+            *placement = state.replace_placement(id, placement.take());
         }
-        let mut relations = BTreeMap::new();
-        for (id, old) in &from.relations {
-            if to.relations.get(id) != Some(old) {
-                relations.insert(id.clone(), to.relations.get(id).cloned());
-            }
+        for (id, relation) in &mut self.relations {
+            *relation = state.replace_relation(id, relation.take());
         }
-        for (id, new) in &to.relations {
-            if !from.relations.contains_key(id) {
-                relations.insert(id.clone(), Some(new.clone()));
-            }
-        }
-        Self {
-            objects: membership(&from.objects, &to.objects),
-            properties: membership(&from.properties, &to.properties),
-            prompts: membership(&from.prompts, &to.prompts),
-            relations,
-        }
-    }
-
-    pub fn from_states(current: &State, states: &[State]) -> Vec<Self> {
-        let mut changes = Vec::with_capacity(states.len());
-        let mut previous = current;
-        for next in states.iter().rev() {
-            changes.push(Self::between(previous, next));
-            previous = next;
-        }
-        changes.reverse();
-        changes
     }
 }
 

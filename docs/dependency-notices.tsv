@@ -1,0 +1,26 @@
+package	version	license declaration	source distribution
+block-buffer	0.10.4	MIT OR Apache-2.0	https://crates.io/crates/block-buffer/0.10.4
+cfg-if	1.0.5	MIT OR Apache-2.0	https://crates.io/crates/cfg-if/1.0.5
+cpufeatures	0.2.17	MIT OR Apache-2.0	https://crates.io/crates/cpufeatures/0.2.17
+crypto-common	0.1.7	MIT OR Apache-2.0	https://crates.io/crates/crypto-common/0.1.7
+digest	0.10.7	MIT OR Apache-2.0	https://crates.io/crates/digest/0.10.7
+generic-array	0.14.7	MIT	https://crates.io/crates/generic-array/0.14.7
+getrandom	0.3.4	MIT OR Apache-2.0	https://crates.io/crates/getrandom/0.3.4
+itoa	1.0.19	MIT OR Apache-2.0	https://crates.io/crates/itoa/1.0.19
+libc	0.2.191	MIT OR Apache-2.0	https://crates.io/crates/libc/0.2.191
+memchr	2.8.4	Unlicense OR MIT	https://crates.io/crates/memchr/2.8.4
+proc-macro2	1.0.107	MIT OR Apache-2.0	https://crates.io/crates/proc-macro2/1.0.107
+quote	1.0.47	MIT OR Apache-2.0	https://crates.io/crates/quote/1.0.47
+r-efi	5.3.0	MIT OR Apache-2.0 OR LGPL-2.1-or-later	https://crates.io/crates/r-efi/5.3.0
+serde	1.0.229	MIT OR Apache-2.0	https://crates.io/crates/serde/1.0.229
+serde_core	1.0.229	MIT OR Apache-2.0	https://crates.io/crates/serde_core/1.0.229
+serde_derive	1.0.229	MIT OR Apache-2.0	https://crates.io/crates/serde_derive/1.0.229
+serde_json	1.0.154	MIT OR Apache-2.0	https://crates.io/crates/serde_json/1.0.154
+sha2	0.10.9	MIT OR Apache-2.0	https://crates.io/crates/sha2/0.10.9
+syn	3.0.10	MIT OR Apache-2.0	https://crates.io/crates/syn/3.0.10
+typenum	1.20.1	MIT OR Apache-2.0	https://crates.io/crates/typenum/1.20.1
+unicode-ident	1.0.27	(MIT OR Apache-2.0) AND Unicode-3.0	https://crates.io/crates/unicode-ident/1.0.27
+version_check	0.9.5	MIT/Apache-2.0	https://crates.io/crates/version_check/0.9.5
+wasip2	1.0.4+wasi-0.2.12	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://crates.io/crates/wasip2/1.0.4+wasi-0.2.12
+wit-bindgen	0.57.1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://crates.io/crates/wit-bindgen/0.57.1
+zmij	1.0.23	MIT	https://crates.io/crates/zmij/1.0.23

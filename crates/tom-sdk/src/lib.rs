@@ -2,29 +2,30 @@
 #![forbid(unsafe_code)]
 
 mod capability;
+pub mod computation;
 #[cfg(all(feature = "coreaudio", target_os = "macos", target_arch = "aarch64"))]
 mod device_service;
-pub mod exchange;
+pub use tom_exchange as exchange;
+mod protocol;
 
 #[cfg(all(feature = "coreaudio", target_os = "macos", target_arch = "aarch64"))]
 pub use tom_coreaudio::CoreAudio;
 /// Native SDK control and data entry for continuous media.
-pub use tom_media::{continuous, device};
+pub use tom_media::{Cancel, Member, continuous, device};
 
-/// Configuration-specific evidence distributed with the internal F6 milestone.
-pub fn f6_local_qualifications() -> Result<device::QualificationCatalog> {
+/// Reference device qualifications tied to the conditions of the F6 evidence.
+pub fn reference_device_qualifications() -> Result<device::QualificationCatalog> {
     Ok(serde_json::from_str(include_str!(
         "../qualifications/f6.json"
     ))?)
 }
 mod extension;
-mod graph;
 mod session;
 #[cfg(unix)]
 pub mod transport;
 mod visual;
 pub use capability::{ComputationContract, PcmComparison};
-pub use session::{Access, Session};
+pub use session::{Access, BindingProof, MediaFrame, Session};
 
 use std::{fmt, io};
 
@@ -40,6 +41,7 @@ pub enum Error {
     Core(tom_core::Error),
     Local(tom_local::Error),
     Media(tom_media::Error),
+    Exchange(tom_exchange::Error),
 }
 impl Error {
     pub(crate) fn invalid(message: impl Into<String>) -> Self {
@@ -54,8 +56,34 @@ impl Error {
             Self::Conflict
             | Self::Core(tom_core::Error::Conflict)
             | Self::Local(tom_local::Error::Core(tom_core::Error::Conflict)) => "conflict",
-            Self::Media(tom_media::Error::Replaced) => "identity",
-            Self::Invalid(_) | Self::Json(_) => "invalid",
+            Self::Media(tom_media::Error::Replaced)
+            | Self::Core(
+                tom_core::Error::ImmutableVersion
+                | tom_core::Error::ObjectKindMismatch
+                | tom_core::Error::VersionSequence,
+            )
+            | Self::Local(tom_local::Error::Core(
+                tom_core::Error::ImmutableVersion
+                | tom_core::Error::ObjectKindMismatch
+                | tom_core::Error::VersionSequence,
+            ))
+            | Self::Local(tom_local::Error::ResourceMismatch) => "identity",
+            Self::Core(tom_core::Error::ResourceLimit)
+            | Self::Media(tom_media::Error::Limit)
+            | Self::Local(tom_local::Error::ResourceLimit) => "limit",
+            Self::Core(tom_core::Error::ForeignIssuer)
+            | Self::Local(tom_local::Error::Core(tom_core::Error::ForeignIssuer)) => "denied",
+            Self::Core(tom_core::Error::IncompatibleRange | tom_core::Error::InvalidRange)
+            | Self::Local(tom_local::Error::Core(
+                tom_core::Error::IncompatibleRange | tom_core::Error::InvalidRange,
+            )) => "range",
+            Self::Local(
+                tom_local::Error::UnsupportedFormat
+                | tom_local::Error::UnsupportedSchema(_)
+                | tom_local::Error::UnsupportedMinor(_),
+            ) => "format",
+            Self::Exchange(tom_exchange::Error::Limit(_)) => "limit",
+            Self::Invalid(_) | Self::Json(_) | Self::Exchange(_) => "invalid",
             _ => "failed",
         }
     }
@@ -75,6 +103,7 @@ impl fmt::Display for Error {
             Self::Core(e) => e.fmt(f),
             Self::Local(e) => e.fmt(f),
             Self::Media(e) => e.fmt(f),
+            Self::Exchange(e) => e.fmt(f),
         }
     }
 }
@@ -93,4 +122,5 @@ convert!(Json, serde_json::Error);
 convert!(Core, tom_core::Error);
 convert!(Local, tom_local::Error);
 convert!(Media, tom_media::Error);
+convert!(Exchange, tom_exchange::Error);
 pub type Result<T> = std::result::Result<T, Error>;

@@ -1,5 +1,5 @@
 use crate::capability::AnalysisManifest;
-use crate::{ComputationContract, Error, Result, exchange};
+use crate::{ComputationContract, Error, Result, protocol};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
@@ -30,6 +30,7 @@ pub(crate) struct Manifest {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub analysis: Option<AnalysisManifest>,
 }
+#[derive(Clone)]
 pub(crate) struct Extension {
     pub manifest: Manifest,
     executable: PathBuf,
@@ -40,10 +41,10 @@ impl Extension {
     pub fn inspect(executable: PathBuf) -> Result<Self> {
         let expected = digest(&executable)?;
         let manifest: Manifest = serde_json::from_slice(&invoke(&executable, "describe", None)?)?;
-        if !exchange::token(&manifest.id)
-            || !exchange::token(&manifest.version)
-            || !exchange::token(&manifest.implementation)
-            || !exchange::token(&manifest.format)
+        if !protocol::token(&manifest.id)
+            || !protocol::token(&manifest.version)
+            || !protocol::token(&manifest.implementation)
+            || !protocol::token(&manifest.format)
             || !matches!(
                 manifest.kind.as_str(),
                 "resource" | "operation" | "computation" | "intelligence" | "visual"

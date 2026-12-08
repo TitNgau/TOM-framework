@@ -1,11 +1,15 @@
+#[path = "computation_service.rs"]
+mod computation_service;
+#[path = "content_service.rs"]
+mod content_service;
 use crate::{
     ComputationContract, Error, Result,
     capability::{COVERAGE, Coverage, IntelligenceResult},
-    exchange::{self, field, token},
     extension::Extension,
-    graph,
+    protocol::{self, field, token},
     visual::{Component, Instance, Layer, MAX_BATCH_BYTES, MAX_OUTPUT_FRAMES, OverlayBatch},
 };
+pub use content_service::BindingProof;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -17,8 +21,8 @@ use std::{
     time::Duration,
 };
 use tom_core::{
-    AudioVersion, Description, DescriptionScope, Edit, Model, ObjectRef, OpenProperty, Pcm,
-    PropertyRef, Revision, Span, Time, VisualVersion,
+    AudioVersion, Edit, ObjectRef, ObjectVersion, Pcm, PropertyRef, Revision, Span, Time,
+    VisualVersion,
 };
 use tom_local::{MediaBinding, Project};
 use tom_media::{
@@ -45,6 +49,14 @@ impl Access {
     }
 }
 
+#[derive(Debug, serde::Serialize)]
+pub struct MediaFrame {
+    pub width: u32,
+    pub height: u32,
+    pub interval: Option<Span>,
+    pub rgb: Vec<u8>,
+}
+
 pub struct Session {
     project: Project,
     resources: PathBuf,
@@ -52,6 +64,8 @@ pub struct Session {
     extensions: PathBuf,
     ffmpeg: Ffmpeg,
     catalog: BTreeMap<(String, String), Extension>,
+    exchange_state: content_service::ExchangeState,
+    runs: computation_service::Runs,
     #[cfg(all(feature = "coreaudio", target_os = "macos", target_arch = "aarch64"))]
     pub(crate) device: crate::device_service::DeviceService,
 }
@@ -126,6 +140,8 @@ impl Session {
             extensions: check(extensions)?,
             ffmpeg: Ffmpeg::default(),
             catalog: BTreeMap::new(),
+            exchange_state: content_service::ExchangeState::default(),
+            runs: computation_service::Runs::default(),
             #[cfg(all(feature = "coreaudio", target_os = "macos", target_arch = "aarch64"))]
             device: Default::default(),
         })
@@ -164,6 +180,16 @@ impl Session {
         cancel: &Cancel,
     ) -> Result<Value> {
         let op = field(req, "op")?;
+        if op.starts_with("computation_") || op == "intelligence_record_analysis" {
+            return self.computation_call(access, op, req, cancel);
+        }
+        if op.starts_with("text_exchange_")
+            || op.starts_with("relation_")
+            || op.starts_with("composite_")
+            || op == "placement_timeline_at"
+        {
+            return self.content_call(access, op, req, cancel);
+        }
         #[cfg(all(feature = "coreaudio", target_os = "macos", target_arch = "aarch64"))]
         if op.starts_with("device_") {
             return self.device_call(access, op, req, cancel);
@@ -174,12 +200,11 @@ impl Session {
             | "discover"
             | "analysis_usage"
             | "project_description"
-            | "project_prompt"
-            | "preview_exchange" => Access::Query,
-            "inspect" | "samples" | "export_exchange" | "read_extension" | "run" => Access::Read,
+            | "project_text" => Access::Query,
+            "inspect" | "samples" | "read_extension" | "run" => Access::Read,
             "intelligence" | "assess_analysis" | "compute" | "verify_computation" => Access::Read,
-            "attach" | "rebind" | "edit" | "save" | "undo" | "redo" | "register"
-            | "import_exchange" | "render" | "visual_frames" | "write_exchange" => Access::Full,
+            "attach" | "rebind" | "edit" | "save" | "undo" | "redo" | "register" | "render"
+            | "visual_frames" => Access::Full,
             _ => return Err(Error::invalid("operation")),
         };
         access.require(required)?;
@@ -209,8 +234,9 @@ impl Session {
                     matches!(
                         e,
                         Edit::RegisterOpenProperty(_)
-                            | Edit::RegisterAudio(_)
-                            | Edit::RegisterVisual(_)
+                            | Edit::RegisterObject(
+                                ObjectVersion::Audio(_) | ObjectVersion::Visual(_)
+                            )
                     )
                 }) {
                     return Err(Error::Denied);
@@ -221,7 +247,7 @@ impl Session {
                             return Err(Error::invalid("owned property type"));
                         }
                         p.property.value =
-                            serde_json::to_string(&exchange::parse_value(&p.property.value)?)?;
+                            serde_json::to_string(&protocol::parse_value(&p.property.value)?)?;
                     }
                 }
                 let r = self.project.commit(revision(req)?, edits)?;
@@ -239,38 +265,25 @@ impl Session {
             "compute" | "verify_computation" => {
                 self.compute(req, cancel, op == "verify_computation")
             }
-            "preview_exchange" | "import_exchange" => {
-                self.import(req, op == "import_exchange", cancel, access)
-            }
-            "export_exchange" => self.export(req, cancel),
-            "write_exchange" => {
-                let v = self.export(req, cancel)?;
-                let path = output_path(&self.outputs, field(req, "file")?)?;
-                let payload = v["document"]
-                    .as_str()
-                    .ok_or_else(|| Error::invalid("document"))?;
-                write_new(&path, payload.as_bytes())?;
-                Ok(json!({"revision":v["revision"]}))
-            }
             "project_description" => {
                 let query = self.project.query();
-                let id = exchange::key(&req["record"])?;
+                let id = protocol::key(&req["record"])?;
                 let rid = relation_id(&id);
                 let overlap = query.overlap(&rid, field(req, "use")?)?;
                 Ok(
-                    json!({"overlap":overlap.map(|(a,b)|[exchange::range_json(a),exchange::range_json(b)]),"revision":query.revision()}),
+                    json!({"overlap":overlap.map(|(a,b)|[protocol::range_json(a),protocol::range_json(b)]),"revision":query.revision()}),
                 )
             }
-            "project_prompt" => {
+            "project_text" => {
                 let q = self.project.query();
-                let result = q.project_prompt(
+                let result = q.project_text(
                     field(req, "relation")?,
-                    &val(req, "prompt")?,
+                    &val(req, "text")?,
                     field(req, "use")?,
                     val(req, "precision")?,
                 )?;
                 Ok(
-                    json!({"overlap":result.map(|(a,b)|[exchange::range_json(a),exchange::range_json(b)]),"revision":q.revision()}),
+                    json!({"overlap":result.map(|(a,b)|[protocol::range_json(a),protocol::range_json(b)]),"revision":q.revision()}),
                 )
             }
             "visual_frames" => self.visual_frames(req, cancel),
@@ -286,22 +299,35 @@ impl Session {
             "description" => Ok(json!(q.description(field(req, "id")?))),
             "object" => {
                 let key = val(req, "key")?;
-                Ok(json!({"audio":q.audio(&key),"visual":q.visual(&key)}))
+                Ok(json!(q.object(&key)))
+            }
+            "placement" => Ok(json!(q.placement(field(req, "id")?))),
+            "placements" => {
+                let limit = req
+                    .get("limit")
+                    .map(|v| serde_json::from_value(v.clone()))
+                    .transpose()?
+                    .unwrap_or(256);
+                let cursor = req
+                    .get("cursor")
+                    .filter(|value| !value.is_null())
+                    .map(|v| serde_json::from_value(v.clone()))
+                    .transpose()?;
+                Ok(json!(q.placements(
+                    field(req, "domain")?,
+                    limit,
+                    cursor.as_ref()
+                )?))
             }
             "property" => Ok(json!(q.property(&val(req, "key")?))),
-            "prompt" => Ok(json!(q.prompt(&val(req, "key")?))),
-            "prompts" => Ok(json!(q.prompts().collect::<Vec<_>>())),
+            "text" => Ok(json!(q.text_version(&val(req, "key")?))),
+            "texts" => Ok(json!(q.texts().collect::<Vec<_>>())),
             "text_anchor" => Ok(json!(q.text(&val(req, "anchor")?)?)),
             "owned_property" => {
                 let key: PropertyRef = val(req, "key")?;
                 Ok(json!(q.owned_properties().find(|p| p.property.key == key)))
             }
             "relations" => Ok(json!(q.semantic_relations().collect::<Vec<_>>())),
-            "open" => Ok(json!(
-                q.open_properties()
-                    .filter(|p| p.representation == exchange::REPRESENTATION)
-                    .collect::<Vec<_>>()
-            )),
             _ => Err(Error::invalid("query kind")),
         }
     }
@@ -311,68 +337,141 @@ impl Session {
             .bind(&read_path(&self.resources, file)?, None, cancel)?)
     }
     fn attach(&mut self, req: &Value, rebind: bool, cancel: &Cancel) -> Result<Value> {
-        let path = read_path(&self.resources, field(req, "file")?)?;
+        let key = req
+            .get("key")
+            .map(|value| serde_json::from_value(value.clone()))
+            .transpose()?;
         let member = member(req)?;
-        let key: ObjectRef = val(req, "key")?;
-        let p = self.ffmpeg.bind(&path, None, cancel)?;
-        let i = p.identity(member, cancel)?;
+        let file = field(req, "file")?;
         let expected = revision(req)?;
+        if !rebind {
+            return self.register_media(Access::Full, expected, key, file, member, cancel);
+        }
         if self.project.query().revision() != expected {
             return Err(Error::Conflict);
         }
-        let container = p.container_sha256().to_owned();
-        if rebind {
-            self.check_identity(&key, &i)?;
-        } else {
-            let resource = format!("sha256:{container}:{}:{:?}", member.stream, member.channel);
-            let sha256 = digest(&i.digest)?;
-            let edit = match &i.format {
-                Format::Audio(a) => Edit::RegisterAudio(AudioVersion {
-                    key: key.clone(),
-                    resource,
-                    pcm: Pcm {
-                        sample_rate: a.rate,
-                        frames: a.samples,
-                    },
-                    sha256,
-                }),
-                Format::Visual(v) => Edit::RegisterVisual(VisualVersion {
-                    key: key.clone(),
-                    resource,
-                    width: v.width,
-                    height: v.height,
-                    boundaries: v.boundaries.clone(),
-                    sha256,
-                }),
-            };
-            self.project.commit(expected, [edit])?;
-        }
-        self.project.bind_verified(
-            key,
-            MediaBinding {
-                path,
-                container_sha256: container,
-                stream: member.stream,
-                channel: member.channel,
-            },
-        )?;
-        Ok(json!({"identity":exchange::media_json(&i),"revision":self.project.query().revision()}))
+        let key = key.ok_or_else(|| Error::invalid("object key required"))?;
+        let path = read_path(&self.resources, file)?;
+        let port = self.ffmpeg.bind(&path, None, cancel)?;
+        let identity = port.identity(member, cancel)?;
+        self.check_identity(&key, &port, member, &identity)?;
+        self.project
+            .bind_verified(key, Self::media_binding(path, &port, member))?;
+        Ok(json!({"key":key,"identity":protocol::media_json(&identity),"revision":expected}))
     }
-    fn check_identity(&self, key: &ObjectRef, i: &Identity) -> Result<()> {
+
+    /// Establish immutable media evidence through the actual verified Provider.
+    pub fn register_media(
+        &mut self,
+        access: Access,
+        expected: Revision,
+        key: Option<ObjectRef>,
+        file: &str,
+        member: Member,
+        cancel: &Cancel,
+    ) -> Result<Value> {
+        access.require(Access::Full)?;
+        if self.project.query().revision() != expected {
+            return Err(Error::Conflict);
+        }
+        let key = match key {
+            Some(key) => key,
+            None => self.project.new_object_ref()?,
+        };
+        let path = read_path(&self.resources, file)?;
+        let port = self.ffmpeg.bind(&path, None, cancel)?;
+        let identity = port.identity(member, cancel)?;
+        let resource = Self::resource_name(&port, member);
+        let sha256 = digest(&identity.digest)?;
+        let object = match &identity.format {
+            Format::Audio(a) => ObjectVersion::Audio(AudioVersion {
+                key,
+                resource,
+                pcm: Pcm {
+                    sample_rate: a.rate,
+                    frames: a.samples,
+                },
+                sha256,
+            }),
+            Format::Visual(v) => ObjectVersion::Visual(VisualVersion {
+                key,
+                resource,
+                width: v.width,
+                height: v.height,
+                boundaries: if port.is_static_visual(member)? {
+                    Vec::new()
+                } else {
+                    v.boundaries.clone()
+                },
+                sha256,
+            }),
+        };
+        cancel.check()?;
+        let revision = self.project.register_media(
+            expected,
+            object,
+            Self::media_binding(path, &port, member),
+        )?;
+        Ok(json!({"key":key,"identity":protocol::media_json(&identity),"revision":revision}))
+    }
+
+    fn resource_name(port: &BoundFile, member: Member) -> String {
+        format!(
+            "sha256:{}:{}:{:?}",
+            port.container_sha256(),
+            member.stream,
+            member.channel
+        )
+    }
+
+    fn media_binding(path: PathBuf, port: &BoundFile, member: Member) -> MediaBinding {
+        MediaBinding {
+            path,
+            container_sha256: port.container_sha256().to_owned(),
+            stream: member.stream,
+            channel: member.channel,
+        }
+    }
+
+    pub fn project(&self) -> &Project {
+        &self.project
+    }
+
+    pub fn into_project(self) -> Project {
+        self.project
+    }
+
+    fn check_identity(
+        &self,
+        key: &ObjectRef,
+        port: &BoundFile,
+        member: Member,
+        i: &Identity,
+    ) -> Result<()> {
         let q = self.project.query();
         let sha = digest(&i.digest)?;
+        let resource = Self::resource_name(port, member);
         let matches = match &i.format {
             Format::Audio(a) => q.audio(key).is_some_and(|stored| {
                 stored.sha256 == sha
+                    && stored.resource == resource
                     && stored.pcm.sample_rate == a.rate
                     && stored.pcm.frames == a.samples
             }),
-            Format::Visual(v) => q.visual(key).is_some_and(|stored| {
-                stored.sha256 == sha
-                    && stored.width == v.width
-                    && stored.height == v.height
-                    && stored.boundaries == v.boundaries
-            }),
+            Format::Visual(v) => {
+                let static_image = port.is_static_visual(member)?;
+                q.visual(key).is_some_and(|stored| {
+                    stored.sha256 == sha
+                        && stored.resource == resource
+                        && stored.width == v.width
+                        && stored.height == v.height
+                        && if static_image {
+                            stored.boundaries.is_empty()
+                        } else {
+                            stored.boundaries == v.boundaries
+                        }
+                })
+            }
         };
         if !matches {
             return Err(tom_media::Error::Replaced.into());
@@ -396,9 +495,46 @@ impl Session {
             channel: binding.channel,
         };
         let i = port.identity(member, c)?;
-        self.check_identity(key, &i)?;
+        self.check_identity(key, &port, member, &i)?;
         Ok((port, member, i))
     }
+    /// Read actual RGB24 data from a verified Visual version.
+    /// Stills have no content interval and are requested without a frame index.
+    pub fn media_frame(
+        &self,
+        access: Access,
+        key: &ObjectRef,
+        index: Option<usize>,
+        cancel: &Cancel,
+    ) -> Result<MediaFrame> {
+        access.require(Access::Read)?;
+        let query = self.project.query();
+        let visual = query.visual(key).ok_or(tom_core::Error::MissingReference)?;
+        let (time, interval) = match (visual.boundaries.is_empty(), index) {
+            (true, None) => (Time::ZERO, None),
+            (false, Some(index)) => {
+                let end = index
+                    .checked_add(1)
+                    .and_then(|i| visual.boundaries.get(i))
+                    .ok_or(tom_core::Error::IncompatibleRange)?;
+                let start = visual.boundaries[index];
+                (start, Some(Span::new(start, *end)?))
+            }
+            _ => return Err(tom_core::Error::IncompatibleRange.into()),
+        };
+        let (port, member, _) = self.bound(key, cancel)?;
+        let frame = port.frame(member, time, cancel)?;
+        if interval.is_some_and(|expected| frame.interval != expected) {
+            return Err(tom_media::Error::Replaced.into());
+        }
+        Ok(MediaFrame {
+            width: visual.width,
+            height: visual.height,
+            interval,
+            rgb: frame.rgb,
+        })
+    }
+
     fn samples(&self, req: &Value, c: &Cancel) -> Result<Value> {
         let key = val(req, "key")?;
         let (p, member, id) = self.bound(&key, c)?;
@@ -495,7 +631,7 @@ impl Session {
         let data = self.samples(req, c)?;
         let bytes = extension.call("run", data)?;
         let s = std::str::from_utf8(&bytes).map_err(|_| Error::invalid("extension UTF-8"))?;
-        let out = exchange::parse_value(s)?;
+        let out = protocol::parse_value(s)?;
         if !token(field(&out, "type")?) || out.get("payload").is_none() {
             return Err(Error::invalid("descriptor response"));
         }
@@ -558,8 +694,8 @@ impl Session {
                 .checked_add(count as u64)
                 .ok_or_else(|| Error::invalid("analysis source span"))?;
             coverage = Some(Coverage {
-                media: exchange::media_json(&identity),
-                range: exchange::range_json(Span::new(at(source_start)?, at(source_end)?)?),
+                media: protocol::media_json(&identity),
+                range: protocol::range_json(Span::new(at(source_start)?, at(source_end)?)?),
                 context: profile.context.clone(),
                 precision: profile.precision.clone(),
                 model: profile.model.clone(),
@@ -607,14 +743,18 @@ impl Session {
     }
 
     fn assess_analysis(&self, req: &Value, cancel: &Cancel) -> Result<Value> {
-        let owner = tom_core::Endpoint::Prompt(val(req, "prompt")?);
+        let text = val(req, "text")?;
+        if self.project.query().text_version(&text).is_none() {
+            return Err(tom_core::Error::MissingReference.into());
+        }
+        let owner = text;
         let property: PropertyRef = val(req, "property")?;
         let object = val(req, "object")?;
         let (_, _, identity) = self.bound(&object, cancel)?;
         let Format::Audio(audio) = &identity.format else {
             return Err(Error::invalid("analysis media must be Audio"));
         };
-        let span = exchange::range(&req["range"])?;
+        let span = protocol::range(&req["range"])?;
         let duration = Time::new(
             i64::try_from(audio.samples).map_err(|_| Error::invalid("analysis extent"))?,
             i64::from(audio.rate),
@@ -631,12 +771,12 @@ impl Session {
                     && p.owner == owner
             })
             .ok_or_else(|| {
-                Error::invalid("coverage is not attached to the requested prompt version")
+                Error::invalid("coverage is not attached to the requested Text version")
             })?;
         let coverage: Coverage =
-            serde_json::from_value(exchange::parse_value(&property.property.value)?)?;
+            serde_json::from_value(protocol::parse_value(&property.property.value)?)?;
         let mut result = coverage.assess(
-            &exchange::media_json(&identity),
+            &protocol::media_json(&identity),
             span,
             field(req, "context")?,
             field(req, "precision")?,
@@ -688,215 +828,6 @@ impl Session {
             return Ok(json!({"rate":rate,"samples":output,"contract":contract,"verified":true}));
         }
         Ok(json!({"rate":rate,"samples":output}))
-    }
-
-    fn import(&mut self, req: &Value, commit: bool, c: &Cancel, access: Access) -> Result<Value> {
-        let text = field(req, "document")?;
-        let version = req
-            .get("version")
-            .map(|_| field(req, "version"))
-            .transpose()?
-            .unwrap_or("1");
-        if !matches!(version, "1" | "2") {
-            return Err(Error::invalid("unsupported exchange version"));
-        }
-        let graph_profile = version == "2";
-        let doc = if graph_profile {
-            graph::read(text)?
-        } else {
-            exchange::read(text)?
-        };
-        let expected = revision(req)?;
-        let q = self.project.query();
-        if q.revision() != expected {
-            return Err(Error::Conflict);
-        }
-        let bound = if req.get("object").is_some() {
-            access.require(Access::Read)?;
-            let key: ObjectRef = self.key(req)?;
-            let (_, _, identity) = self.bound(&key, c)?;
-            Some((key, exchange::media_json(&identity)))
-        } else {
-            None
-        };
-        let legacy = if graph_profile {
-            doc.get("legacy")
-        } else {
-            Some(&doc)
-        };
-        let mut edits = if let Some(legacy) = legacy {
-            self.legacy_edits(legacy, bound.as_ref())?
-        } else {
-            Vec::new()
-        };
-        if graph_profile {
-            let map: Vec<(Value, ObjectRef)> = req
-                .get("media_bindings")
-                .map(|value| serde_json::from_value(value.clone()))
-                .transpose()?
-                .unwrap_or_default();
-            if map.len() > 64 {
-                return Err(Error::invalid("media binding budget"));
-            }
-            let mut verified = BTreeMap::new();
-            for (reference, key) in map {
-                access.require(Access::Read)?;
-                let (_, _, identity) = self.bound(&key, c)?;
-                if reference != graph::media_ref(&exchange::media_json(&identity))? {
-                    return Err(tom_media::Error::Replaced.into());
-                }
-                if verified.insert(exchange::key(&reference)?, key).is_some() {
-                    return Err(Error::Conflict);
-                }
-            }
-            edits.extend(graph::plan(&doc, &q, |reference, media| {
-                if let Some(key) = verified.get(&exchange::key(reference)?) {
-                    return Ok(key.clone());
-                }
-                match &bound {
-                    Some((key, identity)) if identity == media => Ok(key.clone()),
-                    Some(_) => Err(tom_media::Error::Replaced.into()),
-                    None => Err(Error::invalid("media identity unverified")),
-                }
-            })?);
-            if !commit && !edits.is_empty() {
-                let mut preview = Model::restore(self.project.checkpoint())?;
-                preview.commit(preview.revision(), edits.iter().cloned())?;
-            }
-        }
-        let changes = edits.len();
-        let revision = if commit && changes != 0 {
-            self.project.commit(expected, edits)?
-        } else {
-            expected
-        };
-        Ok(json!({"revision":revision,"changes":changes,"committed":commit}))
-    }
-
-    fn legacy_edits(&self, val: &Value, bound: Option<&(ObjectRef, Value)>) -> Result<Vec<Edit>> {
-        let q = self.project.query();
-        let present: BTreeMap<_, _> = q.open_properties().map(|p| (&p.key, p)).collect();
-        let mut edits = Vec::new();
-        if let Some(ext) = val.get("extensions") {
-            let p = OpenProperty {
-                key: PropertyRef::new(exchange::EXTENSION_KEY, 1)?,
-                representation: exchange::EXTENSIONS.into(),
-                value: serde_json::to_string(ext)?,
-            };
-            add(&present, p, &mut edits)?;
-        }
-        for record in val["records"].as_array().unwrap() {
-            let p = exchange::property(record)?;
-            let k = p.key.clone();
-            add(&present, p, &mut edits)?;
-            if let Some(media) = record.get("media") {
-                let (key, identity) =
-                    bound.ok_or_else(|| Error::invalid("media identity unverified"))?;
-                if media != identity {
-                    return Err(tom_media::Error::Replaced.into());
-                }
-                let scope = if let Some(range) = record.get("range") {
-                    DescriptionScope::Exact(exchange::range(range)?)
-                } else {
-                    DescriptionScope::SourceOnly
-                };
-                let relation = Description {
-                    object: key.clone(),
-                    property: k.clone(),
-                    scope,
-                };
-                let id = relation_id(&k);
-                match q.description(&id) {
-                    Some(old) if old != &relation => return Err(Error::Conflict),
-                    Some(_) => {}
-                    None => edits.push(Edit::AddDescription {
-                        id,
-                        description: relation,
-                    }),
-                }
-            }
-        }
-        Ok(edits)
-    }
-
-    fn key(&self, req: &Value) -> Result<ObjectRef> {
-        val(req, "object")
-    }
-    fn export(&self, req: &Value, cancel: &Cancel) -> Result<Value> {
-        let q = self.project.query();
-        let graph_active = q.prompts().next().is_some()
-            || q.owned_properties().next().is_some()
-            || q.semantic_relations().next().is_some()
-            || q.open_properties().any(graph::is_graph_property);
-        let profile = req.get("version").and_then(Value::as_str).unwrap_or("1");
-        if profile == "2" {
-            if req.get("select").is_some() {
-                return Err(Error::invalid("JSON v2 selection is not supported"));
-            }
-            let (legacy, _) = self.export_legacy(req)?;
-            let payload = graph::write(&q, legacy, |key| {
-                let (_, _, id) = self.bound(key, cancel)?;
-                Ok(exchange::media_json(&id))
-            })?;
-            return Ok(json!({"document":payload,"revision":q.revision(),"omitted":0}));
-        }
-        if profile != "1" {
-            return Err(Error::invalid("unsupported exchange version"));
-        }
-        if graph_active && req.get("select").is_none() {
-            return Err(Error::invalid(
-                "complete graph cannot be preserved in JSON v1; use version 2",
-            ));
-        }
-        let (legacy, omitted) = self.export_legacy(req)?;
-        Ok(
-            json!({"document":serde_json::to_string_pretty(&legacy)?,"revision":q.revision(),"omitted":omitted}),
-        )
-    }
-
-    fn export_legacy(&self, req: &Value) -> Result<(Value, usize)> {
-        let q = self.project.query();
-        let selection = if let Some(a) = req.get("select") {
-            Some(
-                a.as_array()
-                    .ok_or_else(|| Error::invalid("selection"))?
-                    .iter()
-                    .map(exchange::key)
-                    .collect::<Result<std::collections::BTreeSet<_>>>()?,
-            )
-        } else {
-            None
-        };
-        let mut records = Vec::new();
-        let mut extensions = None;
-        let mut omitted = 0;
-        for p in q.open_properties().filter(|p| !graph::is_graph_property(p)) {
-            if p.representation == exchange::REPRESENTATION {
-                if selection.as_ref().is_none_or(|s| s.contains(&p.key)) {
-                    records.push(exchange::parse_value(&p.value)?);
-                } else {
-                    omitted += 1;
-                }
-            } else if p.representation == exchange::EXTENSIONS
-                && p.key.id() == exchange::EXTENSION_KEY
-            {
-                extensions = Some(exchange::parse_value(&p.value)?);
-            } else if selection.as_ref().is_none_or(|s| s.contains(&p.key)) {
-                return Err(Error::invalid(
-                    "stored open representation cannot be preserved in JSON v1",
-                ));
-            } else {
-                omitted += 1;
-            }
-        }
-        if selection.is_some_and(|s| s.len() != records.len()) {
-            return Err(Error::invalid("unknown selection"));
-        }
-        let document = exchange::document(records, extensions);
-        exchange::validate_document(&document, "1")?;
-        let text = serde_json::to_string(&document)?;
-        exchange::read(&text)?;
-        Ok((document, omitted))
     }
 
     fn visual_frames(&self, req: &Value, cancel: &Cancel) -> Result<Value> {
@@ -985,27 +916,50 @@ impl Session {
     fn render(&self, req: &Value, cancel: &Cancel) -> Result<Value> {
         let audio_spec: Vec<(String, i32)> = val(req, "audio")?;
         let visual_spec: Vec<(String, u32, u32)> = val(req, "visual")?;
+        let query = self.project.query();
+        let usage = |id: &str| {
+            query
+                .usage(id)
+                .cloned()
+                .ok_or_else(|| Error::invalid("media use missing"))
+        };
+        let audio = audio_spec
+            .into_iter()
+            .map(|(id, gain)| Ok((usage(&id)?, gain)))
+            .collect::<Result<Vec<_>>>()?;
+        let visual = visual_spec
+            .into_iter()
+            .map(|(id, x, y)| Ok((usage(&id)?, x, y)))
+            .collect::<Result<Vec<_>>>()?;
+        self.render_uses(req, &audio, &visual, &[], &[], cancel)
+    }
+
+    fn render_uses(
+        &self,
+        req: &Value,
+        audio_spec: &[(tom_core::Use, i32)],
+        visual_spec: &[(tom_core::Use, u32, u32)],
+        channels: &[usize],
+        subtitles: &[(Span, String)],
+        cancel: &Cancel,
+    ) -> Result<Value> {
         if audio_spec.len() > 8 || visual_spec.len() > 8 {
             return Err(Error::invalid("layer count"));
         }
         let query = self.project.query();
         let mut owned = BTreeMap::new();
-        for id in audio_spec
+        for usage in audio_spec
             .iter()
-            .map(|(id, _)| id)
-            .chain(visual_spec.iter().map(|(id, _, _)| id))
+            .map(|(entry, _)| entry)
+            .chain(visual_spec.iter().map(|(entry, _, _)| entry))
         {
-            let usage = query
-                .usage(id)
-                .ok_or_else(|| Error::invalid("media use missing"))?;
-            if !owned.contains_key(&usage.object) {
-                owned.insert(usage.object.clone(), self.bound(&usage.object, cancel)?);
+            if let std::collections::btree_map::Entry::Vacant(e) = owned.entry(usage.object) {
+                e.insert(self.bound(&usage.object, cancel)?);
             }
         }
         let audio = audio_spec
             .iter()
-            .map(|(id, gain)| {
-                let u = query.usage(id).unwrap();
+            .map(|(u, gain)| {
                 let (p, m, _) = &owned[&u.object];
                 AudioUse {
                     provider: p,
@@ -1018,8 +972,7 @@ impl Session {
             .collect();
         let visual = visual_spec
             .iter()
-            .map(|(id, x, y)| {
-                let u = query.usage(id).unwrap();
+            .map(|(u, x, y)| {
                 let (p, m, _) = &owned[&u.object];
                 VisualUse {
                     provider: p,
@@ -1052,8 +1005,15 @@ impl Session {
                 frames: &b.frames,
             })
             .collect();
-        let receipt =
-            tom_media::render_with_overlays(&self.ffmpeg, &plan, &overlays, &path, cancel)?;
+        let receipt = tom_media::render_tracks(
+            &self.ffmpeg,
+            &plan,
+            &overlays,
+            channels,
+            subtitles,
+            &path,
+            cancel,
+        )?;
         let mut result = json!({"receipt":receipt,"revision":query.revision()});
         if !batches.is_empty() {
             result["visual_receipts"] =
@@ -1077,20 +1037,6 @@ fn deadline(req: &Value) -> Result<Duration> {
 
 fn relation_id(k: &PropertyRef) -> String {
     format!("{}/{}", k.id(), k.version())
-}
-fn add(
-    present: &BTreeMap<&PropertyRef, &OpenProperty>,
-    p: OpenProperty,
-    edits: &mut Vec<Edit>,
-) -> Result<()> {
-    if let Some(old) = present.get(&p.key) {
-        if *old != &p {
-            return Err(Error::Conflict);
-        }
-    } else {
-        edits.push(Edit::RegisterOpenProperty(p));
-    }
-    Ok(())
 }
 fn zeros(start: u64, end: u64, limit: usize) -> Result<Vec<i16>> {
     let count = end

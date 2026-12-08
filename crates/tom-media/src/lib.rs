@@ -8,7 +8,10 @@ mod process;
 mod render;
 
 pub use ffmpeg::{BoundFile, Ffmpeg};
-pub use render::{AudioUse, Composition, RgbaOverlay, VisualUse, render, render_with_overlays};
+pub use render::{
+    AudioUse, Composition, RgbaOverlay, VisualUse, render, render_tracks, render_with_overlays,
+    write_linear_rgba25,
+};
 use serde::{Deserialize, Serialize};
 use std::{
     fmt, io,

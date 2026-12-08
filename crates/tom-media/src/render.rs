@@ -54,6 +54,7 @@ struct Active<'a> {
     out: Range<u64>,
     data: Box<dyn AudioBlocks + 'a>,
     gain: i32,
+    channel: usize,
 }
 
 fn mapping(source: Span, target: Span, end: Time) -> Result<()> {
@@ -84,7 +85,29 @@ pub fn render_with_overlays(
     output: &Path,
     cancel: &Cancel,
 ) -> Result<Receipt> {
+    render_tracks(tools, c, overlays, &[], &[], output, cancel)
+}
+
+/// Render explicit stereo buses or soft subtitle cues using the existing finite path.
+/// An empty channel routing renders the standard mono mix.
+pub fn render_tracks(
+    tools: &Ffmpeg,
+    c: &Composition<'_>,
+    overlays: &[RgbaOverlay<'_>],
+    channels: &[usize],
+    subtitles: &[(Span, String)],
+    output: &Path,
+    cancel: &Cancel,
+) -> Result<Receipt> {
     cancel.check()?;
+    let channel_count = if channels.is_empty() { 1 } else { 2 };
+    if !channels.is_empty() && (channels.len() != c.audio.len() || channels.iter().any(|&i| i > 1))
+    {
+        return Err(Error::Invalid("stereo routing".into()));
+    }
+    if subtitles.len() > 1024 {
+        return Err(Error::Limit);
+    }
     if !(8000..=192000).contains(&c.rate)
         || !(1..=120).contains(&c.frames_per_second)
         || c.audio.len() > 8
@@ -100,7 +123,8 @@ pub fn render_with_overlays(
     let frame_bytes = pixels * 3;
     if frame_bytes == 0
         || frame_bytes > MAX_FRAME_BYTES as u64
-        || u128::from(frame_bytes) * u128::from(frames) + 2 * u128::from(samples)
+        || u128::from(frame_bytes) * u128::from(frames)
+            + 2 * channel_count as u128 * u128::from(samples)
             > 1024 * 1024 * 1024
     {
         return Err(Error::Limit);
@@ -124,7 +148,7 @@ pub fn render_with_overlays(
     let staged = scratch.path("output.mkv");
     let mut audio = BufWriter::new(File::create(&pcm)?);
     let mut tracks = Vec::new();
-    for track in &c.audio {
+    for (index, track) in c.audio.iter().enumerate() {
         mapping(track.source, track.target, c.end)?;
         if !(-8000..=8000).contains(&track.gain_milli) {
             return Err(Error::Limit);
@@ -145,14 +169,15 @@ pub fn render_with_overlays(
             out,
             data: track.provider.audio(track.member, input, c.rate, cancel)?,
             gain: track.gain_milli,
+            channel: channels.get(index).copied().unwrap_or(0),
         });
     }
     let mut buffer = [0i16; BLOCK];
-    let mut accum = [0i64; BLOCK];
+    let mut accum = [[0i64; 2]; BLOCK];
     for position in (0..samples).step_by(BLOCK) {
         cancel.check()?;
         let count = (samples - position).min(BLOCK as u64) as usize;
-        accum[..count].fill(0);
+        accum[..count].fill([0, 0]);
         for item in &mut tracks {
             let lo = position.max(item.out.start);
             let hi = (position + count as u64).min(item.out.end);
@@ -170,13 +195,15 @@ pub fn render_with_overlays(
                     .iter_mut()
                     .zip(&buffer[..len])
                 {
-                    *dst += i64::from(*sample) * i64::from(item.gain);
+                    dst[item.channel] += i64::from(*sample) * i64::from(item.gain);
                 }
             }
         }
-        for value in &accum[..count] {
-            let sample = (*value / 1000).clamp(i64::from(i16::MIN), i64::from(i16::MAX)) as i16;
-            audio.write_all(&sample.to_le_bytes())?;
+        for frame in &accum[..count] {
+            for value in &frame[..channel_count] {
+                let sample = (*value / 1000).clamp(i64::from(i16::MIN), i64::from(i16::MAX)) as i16;
+                audio.write_all(&sample.to_le_bytes())?;
+            }
         }
     }
     audio.flush()?;
@@ -257,13 +284,58 @@ pub fn render_with_overlays(
         "-i",
     ])
     .arg(rgb)
-    .args(["-f", "s16le", "-ar", &c.rate.to_string(), "-ac", "1", "-i"])
-    .arg(pcm)
     .args([
-        "-map",
-        "0:v",
-        "-map",
-        "1:a",
+        "-f",
+        "s16le",
+        "-ar",
+        &c.rate.to_string(),
+        "-ac",
+        &channel_count.to_string(),
+        "-i",
+    ])
+    .arg(pcm);
+    if !subtitles.is_empty() {
+        let path = scratch.path("subtitles.srt");
+        let mut file = BufWriter::new(File::create(&path)?);
+        let mut size = 0;
+        for (index, (span, text)) in subtitles.iter().enumerate() {
+            cancel.check()?;
+            size += text.len();
+            if size > 1024 * 1024 || span.start() < Time::ZERO || span.end() > c.end {
+                return Err(Error::Limit);
+            }
+            let start = span.start().ceil_sample(1000)?;
+            let end = span.end().ceil_sample(1000)?;
+            if start >= end || text.trim().is_empty() {
+                return Err(Error::Invalid("subtitle extent or text".into()));
+            }
+            let text = text
+                .split_whitespace()
+                .collect::<Vec<_>>()
+                .join(" ")
+                .replace('&', "&amp;")
+                .replace('<', "&lt;")
+                .replace('>', "&gt;");
+            if text.chars().any(char::is_control) {
+                return Err(Error::Invalid("subtitle control character".into()));
+            }
+            writeln!(
+                file,
+                "{}\n{} --> {}\n{}\n",
+                index + 1,
+                subtitle_time(start),
+                subtitle_time(end),
+                text
+            )?;
+        }
+        file.flush()?;
+        cmd.args(["-f", "srt", "-i"]).arg(path);
+    }
+    cmd.args(["-map", "0:v", "-map", "1:a"]);
+    if !subtitles.is_empty() {
+        cmd.args(["-map", "2:s:0", "-c:s", "srt"]);
+    }
+    cmd.args([
         "-c:v",
         "ffv1",
         "-threads",
@@ -287,4 +359,81 @@ impl RangeLength for Range<u64> {
     fn len_u64(&self) -> u64 {
         self.end - self.start
     }
+}
+
+fn subtitle_time(ms: u64) -> String {
+    format!(
+        "{:02}:{:02}:{:02},{:03}",
+        ms / 3_600_000,
+        ms / 60_000 % 60,
+        ms / 1_000 % 60,
+        ms % 1_000
+    )
+}
+
+/// Encode the finite, linear RGBA frame strip without color or timing conversion.
+pub fn write_linear_rgba25(
+    tools: &Ffmpeg,
+    width: u16,
+    height: u16,
+    frames: &[u8],
+    output: &Path,
+    cancel: &Cancel,
+) -> Result<()> {
+    if width == 0
+        || height == 0
+        || frames.len() != 100 * usize::from(width) * usize::from(height)
+        || frames.len() > 64 * 1024 * 1024
+    {
+        return Err(Error::Limit);
+    }
+    cancel.check()?;
+    let scratch = Scratch::new()?;
+    let raw = scratch.path("linear.rgba");
+    let staged = scratch.path("output.mkv");
+    {
+        let mut out = BufWriter::new(File::create(&raw)?);
+        for piece in frames.chunks(65536) {
+            cancel.check()?;
+            out.write_all(piece)?;
+        }
+        out.flush()?;
+    }
+    let mut cmd = tools.decoder();
+    cmd.args([
+        "-f",
+        "rawvideo",
+        "-pixel_format",
+        "rgba",
+        "-video_size",
+        &format!("{width}x{height}"),
+        "-framerate",
+        "25",
+        "-i",
+    ])
+    .arg(raw)
+    .args([
+        "-map",
+        "0:v",
+        "-c:v",
+        "ffv1",
+        "-threads",
+        "1",
+        "-pix_fmt",
+        "bgra",
+        "-colorspace",
+        "rgb",
+        "-color_trc",
+        "linear",
+        "-metadata:s:v:0",
+        "TOM_COLOR=linear",
+        "-metadata:s:v:0",
+        "TOM_ALPHA=premultiplied",
+        "-f",
+        "matroska",
+        "-n",
+    ])
+    .arg(&staged);
+    capture(&mut cmd, 1024, cancel)?;
+    publish(&staged, output, cancel)
 }

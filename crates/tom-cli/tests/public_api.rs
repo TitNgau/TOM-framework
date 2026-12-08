@@ -1,7 +1,7 @@
 use std::{fs, path::PathBuf, process::Command};
 use tom_core::{
-    Description, DescriptionScope, Edit, Error, ObjectRef, Precision, PropertyRef, PropertyVersion,
-    Span, Time, Use,
+    Description, DescriptionScope, Edit, Error, ObjectVersion, Precision, PropertyRef,
+    PropertyVersion, Span, Time, Use,
 };
 use tom_local::{Project, hex_digest, inspect_pcm};
 
@@ -27,18 +27,18 @@ fn actual_pcm_binding_history_and_independent_cli() {
         PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/f1/markers.s16le");
     let copy = home.0.join("copy.s16le");
     fs::copy(&original, &copy).unwrap();
-    let source = ObjectRef::new("source", 1).unwrap();
-    let audio = inspect_pcm(source.clone(), "markers", &original, 48_000).unwrap();
+    let root = home.0.join("project");
+    let mut project = Project::create(&root).unwrap();
+    let source = project.new_object_ref().unwrap();
+    let audio = inspect_pcm(source, "markers", &original, 48_000).unwrap();
     assert_eq!(audio.pcm.frames, 192_000);
     assert_eq!(hex_digest(&audio.sha256), PCM_SHA256);
     let property = PropertyRef::new("note", 1).unwrap();
-    let root = home.0.join("project");
-    let mut project = Project::create(&root).unwrap();
     let base = project
         .commit(
             project.query().revision(),
             [
-                Edit::RegisterAudio(audio.clone()),
+                Edit::RegisterObject(ObjectVersion::Audio(audio.clone())),
                 Edit::RegisterProperty(PropertyVersion {
                     key: property.clone(),
                     text: "manual test".into(),
@@ -48,7 +48,7 @@ fn actual_pcm_binding_history_and_independent_cli() {
                 Edit::AddUse {
                     id: "A".into(),
                     usage: Use {
-                        object: source.clone(),
+                        object: source,
                         source: range(2, 6),
                         target: range(0, 4),
                     },
@@ -56,7 +56,7 @@ fn actual_pcm_binding_history_and_independent_cli() {
                 Edit::AddUse {
                     id: "B".into(),
                     usage: Use {
-                        object: source.clone(),
+                        object: source,
                         source: range(4, 8),
                         target: range(20, 24),
                     },
@@ -64,7 +64,7 @@ fn actual_pcm_binding_history_and_independent_cli() {
                 Edit::AddDescription {
                     id: "note".into(),
                     description: Description {
-                        object: source.clone(),
+                        object: source,
                         property,
                         scope: DescriptionScope::Exact(range(3, 5)),
                     },
@@ -121,7 +121,7 @@ fn actual_pcm_binding_history_and_independent_cli() {
         Command::new(env!("CARGO_BIN_EXE_tom"))
             .arg("show")
             .arg(&root)
-            .args(["source", "1", "note", "A"])
+            .args([source.to_string().as_str(), "note", "A"])
             .output()
             .unwrap()
     };
