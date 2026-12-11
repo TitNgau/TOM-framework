@@ -1,0 +1,62 @@
+[
+  {
+    "trial": 0,
+    "direct": {
+      "seconds": 83.49117570900125,
+      "rss_bytes": 92504064,
+      "bytes": 2764800128
+    },
+    "tom": {
+      "seconds": 13.765183084004093,
+      "rss_bytes": 24379392,
+      "bytes": 2764800128,
+      "control_p95_ms": 0.19929202971979976,
+      "request": {
+        "computation": "83e1ebd541bc80af7b5e3fe88c4a17fb:c1a5cd1d91df417d5224f1e35c03132e@1",
+        "expected": "83e1ebd541bc80af7b5e3fe88c4a17fb:58e7c439c8506f9889f2815a8ac67cc3:37",
+        "file": "audio-formal-0/tom.wav",
+        "max_bytes": 4294967296
+      }
+    }
+  },
+  {
+    "trial": 1,
+    "direct": {
+      "seconds": 82.74174966599094,
+      "rss_bytes": 101744640,
+      "bytes": 2764800128
+    },
+    "tom": {
+      "seconds": 13.906613083032425,
+      "rss_bytes": 25018368,
+      "bytes": 2764800128,
+      "control_p95_ms": 0.191875034943223,
+      "request": {
+        "computation": "83e1ebd541bc80af7b5e3fe88c4a17fb:c1a5cd1d91df417d5224f1e35c03132e@1",
+        "expected": "83e1ebd541bc80af7b5e3fe88c4a17fb:58e7c439c8506f9889f2815a8ac67cc3:37",
+        "file": "audio-formal-1/tom.wav",
+        "max_bytes": 4294967296
+      }
+    }
+  },
+  {
+    "trial": 2,
+    "direct": {
+      "seconds": 81.9123574590194,
+      "rss_bytes": 95289344,
+      "bytes": 2764800128
+    },
+    "tom": {
+      "seconds": 12.920948249986395,
+      "rss_bytes": 25116672,
+      "bytes": 2764800128,
+      "control_p95_ms": 0.19891600823029876,
+      "request": {
+        "computation": "83e1ebd541bc80af7b5e3fe88c4a17fb:c1a5cd1d91df417d5224f1e35c03132e@1",
+        "expected": "83e1ebd541bc80af7b5e3fe88c4a17fb:58e7c439c8506f9889f2815a8ac67cc3:37",
+        "file": "audio-formal-2/tom.wav",
+        "max_bytes": 4294967296
+      }
+    }
+  }
+]

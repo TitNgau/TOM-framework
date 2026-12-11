@@ -1,0 +1,25 @@
+{
+  "product": "2.0.12",
+  "product_ffmpeg": "ffmpeg version 6.0 Copyright (c) 2000-2023 the FFmpeg developers\nbuilt with Apple clang version 13.1.6 (clang-1316.0.21.2.5)\nconfiguration: --prefix=/Volumes/tempdisk/sw --extra-cflags=-fno-stack-check --arch=arm64 --cc=/usr/bin/clang --enable-gpl --enable-libvmaf --enable-libbluray --enable-libopenjpeg --enable-libopus --enable-libmp3lame --enable-libx264 --enable-libx265 --enable-libvpx --enable-libwebp --enable-libass --enable-libfreetype --enable-fontconfig --enable-libtheora --enable-libvorbis --enable-libsnappy --enable-libaom --enable-libvidstab --enable-libzimg --enable-libsvtav1 --enable-libkvazaar --enable-version3 --pkg-config-flags=--static --enable-ffplay --enable-postproc --enable-nonfree --enable-neon --enable-runtime-cpudetect --disable-indev=qtkit --disable-indev=x11grab_xcb\nlibavutil      58.  2.100 / 58.  2.100\nlibavcodec     60.  3.100 / 60.  3.100\nlibavformat    60.  3.100 / 60.  3.100\nlibavdevice    60.  1.100 / 60.  1.100\nlibavfilter     9.  3.100 /  9.  3.100\nlibswscale      7.  1.100 /  7.  1.100\nlibswresample   4. 10.100 /  4. 10.100\nlibpostproc    57.  1.100 / 57.  1.100",
+  "product_backend_sha256": "0e6b709ebf27c20473c508b860e0a3654e06e53d944b34ba3c76215b2b0d5fcf",
+  "product_ffmpeg_sha256": "2ab71c524bef0bd179b0383918984b86a41851757c89a519a8ed5115196f0428",
+  "native_ffmpeg": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.1.1.101)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.0.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon\nlibavutil      61.  1.101 / 61.  1.101\nlibavcodec     63.  1.101 / 63.  1.101\nlibavformat    63.  1.101 / 63.  1.101\nlibavdevice    63.  1.101 / 63.  1.101\nlibavfilter    12.  1.101 / 12.  1.101\nlibswscale     10.  1.101 / 10.  1.101\nlibswresample   7.  1.101 /  7.  1.101\n\nExiting with exit code 0",
+  "node": "v24.22.3",
+  "system": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.3\nBuildVersion:\t\t25G342",
+  "hardware": "hw.model: Mac14,2\nhw.ncpu: 8\nhw.memsize: 25769803776",
+  "tom_sha256": "86a1ccf1cc261fb64d81fe51b6d7b0590c5f459658a0dc3479084346741bf5d4",
+  "resources": {
+    "test-1080p.mp4": {
+      "bytes": 316654879,
+      "sha256": "70cb51f2a3616ee421a804cedca72a75a1b455472f79f30d730bf6158e191036"
+    },
+    "test-audio.wav": {
+      "bytes": 57600078,
+      "sha256": "48ade0c0dce88384f4d2ae6d19970fcd790aa4ab54c48dfb1c827938511895d5"
+    }
+  },
+  "mp3_adapter": {
+    "sha256": "26a9c4c64eb253b83b77d1b5c75f6818265d20201cfb7a6fd25a62947aabc345",
+    "version": "libmp3lame 4.0"
+  }
+}

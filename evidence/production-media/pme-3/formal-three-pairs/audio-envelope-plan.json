@@ -1,0 +1,300 @@
+{
+  "configuration": "{\"program\":{\"audio\":{\"rate\":48000,\"frames\":345600000,\"clips\":[{\"input\":0,\"sample\":0,\"extent\":345600000,\"at\":0,\"gain\":0.15,\"envelope\":[{\"sample\":0,\"value\":1.0,\"hold\":false},{\"sample\":172800000,\"value\":0.85,\"hold\":false},{\"sample\":345599999,\"value\":1.0,\"hold\":false}],\"low_pass_hz\":null},{\"input\":1,\"sample\":0,\"extent\":345600000,\"at\":2256,\"gain\":0.16,\"envelope\":[],\"low_pass_hz\":null},{\"input\":2,\"sample\":0,\"extent\":345600000,\"at\":4512,\"gain\":0.17,\"envelope\":[],\"low_pass_hz\":null},{\"input\":3,\"sample\":0,\"extent\":345600000,\"at\":6768,\"gain\":0.18,\"envelope\":[],\"low_pass_hz\":null},{\"input\":4,\"sample\":0,\"extent\":345600000,\"at\":9024,\"gain\":0.19,\"envelope\":[],\"low_pass_hz\":null},{\"input\":5,\"sample\":0,\"extent\":345600000,\"at\":11280,\"gain\":0.2,\"envelope\":[],\"low_pass_hz\":null},{\"input\":6,\"sample\":0,\"extent\":345600000,\"at\":13536,\"gain\":0.21,\"envelope\":[],\"low_pass_hz\":null},{\"input\":7,\"sample\":0,\"extent\":345600000,\"at\":15792,\"gain\":0.15,\"envelope\":[],\"low_pass_hz\":null},{\"input\":8,\"sample\":0,\"extent\":345600000,\"at\":18048,\"gain\":0.16,\"envelope\":[],\"low_pass_hz\":null},{\"input\":9,\"sample\":0,\"extent\":345600000,\"at\":20304,\"gain\":0.17,\"envelope\":[],\"low_pass_hz\":null},{\"input\":10,\"sample\":0,\"extent\":345600000,\"at\":22560,\"gain\":0.18,\"envelope\":[],\"low_pass_hz\":null},{\"input\":11,\"sample\":0,\"extent\":345600000,\"at\":24816,\"gain\":0.19,\"envelope\":[],\"low_pass_hz\":null},{\"input\":12,\"sample\":0,\"extent\":345600000,\"at\":27072,\"gain\":0.2,\"envelope\":[],\"low_pass_hz\":null},{\"input\":13,\"sample\":0,\"extent\":345600000,\"at\":29328,\"gain\":0.21,\"envelope\":[],\"low_pass_hz\":null},{\"input\":14,\"sample\":0,\"extent\":345600000,\"at\":31584,\"gain\":0.15,\"envelope\":[],\"low_pass_hz\":null},{\"input\":15,\"sample\":0,\"extent\":345600000,\"at\":33840,\"gain\":0.16,\"envelope\":[],\"low_pass_hz\":null},{\"input\":16,\"sample\":0,\"extent\":345600000,\"at\":36096,\"gain\":0.17,\"envelope\":[],\"low_pass_hz\":null},{\"input\":17,\"sample\":0,\"extent\":345600000,\"at\":38352,\"gain\":0.18,\"envelope\":[],\"low_pass_hz\":null},{\"input\":18,\"sample\":0,\"extent\":345600000,\"at\":40608,\"gain\":0.19,\"envelope\":[],\"low_pass_hz\":null},{\"input\":19,\"sample\":0,\"extent\":345600000,\"at\":42864,\"gain\":0.2,\"envelope\":[],\"low_pass_hz\":null},{\"input\":20,\"sample\":0,\"extent\":345600000,\"at\":45120,\"gain\":0.21,\"envelope\":[],\"low_pass_hz\":null},{\"input\":21,\"sample\":0,\"extent\":345600000,\"at\":47376,\"gain\":0.15,\"envelope\":[],\"low_pass_hz\":null},{\"input\":22,\"sample\":0,\"extent\":345600000,\"at\":49632,\"gain\":0.16,\"envelope\":[],\"low_pass_hz\":null},{\"input\":23,\"sample\":0,\"extent\":345600000,\"at\":51888,\"gain\":0.17,\"envelope\":[],\"low_pass_hz\":null},{\"input\":24,\"sample\":0,\"extent\":345600000,\"at\":54144,\"gain\":0.18,\"envelope\":[],\"low_pass_hz\":null},{\"input\":25,\"sample\":0,\"extent\":345600000,\"at\":56400,\"gain\":0.19,\"envelope\":[],\"low_pass_hz\":null},{\"input\":26,\"sample\":0,\"extent\":345600000,\"at\":58656,\"gain\":0.2,\"envelope\":[],\"low_pass_hz\":null},{\"input\":27,\"sample\":0,\"extent\":345600000,\"at\":60912,\"gain\":0.21,\"envelope\":[],\"low_pass_hz\":null},{\"input\":28,\"sample\":0,\"extent\":345600000,\"at\":63168,\"gain\":0.15,\"envelope\":[],\"low_pass_hz\":null},{\"input\":29,\"sample\":0,\"extent\":345600000,\"at\":65424,\"gain\":0.16,\"envelope\":[],\"low_pass_hz\":null},{\"input\":30,\"sample\":0,\"extent\":345600000,\"at\":67680,\"gain\":0.17,\"envelope\":[],\"low_pass_hz\":null},{\"input\":31,\"sample\":0,\"extent\":345600000,\"at\":69936,\"gain\":0.18,\"envelope\":[],\"low_pass_hz\":null}],\"stereo\":[1.0,0.75],\"aac_bitrate\":null}},\"inputs\":[\"83e1ebd541bc80af7b5e3fe88c4a17fb:a695adaaff6c74a4fbd99d5501009d50@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:04c3976305efbf8a98c60297f6734b1a@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:ea52046b622308138e32cda09a114268@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:e5c57aba000b04d20797a2982571f5b0@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:0d0318ae7f76b6804ac2a943517bdbeb@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:55ca2d7b4d121d8ae960af5d0a0668dc@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:dbd283d21a0a6b0dcb238e679659e5d9@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:931a9e7ab3c51bfd9655e77c7364efaa@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:170cc77289c9e8eb239b3c5091edefa3@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:266d7823f212d00efb9819a6b822e995@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:ddb93d513144da8097c22212caeeb8ab@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:0c9d989b9690124ddaa333e60b896444@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:49f41caf9d25cc22923fb04d9c8952c5@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:875488623c115c6d96f36bc618925f3f@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:196b4be2cb271278c28aeba587b91bbd@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:337f8eff8568901c5a128d84fc1f0475@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:118001be49164aca5fd8a50da04f744a@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:19d87569b876081546c51e29da561111@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:1e170d0f19021c649941a4cd514e57a5@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:b5488b19bc05ce0a9c1b41e90d52566c@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:e30addfb7f8bcf162000e90c63dba260@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:e5060b2bb4bcf3d8d3d7e366e0f9ab39@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:263cd3c8fd34ed683ce3354d3e281ba1@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:da508e3c664a1c833f165c3f5cc6c1c9@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:33882c3a6a1e0cea97ad9f386354f116@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:121bbbf86a59d84961f7aaf4dd0b3666@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:7ce7df62cc44b12dbace8071213c4b69@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:5e22be59586d88d3a40f4c8978afe1b6@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:bbc8b65e40cbad4f6200fa8c0f33020f@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:3d3dcfe721b17be7e0cd61509a763a68@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:0529a06cc0cfa4ae594384cfba778e1b@1\",\"83e1ebd541bc80af7b5e3fe88c4a17fb:26160e7e91b82b0e789990c7d68514ba@1\"],\"previous\":null}",
+  "configuration_sha256": "d4628253213ae1c19d12fe6f2075a2d6eb5da334953279a8fdbc62d854d6fc08",
+  "definition": {
+    "configuration_schema": "tom.production.program.1",
+    "implementation": "tom.ffmpeg.streaming",
+    "version": 1
+  },
+  "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:c1a5cd1d91df417d5224f1e35c03132e@1",
+  "use_inputs": [
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:a695adaaff6c74a4fbd99d5501009d50@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:04c3976305efbf8a98c60297f6734b1a@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:ea52046b622308138e32cda09a114268@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:e5c57aba000b04d20797a2982571f5b0@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:0d0318ae7f76b6804ac2a943517bdbeb@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:55ca2d7b4d121d8ae960af5d0a0668dc@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:dbd283d21a0a6b0dcb238e679659e5d9@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:931a9e7ab3c51bfd9655e77c7364efaa@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:170cc77289c9e8eb239b3c5091edefa3@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:266d7823f212d00efb9819a6b822e995@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:ddb93d513144da8097c22212caeeb8ab@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:0c9d989b9690124ddaa333e60b896444@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:49f41caf9d25cc22923fb04d9c8952c5@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:875488623c115c6d96f36bc618925f3f@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:196b4be2cb271278c28aeba587b91bbd@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:337f8eff8568901c5a128d84fc1f0475@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:118001be49164aca5fd8a50da04f744a@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:19d87569b876081546c51e29da561111@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:1e170d0f19021c649941a4cd514e57a5@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:b5488b19bc05ce0a9c1b41e90d52566c@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:e30addfb7f8bcf162000e90c63dba260@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:e5060b2bb4bcf3d8d3d7e366e0f9ab39@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:263cd3c8fd34ed683ce3354d3e281ba1@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:da508e3c664a1c833f165c3f5cc6c1c9@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:33882c3a6a1e0cea97ad9f386354f116@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:121bbbf86a59d84961f7aaf4dd0b3666@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:7ce7df62cc44b12dbace8071213c4b69@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:5e22be59586d88d3a40f4c8978afe1b6@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:bbc8b65e40cbad4f6200fa8c0f33020f@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:3d3dcfe721b17be7e0cd61509a763a68@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:0529a06cc0cfa4ae594384cfba778e1b@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    },
+    {
+      "object": "83e1ebd541bc80af7b5e3fe88c4a17fb:26160e7e91b82b0e789990c7d68514ba@1",
+      "range": {
+        "AudioSamples": {
+          "end": 345600000,
+          "start": 0
+        }
+      }
+    }
+  ]
+}

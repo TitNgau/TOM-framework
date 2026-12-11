@@ -83,9 +83,10 @@ def independent_rgb(path, frame, height, width, rate):
     return hashlib.sha256(data).hexdigest()
 
 
-def output_storage(directory, stage_root=None):
-    stage_root = stage_root or directory
-    locations = [*directory.glob("*.mp4"),*stage_root.glob(".tom-stream-*/output")]
+def output_storage(output, stage_root=None):
+    locations = [output]
+    if stage_root is not None:
+        locations.extend(stage_root.glob(".tom-stream-*/output"))
     samples = []
     for path in locations:
         try:

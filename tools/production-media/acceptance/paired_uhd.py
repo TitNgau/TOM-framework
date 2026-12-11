@@ -1,10 +1,12 @@
 """Repeat full-size UHD30 and UHD60 comparison on the same physical inputs."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import json
 import os
 import statistics
 import subprocess
+from threading import Event
 import time
 
 from common import Server, commit, output_storage, p95, profile_gpu, record, revision
@@ -12,30 +14,45 @@ from exports import GIB, ps_tree, verify_video, video_plan
 from verify_decode import run as independently_decode
 
 
+def sample_direct(pid, output, started, done):
+    samples = []
+    while not done.is_set():
+        sample = dict(at_seconds=time.perf_counter()-started, tree=ps_tree(pid),
+                      output_paths=output_storage(output))
+        if len(samples) % 10 == 0:
+            sample["system_gpu"] = profile_gpu()
+        samples.append(sample)
+        done.wait(.5)
+    return samples
+
+
 def run_direct(directory, argv):
-    record(directory/"reference-argv.json",argv)
-    started=time.perf_counter()
-    samples=[]
-    progress=directory/"reference-progress.log"
-    with progress.open("w") as log,(directory/"reference-stderr.log").open("w") as diagnostics:
-        proc=subprocess.Popen(argv,stdout=log,stderr=diagnostics)
-        while proc.poll() is None:
-            sample=dict(at_seconds=time.perf_counter()-started,tree=ps_tree(proc.pid),
-                        output_paths=output_storage(directory))
-            if len(samples) % 10 == 0:
-                sample["system_gpu"]=profile_gpu()
-            samples.append(sample)
-            time.sleep(.5)
-        assert proc.returncode==0
-    with Path(argv[-1]).open("rb") as file:
-        os.fsync(file.fileno())
-    elapsed=time.perf_counter()-started
-    record(directory/"reference-samples.json",samples)
+    output = Path(argv[-1])
+    record(directory/"reference-argv.json", argv)
+    done = Event()
+    progress = directory/"reference-progress.log"
+    with (progress.open("w") as log,
+          (directory/"reference-stderr.log").open("w") as diagnostics,
+          ThreadPoolExecutor(max_workers=1) as sampler):
+        started = time.perf_counter()
+        proc = subprocess.Popen(argv, stdout=log, stderr=diagnostics)
+        observed = sampler.submit(sample_direct, proc.pid, output, started, done)
+        try:
+            assert proc.wait() == 0
+            with output.open("rb") as file:
+                os.fsync(file.fileno())
+            elapsed = time.perf_counter()-started
+        finally:
+            done.set()
+        samples = observed.result()
+    samples.append(dict(at_seconds=elapsed, output_paths=output_storage(output), finalized=True))
+    record(directory/"reference-samples.json", samples)
     return elapsed
 
 
 def run_tom(sdk, directory, spec, name):
     record(directory/"tom-request.json",spec)
+    output = sdk.socket.parent / spec["file"]
     started=time.perf_counter()
     sdk.call("production_run_program",request=name,spec=spec)
     queries=[]
@@ -50,7 +67,7 @@ def run_tom(sdk, directory, spec, name):
             if before>=next_sample or status["state"]!="running":
                 progress=sdk.call("production_progress",request=name,role="observer")
                 sample=dict(at_seconds=before-started,progress=progress,status=status,
-                            tree=ps_tree(sdk.process.pid),output_paths=output_storage(directory,sdk.socket.parent))
+                            tree=ps_tree(sdk.process.pid),output_paths=output_storage(output,sdk.socket.parent))
                 if before>=next_gpu:
                     sample["system_gpu"]=profile_gpu()
                     next_gpu=before+5
@@ -60,8 +77,13 @@ def run_tom(sdk, directory, spec, name):
                 assert status["state"]=="ready",status
                 break
             time.sleep(.05)
-    assert commit(sdk,name)==commit(sdk,name)
-    return time.perf_counter()-started,p95(queries)
+    receipt = commit(sdk,name)
+    elapsed = time.perf_counter()-started
+    assert receipt == commit(sdk,name)
+    with (directory/"tom-progress.jsonl").open("a") as raw:
+        raw.write(json.dumps(dict(at_seconds=elapsed,output_paths=output_storage(output),
+                                   finalized=True))+"\n")
+    return elapsed,p95(queries)
 
 
 def run(binary, root, baseline, count, rate, start_trial):
