@@ -1,0 +1,6 @@
+main 0.36099929199554026
+sound 0.34632379200775176
+video30-encode 0.019876042031683028 {'bytes': 0, 'frames': 0, 'micros': 0} {'state': 'running'}
+video30-encode 1.0714710419997573 {'bytes': 4194352, 'frames': 34, 'micros': 1344000} {'state': 'running'}
+video30-encode 4.7554074579966255 {'bytes': 30119024, 'frames': 240, 'micros': 8000000} {'state': 'ready'}
+video30-encode {'seconds': 4.774664458003826, 'control_p95_ms': 0.849874981213361, 'samples': 87, 'peak_observed_rss_bytes': 519798784, 'progress': {'bytes': 30119024, 'frames': 240, 'micros': 8000000}, 'result': {'object': None, 'state': 'committed'}, 'output_bytes': 30119024, 'fps': 50.265312277114084}

@@ -1203,7 +1203,7 @@ fn compile_video(
             let source = media
                 .get(audio.input)
                 .ok_or(Error::Invalid("audio binding".into()))?;
-            let OriginalSignal::Audio(_) = source.signal else {
+            let OriginalSignal::Audio(signal) = source.signal else {
                 return Err(Error::Unsupported("expected Audio"));
             };
             let shared = plan.layers.iter().position(|layer| {
@@ -1217,7 +1217,10 @@ fn compile_video(
                 open_input(command, fds[audio.input], audio.source, false, false)?;
                 used
             };
-            Ok((input, source.evidence.stream.stream, number(audio.gain)?))
+            let extent = runtime.ceil_sample(signal.format.rate)?;
+            let gain = number(audio.gain)?;
+            let filter = format!("atrim=end_sample={extent},asetpts=PTS-STARTPTS,volume={gain}");
+            Ok((input, source.evidence.stream.stream, filter))
         })
         .transpose()?;
     if !graph.is_empty() {
@@ -1253,13 +1256,8 @@ fn compile_video(
         return Ok(());
     }
 
-    if let Some((input, channel, gain)) = audio {
-        command.args([
-            "-map",
-            &format!("{input}:{channel}"),
-            "-af",
-            &format!("volume={gain}"),
-        ]);
+    if let Some((input, channel, filter)) = audio {
+        command.args(["-map", &format!("{input}:{channel}"), "-af", &filter]);
         if plan.container == Container::Matroska {
             command.args(["-c:a", "pcm_f32le"]);
         } else {

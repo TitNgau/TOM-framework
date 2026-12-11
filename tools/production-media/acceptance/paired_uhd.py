@@ -9,6 +9,7 @@ import time
 
 from common import Server, commit, output_storage, p95, profile_gpu, record, revision
 from exports import GIB, ps_tree, verify_video, video_plan
+from verify_decode import run as independently_decode
 
 
 def run_direct(directory, argv):
@@ -63,25 +64,32 @@ def run_tom(sdk, directory, spec, name):
     return time.perf_counter()-started,p95(queries)
 
 
-def run(binary, root, baseline, count, rate):
+def run(binary, root, baseline, count, rate, start_trial):
     keys=json.loads((root/"keys.json").read_text())
     program=video_plan(rate,False)
     frames=program["video"]["frames"]
     raw=json.loads((baseline/"evidence/full-export.argv.json").read_text())
     packet_input= {"original.mp4","overlay.mp4"}
     command=[str(root/"resources"/part) if part in packet_input else part for part in raw[:-1]]
+    audio_samples=frames*48000//rate
+    command[command.index("-af")+1]=f"atrim=end_sample={audio_samples},asetpts=PTS-STARTPTS,volume=0.8"
+    if start_trial:
+        spec=json.loads((root/"formal-config.json").read_text())
+        results=json.loads((root/"formal-trials.json").read_text())
+        assert len(results)==start_trial and [item["trial"] for item in results]==list(range(start_trial))
+    else:
+        sdk=Server(binary,root)
+        try:
+            spec=sdk.call("production_save_program",expected=revision(sdk),spec=dict(program=program,inputs=keys))
+            sdk.call("save")
+            record(root/"formal-config.json",spec)
+        finally:
+            sdk.close()
+        results=[]
     sdk=Server(binary,root)
-    try:
-        spec=sdk.call("production_save_program",expected=revision(sdk),spec=dict(program=program,inputs=keys))
-        sdk.call("save")
-        record(root/"formal-config.json",spec)
-    finally:
-        sdk.close()
-    sdk=Server(binary,root)
-    results=[]
     try:
         assert sdk.call("production_program",computation=spec["key"])==spec
-        for trial in range(count):
+        for trial in range(start_trial,start_trial+count):
             name=f"formal-uhd{rate}-{trial}"
             directory=root/name
             directory.mkdir()
@@ -91,16 +99,18 @@ def run(binary, root, baseline, count, rate):
                          max_bytes=(36 if rate==30 else 10)*GIB)
             argv=[*command,str(reference)]
             if trial%2==0:
-                direct=run_direct(directory,argv)
                 candidate,control=run_tom(sdk,directory,request,name)
+                direct=run_direct(directory,argv)
             else:
-                candidate,control=run_tom(sdk,directory,request,name)
                 direct=run_direct(directory,argv)
+                candidate,control=run_tom(sdk,directory,request,name)
             row=dict(trial=trial,frames=frames,direct_seconds=direct,tom_seconds=candidate,control_p95_ms=control,
                      throughput_fraction=direct/candidate,direct_fps=frames/direct,tom_fps=frames/candidate)
             print(row,flush=True)
             record(directory/"timing.json",row)
-            verify_video(output,frames,rate,reference)
+            verify_video(output,frames,rate,reference,exact_audio=True)
+            if trial==0:
+                independently_decode(output,frames,rate,directory/"independent-decode")
             results.append(row)
             record(root/"formal-trials.json",results)
     finally:
@@ -117,5 +127,6 @@ if __name__=="__main__":
     cli.add_argument("baseline",type=Path)
     cli.add_argument("rate",type=int,choices=(30,60))
     cli.add_argument("--trials",type=int,default=3)
+    cli.add_argument("--start-trial",type=int,default=0)
     args=cli.parse_args()
-    run(args.tom.resolve(),args.root.resolve(),args.baseline.resolve(),args.trials,args.rate)
+    run(args.tom.resolve(),args.root.resolve(),args.baseline.resolve(),args.trials,args.rate,args.start_trial)

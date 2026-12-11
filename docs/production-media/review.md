@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 长原始媒体 | 完整绑定 91 分钟 UHD30、11 分钟 UHD60 及两个派生源。验证随机帧、完整时间网格、连续读取、源替换、取消、重开与重绑定 | [PME-2](../reports/2026-12-11-PME-2-original-media.md) |
 | 两小时 32 路 Audio | 保存重开后完整导出，48 kHz 双声道 F32，每声道 345,600,000 个样本。含时变增益的复测 14.93 秒，全部样本与独立参考一致 | [PME-3](../reports/2026-12-11-PME-3-streaming-audio.md) |
-| UHD30 剪辑导出 | 91 分钟源已验证，目标工件 90 分 48 秒。完整编辑导出及独立核验进行中 | [PME-4](../reports/2026-12-11-PME-4-streaming-visual.md) |
+| UHD30 剪辑导出 | 完整 90 分 48 秒的 163,440 帧已通过公共接口导出，54.12 fps。初轮 AAC 有效时长超出画面 16 ms，固化修复及完整配对重跑继续登记 | [PME-4](../reports/2026-12-11-PME-4-streaming-visual.md) |
 | UHD60 双层合成 | 分辨率 3,840×2,160、60 fps，完整十一分钟。独立解码 39,600 帧和 31,680,000 个有效 AAC 样本／声道。首次完整执行 55.60 fps | [编码和独立解码](../../evidence/production-media/pme-4/uhd60-decode/) |
 | 混合工程 | 90 分 48 秒、500 素材、10,001 使用实例、32 音轨及 8 视觉轨，100,000 映射及 1,000,000 Unicode scalar。完成相应编辑、历史、改版重开和局部实跑，完整混合输出进行中 | [PME-5](../reports/2026-12-11-PME-5-heavy-authority.md) |
 | 交互与代理 | 编辑 P95 0.46 ms，重型项目保存／重开约 0.832／0.735 秒，1000 次代理定位 P95 62.88 ms。最终复测独立消费 18,000 帧，零丢帧、1 帧迟到 | [控制面](../../evidence/production-media/pme-5/authority/) · [实播](../../evidence/production-media/pme-5/preview-final-clock/) |

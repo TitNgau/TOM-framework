@@ -23,9 +23,10 @@ run_trial() {
     fi
 }
 
+run_trial uhd30-corrected python3 "$test_dir/paired_uhd.py" "$tom" "$project_runs/encode30-full" "$references/reference-4k30" 30 --trials 1
 run_trial wordcut python3 "$test_dir/wordcut.py" "$tom" "$wordcut_fixtures" "$results/wordcut" --repetitions 5 --direct
 run_trial audio32 python3 "$test_dir/audio_pairs.py" "$tom" "$project_runs/audio32-full" --repetitions 3 --tag audio-formal
 run_trial picture-matrix python3 "$test_dir/video_matrix.py" "$tom" "$references" "$results/picture-matrix" --duration 60 --rounds 3
 run_trial uhd60 python3 "$test_dir/paired_uhd.py" "$tom" "$project_runs/encode60-full" "$references/reference-4k60" 60 --trials 3
-run_trial uhd30 python3 "$test_dir/paired_uhd.py" "$tom" "$project_runs/encode30-full" "$references/reference-4k30" 30 --trials 3
+run_trial uhd30 python3 "$test_dir/paired_uhd.py" "$tom" "$project_runs/encode30-full" "$references/reference-4k30" 30 --trials 2 --start-trial 1
 exit "$failures"

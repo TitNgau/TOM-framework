@@ -62,7 +62,8 @@ def plans(root, duration, rate, hd, dual):
         graph=f"[0:v]hflip[primary];{overlay}[primary]{foreground}overlay=x={x}:y={y}:shortest=1[visual]"
     else:
         graph="[0:v]hflip[visual]"
-    argv.extend(["-filter_complex",graph,"-map","[visual]","-map","0:a:0","-af","volume=0.8",
+    soundtrack=f"atrim=end_sample={duration*48000},asetpts=PTS-STARTPTS,volume=0.8"
+    argv.extend(["-filter_complex",graph,"-map","[visual]","-map","0:a:0","-af",soundtrack,
                  "-c:a","aac","-b:a","256000","-t",str(duration),"-c:v","h264_videotoolbox",
                  "-allow_sw","0","-profile:v","high","-pix_fmt","yuv420p","-b:v",str(bitrate),
                  "-color_range","tv","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709",
@@ -122,7 +123,7 @@ def run(binary, references, root, duration, count):
                 timing=dict(seconds=elapsed,direct_seconds=direct,control_p95_ms=control,
                             throughput_ratio=direct/elapsed,actual_frames=frames)
                 record(target/"timing.json",timing)
-                verify_video(candidate,frames,rate,ref,width,height)
+                verify_video(candidate,frames,rate,ref,width,height,exact_audio=True)
                 measurements.append(timing)
                 print(tag,trial,json.dumps(timing),flush=True)
             ours=statistics.median(row["seconds"] for row in measurements)

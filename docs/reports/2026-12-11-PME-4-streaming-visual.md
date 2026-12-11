@@ -15,3 +15,7 @@
 另以独立的 example.flac.1 配置通过统一公共执行契约完成保存、重开、解码和 72,000 样本逐值对照。首次样本不一致来自默认 FLAC 采用 24 位而参考按 16 位取样，明确把此示例的精度与原始 PCM16 对齐后完整匹配。[独立适配器记录](../../evidence/production-media/pme-4/alternate-adapter/)
 
 实测 ProRes 10 位 4:2:2 MOV 和 HEVC MP4 的 60 帧输出。通过独立探测和全段解码登记实际编码、分辨率、帧率、位深、摘要及输出范围。真实摄制片段、VFR、长 GOP、编辑列表、B 帧和无损 Matroska 的原有证据分别保留。[实际编码规格](../../evidence/production-media/pme-4/encoded-formats/) [摄制片段](../../evidence/production-media/pme-4/live-fixture/)
+
+90 分 48 秒原始 UHD30 剪辑已连续编码并通过公共发布接口写出 20,583,008,810 字节。完整时格 163,440 帧，实测吞吐 54.12 fps、3019.70 秒，进程树观测峰值 0.60 GiB，控制面 P95 0.94 ms。公开任务中的范围裁切、翻转、局部颜色覆盖、音频增益与独立抽样验证已记录。首次实际吞吐为 PME-1 单次同语义参考的 96.36%，完整配对另行登记。[初轮完整 UHD30](../../evidence/production-media/pme-4/uhd30-initial/)
+
+初轮封装的 AAC 有效范围是 261,504,768 个样本，比画面时长对应的 261,504,000 多 768 个有效样本。修复前证据完整保留。编码前按输出时长明确裁切并保留有效样本时间轴，8 秒同原始源剪辑的完整独立解码得到每声道准确的 384,000 个有效样本。修复后的全长对照不以短片结果代替。[AAC 精确裁切复测](../../evidence/production-media/pme-4/uhd30-audio-trim-smoke/)

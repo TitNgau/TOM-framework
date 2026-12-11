@@ -1,5 +1,6 @@
 """Dedicated full-length IPC workloads derived from the PME-1 direct commands."""
 import argparse
+from fractions import Fraction
 import hashlib
 import json
 import os
@@ -152,13 +153,17 @@ def verify_audio(output, expected, reference):
                 f32le_sha256=hashed.hexdigest(), output_sha256=digest(output)))
 
 
-def verify_video(output, expected, rate, reference, width=3840, height=2160):
+def verify_video(output, expected, rate, reference, width=3840, height=2160, *, exact_audio=False):
     streams = inspect(output)
     visual = next(stream for stream in streams if stream["codec_type"] == "video")
     assert (visual["codec_name"], visual["width"], visual["height"], visual["avg_frame_rate"]) == ("h264", width, height, f"{rate}/1"), visual
     assert int(visual["nb_frames"]) == expected, visual
     audio = next(stream for stream in streams if stream["codec_type"] == "audio")
     assert audio["codec_name"] == "aac" and audio["start_pts"] == 0, audio
+    if exact_audio:
+        presented=int(audio["duration_ts"])*Fraction(audio["time_base"])
+        expected_time=Fraction(expected,rate)
+        assert abs(presented-expected_time)*int(audio["sample_rate"])<=1, audio
     a_seconds = int(audio["duration_ts"]) / int(audio["sample_rate"])
     assert abs(a_seconds - expected / rate) <= .025, audio
     argv = ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_packets",

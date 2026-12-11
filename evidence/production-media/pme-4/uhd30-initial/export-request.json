@@ -1,0 +1,10 @@
+{
+  "command": "production_run_program",
+  "request": "video30-encode",
+  "spec": {
+    "computation": "64cf755b16185697befcd7255a1072f9:fa30fee37aee959a3d59ca73a394c2ac@1",
+    "file": "export.mp4",
+    "max_bytes": 38654705664,
+    "expected": "64cf755b16185697befcd7255a1072f9:62cbf4dacd324fcb2c49190d273fbb3f:3"
+  }
+}
