@@ -9,7 +9,7 @@ import subprocess
 import time
 import threading
 
-from common import Server, bind, commit, digest, record, revision, setup
+from common import Server, bind, commit, digest, output_storage, record, revision, setup
 from exports import rect, layer, ps_tree
 
 FRAMES = 9000
@@ -86,7 +86,8 @@ def tom_measure(sdk, root, labels, kind, run):
         labels["wav-aud" if kind == "wave-mp3" else "vid-aud"]]
     spec = dict(program=program(kind), expected=revision(sdk), inputs=inputs, file=filename, max_bytes=500 * 2**20)
     samples, stop = [], threading.Event()
-    monitor = threading.Thread(target=resources,args=(sdk.process.pid,stop,samples))
+    output = root / filename
+    monitor = threading.Thread(target=resources,args=(sdk.process.pid,stop,samples,output,root))
     begin = time.perf_counter()
     monitor.start()
     try:
@@ -102,19 +103,19 @@ def tom_measure(sdk, root, labels, kind, run):
     finally:
         stop.set()
         monitor.join()
-    output=root/filename
     info=output.stat()
     return dict(seconds=duration, result=result, output=str(output), spec=spec, host=samples,
                 bytes=info.st_size,allocated_bytes=info.st_blocks*512)
 
 
-def resources(pid, done, result):
+def resources(pid, done, result, output, stage_root=None, scratch_root=None):
     import re
     next_gpu = 0.0
     started = time.monotonic()
     while not done.is_set():
         elapsed = time.monotonic() - started
-        value = {"seconds":elapsed, "tree":ps_tree(pid)}
+        value = dict(seconds=elapsed, tree=ps_tree(pid),
+                     output_paths=output_storage(output,stage_root,scratch_root))
         if elapsed >= next_gpu:
             stats = subprocess.check_output(["ioreg","-r","-c","AGXAccelerator","-d","1","-w","0","-l"],text=True)
             keys = "Device Utilization %|Renderer Utilization %|Tiler Utilization %|Alloc system memory|In use system memory"
@@ -144,7 +145,7 @@ def direct_measure(root, kind, run):
         proc=subprocess.Popen(argv,stdout=log,stderr=subprocess.STDOUT)
         observed=[]
         stop=threading.Event()
-        monitor=threading.Thread(target=resources,args=(proc.pid,stop,observed))
+        monitor=threading.Thread(target=resources,args=(proc.pid,stop,observed,sink))
         monitor.start()
         try:
             assert proc.wait()==0
@@ -154,7 +155,9 @@ def direct_measure(root, kind, run):
         finally:
             stop.set()
             monitor.join()
-    return dict(seconds=duration, argv=argv, output=sink.as_posix(), host=observed, bytes=sink.stat().st_size)
+    info = sink.stat()
+    return dict(seconds=duration, argv=argv, output=sink.as_posix(), host=observed,
+                bytes=info.st_size,allocated_bytes=info.st_blocks*512)
 
 
 def environment(binary, root):
@@ -204,15 +207,19 @@ def main(binary, fixtures, root, repetitions, measure_direct, audio_only):
             for ordinal in range(repetitions):
                 for kind in kinds:
                     def product():
-                        child.stdin.write(json.dumps({"kind":kind,"tag":f"wordcut-{kind}-{ordinal}"}) + "\n")
+                        tag = f"wordcut-{kind}-{ordinal}"
+                        child.stdin.write(json.dumps({"kind":kind,"tag":tag}) + "\n")
                         child.stdin.flush()
                         stop, observed = threading.Event(), []
-                        monitor = threading.Thread(target=resources,args=(child.pid,stop,observed))
+                        suffix = ".mp4" if kind == "video" else ".mp3"
+                        output = root / (tag + suffix)
+                        monitor = threading.Thread(target=resources,
+                            args=(child.pid,stop,observed,output,None,sandbox))
                         monitor.start()
                         try:
                             results = json.loads(child.stdout.readline())
                             assert results["state"] == "complete", results
-                            return dict(host=observed,**results)
+                            return dict(host=observed,allocated_bytes=output.stat().st_blocks*512,**results)
                         finally:
                             stop.set()
                             monitor.join()

@@ -83,17 +83,26 @@ def independent_rgb(path, frame, height, width, rate):
     return hashlib.sha256(data).hexdigest()
 
 
-def output_storage(output, stage_root=None):
-    locations = [output]
+def output_storage(output, stage_root=None, scratch_root=None):
+    from stat import S_ISREG
+
+    locations = [(output, "output")]
     if stage_root is not None:
-        locations.extend(stage_root.glob(".tom-stream-*/output"))
+        locations.extend((path, "staged") for path in stage_root.glob(".tom-stream-*/output"))
+    if scratch_root is not None:
+        locations.extend((path, "staged") for path in scratch_root.rglob("*"))
     samples = []
-    for path in locations:
+    identities = set()
+    for path, role in locations:
         try:
             info = path.stat()
         except FileNotFoundError:
             continue
-        samples.append(dict(name=path.as_posix(),
+        identity = (info.st_dev, info.st_ino)
+        if not S_ISREG(info.st_mode) or identity in identities:
+            continue
+        identities.add(identity)
+        samples.append(dict(name=path.as_posix(),role=role,
                             logical=info.st_size,allocated=info.st_blocks*512))
     return dict(files=samples,logical=sum(item["logical"] for item in samples),
                 allocated=sum(item["allocated"] for item in samples))
