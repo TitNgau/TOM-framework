@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/edit_mappings.py", line 97, in <module>
+    run(args.tom.resolve(),args.project.resolve(),args.evidence.resolve())
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/edit_mappings.py", line 29, in run
+    sdk = Server(binary,root)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/examples/general-media/accept.py", line 84, in __init__
+    raise RuntimeError(f"server failed, see {base / 'server.log'}")
+RuntimeError: server failed, see /private/tmp/tom-pme-dev-20261211/runs/mapping-edit/server.log

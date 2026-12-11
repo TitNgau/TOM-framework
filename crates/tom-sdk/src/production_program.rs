@@ -13,7 +13,7 @@ use tom_core::{
     },
     original::{OriginalMedia, OriginalSignal},
 };
-use tom_media::production::pipeline::{Program, check_program, frames_to_time};
+use tom_media::production::pipeline::{Program, frames_to_time};
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -60,14 +60,6 @@ pub struct ProgramManifest {
     pub definition: StreamDefinition,
     pub program: Program,
     pub sources: Vec<SourceSignature>,
-}
-
-fn definition() -> StreamDefinition {
-    StreamDefinition {
-        implementation: "tom.ffmpeg.streaming".into(),
-        version: 1,
-        configuration_schema: "tom.production.program.1".into(),
-    }
 }
 
 fn input(
@@ -184,7 +176,7 @@ impl Session {
         }
         let record = StreamingComputation {
             key,
-            definition: definition(),
+            definition: self.production.executor.definition(),
             configuration_sha256: format!("{:x}", Sha256::digest(configuration.as_bytes())),
             configuration,
             use_inputs,
@@ -208,7 +200,7 @@ impl Session {
         else {
             return Err(tom_core::Error::MissingReference.into());
         };
-        if program.definition != definition() {
+        if program.definition != self.production.executor.definition() {
             return Err(Error::ContractMismatch);
         }
         Ok(program)
@@ -227,8 +219,8 @@ impl Session {
             .map(|key| self.original_media(access, *key).map(SourceSignature::from))
             .collect::<Result<_>>()?;
         Ok(ProgramManifest {
-            format: definition().configuration_schema,
-            definition: definition(),
+            format: self.production.executor.definition().configuration_schema,
+            definition: self.production.executor.definition(),
             program: bindings.program,
             sources,
         })
@@ -242,8 +234,8 @@ impl Session {
         inputs: Vec<ObjectRef>,
     ) -> Result<StreamingComputation> {
         access.require(Access::Full)?;
-        if manifest.format != definition().configuration_schema
-            || manifest.definition != definition()
+        if manifest.format != self.production.executor.definition().configuration_schema
+            || manifest.definition != self.production.executor.definition()
             || manifest.sources.len() != inputs.len()
         {
             return Err(Error::ContractMismatch);
@@ -307,11 +299,9 @@ impl Session {
         {
             return Err(tom_media::Error::Limit.into());
         }
-        Ok(check_program(
-            program,
-            media,
-            self.production.policy.worker_memory_bytes,
-        )?)
+        self.production
+            .executor
+            .validate(program, media, self.production.policy)
     }
 
     pub(crate) fn production_program_call(

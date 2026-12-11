@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/edit_mappings.py", line 98, in <module>
+    run(args.tom.resolve(),args.project.resolve(),args.evidence.resolve())
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/edit_mappings.py", line 43, in run
+    expected_fact = fact["ContentMap"]
+                    ~~~~^^^^^^^^^^^^^^
+KeyError: 'ContentMap'

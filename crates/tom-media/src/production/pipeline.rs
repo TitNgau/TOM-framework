@@ -4,10 +4,11 @@ use crate::{Cancel, Error, Result};
 use serde::{Deserialize, Serialize};
 use std::{
     fs::{self, File, OpenOptions},
+    io::{Read, Seek, SeekFrom},
     os::unix::fs::DirBuilderExt,
     path::{Path, PathBuf},
-    process::{Command, Stdio},
-    sync::atomic::AtomicU64,
+    process::{ChildStdout, Command, Stdio},
+    sync::{Arc, atomic::AtomicU64},
 };
 use tom_core::{
     Time,
@@ -241,6 +242,13 @@ impl Progress {
         }
     }
 
+    pub fn report(&self, snapshot: ProgressSnapshot) {
+        use std::sync::atomic::Ordering::Relaxed;
+        self.frames.store(snapshot.frames, Relaxed);
+        self.micros.store(snapshot.micros, Relaxed);
+        self.bytes.store(snapshot.bytes, Relaxed);
+    }
+
     fn line(&self, raw: &[u8]) -> Result<()> {
         use std::sync::atomic::Ordering::Relaxed;
         let line = std::str::from_utf8(raw).map_err(|_| Error::Backend)?;
@@ -367,6 +375,7 @@ impl Drop for StagedOutput {
 
 pub struct Execution<'a> {
     pub encoder: &'a Path,
+    pub mp3_writer: Option<&'a Path>,
     pub output_bytes: u64,
     pub worker_bytes: u64,
     pub max_inputs: usize,
@@ -384,6 +393,18 @@ impl Execution<'_> {
         self.cancel.check()?;
         if self.output_bytes == 0 || inputs.is_empty() || inputs.len() > self.max_inputs {
             return Err(Error::Limit);
+        }
+        if let Program::AudioFile(audio) = program
+            && let Some(writer) = self.mp3_writer
+            && let AudioEncoding::Mp3Abr { kbps } = audio.encoding
+            && matches!(audio.channels, ChannelLayout::DownmixMono)
+            && inputs.get(audio.input).is_some_and(|input| {
+                matches!(input.media.signal,
+                OriginalSignal::Audio(source) if source.format.rate == audio.rate)
+            })
+        {
+            self.encode_mp3(writer, audio, kbps, inputs, destination)?;
+            return self.finalize(program, destination);
         }
         let mut command = Command::new(self.encoder);
         command.args([
@@ -458,11 +479,16 @@ impl Execution<'_> {
             }
 
             Program::AudioFile(audio) => {
-                compile_audio_file(&mut command, audio, &media, descriptors)?
+                compile_audio_file(&mut command, audio, &media, descriptors, false)?
             }
-            Program::Video(video) => {
-                compile_video(&mut command, video, &media, descriptors, self.worker_bytes)?
-            }
+            Program::Video(video) => compile_video(
+                &mut command,
+                video,
+                &media,
+                descriptors,
+                self.worker_bytes,
+                false,
+            )?,
         }
         command.arg(&destination.file);
         let child = command
@@ -483,6 +509,106 @@ impl Execution<'_> {
             Ok::<_, Error>(())
         })?;
         self.finalize(program, destination)
+    }
+
+    fn encode_mp3(
+        &self,
+        writer: &Path,
+        audio: &AudioFile,
+        bitrate: u32,
+        inputs: Vec<Input>,
+        destination: &StagedOutput,
+    ) -> Result<()> {
+        let source = inputs.get(audio.input).ok_or(Error::Backend)?;
+        let OriginalSignal::Audio(signal) = source.media.signal else {
+            return Err(Error::Unsupported("expected Audio"));
+        };
+        let end = audio.sample.checked_add(audio.extent).ok_or(Error::Limit)?;
+        if audio.extent == 0 || end > signal.frames {
+            return Err(Error::Invalid("audio file extent".into()));
+        }
+        let mut file = source.file.try_clone()?;
+        let packed = if source.media.evidence.container == "wav"
+            && source.media.evidence.stream.codec == "pcm_s16le"
+            && source.media.evidence.stream.channel_count == Some(2)
+            && source
+                .media
+                .evidence
+                .stream
+                .source_start
+                .unwrap_or(Time::ZERO)
+                == Time::ZERO
+        {
+            crate::continuous::WaveSource::from_file(file.try_clone()?)
+                .and_then(|wave| wave.pcm16_at(audio.sample, audio.rate, 2))
+                .ok()
+        } else {
+            None
+        };
+        if let Some(pcm) = packed {
+            self.run_mp3_encoder(
+                writer,
+                audio,
+                bitrate,
+                destination,
+                "s16-stereo",
+                Stdio::from(pcm.into_inner()),
+            )?;
+        } else {
+            file.seek(SeekFrom::Start(0))?;
+            let mut decode = Command::new(self.encoder);
+            decode.args(["-hide_banner", "-loglevel", "error", "-nostdin"]);
+            let media = inputs.iter().map(|input| &input.media).collect::<Vec<_>>();
+            let files = inputs
+                .iter()
+                .map(|input| input.file.try_clone())
+                .collect::<std::io::Result<Vec<_>>>()?;
+            let grant = tom_media_process::grant(&mut decode, &files, None)?;
+            compile_audio_file(&mut decode, audio, &media, &grant.descriptors, true)?;
+            let child = decode.stdout(Stdio::piped()).stdin(Stdio::null()).spawn()?;
+            let mut producer = process::ChildGuard::new(child);
+            let pcm = producer.child().stdout.take().ok_or(Error::Backend)?;
+            self.run_mp3_encoder(
+                writer,
+                audio,
+                bitrate,
+                destination,
+                "f32-mono",
+                Stdio::from(pcm),
+            )?;
+            producer.wait(self.cancel)?;
+        }
+        self.progress.report(ProgressSnapshot {
+            frames: 0,
+            micros: audio.extent.saturating_mul(1_000_000) / u64::from(audio.rate),
+            bytes: destination.file.metadata()?.len(),
+        });
+        Ok(())
+    }
+
+    fn run_mp3_encoder(
+        &self,
+        writer: &Path,
+        audio: &AudioFile,
+        bitrate: u32,
+        destination: &StagedOutput,
+        format: &str,
+        input: Stdio,
+    ) -> Result<()> {
+        let mut encode = Command::new(writer);
+        let _grant = tom_media_process::grant(&mut encode, &[], Some(self.output_bytes))?;
+        let child = encode
+            .args([
+                &audio.rate.to_string(),
+                &bitrate.to_string(),
+                &audio.extent.to_string(),
+                format,
+            ])
+            .arg(&destination.file)
+            .stdin(input)
+            .stdout(Stdio::null())
+            .spawn()?;
+        process::ChildGuard::new(child).wait(self.cancel)
     }
 
     fn finalize(&self, program: &Program, destination: &StagedOutput) -> Result<u64> {
@@ -511,7 +637,7 @@ fn number(value: f64) -> Result<String> {
     Ok(value.to_string())
 }
 
-fn seconds(time: Time) -> Result<String> {
+pub(super) fn seconds(time: Time) -> Result<String> {
     let (numerator, denominator) = time.parts();
     let microseconds = i128::from(numerator) * 1_000_000;
     let rounded = (microseconds + i128::from(denominator) / 2) / i128::from(denominator);
@@ -667,6 +793,7 @@ fn compile_audio_file(
     plan: &AudioFile,
     media: &[&OriginalMedia],
     fds: &[i32],
+    pcm_pipe: bool,
 ) -> Result<()> {
     let source = media
         .get(plan.input)
@@ -678,6 +805,7 @@ fn compile_audio_file(
     if end > audio.frames || plan.extent == 0 || plan.rate == 0 {
         return Err(Error::Invalid("audio file extent or output rate".into()));
     }
+    command.args(["-filter_threads", "1", "-threads", "1"]);
     open_input(command, fds[plan.input], Time::ZERO, false, false)?;
     command.args([
         "-map",
@@ -694,7 +822,7 @@ fn compile_audio_file(
     }
     match plan.channels {
         ChannelLayout::DownmixMono => {
-            filters.push("aformat=sample_fmts=flt:channel_layouts=mono".into())
+            filters.push("aformat=sample_fmts=fltp:channel_layouts=mono".into())
         }
         ChannelLayout::Selected if source.evidence.stream.channel_count != Some(1) => {
             let channel = source.evidence.channel.ok_or(Error::Backend)?;
@@ -706,6 +834,10 @@ fn compile_audio_file(
         command.args(["-af", &filters.join(",")]);
     }
     command.args(["-ar", &plan.rate.to_string()]);
+    if pcm_pipe {
+        command.args(["-c:a", "pcm_f32le", "-f", "f32le", "pipe:1"]);
+        return Ok(());
+    }
     match plan.encoding {
         AudioEncoding::FloatWav => {
             command.args(["-c:a", "pcm_f32le", "-rf64", "auto", "-f", "wav"])
@@ -750,8 +882,10 @@ pub fn check_program(
     let fds = vec![0; sources.len()];
     match program {
         Program::Audio(mix) => compile_audio(&mut command, mix, sources, &fds, &[]),
-        Program::AudioFile(audio) => compile_audio_file(&mut command, audio, sources, &fds),
-        Program::Video(plan) => compile_video(&mut command, plan, sources, &fds, workspace_bytes),
+        Program::AudioFile(audio) => compile_audio_file(&mut command, audio, sources, &fds, false),
+        Program::Video(plan) => {
+            compile_video(&mut command, plan, sources, &fds, workspace_bytes, false)
+        }
     }
 }
 
@@ -789,6 +923,7 @@ fn compile_video(
     media: &[&OriginalMedia],
     fds: &[i32],
     worker_bytes: u64,
+    preview: bool,
 ) -> Result<()> {
     let Some(base) = plan.layers.first() else {
         return Err(Error::Invalid("missing visual layers".into()));
@@ -1065,6 +1200,30 @@ fn compile_video(
         format!("[{output}]")
     };
     command.args(["-map", &map]);
+    if preview {
+        if audio.is_some() {
+            return Err(Error::Unsupported(
+                "rendered preview expects a Visual-only plan",
+            ));
+        }
+        command.args([
+            "-t",
+            &seconds(runtime)?,
+            "-c:v",
+            "rawvideo",
+            "-pix_fmt",
+            "rgb24",
+            "-threads:v",
+            "1",
+            "-fps_mode",
+            "passthrough",
+            "-f",
+            "rawvideo",
+            "pipe:1",
+        ]);
+        return Ok(());
+    }
+
     if let Some((input, channel, gain)) = audio {
         command.args([
             "-map",
@@ -1154,4 +1313,108 @@ fn compile_video(
         },
     ]);
     Ok(())
+}
+
+/// Sequential RGB preview tap of the same filter graph used by video export.
+/// The caller owns presentation timing and a bounded queue.
+pub struct VideoPreviewStream {
+    stdout: ChildStdout,
+    _child: process::ChildGuard,
+    _grants: tom_media_process::Grant,
+    width: u32,
+    height: u32,
+    frame_bytes: usize,
+    frames: u64,
+    next: u64,
+    rate: Time,
+}
+
+impl VideoPreviewStream {
+    pub fn open(
+        encoder: &Path,
+        plan: &VideoPlan,
+        inputs: Vec<Input>,
+        frame_bytes: u64,
+        workspace_bytes: u64,
+    ) -> Result<Self> {
+        let width = plan.width;
+        let height = plan.height;
+        let bytes = u64::from(width)
+            .checked_mul(u64::from(height))
+            .and_then(|count| count.checked_mul(3))
+            .filter(|count| *count > 0 && *count <= frame_bytes)
+            .ok_or(Error::Limit)?;
+        let mut command = Command::new(encoder);
+        command.args([
+            "-hide_banner",
+            "-loglevel",
+            "warning",
+            "-nostdin",
+            "-filter_complex_threads",
+            "4",
+        ]);
+        let media = inputs.iter().map(|input| &input.media).collect::<Vec<_>>();
+        let files = inputs
+            .iter()
+            .map(|input| input.file.try_clone())
+            .collect::<std::io::Result<Vec<_>>>()?;
+        let grants = tom_media_process::grant(&mut command, &files, None)?;
+        compile_video(
+            &mut command,
+            plan,
+            &media,
+            &grants.descriptors,
+            workspace_bytes,
+            true,
+        )?;
+        let child = command
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .spawn()?;
+        let mut child = process::ChildGuard::new(child);
+        let stdout = child.child().stdout.take().ok_or(Error::Backend)?;
+        Ok(Self {
+            stdout,
+            _child: child,
+            _grants: grants,
+            width,
+            height,
+            frame_bytes: bytes.try_into().map_err(|_| Error::Limit)?,
+            frames: plan.frames,
+            next: 0,
+            rate: plan.rate,
+        })
+    }
+
+    pub fn read(&mut self, cancel: &Cancel) -> Result<Option<super::VideoFrame>> {
+        cancel.check()?;
+        if self.next == self.frames {
+            return Ok(None);
+        }
+        let mut samples = vec![0u8; self.frame_bytes];
+        let mut pending = &mut samples[..];
+        while !pending.is_empty() {
+            cancel.check()?;
+            if tom_media_process::ready(&self.stdout, process::POLL)? {
+                let read = self.stdout.read(pending)?;
+                if read == 0 {
+                    return Err(Error::Backend);
+                }
+                pending = &mut pending[read..];
+            }
+        }
+        let first = self.next;
+        self.next += 1;
+        let interval = tom_core::Span::new(
+            frames_to_time(first, self.rate)?,
+            frames_to_time(self.next, self.rate)?,
+        )?;
+        Ok(Some(super::VideoFrame {
+            width: self.width,
+            height: self.height,
+            pts: i64::try_from(first).map_err(|_| Error::Limit)?,
+            interval: Some(interval),
+            rgb24: Arc::from(samples),
+        }))
+    }
 }

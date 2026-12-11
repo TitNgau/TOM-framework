@@ -1,0 +1,69 @@
+{
+  "command": "production_export",
+  "request": "video30-encode",
+  "spec": {
+    "program": {
+      "video": {
+        "width": 3840,
+        "height": 2160,
+        "rate": [
+          30,
+          1
+        ],
+        "frames": 163440,
+        "layers": [
+          {
+            "input": 0,
+            "source": [
+              6,
+              1
+            ],
+            "start_frame": 0,
+            "end_frame": 163440,
+            "target": {
+              "x": 0,
+              "y": 0,
+              "width": 3840,
+              "height": 2160
+            },
+            "sampling": "lanczos",
+            "flip_x": true,
+            "paint": {
+              "rect": {
+                "x": 96,
+                "y": 72,
+                "width": 320,
+                "height": 180
+              },
+              "rgba": [
+                0,
+                0,
+                255,
+                153
+              ]
+            }
+          }
+        ],
+        "audio": {
+          "input": 1,
+          "source": [
+            6,
+            1
+          ],
+          "gain": 0.8
+        },
+        "codec": "h264_videotoolbox",
+        "container": "mp4",
+        "bitrate": 30000000,
+        "hardware_decode": true
+      }
+    },
+    "inputs": [
+      "64cf755b16185697befcd7255a1072f9:b544a38ecaa1f7fd1fd1ce56af157696@1",
+      "64cf755b16185697befcd7255a1072f9:83c30c578ad44c702696305035334953@1"
+    ],
+    "file": "export.mp4",
+    "max_bytes": 38654705664,
+    "expected": "64cf755b16185697befcd7255a1072f9:57586f8d39a59638a9a8cb328415ac60:2"
+  }
+}

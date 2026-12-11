@@ -1,0 +1,73 @@
+{
+  "verify_argv": [
+    "ffmpeg",
+    "-v",
+    "error",
+    "-i",
+    "/private/tmp/tom-pme-dev-20261211/runs/frame-scan-checked/resources/picture.mp4",
+    "-map",
+    "0:v:0",
+    "-vf",
+    "scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+    "-c:v",
+    "rawvideo",
+    "-threads:v",
+    "1",
+    "-an",
+    "-frames:v",
+    "24",
+    "-f",
+    "rawvideo",
+    "-"
+  ],
+  "receipt": {
+    "cache": {
+      "decoded": 24,
+      "decoder_steps": 24,
+      "evicted": 20,
+      "hits": 0,
+      "retained_bytes": 99532800,
+      "seeks": 0
+    },
+    "end": 24,
+    "first": 0,
+    "sha256_rgb24": "a1c94b9bce3f21f199fa52e77f92e776df08736c6d3da2ecbdd548cafe478c17"
+  },
+  "task": {
+    "state": "cancelled"
+  },
+  "cancel_response_ms": 86.76129201194271,
+  "progress_before_cancel": {
+    "bytes": 74649600,
+    "frames": 3,
+    "micros": 0
+  },
+  "processes_before": [
+    {
+      "pid": 14358,
+      "parent_pid": 14355,
+      "rss_bytes": 154615808,
+      "cpu_pct": 59.7
+    },
+    {
+      "pid": 14390,
+      "parent_pid": 14358,
+      "rss_bytes": 110673920,
+      "cpu_pct": 23.0
+    },
+    {
+      "pid": 14391,
+      "parent_pid": 14390,
+      "rss_bytes": 1081344,
+      "cpu_pct": 0.0
+    }
+  ],
+  "processes_after": [
+    {
+      "pid": 14358,
+      "parent_pid": 14355,
+      "rss_bytes": 154632192,
+      "cpu_pct": 0.3
+    }
+  ]
+}

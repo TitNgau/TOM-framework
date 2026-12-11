@@ -25,3 +25,15 @@
 | FFmpeg 适配器 | CLI 使用具备 `fd:` 的 FFmpeg。常驻 Visual 读取器需 `tools/production-media/build-frame-reader.sh` 单独构建，并由 `TOM_PRODUCTION_READER` 指定。 |
 
 本分支的能力实现和版本字段留待专项审阅。持续解码、多轨同步预览、平台资源适配和各编码配置可用性以实跑证据为准。
+
+## 执行适配器和发布收据
+
+- 宿主通过 `StreamExecutor` 声明版本化执行实现，验证同一组公开类型的计算配置，接收已经核验的文件描述符、资源预算、取消信号和进度接口。SDK 仍负责修订、授权及输出发布条件。FFmpeg 参考适配器的像素、格式和队列条件由其实现声明。
+- 输出发布前保存带有请求指纹与文件身份的本地收据。强制退出时按实际发布路径恢复已完成结果。对已存在且身份匹配的文件进行重试可重试目录同步。仍在写入的文件在专用暂存目录，恢复时可回收。
+- 代理取帧允许至多提前一个呈现间隔向宿主交付，实际消费时间由宿主时钟验证。跳转后等请求位置的首帧可取时再启动呈现时钟。
+
+## 参考适配器部署
+
+在已构建的 `tom` 可执行文件旁运行 `bash tools/production-media/build-adapters.sh 目标目录`。FFmpeg libav 与 libmp3lame 可以通过 `TOM_FFMPEG_PREFIX` 和 `TOM_LAME_PREFIX` 指定，安装后的 CLI 自动发现两个适配器。宿主也可通过公开配置指定适配器路径。FFmpeg 编码器与解码器的实际配置、能力和质量随部署核验。[复现](reproduction.md)
+
+`production_preview_rendered` 从已保存的计算配置读取输入范围和画布规则，采用与导出相同的 Visual 图。帧可携带同一时间段的 F32 音频采样区间。首轮核对了双图层的旋转、透明度和一条立体声音轨，四处独立定位结果与完整无损导出逐字节一致。该适配器对被截断的动画图层和改变帧率的图层拒绝可能改变语义的跳转。[预览验证](../../evidence/production-media/pme-5/preview-composed/)

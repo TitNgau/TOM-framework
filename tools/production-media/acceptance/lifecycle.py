@@ -85,6 +85,11 @@ def run(binary, root, source):
         assert not (root/"stale.mp4").exists()
         assert not list(root.glob(".tom-stream-*"))
         s.call("save")
+        preserved = spec("already-published", count=30)
+        s.call("production_export", request="already-published", spec=preserved)
+        await_ready(s,"already-published")
+        prior_receipt = commit(s,"already-published")
+        assert prior_receipt == commit(s,"already-published")
         request = "interrupted"
         s.call("production_export", request=request, spec=spec(request, count=390))
         time.sleep(.6)
@@ -109,6 +114,10 @@ def run(binary, root, source):
                 if attempt == 199:
                     raise
                 time.sleep(.025)
+        assert reopen.call("production_task", request="already-published") == prior_receipt
+        assert reopen.call("production_export", request="already-published", spec=preserved) == prior_receipt
+        assert commit(reopen,"already-published") == prior_receipt
+        result["durable_retry"] = prior_receipt
         assert not (root/"interrupted.mp4").exists()
         assert not list(root.glob(".tom-stream-*"))
         remaining = set(item["pid"] for item in result["before_kill"]) - {s.process.pid}

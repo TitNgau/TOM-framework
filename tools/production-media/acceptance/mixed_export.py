@@ -12,7 +12,7 @@ from exports import rect
 from extended import png
 
 sys.path.insert(0, str(ROOT / "adapters/ffmpeg"))
-from timeline import Settings, Timeline, render
+from timeline import Settings, Timeline, render, save_configuration, reopen_configuration
 
 
 def configuration(smoke):
@@ -93,6 +93,14 @@ def run(binary, root, test_input):
         picture[domain] = dict(target=rect(96+n*180,72+n*25,384,216),sampling="lanczos")
     sdk = Server(binary,root)
     try:
+        computation = save_configuration(sdk.call,config,audio,picture)
+        record(root/"mixed-configuration.json",sdk.call("computation_get",key=computation))
+        sdk.call("save")
+    finally:
+        sdk.close()
+    sdk = Server(binary,root)
+    try:
+        config, audio, picture = reopen_configuration(sdk.call,computation)
         auth = Timeline(sdk.call,revision(sdk))
         output = render(auth,root,"mixed.mp4",config,audio,picture,root/"mixed-windows.jsonl")
         record(root/"mixed-output.json",output)

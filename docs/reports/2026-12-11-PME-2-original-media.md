@@ -14,3 +14,5 @@
 - 通过真实长源复现 ctime 变化引起的失效；公开任务核对同一源的摘要后完成重绑定并保存。[原始登记、索引、读取和失效日志](../../evidence/production-media/pme-2/)
 - 修改包括 `tom-core` 原始媒体解释、`tom-local` 资源和快照 1.4、`tom-media` 描述符读取和流式工作进程、`tom-sdk` 公开控制、`tom-cli` 宿主配置、常驻 FFmpeg 适配器与接受脚本。源码变更见该阶段实现提交。
 - 局限和仍待验证项包括任意编辑列表与变长 GOP 的更宽摄制兼容、压缩 Audio 常驻随机解码、代理与其他派生资源的持久化生成和回收、完整取消故障矩阵。控制面与媒体执行继续随 PME-3 至 PME-5 验证。[统一问题登记](../production-media/issues.md)
+
+补充复测覆盖缓存命中、原子文件替换、等长原地修改并还原 mtime、拒绝不同摘要的重绑定，以及同摘要重绑定和保存重开。通过公共后台任务连续读取 24 帧，RGB24 数据摘要与独立顺序解码一致。第二段在实际交付帧后取消，86.76 ms 内进入终态并回收工作进程。[源失效验证](../../evidence/production-media/pme-2/source-invalidation/) [后台连续读和取消](../../evidence/production-media/pme-2/range-scan/)

@@ -1,0 +1,20 @@
+{
+  "measured_seconds": 599.9673030419508,
+  "delivery_fps": 30.001634936998236,
+  "late_at_host": 26,
+  "real_delivered": 18000,
+  "statistics": {
+    "buffered": 0,
+    "buffering": false,
+    "decoded": 18000,
+    "delivered": 18000,
+    "done": true,
+    "dropped": 0,
+    "late": 11,
+    "max_buffered": 6,
+    "next_frame": 45000,
+    "playing": false,
+    "underflow": 0
+  },
+  "lead_us": 12000
+}

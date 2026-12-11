@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/mixed_export.py", line 111, in <module>
+    
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/mixed_export.py", line 97, in run
+    record(root/"mixed-configuration.json",sdk.call("computation_get",key=computation))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/adapters/ffmpeg/timeline.py", line 211, in render
+    soundtrack = temporary / "sound.m4a"
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/adapters/ffmpeg/timeline.py", line 151, in run_job
+    def picture(self, tracks, rate):
+                ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: {'code': 'failed', 'detail': 'media backend failed or returned incomplete data', 'state': 'failed'}

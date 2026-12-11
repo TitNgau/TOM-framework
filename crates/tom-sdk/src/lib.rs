@@ -27,6 +27,8 @@ pub mod production;
 pub mod production_preview;
 #[cfg(unix)]
 pub mod production_program;
+#[cfg(unix)]
+mod production_receipt;
 mod session;
 #[cfg(unix)]
 pub mod transport;

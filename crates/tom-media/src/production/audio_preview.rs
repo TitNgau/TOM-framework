@@ -1,0 +1,118 @@
+//! Rolling audio tap for frame-clocked previews.
+use super::{
+    pipeline::seconds,
+    process::{ChildGuard, POLL},
+};
+use crate::{Cancel, Error, Result};
+use std::{
+    fs::File,
+    io::Read,
+    path::Path,
+    process::{ChildStdout, Command, Stdio},
+};
+use tom_core::{
+    Time,
+    original::{OriginalMedia, OriginalSignal},
+};
+
+pub struct AudioPreviewStream {
+    stdout: ChildStdout,
+    _child: ChildGuard,
+    _grant: tom_media_process::Grant,
+    rate: u32,
+    channels: u32,
+}
+
+impl AudioPreviewStream {
+    pub fn open(
+        encoder: &Path,
+        file: File,
+        media: &OriginalMedia,
+        from: Time,
+        span: Time,
+        gain: f64,
+    ) -> Result<Self> {
+        let OriginalSignal::Audio(audio) = &media.signal else {
+            return Err(Error::Unsupported("expected Audio"));
+        };
+        let rate = audio.format.rate;
+        let channels = media.evidence.stream.channel_count.ok_or(Error::Backend)?;
+        if !gain.is_finite()
+            || span <= Time::ZERO
+            || from < Time::ZERO
+            || rate == 0
+            || channels == 0
+        {
+            return Err(Error::Invalid("audio preview interval".into()));
+        }
+        let mut command = Command::new(encoder);
+        let grant = tom_media_process::grant(&mut command, &[file], None)?;
+        let fd = grant.descriptors[0];
+        let child = command
+            .args([
+                "-hide_banner",
+                "-v",
+                "error",
+                "-nostdin",
+                "-protocol_whitelist",
+                "fd",
+                "-ss",
+                &seconds(from)?,
+                "-fd",
+                &fd.to_string(),
+                "-i",
+                "fd:",
+                "-map",
+                &format!("0:{}", media.evidence.stream.stream),
+                "-vn",
+                "-t",
+                &seconds(span)?,
+                "-af",
+                &format!("volume={gain}"),
+                "-c:a",
+                "pcm_f32le",
+                "-f",
+                "f32le",
+                "pipe:1",
+            ])
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .spawn()?;
+        let mut child = ChildGuard::new(child);
+        let stdout = child.child().stdout.take().ok_or(Error::Backend)?;
+        Ok(Self {
+            stdout,
+            _child: child,
+            _grant: grant,
+            rate,
+            channels,
+        })
+    }
+
+    pub fn rate(&self) -> u32 {
+        self.rate
+    }
+    pub fn channels(&self) -> u32 {
+        self.channels
+    }
+
+    pub fn read(&mut self, frames: u64, bytes: u64, cancel: &Cancel) -> Result<Vec<u8>> {
+        let size = frames
+            .checked_mul(u64::from(self.channels) * 4)
+            .filter(|n| *n <= bytes)
+            .ok_or(Error::Limit)?;
+        let mut samples = vec![0; size.try_into().map_err(|_| Error::Limit)?];
+        let mut pending = &mut samples[..];
+        while !pending.is_empty() {
+            cancel.check()?;
+            if tom_media_process::ready(&self.stdout, POLL)? {
+                let value = self.stdout.read(pending)?;
+                if value == 0 {
+                    return Err(Error::Backend);
+                }
+                pending = &mut pending[value..];
+            }
+        }
+        Ok(samples)
+    }
+}

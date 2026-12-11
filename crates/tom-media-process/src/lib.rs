@@ -18,14 +18,57 @@ pub struct Grant {
     _lifeline: UnixStream,
 }
 
-/// The watchdog runs only post-fork and uses direct Unix descriptor/process
-/// operations. The encoder process is the group leader during its lifetime.
-unsafe fn watch_host(reader: RawFd, leader: libc::pid_t, fd_limit: i32) -> ! {
-    for fd in 0..fd_limit {
+unsafe fn close_except(reader: RawFd, limit: i32) {
+    #[cfg(target_os = "macos")]
+    {
+        // After fork this process has a single thread. Query the descriptors
+        // actually inherited instead of walking the host's full RLIMIT_NOFILE.
+        let mut table = [libc::proc_fdinfo {
+            proc_fd: -1,
+            proc_fdtype: 0,
+        }; 1024];
+        let capacity = std::mem::size_of_val(&table) as libc::c_int;
+        let bytes = unsafe {
+            libc::proc_pidinfo(
+                libc::getpid(),
+                libc::PROC_PIDLISTFDS,
+                0,
+                table.as_mut_ptr().cast(),
+                capacity,
+            )
+        };
+        if bytes > 0 && bytes < capacity && bytes % libc::PROC_PIDLISTFD_SIZE == 0 {
+            for item in &table[..(bytes / libc::PROC_PIDLISTFD_SIZE) as usize] {
+                if item.proc_fd != reader {
+                    unsafe { libc::close(item.proc_fd) };
+                }
+            }
+            return;
+        }
+    }
+    #[cfg(target_os = "linux")]
+    {
+        let before = reader == 0
+            || unsafe { libc::syscall(libc::SYS_close_range, 0u32, (reader - 1) as u32, 0u32) }
+                == 0;
+        let after =
+            unsafe { libc::syscall(libc::SYS_close_range, (reader as u32) + 1, u32::MAX, 0u32) }
+                == 0;
+        if before && after {
+            return;
+        }
+    }
+    for fd in 0..limit {
         if fd != reader {
             unsafe { libc::close(fd) };
         }
     }
+}
+
+/// The watchdog runs only post-fork and uses direct Unix descriptor/process
+/// operations. The encoder process is the group leader during its lifetime.
+unsafe fn watch_host(reader: RawFd, leader: libc::pid_t, fd_limit: i32) -> ! {
+    unsafe { close_except(reader, fd_limit) };
     let mut event = libc::pollfd {
         fd: reader,
         events: libc::POLLIN,
@@ -154,4 +197,9 @@ pub fn interactive_thread() {
         // Darwin defines this QoS hint for the calling thread only.
         unsafe { pthread_set_qos_class_self_np(USER_INTERACTIVE, 0) };
     }
+}
+
+/// Opening authority-owned metadata must never follow an alias.
+pub fn no_follow_flag() -> i32 {
+    libc::O_NOFOLLOW
 }

@@ -109,6 +109,7 @@ pub(super) enum Artifact {
     Original(Box<IndexedSource>, OriginalBinding),
     Rebind(ObjectRef, [u8; 32], OriginalBinding),
     Output(StagedOutput, Vec<OriginalBinding>, Revision),
+    FrameScan(FrameScanReceipt),
 }
 
 enum State {
@@ -154,10 +155,79 @@ struct EditBuffer {
     bytes: u64,
 }
 
+/// A versioned executor for the public typed streaming plan. The SDK pins and
+/// authorizes the source descriptors, provides a private destination and owns publication.
+pub trait StreamExecutor: Send + Sync + 'static {
+    fn definition(&self) -> tom_core::computation::StreamDefinition;
+    fn validate(
+        &self,
+        program: &Program,
+        inputs: &[&OriginalMedia],
+        policy: ProductionPolicy,
+    ) -> Result<()>;
+    fn write(
+        &self,
+        program: &Program,
+        inputs: Vec<Input>,
+        execution: StreamExecution<'_>,
+    ) -> Result<()>;
+}
+
+pub struct StreamExecution<'a> {
+    pub destination: &'a StagedOutput,
+    pub policy: ProductionPolicy,
+    pub output_bytes: u64,
+    pub cancel: &'a Cancel,
+    pub progress: &'a Progress,
+}
+
+struct FfmpegExecutor {
+    encoder: PathBuf,
+    mp3_writer: Option<PathBuf>,
+}
+
+impl StreamExecutor for FfmpegExecutor {
+    fn definition(&self) -> tom_core::computation::StreamDefinition {
+        tom_core::computation::StreamDefinition {
+            implementation: "tom.ffmpeg.streaming".into(),
+            version: 1,
+            configuration_schema: "tom.production.program.1".into(),
+        }
+    }
+
+    fn validate(
+        &self,
+        program: &Program,
+        inputs: &[&OriginalMedia],
+        policy: ProductionPolicy,
+    ) -> Result<()> {
+        Ok(streaming::check_program(
+            program,
+            inputs,
+            policy.worker_memory_bytes,
+        )?)
+    }
+
+    fn write(&self, program: &Program, inputs: Vec<Input>, run: StreamExecution<'_>) -> Result<()> {
+        Execution {
+            encoder: &self.encoder,
+            mp3_writer: self.mp3_writer.as_deref(),
+            output_bytes: run.output_bytes,
+            worker_bytes: run.policy.worker_memory_bytes,
+            max_inputs: run.policy.max_inputs_per_worker,
+            cancel: run.cancel,
+            progress: run.progress,
+        }
+        .encode(program, inputs, run.destination)?;
+        Ok(())
+    }
+}
+
 pub(crate) struct Production {
     pub(super) policy: ProductionPolicy,
     provider: Arc<dyn OriginalProvider>,
     pub(super) ffmpeg: PathBuf,
+    pub(super) executor: Arc<dyn StreamExecutor>,
     reader_worker: Option<PathBuf>,
     jobs: BTreeMap<String, Job>,
     edit_buffers: BTreeMap<String, EditBuffer>,
@@ -172,6 +242,10 @@ impl Default for Production {
             policy: ProductionPolicy::default(),
             provider: Arc::new(FfmpegOriginal::new("ffprobe", "ffprobe-cli-v1")),
             ffmpeg: "ffmpeg".into(),
+            executor: Arc::new(FfmpegExecutor {
+                encoder: "ffmpeg".into(),
+                mp3_writer: None,
+            }),
             reader_worker: None,
             jobs: BTreeMap::new(),
             edit_buffers: BTreeMap::new(),
@@ -233,12 +307,58 @@ impl VerifiedReader {
     }
 }
 
+/// A verified source endpoint for the existing continuous processing and device APIs.
+pub struct VerifiedWave {
+    binding: OriginalBinding,
+    file: File,
+    endpoint: tom_media::continuous::WaveSource,
+}
+
+impl tom_media::continuous::Source for VerifiedWave {
+    fn format(&self) -> tom_media::continuous::Format {
+        self.endpoint.format()
+    }
+
+    fn read(
+        &mut self,
+        block: &mut tom_media::continuous::Payload,
+        control: &tom_media::continuous::Control,
+    ) -> tom_media::continuous::Result<Option<tom_media::continuous::Input>> {
+        use tom_media::continuous::Fault;
+        self.binding
+            .verify_open(&self.file)
+            .map_err(|error| Fault::Invalid(error.to_string()))?;
+        let value = self.endpoint.read(block, control)?;
+        self.binding
+            .verify_open(&self.file)
+            .map_err(|error| Fault::Invalid(error.to_string()))?;
+        Ok(value)
+    }
+}
+
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct BindOriginal {
     pub file: String,
     pub source: OriginalRequest,
     pub deadline_ms: Option<u64>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FrameScan {
+    pub object: ObjectRef,
+    pub first: u64,
+    pub end: u64,
+    pub deadline_ms: Option<u64>,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct FrameScanReceipt {
+    pub first: u64,
+    pub end: u64,
+    pub sha256_rgb24: String,
+    pub cache: FrameCacheStats,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -379,8 +499,34 @@ impl Session {
         StagedOutput::recover(&self.outputs, &self.project.issuer().to_string())?;
         self.production.policy = policy;
         self.production.provider = provider;
+        self.production.executor = Arc::new(FfmpegExecutor {
+            encoder: ffmpeg.clone(),
+            mp3_writer: None,
+        });
         self.production.ffmpeg = ffmpeg;
         self.production.reader_worker = reader_worker;
+        Ok(())
+    }
+
+    pub fn configure_mp3_writer(&mut self, path: PathBuf) -> Result<()> {
+        let encoder = self.production.ffmpeg.clone();
+        self.set_stream_executor(Arc::new(FfmpegExecutor {
+            encoder,
+            mp3_writer: Some(path),
+        }))
+    }
+
+    pub fn set_stream_executor(&mut self, executor: Arc<dyn StreamExecutor>) -> Result<()> {
+        if !self.production.jobs.is_empty() {
+            return Err(Error::Conflict);
+        }
+        let definition = executor.definition();
+        tom_core::computation::identifier(&definition.implementation)?;
+        tom_core::computation::identifier(&definition.configuration_schema)?;
+        if definition.version == 0 {
+            return Err(Error::ContractMismatch);
+        }
+        self.production.executor = executor;
         Ok(())
     }
 
@@ -462,6 +608,55 @@ impl Session {
             })
     }
 
+    pub fn start_frame_scan(
+        &mut self,
+        access: Access,
+        name: &str,
+        scan: FrameScan,
+    ) -> Result<JobStatus> {
+        access.require(Access::Read)?;
+        let mut reader = self.open_original_video(access, scan.object)?;
+        let fingerprint = Sha256::digest(serde_json::to_vec(&("frame-scan-v1", &scan))?).into();
+        self.production.add(
+            name,
+            fingerprint,
+            scan.deadline_ms,
+            0,
+            move |cancel, progress| {
+                let mut hash = Sha256::new();
+                let mut snapshot = ProgressSnapshot {
+                    frames: 0,
+                    micros: 0,
+                    bytes: 0,
+                };
+                reader.read_interval(scan.first, scan.end, cancel, |_, frame| {
+                    hash.update(&frame.rgb24);
+                    snapshot.frames += 1;
+                    snapshot.bytes = snapshot.bytes.saturating_add(frame.rgb24.len() as u64);
+                    progress.report(snapshot);
+                    Ok(())
+                })?;
+                Ok(Artifact::FrameScan(FrameScanReceipt {
+                    first: scan.first,
+                    end: scan.end,
+                    sha256_rgb24: format!("{:x}", hash.finalize()),
+                    cache: reader.stats(),
+                }))
+            },
+        )
+    }
+
+    pub fn frame_scan_receipt(&self, access: Access, name: &str) -> Result<FrameScanReceipt> {
+        access.require(Access::Read)?;
+        let state = lock(&self.production.job(name)?.state)?;
+        if let State::Ready(artifact) = &*state
+            && let Artifact::FrameScan(receipt) = artifact.as_ref()
+        {
+            return Ok(receipt.clone());
+        }
+        Err(Error::invalid("frame scan is not ready"))
+    }
+
     pub fn production_progress(&self, access: Access, name: &str) -> Result<ProgressSnapshot> {
         access.require(Access::Query)?;
         Ok(self.production.job(name)?.progress.snapshot())
@@ -477,12 +672,22 @@ impl Session {
         if request.max_bytes == 0 || request.max_bytes > self.production.policy.max_output_bytes {
             return Err(tom_media::Error::Limit.into());
         }
-        let fingerprint = Sha256::digest(serde_json::to_vec(&("stream-v1", &request))?).into();
+        let definition = self.production.executor.definition();
+        let fingerprint =
+            Sha256::digest(serde_json::to_vec(&("stream-v1", definition, &request))?).into();
         if let Some(job) = self.production.jobs.get(name) {
             if job.hash != fingerprint {
                 return Err(Error::Conflict);
             }
             return Ok(lock(&job.state)?.status());
+        }
+        if let Some(published) =
+            crate::production_receipt::published(&self.project, &self.outputs, name)?
+        {
+            if published != fingerprint {
+                return Err(Error::Conflict);
+            }
+            return Ok(JobStatus::Committed { object: None });
         }
         if request.expected != self.project.query().revision() {
             return Err(Error::Conflict);
@@ -494,7 +699,7 @@ impl Session {
         let outputs = self.outputs.clone();
         let namespace = self.project.issuer().to_string();
         let policy = self.production.policy;
-        let encoder = self.production.ffmpeg.clone();
+        let executor = self.production.executor.clone();
         let mut program = request.program;
         let mut sources = Vec::new();
         let mut pin = |slot: &mut usize| -> Result<()> {
@@ -544,15 +749,24 @@ impl Session {
                     bindings.push(binding);
                 }
                 let staged = StagedOutput::create(&outputs, &namespace, target)?;
-                Execution {
-                    encoder: &encoder,
-                    output_bytes: request.max_bytes,
-                    worker_bytes: policy.worker_memory_bytes,
-                    max_inputs: policy.max_inputs_per_worker,
-                    cancel,
-                    progress,
+                let metadata = files.iter().map(|input| &input.media).collect::<Vec<_>>();
+                executor.validate(&program, &metadata, policy)?;
+                executor.write(
+                    &program,
+                    files,
+                    StreamExecution {
+                        destination: &staged,
+                        policy,
+                        output_bytes: request.max_bytes,
+                        cancel,
+                        progress,
+                    },
+                )?;
+                cancel.check()?;
+                let encoded = staged.file.symlink_metadata()?;
+                if !encoded.is_file() || encoded.len() == 0 || encoded.len() > request.max_bytes {
+                    return Err(tom_media::Error::Limit.into());
                 }
-                .encode(&program, files, &staged)?;
                 for (binding, file) in bindings.iter().zip(&pinned) {
                     binding.verify_open(file)?;
                 }
@@ -563,7 +777,13 @@ impl Session {
 
     pub fn production_status(&self, access: Access, request: &str) -> Result<JobStatus> {
         access.require(Access::Query)?;
-        Ok(lock(&self.production.job(request)?.state)?.status())
+        if self.production.jobs.contains_key(request) {
+            return Ok(lock(&self.production.job(request)?.state)?.status());
+        }
+        if crate::production_receipt::published(&self.project, &self.outputs, request)?.is_some() {
+            return Ok(JobStatus::Committed { object: None });
+        }
+        Err(Error::invalid("production task"))
     }
 
     pub fn cancel_production(&self, access: Access, request: &str) -> Result<JobStatus> {
@@ -594,6 +814,11 @@ impl Session {
         expected: Revision,
     ) -> Result<JobStatus> {
         access.require(Access::Full)?;
+        if !self.production.jobs.contains_key(name)
+            && crate::production_receipt::published(&self.project, &self.outputs, name)?.is_some()
+        {
+            return Ok(JobStatus::Committed { object: None });
+        }
         let job = self.production.job(name)?;
         let mut state = lock(&job.state)?;
         if matches!(*state, State::Committed(_)) {
@@ -619,6 +844,7 @@ impl Session {
                 self.project.rebind_original(key, *sha, binding.clone())?;
                 Some(*key)
             }
+            Artifact::FrameScan(_) => None,
             Artifact::Output(staged, bindings, started) => {
                 if *started != expected {
                     return Err(Error::Conflict);
@@ -626,6 +852,14 @@ impl Session {
                 for binding in bindings {
                     binding.open()?;
                 }
+                crate::production_receipt::write(
+                    &self.project,
+                    &self.outputs,
+                    name,
+                    job.hash,
+                    staged,
+                    self.production.policy.max_receipts,
+                )?;
                 staged.publish(&job.cancel)?;
                 None
             }
@@ -641,6 +875,37 @@ impl Session {
     pub fn original_media(&self, access: Access, key: ObjectRef) -> Result<&OriginalMedia> {
         access.require(Access::Query)?;
         Ok(self.project.original(&key)?.0)
+    }
+
+    pub fn open_original_wave(&self, access: Access, key: ObjectRef) -> Result<VerifiedWave> {
+        access.require(Access::Read)?;
+        let (media, binding) = self.project.original(&key)?;
+        let OriginalSignal::Audio(audio) = media.signal else {
+            return Err(Error::invalid("expected Audio"));
+        };
+        if media.evidence.container != "wav"
+            || media.evidence.stream.channel_count != Some(1)
+            || !matches!(
+                audio.format.sample,
+                tom_core::media::SampleFormat::S16Le | tom_core::media::SampleFormat::F32Le
+            )
+        {
+            return Err(
+                tom_media::Error::Unsupported("continuous WAVE requires mono S16 or F32").into(),
+            );
+        }
+        Self::check_resource(&self.resources, binding)?;
+        let file = binding.open()?;
+        let endpoint = tom_media::continuous::WaveSource::from_file(file.try_clone()?)
+            .map_err(|error| Error::invalid(error.to_string()))?;
+        if endpoint.remaining() != audio.frames {
+            return Err(Error::ContractMismatch);
+        }
+        Ok(VerifiedWave {
+            binding: binding.clone(),
+            file,
+            endpoint,
+        })
     }
 
     pub fn read_original_audio(
@@ -668,7 +933,7 @@ impl Session {
         Ok(bytes)
     }
 
-    fn check_resource(root: &std::path::Path, binding: &OriginalBinding) -> Result<()> {
+    pub(super) fn check_resource(root: &std::path::Path, binding: &OriginalBinding) -> Result<()> {
         let path = binding.path.strip_prefix(root).map_err(|_| Error::Denied)?;
         let authorized = super::session::read_path(root, path.to_str().ok_or(Error::Denied)?)?;
         if authorized != binding.path {
@@ -759,7 +1024,8 @@ impl Session {
         match op {
             "production_discover" => Ok(
                 json!({"contract": "tom.production/1", "policy":self.production.policy,
-                "provider":self.production.provider.id(), "frame_reader": self.production.reader_worker.is_some()}),
+                "provider":self.production.provider.id(), "executor":self.production.executor.definition(),
+                "frame_reader": self.production.reader_worker.is_some()}),
             ),
             "production_bind" => Ok(json!(self.start_original(
                 access,
@@ -773,6 +1039,12 @@ impl Session {
                 field(req, "file")?,
                 req.get("deadline_ms").and_then(Value::as_u64)
             )?)),
+            "production_frame_scan" => Ok(json!(self.start_frame_scan(
+                access,
+                task()?,
+                val(req, "spec")?
+            )?)),
+            "production_frame_scan_result" => Ok(json!(self.frame_scan_receipt(access, task()?)?)),
             "production_export" => Ok(json!(self.start_stream_export(
                 access,
                 task()?,

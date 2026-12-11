@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/preview.py", line 110, in <module>
+    run(args.tom.resolve(), args.root.resolve(), args.evidence.resolve(), args.frames, args.seeks)
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/preview.py", line 73, in run
+    assert result["ordinal"] == first + 7
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

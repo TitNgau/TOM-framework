@@ -1,0 +1,8 @@
+{"scheduled_frames": 18000, "measured_seconds": 599.9673030419508, "prepared_ms": 67.54795799497515, "delivery_fps": 30.001634936998236, "late_at_host": 26, "session": {"buffered": 0, "buffering": false, "decoded": 18000, "delivered": 18000, "done": true, "dropped": 0, "late": 11, "max_buffered": 6, "next_frame": 45000, "playing": false, "underflow": 0}, "lead_us": 12000, "cold_media_startup_sample": {"height": 720, "interval": [["900", "1"], ["27001", "30"]], "lateness_us": 203, "ordinal": 27000, "present_after_us": 0, "sha256": "4cb6eacb4d39bca7a756c2c925212381f442440333626960098328bcd7d14fd4", "width": 1280, "available_at_ms": 8.025291957892478, "host_elapsed_ms": 8.026583993341774, "host_lateness_ms": 8.026583993341774}, "seek_count": 1000, "seek_p95_ms": 62.883167003747076}
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/preview.py", line 120, in <module>
+    run(args.tom.resolve(), args.root.resolve(), args.evidence.resolve(), args.frames, args.seeks, args.lead_us)
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/preview.py", line 105, in run
+    assert throughput >= 29.97 and (count - len(receipt) + count_late) / count <= .001
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

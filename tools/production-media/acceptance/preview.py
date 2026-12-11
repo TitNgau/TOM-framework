@@ -8,7 +8,7 @@ import time
 from common import Server, independent_rgb, p95, record
 
 
-def run(binary, root, evidence, count, seeks):
+def run(binary, root, evidence, count, seeks, lead_us):
     evidence.mkdir(mode=0o700)
     keys = json.loads((root / "indexed.json").read_text())
     original, proxy = keys["picture30.mp4"], keys["proxy.mp4"]
@@ -33,10 +33,10 @@ def run(binary, root, evidence, count, seeks):
             until = started + count / 30 + 2
             while next_request < first + count and time.monotonic() < until:
                 scheduled = started + (next_request - first) / 30
-                delay = scheduled - time.monotonic()
+                delay = scheduled - time.monotonic() - lead_us / 1_000_000
                 if delay > 0:
                     time.sleep(delay)
-                frame = s.call("production_preview_take", request="proxy", digest=next_request % 3000 == 0)
+                frame = s.call("production_preview_take", request="proxy", digest=next_request % 3000 == 0, lead_us=lead_us)
                 now = time.monotonic()
                 if frame is None:
                     if now >= scheduled + 1 / 30:
@@ -47,6 +47,12 @@ def run(binary, root, evidence, count, seeks):
                     time.sleep(.001)
                     continue
                 assert not receipt or frame["ordinal"] > receipt[-1]["ordinal"]
+                due = started + (frame["ordinal"] - first) / 30
+                ready = now
+                if now < due:
+                    time.sleep(due - now)
+                now = time.monotonic()
+                frame["available_at_ms"] = (ready - started) * 1000
                 frame["host_elapsed_ms"] = (now - started) * 1000
                 frame["host_lateness_ms"] = (now - started - (frame["ordinal"] - first) / 30) * 1000
                 count_late += frame["host_lateness_ms"] >= (1000 / 30)
@@ -60,6 +66,9 @@ def run(binary, root, evidence, count, seeks):
         for item in (frame for frame in receipt if frame["sha256"] is not None):
             found = independent_rgb(root / "resources/proxy.mp4", item["ordinal"], 720, 1280, 30)
             assert found == item["sha256"], item
+        record(evidence / "clocked-playback.json", dict(
+            measured_seconds=took,delivery_fps=throughput,late_at_host=count_late,
+            real_delivered=len(receipt),statistics=stats,lead_us=lead_us))
         phase("stop")
         phase({"seek": first + 7})
         phase({"speed": [2, 1]})
@@ -88,7 +97,7 @@ def run(binary, root, evidence, count, seeks):
                     assert actual["sha256"] == independent_rgb(root / "resources/proxy.mp4", frame, 720, 1280, 30)
                 raw.write(json.dumps({"ordinal":frame, "ipc_ms":timings[-1], **actual}) + "\n")
         result = dict(scheduled_frames=count, measured_seconds=took, prepared_ms=startup_ms,
-                      delivery_fps=throughput, late_at_host=count_late, session=stats,
+                      delivery_fps=throughput, late_at_host=count_late, session=stats, lead_us=lead_us,
                       cold_media_startup_sample=receipt[0], seek_count=seeks,
                       seek_p95_ms=p95(timings) if seeks else None)
         record(evidence / "preview-result.json", result)
@@ -106,5 +115,6 @@ if __name__ == "__main__":
     cli.add_argument("evidence", type=Path)
     cli.add_argument("--frames", type=int, default=18_000)
     cli.add_argument("--seeks", type=int, default=1000)
+    cli.add_argument("--lead-us",type=int,default=0)
     args = cli.parse_args()
-    run(args.tom.resolve(), args.root.resolve(), args.evidence.resolve(), args.frames, args.seeks)
+    run(args.tom.resolve(), args.root.resolve(), args.evidence.resolve(), args.frames, args.seeks, args.lead_us)

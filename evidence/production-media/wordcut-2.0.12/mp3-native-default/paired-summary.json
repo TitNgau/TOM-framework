@@ -1,0 +1,20 @@
+{
+  "wave-mp3": {
+    "median_seconds": {
+      "tom": 1.1296999999904074,
+      "wordcut": 1.1890116670000006,
+      "direct": 1.2823824160150252
+    },
+    "throughput_ratio": 1.0525021395150012,
+    "repetitions": 5
+  },
+  "video-mp3": {
+    "median_seconds": {
+      "tom": 1.1725487080402672,
+      "wordcut": 1.2940139170000038,
+      "direct": 1.2549771670019254
+    },
+    "throughput_ratio": 1.1035907575752197,
+    "repetitions": 5
+  }
+}

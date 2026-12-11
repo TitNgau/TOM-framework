@@ -1,0 +1,50 @@
+{
+  "stopped": true
+}
+{
+  "stopped": true
+}
+{
+  "stopped": true
+}
+[aist#0:0/pcm_s16le @ 0xc8ec44180] Guessed Channel Layout: mono
+[aist#1:0/pcm_s16le @ 0xc8ec44300] Guessed Channel Layout: mono
+[aist#2:0/pcm_s16le @ 0xc8ec44480] Guessed Channel Layout: mono
+[aist#3:0/pcm_s16le @ 0xc8ec44600] Guessed Channel Layout: mono
+[aist#4:0/pcm_s16le @ 0xc8ec44780] Guessed Channel Layout: mono
+[aist#5:0/pcm_s16le @ 0xc8ec44900] Guessed Channel Layout: mono
+[aist#6:0/pcm_s16le @ 0xc8ec44a80] Guessed Channel Layout: mono
+[aist#7:0/pcm_s16le @ 0xc8ec44c00] Guessed Channel Layout: mono
+[aist#8:0/pcm_s16le @ 0xc8ec44d80] Guessed Channel Layout: mono
+[aist#9:0/pcm_s16le @ 0xc8ec44f00] Guessed Channel Layout: mono
+[aist#10:0/pcm_s16le @ 0xc8ec45080] Guessed Channel Layout: mono
+[aist#11:0/pcm_s16le @ 0xc8ec45200] Guessed Channel Layout: mono
+[aist#12:0/pcm_s16le @ 0xc8ec45380] Guessed Channel Layout: mono
+[aist#13:0/pcm_s16le @ 0xc8ec45500] Guessed Channel Layout: mono
+[aist#14:0/pcm_s16le @ 0xc8ec45680] Guessed Channel Layout: mono
+[aist#15:0/pcm_s16le @ 0xc8ec45800] Guessed Channel Layout: mono
+[aist#16:0/pcm_s16le @ 0xc8ec45980] Guessed Channel Layout: mono
+[aist#17:0/pcm_s16le @ 0xc8ec45b00] Guessed Channel Layout: mono
+[aist#18:0/pcm_s16le @ 0xc8ec45c80] Guessed Channel Layout: mono
+[aist#19:0/pcm_s16le @ 0xc8ec45e00] Guessed Channel Layout: mono
+[aist#20:0/pcm_s16le @ 0xc8ec45f80] Guessed Channel Layout: mono
+[aist#21:0/pcm_s16le @ 0xc8ec46100] Guessed Channel Layout: mono
+[aist#22:0/pcm_s16le @ 0xc8ec46280] Guessed Channel Layout: mono
+[aist#23:0/pcm_s16le @ 0xc8ec46400] Guessed Channel Layout: mono
+[aist#24:0/pcm_s16le @ 0xc8ec46580] Guessed Channel Layout: mono
+[aist#25:0/pcm_s16le @ 0xc8ec46700] Guessed Channel Layout: mono
+[aist#26:0/pcm_s16le @ 0xc8ec46880] Guessed Channel Layout: mono
+[aist#27:0/pcm_s16le @ 0xc8ec46a00] Guessed Channel Layout: mono
+[aist#28:0/pcm_s16le @ 0xc8ec46b80] Guessed Channel Layout: mono
+[aist#29:0/pcm_s16le @ 0xc8ec46d00] Guessed Channel Layout: mono
+[aist#30:0/pcm_s16le @ 0xc8ec46e80] Guessed Channel Layout: mono
+[aist#31:0/pcm_s16le @ 0xc8ec47000] Guessed Channel Layout: mono
+[ipod @ 0xc8fbf5400] Warning, extension is not .m4a nor .m4v Quicktime/Ipod might not play the file
+[h264_videotoolbox @ 0xc19126300] Error encoding frame: -17691
+[vost#0:0/h264_videotoolbox @ 0xc190c8000] [enc:h264_videotoolbox @ 0xc18c2f8e0] Error submitting video frame to the encoder
+[vost#0:0/h264_videotoolbox @ 0xc190c8000] [enc:h264_videotoolbox @ 0xc18c2f8e0] Error encoding a frame: Generic error in an external library
+[vost#0:0/h264_videotoolbox @ 0xc190c8000] Task finished with error code: -542398533 (Generic error in an external library)
+[vost#0:0/h264_videotoolbox @ 0xc190c8000] Terminating thread with return code -542398533 (Generic error in an external library)
+{
+  "stopped": true
+}

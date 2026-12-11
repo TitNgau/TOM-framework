@@ -1,0 +1,24 @@
+{
+  "key": "7a0fc8033c9578f598bb5b6fce37cf93:fdd723d5440d2a1790204572a9a5e5c8@1",
+  "replacement": {
+    "code": "identity",
+    "error": "original media binding changed or its evidence does not match",
+    "ok": false
+  },
+  "inplace": {
+    "code": "identity",
+    "error": "original media binding changed or its evidence does not match",
+    "ok": false
+  },
+  "frame_sha256": "b2db9afb7726488e4a93f91e338143b4d981b085f39cc1f13745de494b4a75c8",
+  "source_sha256": "1a03209fae2bcb6ba065d4153eeacc73458239b788b891b8b1c7f2605ffdcd77",
+  "original_cache": {
+    "decoded": 1,
+    "decoder_steps": 2,
+    "evicted": 0,
+    "hits": 1,
+    "retained_bytes": 24883200,
+    "seeks": 0
+  },
+  "reopened": true
+}

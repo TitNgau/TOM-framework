@@ -25,7 +25,8 @@ impl WaveSource {
         Self::from_file(File::open(path)?)
     }
 
-    pub(crate) fn from_file(file: File) -> Result<Self> {
+    /// Read WAVE from an already opened regular file. The host supplies its authorization.
+    pub fn from_file(file: File) -> Result<Self> {
         let file_len = file.metadata()?.len();
         let mut input = BufReader::new(file);
         let mut header = [0; 12];
@@ -88,14 +89,18 @@ impl WaveSource {
     /// Expose verified, packed PCM16 to the streaming mixer without a conversion
     /// through its generic F32 endpoint.
     pub(crate) fn pcm16_file(self, sample: u64, rate: u32) -> Result<BufReader<File>> {
+        self.pcm16_at(sample, rate, 1)
+    }
+
+    pub(crate) fn pcm16_at(self, sample: u64, rate: u32, channels: u16) -> Result<BufReader<File>> {
         if self.bits != 16
-            || self.format != (Format::Audio { rate, channels: 1 })
+            || self.format != (Format::Audio { rate, channels })
             || sample >= self.remaining
         {
             return Err(invalid("incompatible WAVE input plan"));
         }
         let offset = sample
-            .checked_mul(2)
+            .checked_mul(u64::from(channels) * 2)
             .and_then(|bytes| bytes.checked_add(self.data_start))
             .ok_or(Fault::Limit)?;
         let mut input = self.input;

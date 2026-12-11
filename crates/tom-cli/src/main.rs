@@ -417,7 +417,7 @@ fn open_media_session(
 
 #[cfg(unix)]
 fn configure_production(mut session: tom_sdk::Session) -> Result<tom_sdk::Session> {
-    let worker = std::env::var_os("TOM_PRODUCTION_READER").map(std::path::PathBuf::from);
+    let worker = production_adapter("TOM_PRODUCTION_READER", "tom-frame-reader");
     let policy = if let Some(path) = std::env::var_os("TOM_PRODUCTION_POLICY_FILE") {
         let mut json = Vec::new();
         File::open(path)?.take(16_385).read_to_end(&mut json)?;
@@ -443,7 +443,22 @@ fn configure_production(mut session: tom_sdk::Session) -> Result<tom_sdk::Sessio
         ffmpeg,
         worker,
     )?;
+    if let Some(writer) = production_adapter("TOM_PRODUCTION_MP3_WRITER", "tom-mp3-writer") {
+        session.configure_mp3_writer(writer)?;
+    }
     Ok(session)
+}
+
+#[cfg(unix)]
+fn production_adapter(variable: &str, filename: &str) -> Option<std::path::PathBuf> {
+    std::env::var_os(variable)
+        .map(std::path::PathBuf::from)
+        .or_else(|| {
+            std::env::current_exe()
+                .ok()
+                .map(|path| path.with_file_name(filename))
+                .filter(|path| path.is_file())
+        })
 }
 
 #[cfg(unix)]

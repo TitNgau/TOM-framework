@@ -85,23 +85,27 @@ def tom_measure(sdk, root, labels, kind, run):
     inputs = [labels["vis"], labels["vid-aud"]] if kind == "video" else [
         labels["wav-aud" if kind == "wave-mp3" else "vid-aud"]]
     spec = dict(program=program(kind), expected=revision(sdk), inputs=inputs, file=filename, max_bytes=500 * 2**20)
+    samples, stop = [], threading.Event()
+    monitor = threading.Thread(target=resources,args=(sdk.process.pid,stop,samples))
     begin = time.perf_counter()
-    sdk.call("production_export", request=key, spec=spec)
-    samples = []
-    phase = begin
-    while True:
-        status = sdk.call("production_task", request=key, role="observer")
-        now = time.perf_counter()
-        if now >= phase:
-            samples.append({"seconds":now-begin, "tree":ps_tree(sdk.process.pid)})
-            phase = now + .2
-        if status["state"] != "running":
-            assert status["state"] == "ready", status
-            break
-        time.sleep(.007)
-    result = commit(sdk, key)
-    duration = time.perf_counter() - begin
-    return dict(seconds=duration, result=result, output=str(root / filename), spec=spec, host=samples)
+    monitor.start()
+    try:
+        sdk.call("production_export", request=key, spec=spec)
+        while True:
+            status = sdk.call("production_task", request=key, role="observer")
+            if status["state"] != "running":
+                assert status["state"] == "ready", status
+                break
+            time.sleep(.007)
+        result = commit(sdk, key)
+        duration = time.perf_counter() - begin
+    finally:
+        stop.set()
+        monitor.join()
+    output=root/filename
+    info=output.stat()
+    return dict(seconds=duration, result=result, output=str(output), spec=spec, host=samples,
+                bytes=info.st_size,allocated_bytes=info.st_blocks*512)
 
 
 def resources(pid, done, result):
@@ -152,7 +156,7 @@ def direct_measure(root, kind, run):
     return dict(seconds=duration, argv=argv, output=sink.as_posix(), host=observed, bytes=sink.stat().st_size)
 
 
-def main(binary, fixtures, root, repetitions, measure_direct):
+def main(binary, fixtures, root, repetitions, measure_direct, audio_only):
     setup(binary, root, {name: fixtures / name for name in ("test-1080p.mp4", "test-audio.wav")})
     sandbox = root / "temp"
     sandbox.mkdir()
@@ -174,8 +178,9 @@ def main(binary, fixtures, root, repetitions, measure_direct):
                                      env=env)
             assert json.loads(child.stdout.readline())["state"] == "ready"
             rows = []
+            kinds = ("wave-mp3", "video-mp3") if audio_only else ("video", "wave-mp3", "video-mp3")
             for ordinal in range(repetitions):
-                for kind in ("video", "wave-mp3", "video-mp3"):
+                for kind in kinds:
                     def product():
                         child.stdin.write(json.dumps({"kind":kind,"tag":f"wordcut-{kind}-{ordinal}"}) + "\n")
                         child.stdin.flush()
@@ -212,7 +217,7 @@ def main(binary, fixtures, root, repetitions, measure_direct):
                     record(root / f'verify-direct-{row["kind"]}-{row["trial"]}.json',
                            verify(Path(direct), paths[0], row["kind"]=="video"))
             summary = {}
-            for kind in ("video", "wave-mp3", "video-mp3"):
+            for kind in kinds:
                 result = [row for row in rows if row["kind"] == kind]
                 medians = {engine:statistics.median(row[engine]["seconds"] for row in result)
                            for engine in (("tom", "wordcut", "direct") if measure_direct else ("tom", "wordcut"))}
@@ -233,5 +238,6 @@ if __name__ == "__main__":
     cli.add_argument("output", type=Path)
     cli.add_argument("--repetitions", type=int, default=5)
     cli.add_argument("--direct", action="store_true")
+    cli.add_argument("--audio-only", action="store_true")
     args = cli.parse_args()
-    main(args.tom.resolve(), args.fixtures.resolve(), args.output.resolve(), args.repetitions, args.direct)
+    main(args.tom.resolve(), args.fixtures.resolve(), args.output.resolve(), args.repetitions, args.direct, args.audio_only)

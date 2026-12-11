@@ -71,12 +71,12 @@ def prepare(base):
 
 
 class Server:
-    def __init__(self, binary, base):
+    def __init__(self, binary, base, *, outputs=None):
         self.socket = base / "sdk.sock"
         self.env = dict(os.environ, **{f"TOM_SDK_{key.upper()}": value for key, value in TOKENS.items()})
         self.log = open(base / "server.log", "ab")
         self.process = subprocess.Popen([binary, "sdk-serve", self.socket, base / "project",
-                                         base / "resources", base, base],
+                                         base / "resources", outputs if outputs is not None else base, base],
                                         env=self.env, stdout=self.log, stderr=subprocess.STDOUT)
         deadline = time.monotonic() + 30
         while not self.socket.exists():

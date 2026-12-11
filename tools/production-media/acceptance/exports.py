@@ -152,10 +152,10 @@ def verify_audio(output, expected, reference):
                 f32le_sha256=hashed.hexdigest(), output_sha256=digest(output)))
 
 
-def verify_video(output, expected, rate, reference):
+def verify_video(output, expected, rate, reference, width=3840, height=2160):
     streams = inspect(output)
     visual = next(stream for stream in streams if stream["codec_type"] == "video")
-    assert (visual["codec_name"], visual["width"], visual["height"], visual["avg_frame_rate"]) == ("h264", 3840, 2160, f"{rate}/1"), visual
+    assert (visual["codec_name"], visual["width"], visual["height"], visual["avg_frame_rate"]) == ("h264", width, height, f"{rate}/1"), visual
     assert int(visual["nb_frames"]) == expected, visual
     audio = next(stream for stream in streams if stream["codec_type"] == "audio")
     assert audio["codec_name"] == "aac" and audio["start_pts"] == 0, audio
@@ -183,7 +183,7 @@ def verify_video(output, expected, rate, reference):
                     "-frames:v", "1", "-pix_fmt", "yuv420p", "-c:v", "rawvideo", "-threads:v", "1", "-f", "rawvideo", "-"]
             return args, subprocess.check_output(args)
         args, observed = rgb(output)
-        assert len(observed) == 3840 * 2160 * 3 // 2
+        assert len(observed) == width * height * 3 // 2
         comparison = {}
         if reference:
             target_argv, target = rgb(reference)

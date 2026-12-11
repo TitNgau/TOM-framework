@@ -1,0 +1,6 @@
+[aist#0:0/pcm_s16le @ 0xa60c20180] Guessed Channel Layout: stereo
+[aist#0:0/pcm_s16le @ 0xca9004180] Guessed Channel Layout: stereo
+[aist#0:0/pcm_s16le @ 0x78cc20180] Guessed Channel Layout: stereo
+{
+  "stopped": true
+}

@@ -70,6 +70,27 @@ impl OriginalBinding {
 }
 
 impl Project {
+    /// Local runtime receipts are owned by this writer, outside the logical snapshot.
+    pub fn production_receipts(&self, create: bool) -> Result<PathBuf> {
+        let directory = self.root.join("production-receipts");
+        if create {
+            match fs::create_dir(&directory) {
+                Ok(()) => {
+                    File::open(&self.root)?.sync_all()?;
+                }
+                Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {}
+                Err(error) => return Err(error.into()),
+            }
+        }
+        match directory.symlink_metadata() {
+            Ok(meta) if !meta.is_dir() => return Err(Error::InvalidBindingPath),
+            Ok(_) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound && !create => {}
+            Err(error) => return Err(error.into()),
+        }
+        Ok(directory)
+    }
+
     pub fn original(&self, key: &ObjectRef) -> Result<(&OriginalMedia, &OriginalBinding)> {
         let Some(ObjectVersion::Original(object)) = self.query().object(key) else {
             return Err(tom_core::Error::MissingReference.into());

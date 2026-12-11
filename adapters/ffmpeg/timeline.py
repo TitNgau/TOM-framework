@@ -4,8 +4,9 @@ The caller supplies an authenticated SDK call function and an authorized output
 root. Complete windows travel through an MPEG transport stream into an MP4
 muxer. Only one compressed window and a compressed soundtrack are staged.
 """
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from fractions import Fraction
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -50,6 +51,41 @@ class Settings:
     video_bitrate: int
     audio_bitrate: int
     max_output_bytes: int
+
+
+TIMELINE_DEFINITION = {"implementation":"tom.ffmpeg.timeline","version":1,
+                       "configuration_schema":"tom.production.timeline.1"}
+
+
+def save_configuration(call, settings, audio_tracks, visual_tracks):
+    """Save the timeline's output and track interpretation in its own authority."""
+    observed = call("revision",role="observer")["revision"]
+    timeline = Timeline(call, observed)
+    keys = set()
+    for track in [*audio_tracks, *visual_tracks]:
+        keys.update(entry["spec"]["object"] for _,entry in timeline.entries(track))
+    spec = asdict(settings)
+    spec["frame_rate"] = clock(settings.frame_rate)
+    config = json.dumps(dict(settings=spec,audio_tracks=audio_tracks,visual_tracks=visual_tracks),
+                        separators=(",",":"),ensure_ascii=False,allow_nan=False)
+    key = call("general_new_ref")
+    record = dict(key=key,definition=TIMELINE_DEFINITION,configuration=config,
+                  configuration_sha256=hashlib.sha256(config.encode()).hexdigest(),
+                  use_inputs=[dict(object=key,range=None) for key in sorted(keys)])
+    call("edit",expected=observed,edits=[{"RegisterComputation":{"Streaming":record}}])
+    return key
+
+
+def reopen_configuration(call, key):
+    """Read only this declared adapter's configuration schema and verify its checksum."""
+    saved = call("computation_get",role="observer",key=key)["Streaming"]
+    payload = saved["configuration"]
+    if saved["definition"]!=TIMELINE_DEFINITION or hashlib.sha256(payload.encode()).hexdigest()!=saved["configuration_sha256"]:
+        raise ValueError("changed or unsupported timeline configuration")
+    config = json.loads(payload)
+    spec = config["settings"]
+    spec["frame_rate"] = fraction(spec["frame_rate"])
+    return Settings(**spec), config["audio_tracks"], config["visual_tracks"]
 
 
 class Timeline:
@@ -221,7 +257,7 @@ def render(timeline, root, output, config, audio_tracks, visual_tracks, trace):
                     subprocess.run(pack, stdout=mux.stdin, check=True)
                     active.unlink()
                     report.write(json.dumps(dict(start=tip, end=end, input_count=len(keys), bytes=size,
-                                                  at_seconds=time.monotonic()-begun, argv=pack, plan=plan)) + "\n")
+                                                  at_seconds=time.monotonic()-begun, argv=pack, plan=plan, inputs=keys)) + "\n")
             mux.stdin.close()
             if mux.wait() != 0:
                 raise RuntimeError("stream muxing failed")

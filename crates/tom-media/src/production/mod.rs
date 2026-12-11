@@ -1,5 +1,7 @@
 //! Seekable source and bounded streaming execution contracts.
+mod audio_preview;
 mod audio_range;
+pub use audio_preview::AudioPreviewStream;
 mod envelope;
 mod pcm_mix;
 pub mod pipeline;
@@ -14,4 +16,4 @@ pub use source::{
     OriginalRequest, source_digest,
 };
 
-pub use tom_media_process::interactive_thread;
+pub use tom_media_process::{interactive_thread, no_follow_flag};

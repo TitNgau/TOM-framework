@@ -1,0 +1,4749 @@
+[
+  {
+    "trial": 0,
+    "kind": "wave-mp3",
+    "tom": {
+      "seconds": 2.98795587499626,
+      "result": {
+        "object": null,
+        "state": "committed"
+      },
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/tom-wave-mp3-0.mp3",
+      "spec": {
+        "program": {
+          "audio_file": {
+            "input": 0,
+            "sample": 0,
+            "extent": 14400000,
+            "rate": 48000,
+            "channels": "downmix_mono",
+            "encoding": {
+              "mp3_abr": {
+                "kbps": 160
+              }
+            }
+          }
+        },
+        "expected": "544297bf7aeca72d0d7e12053cad173b:37e983b2d150441b2e7720550112fa96:3",
+        "inputs": [
+          "544297bf7aeca72d0d7e12053cad173b:5875044ba3e01f6813cb10bd9b6eb231@1"
+        ],
+        "file": "tom-wave-mp3-0.mp3",
+        "max_bytes": 524288000
+      },
+      "host": [
+        {
+          "seconds": 2.500019036233425e-07,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5832704,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13574,
+              "parent_pid": 13542,
+              "rss_bytes": 1146880,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7670972416,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 542785536
+          }
+        },
+        {
+          "seconds": 0.24152508401311934,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5832704,
+              "cpu_pct": 0.4
+            },
+            {
+              "pid": 13574,
+              "parent_pid": 13542,
+              "rss_bytes": 32768,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13575,
+              "parent_pid": 13574,
+              "rss_bytes": 1015808,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.4678597919992171,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5832704,
+              "cpu_pct": 0.4
+            },
+            {
+              "pid": 13574,
+              "parent_pid": 13542,
+              "rss_bytes": 32768,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13575,
+              "parent_pid": 13574,
+              "rss_bytes": 1015808,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.690865834010765,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5832704,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13574,
+              "parent_pid": 13542,
+              "rss_bytes": 32768,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13575,
+              "parent_pid": 13574,
+              "rss_bytes": 1015808,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.91968445898965,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5832704,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13574,
+              "parent_pid": 13542,
+              "rss_bytes": 32768,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13575,
+              "parent_pid": 13574,
+              "rss_bytes": 1015808,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.1406172919669189,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5832704,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13574,
+              "parent_pid": 13542,
+              "rss_bytes": 32768,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13575,
+              "parent_pid": 13574,
+              "rss_bytes": 1015808,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.3641874169697985,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5832704,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13574,
+              "parent_pid": 13542,
+              "rss_bytes": 32768,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13575,
+              "parent_pid": 13574,
+              "rss_bytes": 1015808,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.5908354169805534,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5832704,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13574,
+              "parent_pid": 13542,
+              "rss_bytes": 32768,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13575,
+              "parent_pid": 13574,
+              "rss_bytes": 1015808,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.8169217499671504,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5832704,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13574,
+              "parent_pid": 13542,
+              "rss_bytes": 32768,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13575,
+              "parent_pid": 13574,
+              "rss_bytes": 1015808,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 2.038853249978274,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5832704,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13574,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 31.7
+            },
+            {
+              "pid": 13575,
+              "parent_pid": 13574,
+              "rss_bytes": 1015808,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7669055488,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 542785536
+          }
+        },
+        {
+          "seconds": 2.2837438340066,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5832704,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13574,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 73.0
+            },
+            {
+              "pid": 13575,
+              "parent_pid": 13574,
+              "rss_bytes": 1015808,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 2.5063035839702934,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5832704,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13574,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 87.8
+            },
+            {
+              "pid": 13575,
+              "parent_pid": 13574,
+              "rss_bytes": 1015808,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 2.7268521249643527,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5832704,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13574,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 96.0
+            },
+            {
+              "pid": 13575,
+              "parent_pid": 13574,
+              "rss_bytes": 1032192,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 2.948222666978836,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5832704,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13574,
+              "parent_pid": 13542,
+              "rss_bytes": 0,
+              "cpu_pct": 0.0
+            }
+          ]
+        }
+      ],
+      "bytes": 4550928,
+      "allocated_bytes": 5279744
+    },
+    "wordcut": {
+      "host": [
+        {
+          "seconds": 4.169996827840805e-07,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 101449728,
+              "cpu_pct": 79.9
+            },
+            {
+              "pid": 13564,
+              "parent_pid": 13555,
+              "rss_bytes": 131072,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7671382016,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 655081472
+          }
+        },
+        {
+          "seconds": 0.2450875419890508,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 103694336,
+              "cpu_pct": 47.0
+            },
+            {
+              "pid": 13566,
+              "parent_pid": 13555,
+              "rss_bytes": 15269888,
+              "cpu_pct": 4.1
+            }
+          ]
+        },
+        {
+          "seconds": 0.4698770839604549,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 103759872,
+              "cpu_pct": 30.6
+            },
+            {
+              "pid": 13566,
+              "parent_pid": 13555,
+              "rss_bytes": 15400960,
+              "cpu_pct": 65.7
+            }
+          ]
+        },
+        {
+          "seconds": 0.6922253749798983,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 110379008,
+              "cpu_pct": 17.7
+            },
+            {
+              "pid": 13566,
+              "parent_pid": 13555,
+              "rss_bytes": 15466496,
+              "cpu_pct": 91.1
+            }
+          ]
+        },
+        {
+          "seconds": 0.9162797089666128,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 135397376,
+              "cpu_pct": 15.5
+            },
+            {
+              "pid": 13566,
+              "parent_pid": 13555,
+              "rss_bytes": 15548416,
+              "cpu_pct": 97.6
+            }
+          ]
+        },
+        {
+          "seconds": 1.1376172919990495,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 135397376,
+              "cpu_pct": 13.6
+            },
+            {
+              "pid": 13566,
+              "parent_pid": 13555,
+              "rss_bytes": 15613952,
+              "cpu_pct": 103.7
+            }
+          ]
+        }
+      ],
+      "state": "complete",
+      "kind": "wave-mp3",
+      "tag": "wordcut-wave-mp3-0",
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/wordcut-wave-mp3-0.mp3",
+      "seconds": 1.195741792,
+      "render_seconds": 1.1953485419999998,
+      "bytes": 4551020,
+      "hardware_decode": false,
+      "hardware_encode": false,
+      "spec": {
+        "kind": "audio",
+        "mix": [
+          {
+            "mediaId": "a47bb506-b0d4-45f1-8bf1-783750412b6c",
+            "start": 0,
+            "end": 300,
+            "at": 0,
+            "trackId": "track-a"
+          }
+        ],
+        "keepRanges": [
+          {
+            "start": 0,
+            "end": 300,
+            "silence": true
+          }
+        ],
+        "editedDuration": 300,
+        "startTime": 0,
+        "options": {
+          "format": "mp3"
+        }
+      }
+    },
+    "direct": {
+      "seconds": 1.280132541025523,
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-nostdin",
+        "-n",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/resources/test-audio.wav",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-af",
+        "atrim=end_sample=14400000,asetpts=PTS-STARTPTS,aformat=sample_fmts=flt:channel_layouts=mono",
+        "-ar",
+        "48000",
+        "-c:a",
+        "libmp3lame",
+        "-abr",
+        "1",
+        "-b:a",
+        "160k",
+        "-f",
+        "mp3",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-wave-mp3-0.mp3"
+      ],
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-wave-mp3-0.mp3",
+      "host": [
+        {
+          "seconds": 1.0829535312950611e-06,
+          "tree": [
+            {
+              "pid": 13594,
+              "parent_pid": 13537,
+              "rss_bytes": 458752,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7669465088,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 543227904
+          }
+        },
+        {
+          "seconds": 0.23909458296839148,
+          "tree": [
+            {
+              "pid": 13594,
+              "parent_pid": 13537,
+              "rss_bytes": 17940480,
+              "cpu_pct": 63.6
+            }
+          ]
+        },
+        {
+          "seconds": 0.4656366659910418,
+          "tree": [
+            {
+              "pid": 13594,
+              "parent_pid": 13537,
+              "rss_bytes": 18087936,
+              "cpu_pct": 82.9
+            }
+          ]
+        },
+        {
+          "seconds": 0.6902172909467481,
+          "tree": [
+            {
+              "pid": 13594,
+              "parent_pid": 13537,
+              "rss_bytes": 18153472,
+              "cpu_pct": 103.9
+            }
+          ]
+        },
+        {
+          "seconds": 0.9111437499523163,
+          "tree": [
+            {
+              "pid": 13594,
+              "parent_pid": 13537,
+              "rss_bytes": 18169856,
+              "cpu_pct": 110.4
+            }
+          ]
+        },
+        {
+          "seconds": 1.136564415995963,
+          "tree": [
+            {
+              "pid": 13594,
+              "parent_pid": 13537,
+              "rss_bytes": 18186240,
+              "cpu_pct": 112.0
+            }
+          ]
+        }
+      ],
+      "bytes": 4551116
+    }
+  },
+  {
+    "trial": 0,
+    "kind": "video-mp3",
+    "tom": {
+      "seconds": 1.1588134579942562,
+      "result": {
+        "object": null,
+        "state": "committed"
+      },
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/tom-video-mp3-0.mp3",
+      "spec": {
+        "program": {
+          "audio_file": {
+            "input": 0,
+            "sample": 0,
+            "extent": 14400000,
+            "rate": 48000,
+            "channels": "downmix_mono",
+            "encoding": {
+              "mp3_abr": {
+                "kbps": 160
+              }
+            }
+          }
+        },
+        "expected": "544297bf7aeca72d0d7e12053cad173b:37e983b2d150441b2e7720550112fa96:3",
+        "inputs": [
+          "544297bf7aeca72d0d7e12053cad173b:33e73aec2cf39dedc88bbb8c3997a678@1"
+        ],
+        "file": "tom-video-mp3-0.mp3",
+        "max_bytes": 524288000
+      },
+      "host": [
+        {
+          "seconds": 2.92027834802866e-07,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5931008,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13614,
+              "parent_pid": 13542,
+              "rss_bytes": 442368,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13615,
+              "parent_pid": 13614,
+              "rss_bytes": 1015808,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13616,
+              "parent_pid": 13542,
+              "rss_bytes": 245760,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13617,
+              "parent_pid": 13616,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7669022720,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 542785536
+          }
+        },
+        {
+          "seconds": 0.24555987503845245,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5931008,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13614,
+              "parent_pid": 13542,
+              "rss_bytes": 28180480,
+              "cpu_pct": 23.7
+            },
+            {
+              "pid": 13615,
+              "parent_pid": 13614,
+              "rss_bytes": 1032192,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13616,
+              "parent_pid": 13542,
+              "rss_bytes": 2113536,
+              "cpu_pct": 34.0
+            },
+            {
+              "pid": 13617,
+              "parent_pid": 13616,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.4695638330304064,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5931008,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13614,
+              "parent_pid": 13542,
+              "rss_bytes": 28180480,
+              "cpu_pct": 40.5
+            },
+            {
+              "pid": 13615,
+              "parent_pid": 13614,
+              "rss_bytes": 1032192,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13616,
+              "parent_pid": 13542,
+              "rss_bytes": 2113536,
+              "cpu_pct": 74.4
+            },
+            {
+              "pid": 13617,
+              "parent_pid": 13616,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.6942472500377335,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5931008,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13614,
+              "parent_pid": 13542,
+              "rss_bytes": 28262400,
+              "cpu_pct": 46.6
+            },
+            {
+              "pid": 13615,
+              "parent_pid": 13614,
+              "rss_bytes": 1032192,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13616,
+              "parent_pid": 13542,
+              "rss_bytes": 2113536,
+              "cpu_pct": 88.5
+            },
+            {
+              "pid": 13617,
+              "parent_pid": 13616,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.919103708001785,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5931008,
+              "cpu_pct": 0.4
+            },
+            {
+              "pid": 13614,
+              "parent_pid": 13542,
+              "rss_bytes": 28262400,
+              "cpu_pct": 49.7
+            },
+            {
+              "pid": 13615,
+              "parent_pid": 13614,
+              "rss_bytes": 1032192,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13616,
+              "parent_pid": 13542,
+              "rss_bytes": 2113536,
+              "cpu_pct": 94.9
+            },
+            {
+              "pid": 13617,
+              "parent_pid": 13616,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.144259333028458,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5931008,
+              "cpu_pct": 0.4
+            }
+          ]
+        }
+      ],
+      "bytes": 4394352,
+      "allocated_bytes": 4952064
+    },
+    "wordcut": {
+      "host": [
+        {
+          "seconds": 9.5803989097476e-07,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 135446528,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13604,
+              "parent_pid": 13555,
+              "rss_bytes": 278528,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7669022720,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 646922240
+          }
+        },
+        {
+          "seconds": 0.24647225002991036,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 135446528,
+              "cpu_pct": 1.4
+            },
+            {
+              "pid": 13604,
+              "parent_pid": 13555,
+              "rss_bytes": 26296320,
+              "cpu_pct": 75.9
+            }
+          ]
+        },
+        {
+          "seconds": 0.4731049170368351,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 138608640,
+              "cpu_pct": 12.7
+            },
+            {
+              "pid": 13607,
+              "parent_pid": 13555,
+              "rss_bytes": 15220736,
+              "cpu_pct": 49.9
+            }
+          ]
+        },
+        {
+          "seconds": 0.6997647079988383,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 138608640,
+              "cpu_pct": 11.5
+            },
+            {
+              "pid": 13607,
+              "parent_pid": 13555,
+              "rss_bytes": 15302656,
+              "cpu_pct": 72.3
+            }
+          ]
+        },
+        {
+          "seconds": 0.92489075002959,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 142327808,
+              "cpu_pct": 10.5
+            },
+            {
+              "pid": 13607,
+              "parent_pid": 13555,
+              "rss_bytes": 15384576,
+              "cpu_pct": 94.6
+            }
+          ]
+        },
+        {
+          "seconds": 1.1478332499973476,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 142868480,
+              "cpu_pct": 11.5
+            },
+            {
+              "pid": 13607,
+              "parent_pid": 13555,
+              "rss_bytes": 15450112,
+              "cpu_pct": 102.7
+            }
+          ]
+        }
+      ],
+      "state": "complete",
+      "kind": "video-mp3",
+      "tag": "wordcut-video-mp3-0",
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/wordcut-video-mp3-0.mp3",
+      "seconds": 1.3014114579999996,
+      "render_seconds": 1.3011489579999997,
+      "bytes": 4394156,
+      "hardware_decode": false,
+      "hardware_encode": false,
+      "spec": {
+        "kind": "audio",
+        "mix": [
+          {
+            "mediaId": "58df2020-713b-4f6a-970d-392cbf399e3d",
+            "start": 0,
+            "end": 300,
+            "at": 0,
+            "trackId": "track-a"
+          }
+        ],
+        "keepRanges": [
+          {
+            "start": 0,
+            "end": 300,
+            "silence": true
+          }
+        ],
+        "editedDuration": 300,
+        "startTime": 0,
+        "options": {
+          "format": "mp3"
+        }
+      }
+    },
+    "direct": {
+      "seconds": 1.2549771670019254,
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-nostdin",
+        "-n",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/resources/test-1080p.mp4",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-af",
+        "atrim=end_sample=14400000,asetpts=PTS-STARTPTS,aformat=sample_fmts=flt:channel_layouts=mono",
+        "-ar",
+        "48000",
+        "-c:a",
+        "libmp3lame",
+        "-abr",
+        "1",
+        "-b:a",
+        "160k",
+        "-f",
+        "mp3",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-video-mp3-0.mp3"
+      ],
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-video-mp3-0.mp3",
+      "host": [
+        {
+          "seconds": 1.00000761449337e-06,
+          "tree": [
+            {
+              "pid": 13625,
+              "parent_pid": 13537,
+              "rss_bytes": 458752,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7669874688,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 543637504
+          }
+        },
+        {
+          "seconds": 0.2435014999937266,
+          "tree": [
+            {
+              "pid": 13625,
+              "parent_pid": 13537,
+              "rss_bytes": 25755648,
+              "cpu_pct": 81.7
+            }
+          ]
+        },
+        {
+          "seconds": 0.46518612501677126,
+          "tree": [
+            {
+              "pid": 13625,
+              "parent_pid": 13537,
+              "rss_bytes": 25755648,
+              "cpu_pct": 103.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.6895590840140358,
+          "tree": [
+            {
+              "pid": 13625,
+              "parent_pid": 13537,
+              "rss_bytes": 25772032,
+              "cpu_pct": 128.6
+            }
+          ]
+        },
+        {
+          "seconds": 0.9147841249941848,
+          "tree": [
+            {
+              "pid": 13625,
+              "parent_pid": 13537,
+              "rss_bytes": 25772032,
+              "cpu_pct": 138.8
+            }
+          ]
+        },
+        {
+          "seconds": 1.1358703750302084,
+          "tree": [
+            {
+              "pid": 13625,
+              "parent_pid": 13537,
+              "rss_bytes": 25772032,
+              "cpu_pct": 142.1
+            }
+          ]
+        }
+      ],
+      "bytes": 4394595
+    }
+  },
+  {
+    "trial": 1,
+    "kind": "wave-mp3",
+    "tom": {
+      "seconds": 1.1437389589846134,
+      "result": {
+        "object": null,
+        "state": "committed"
+      },
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/tom-wave-mp3-1.mp3",
+      "spec": {
+        "program": {
+          "audio_file": {
+            "input": 0,
+            "sample": 0,
+            "extent": 14400000,
+            "rate": 48000,
+            "channels": "downmix_mono",
+            "encoding": {
+              "mp3_abr": {
+                "kbps": 160
+              }
+            }
+          }
+        },
+        "expected": "544297bf7aeca72d0d7e12053cad173b:37e983b2d150441b2e7720550112fa96:3",
+        "inputs": [
+          "544297bf7aeca72d0d7e12053cad173b:5875044ba3e01f6813cb10bd9b6eb231@1"
+        ],
+        "file": "tom-wave-mp3-1.mp3",
+        "max_bytes": 524288000
+      },
+      "host": [
+        {
+          "seconds": 2.500019036233425e-07,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5980160,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13635,
+              "parent_pid": 13542,
+              "rss_bytes": 180224,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13636,
+              "parent_pid": 13635,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7669465088,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 543227904
+          }
+        },
+        {
+          "seconds": 0.240109707985539,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5980160,
+              "cpu_pct": 0.2
+            },
+            {
+              "pid": 13635,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 57.4
+            },
+            {
+              "pid": 13636,
+              "parent_pid": 13635,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.46096924995072186,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5980160,
+              "cpu_pct": 0.2
+            },
+            {
+              "pid": 13635,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 70.9
+            },
+            {
+              "pid": 13636,
+              "parent_pid": 13635,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.6796591249876656,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5980160,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13635,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 87.1
+            },
+            {
+              "pid": 13636,
+              "parent_pid": 13635,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.9036363329505548,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5980160,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13635,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 94.3
+            },
+            {
+              "pid": 13636,
+              "parent_pid": 13635,
+              "rss_bytes": 1081344,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.12501512496965,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 5996544,
+              "cpu_pct": 0.3
+            }
+          ]
+        }
+      ],
+      "bytes": 4550928,
+      "allocated_bytes": 5189632
+    },
+    "wordcut": {
+      "host": [
+        {
+          "seconds": 2.92027834802866e-07,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 142934016,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13645,
+              "parent_pid": 13555,
+              "rss_bytes": 294912,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7669055488,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 542818304
+          }
+        },
+        {
+          "seconds": 0.2424575419863686,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143491072,
+              "cpu_pct": 13.6
+            },
+            {
+              "pid": 13648,
+              "parent_pid": 13555,
+              "rss_bytes": 15187968,
+              "cpu_pct": 22.3
+            }
+          ]
+        },
+        {
+          "seconds": 0.46376758301630616,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143523840,
+              "cpu_pct": 18.8
+            },
+            {
+              "pid": 13648,
+              "parent_pid": 13555,
+              "rss_bytes": 15335424,
+              "cpu_pct": 74.1
+            }
+          ]
+        },
+        {
+          "seconds": 0.6850667080143467,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143556608,
+              "cpu_pct": 24.0
+            },
+            {
+              "pid": 13648,
+              "parent_pid": 13555,
+              "rss_bytes": 15400960,
+              "cpu_pct": 86.5
+            }
+          ]
+        },
+        {
+          "seconds": 0.9068202499765903,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143556608,
+              "cpu_pct": 14.9
+            },
+            {
+              "pid": 13648,
+              "parent_pid": 13555,
+              "rss_bytes": 15482880,
+              "cpu_pct": 100.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.1303978330106474,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143556608,
+              "cpu_pct": 11.6
+            },
+            {
+              "pid": 13648,
+              "parent_pid": 13555,
+              "rss_bytes": 15548416,
+              "cpu_pct": 104.7
+            }
+          ]
+        }
+      ],
+      "state": "complete",
+      "kind": "wave-mp3",
+      "tag": "wordcut-wave-mp3-1",
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/wordcut-wave-mp3-1.mp3",
+      "seconds": 1.1890116670000006,
+      "render_seconds": 1.1887591670000002,
+      "bytes": 4551020,
+      "hardware_decode": false,
+      "hardware_encode": false,
+      "spec": {
+        "kind": "audio",
+        "mix": [
+          {
+            "mediaId": "a47bb506-b0d4-45f1-8bf1-783750412b6c",
+            "start": 0,
+            "end": 300,
+            "at": 0,
+            "trackId": "track-a"
+          }
+        ],
+        "keepRanges": [
+          {
+            "start": 0,
+            "end": 300,
+            "silence": true
+          }
+        ],
+        "editedDuration": 300,
+        "startTime": 0,
+        "options": {
+          "format": "mp3"
+        }
+      }
+    },
+    "direct": {
+      "seconds": 1.2870185829815455,
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-nostdin",
+        "-n",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/resources/test-audio.wav",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-af",
+        "atrim=end_sample=14400000,asetpts=PTS-STARTPTS,aformat=sample_fmts=flt:channel_layouts=mono",
+        "-ar",
+        "48000",
+        "-c:a",
+        "libmp3lame",
+        "-abr",
+        "1",
+        "-b:a",
+        "160k",
+        "-f",
+        "mp3",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-wave-mp3-1.mp3"
+      ],
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-wave-mp3-1.mp3",
+      "host": [
+        {
+          "seconds": 1.0840012691915035e-06,
+          "tree": [
+            {
+              "pid": 13655,
+              "parent_pid": 13537,
+              "rss_bytes": 638976,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7669022720,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 542785536
+          }
+        },
+        {
+          "seconds": 0.24037337501067668,
+          "tree": [
+            {
+              "pid": 13655,
+              "parent_pid": 13537,
+              "rss_bytes": 17989632,
+              "cpu_pct": 46.2
+            }
+          ]
+        },
+        {
+          "seconds": 0.46203441702527925,
+          "tree": [
+            {
+              "pid": 13655,
+              "parent_pid": 13537,
+              "rss_bytes": 18071552,
+              "cpu_pct": 87.8
+            }
+          ]
+        },
+        {
+          "seconds": 0.6854409999796189,
+          "tree": [
+            {
+              "pid": 13655,
+              "parent_pid": 13537,
+              "rss_bytes": 18169856,
+              "cpu_pct": 104.1
+            }
+          ]
+        },
+        {
+          "seconds": 0.9071162089821883,
+          "tree": [
+            {
+              "pid": 13655,
+              "parent_pid": 13537,
+              "rss_bytes": 18186240,
+              "cpu_pct": 110.1
+            }
+          ]
+        },
+        {
+          "seconds": 1.1283393750200048,
+          "tree": [
+            {
+              "pid": 13655,
+              "parent_pid": 13537,
+              "rss_bytes": 18202624,
+              "cpu_pct": 113.6
+            }
+          ]
+        }
+      ],
+      "bytes": 4551116
+    }
+  },
+  {
+    "trial": 1,
+    "kind": "video-mp3",
+    "tom": {
+      "seconds": 1.1748232919489965,
+      "result": {
+        "object": null,
+        "state": "committed"
+      },
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/tom-video-mp3-1.mp3",
+      "spec": {
+        "program": {
+          "audio_file": {
+            "input": 0,
+            "sample": 0,
+            "extent": 14400000,
+            "rate": 48000,
+            "channels": "downmix_mono",
+            "encoding": {
+              "mp3_abr": {
+                "kbps": 160
+              }
+            }
+          }
+        },
+        "expected": "544297bf7aeca72d0d7e12053cad173b:37e983b2d150441b2e7720550112fa96:3",
+        "inputs": [
+          "544297bf7aeca72d0d7e12053cad173b:33e73aec2cf39dedc88bbb8c3997a678@1"
+        ],
+        "file": "tom-video-mp3-1.mp3",
+        "max_bytes": 524288000
+      },
+      "host": [
+        {
+          "seconds": 1.6600824892520905e-07,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6045696,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13665,
+              "parent_pid": 13542,
+              "rss_bytes": 311296,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13666,
+              "parent_pid": 13665,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13667,
+              "parent_pid": 13542,
+              "rss_bytes": 114688,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13668,
+              "parent_pid": 13667,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7669022720,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 542785536
+          }
+        },
+        {
+          "seconds": 0.24334779102355242,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6045696,
+              "cpu_pct": 0.4
+            },
+            {
+              "pid": 13665,
+              "parent_pid": 13542,
+              "rss_bytes": 28180480,
+              "cpu_pct": 29.9
+            },
+            {
+              "pid": 13666,
+              "parent_pid": 13665,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13667,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 50.8
+            },
+            {
+              "pid": 13668,
+              "parent_pid": 13667,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.46689145802520216,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6045696,
+              "cpu_pct": 0.4
+            },
+            {
+              "pid": 13665,
+              "parent_pid": 13542,
+              "rss_bytes": 28246016,
+              "cpu_pct": 36.0
+            },
+            {
+              "pid": 13666,
+              "parent_pid": 13665,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13667,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 68.5
+            },
+            {
+              "pid": 13668,
+              "parent_pid": 13667,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.6909893749980256,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6045696,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13665,
+              "parent_pid": 13542,
+              "rss_bytes": 28262400,
+              "cpu_pct": 43.5
+            },
+            {
+              "pid": 13666,
+              "parent_pid": 13665,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13667,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 86.7
+            },
+            {
+              "pid": 13668,
+              "parent_pid": 13667,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.9126106660114601,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6045696,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13665,
+              "parent_pid": 13542,
+              "rss_bytes": 28262400,
+              "cpu_pct": 48.0
+            },
+            {
+              "pid": 13666,
+              "parent_pid": 13665,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13667,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 93.6
+            },
+            {
+              "pid": 13668,
+              "parent_pid": 13667,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.1362720410106704,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6045696,
+              "cpu_pct": 0.4
+            },
+            {
+              "pid": 13665,
+              "parent_pid": 13542,
+              "rss_bytes": 0,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13667,
+              "parent_pid": 13542,
+              "rss_bytes": 0,
+              "cpu_pct": 0.0
+            }
+          ]
+        }
+      ],
+      "bytes": 4394352,
+      "allocated_bytes": 4931584
+    },
+    "wordcut": {
+      "host": [
+        {
+          "seconds": 1.2497184798121452e-07,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143802368,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13677,
+              "parent_pid": 13555,
+              "rss_bytes": 294912,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7669465088,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 543227904
+          }
+        },
+        {
+          "seconds": 0.2486628329497762,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143802368,
+              "cpu_pct": 0.2
+            },
+            {
+              "pid": 13677,
+              "parent_pid": 13555,
+              "rss_bytes": 24608768,
+              "cpu_pct": 70.6
+            }
+          ]
+        },
+        {
+          "seconds": 0.47434799995971844,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143818752,
+              "cpu_pct": 12.7
+            },
+            {
+              "pid": 13680,
+              "parent_pid": 13555,
+              "rss_bytes": 15286272,
+              "cpu_pct": 47.6
+            }
+          ]
+        },
+        {
+          "seconds": 0.699829957971815,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143818752,
+              "cpu_pct": 11.8
+            },
+            {
+              "pid": 13680,
+              "parent_pid": 13555,
+              "rss_bytes": 15368192,
+              "cpu_pct": 83.5
+            }
+          ]
+        },
+        {
+          "seconds": 0.9224786660051905,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143818752,
+              "cpu_pct": 11.3
+            },
+            {
+              "pid": 13680,
+              "parent_pid": 13555,
+              "rss_bytes": 15450112,
+              "cpu_pct": 93.5
+            }
+          ]
+        },
+        {
+          "seconds": 1.147451083001215,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143818752,
+              "cpu_pct": 10.3
+            },
+            {
+              "pid": 13680,
+              "parent_pid": 13555,
+              "rss_bytes": 15515648,
+              "cpu_pct": 102.9
+            }
+          ]
+        }
+      ],
+      "state": "complete",
+      "kind": "video-mp3",
+      "tag": "wordcut-video-mp3-1",
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/wordcut-video-mp3-1.mp3",
+      "seconds": 1.2946516249999986,
+      "render_seconds": 1.294479041999999,
+      "bytes": 4394156,
+      "hardware_decode": false,
+      "hardware_encode": false,
+      "spec": {
+        "kind": "audio",
+        "mix": [
+          {
+            "mediaId": "58df2020-713b-4f6a-970d-392cbf399e3d",
+            "start": 0,
+            "end": 300,
+            "at": 0,
+            "trackId": "track-a"
+          }
+        ],
+        "keepRanges": [
+          {
+            "start": 0,
+            "end": 300,
+            "silence": true
+          }
+        ],
+        "editedDuration": 300,
+        "startTime": 0,
+        "options": {
+          "format": "mp3"
+        }
+      }
+    },
+    "direct": {
+      "seconds": 1.2657767499913462,
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-nostdin",
+        "-n",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/resources/test-1080p.mp4",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-af",
+        "atrim=end_sample=14400000,asetpts=PTS-STARTPTS,aformat=sample_fmts=flt:channel_layouts=mono",
+        "-ar",
+        "48000",
+        "-c:a",
+        "libmp3lame",
+        "-abr",
+        "1",
+        "-b:a",
+        "160k",
+        "-f",
+        "mp3",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-video-mp3-1.mp3"
+      ],
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-video-mp3-1.mp3",
+      "host": [
+        {
+          "seconds": 1.4170072972774506e-06,
+          "tree": [
+            {
+              "pid": 13686,
+              "parent_pid": 13537,
+              "rss_bytes": 442368,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7669055488,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 542834688
+          }
+        },
+        {
+          "seconds": 0.24321262497687712,
+          "tree": [
+            {
+              "pid": 13686,
+              "parent_pid": 13537,
+              "rss_bytes": 25755648,
+              "cpu_pct": 55.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.4679609579616226,
+          "tree": [
+            {
+              "pid": 13686,
+              "parent_pid": 13537,
+              "rss_bytes": 25755648,
+              "cpu_pct": 106.7
+            }
+          ]
+        },
+        {
+          "seconds": 0.6880886669969186,
+          "tree": [
+            {
+              "pid": 13686,
+              "parent_pid": 13537,
+              "rss_bytes": 25772032,
+              "cpu_pct": 127.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.91256029199576,
+          "tree": [
+            {
+              "pid": 13686,
+              "parent_pid": 13537,
+              "rss_bytes": 25772032,
+              "cpu_pct": 134.1
+            }
+          ]
+        },
+        {
+          "seconds": 1.1380697920103557,
+          "tree": [
+            {
+              "pid": 13686,
+              "parent_pid": 13537,
+              "rss_bytes": 25772032,
+              "cpu_pct": 140.4
+            }
+          ]
+        }
+      ],
+      "bytes": 4394595
+    }
+  },
+  {
+    "trial": 2,
+    "kind": "wave-mp3",
+    "tom": {
+      "seconds": 1.1296999999904074,
+      "result": {
+        "object": null,
+        "state": "committed"
+      },
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/tom-wave-mp3-2.mp3",
+      "spec": {
+        "program": {
+          "audio_file": {
+            "input": 0,
+            "sample": 0,
+            "extent": 14400000,
+            "rate": 48000,
+            "channels": "downmix_mono",
+            "encoding": {
+              "mp3_abr": {
+                "kbps": 160
+              }
+            }
+          }
+        },
+        "expected": "544297bf7aeca72d0d7e12053cad173b:37e983b2d150441b2e7720550112fa96:3",
+        "inputs": [
+          "544297bf7aeca72d0d7e12053cad173b:5875044ba3e01f6813cb10bd9b6eb231@1"
+        ],
+        "file": "tom-wave-mp3-2.mp3",
+        "max_bytes": 524288000
+      },
+      "host": [
+        {
+          "seconds": 2.919696271419525e-07,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6144000,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13707,
+              "parent_pid": 13542,
+              "rss_bytes": 262144,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13708,
+              "parent_pid": 13707,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7669022720,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 542851072
+          }
+        },
+        {
+          "seconds": 0.23988474998623133,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6144000,
+              "cpu_pct": 0.1
+            },
+            {
+              "pid": 13707,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 49.5
+            },
+            {
+              "pid": 13708,
+              "parent_pid": 13707,
+              "rss_bytes": 1081344,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.46122920798370615,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6144000,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13707,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 79.6
+            },
+            {
+              "pid": 13708,
+              "parent_pid": 13707,
+              "rss_bytes": 1081344,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.682557416963391,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6144000,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13707,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 87.0
+            },
+            {
+              "pid": 13708,
+              "parent_pid": 13707,
+              "rss_bytes": 1081344,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.9038943749619648,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6144000,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13707,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 94.7
+            },
+            {
+              "pid": 13708,
+              "parent_pid": 13707,
+              "rss_bytes": 1081344,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.1230952919577248,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6127616,
+              "cpu_pct": 0.3
+            }
+          ]
+        }
+      ],
+      "bytes": 4550928,
+      "allocated_bytes": 5230592
+    },
+    "wordcut": {
+      "host": [
+        {
+          "seconds": 1.25030055642128e-07,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143818752,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13696,
+              "parent_pid": 13555,
+              "rss_bytes": 294912,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7669022720,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 542851072
+          }
+        },
+        {
+          "seconds": 0.24653000000398606,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143818752,
+              "cpu_pct": 3.9
+            },
+            {
+              "pid": 13699,
+              "parent_pid": 13555,
+              "rss_bytes": 15171584,
+              "cpu_pct": 33.5
+            }
+          ]
+        },
+        {
+          "seconds": 0.4690247910330072,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143851520,
+              "cpu_pct": 6.6
+            },
+            {
+              "pid": 13699,
+              "parent_pid": 13555,
+              "rss_bytes": 15286272,
+              "cpu_pct": 62.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.6908321250230074,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143851520,
+              "cpu_pct": 9.4
+            },
+            {
+              "pid": 13699,
+              "parent_pid": 13555,
+              "rss_bytes": 15351808,
+              "cpu_pct": 90.6
+            }
+          ]
+        },
+        {
+          "seconds": 0.9185316250077449,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143851520,
+              "cpu_pct": 10.8
+            },
+            {
+              "pid": 13699,
+              "parent_pid": 13555,
+              "rss_bytes": 15433728,
+              "cpu_pct": 100.8
+            }
+          ]
+        },
+        {
+          "seconds": 1.1398595410282724,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143851520,
+              "cpu_pct": 11.0
+            },
+            {
+              "pid": 13699,
+              "parent_pid": 13555,
+              "rss_bytes": 15499264,
+              "cpu_pct": 105.4
+            }
+          ]
+        }
+      ],
+      "state": "complete",
+      "kind": "wave-mp3",
+      "tag": "wordcut-wave-mp3-2",
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/wordcut-wave-mp3-2.mp3",
+      "seconds": 1.1820529160000006,
+      "render_seconds": 1.1818505409999998,
+      "bytes": 4551020,
+      "hardware_decode": false,
+      "hardware_encode": false,
+      "spec": {
+        "kind": "audio",
+        "mix": [
+          {
+            "mediaId": "a47bb506-b0d4-45f1-8bf1-783750412b6c",
+            "start": 0,
+            "end": 300,
+            "at": 0,
+            "trackId": "track-a"
+          }
+        ],
+        "keepRanges": [
+          {
+            "start": 0,
+            "end": 300,
+            "silence": true
+          }
+        ],
+        "editedDuration": 300,
+        "startTime": 0,
+        "options": {
+          "format": "mp3"
+        }
+      }
+    },
+    "direct": {
+      "seconds": 1.2823824160150252,
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-nostdin",
+        "-n",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/resources/test-audio.wav",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-af",
+        "atrim=end_sample=14400000,asetpts=PTS-STARTPTS,aformat=sample_fmts=flt:channel_layouts=mono",
+        "-ar",
+        "48000",
+        "-c:a",
+        "libmp3lame",
+        "-abr",
+        "1",
+        "-b:a",
+        "160k",
+        "-f",
+        "mp3",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-wave-mp3-2.mp3"
+      ],
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-wave-mp3-2.mp3",
+      "host": [
+        {
+          "seconds": 1.2909877113997936e-06,
+          "tree": [
+            {
+              "pid": 13716,
+              "parent_pid": 13537,
+              "rss_bytes": 737280,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7669022720,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 542851072
+          }
+        },
+        {
+          "seconds": 0.24318766599753872,
+          "tree": [
+            {
+              "pid": 13716,
+              "parent_pid": 13537,
+              "rss_bytes": 17956864,
+              "cpu_pct": 52.8
+            }
+          ]
+        },
+        {
+          "seconds": 0.46392354101408273,
+          "tree": [
+            {
+              "pid": 13716,
+              "parent_pid": 13537,
+              "rss_bytes": 18087936,
+              "cpu_pct": 90.6
+            }
+          ]
+        },
+        {
+          "seconds": 0.6886103330180049,
+          "tree": [
+            {
+              "pid": 13716,
+              "parent_pid": 13537,
+              "rss_bytes": 18153472,
+              "cpu_pct": 108.1
+            }
+          ]
+        },
+        {
+          "seconds": 0.9120197080192156,
+          "tree": [
+            {
+              "pid": 13716,
+              "parent_pid": 13537,
+              "rss_bytes": 18169856,
+              "cpu_pct": 108.4
+            }
+          ]
+        },
+        {
+          "seconds": 1.1332828330341727,
+          "tree": [
+            {
+              "pid": 13716,
+              "parent_pid": 13537,
+              "rss_bytes": 18186240,
+              "cpu_pct": 114.3
+            }
+          ]
+        }
+      ],
+      "bytes": 4551116
+    }
+  },
+  {
+    "trial": 2,
+    "kind": "video-mp3",
+    "tom": {
+      "seconds": 1.1526781249558553,
+      "result": {
+        "object": null,
+        "state": "committed"
+      },
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/tom-video-mp3-2.mp3",
+      "spec": {
+        "program": {
+          "audio_file": {
+            "input": 0,
+            "sample": 0,
+            "extent": 14400000,
+            "rate": 48000,
+            "channels": "downmix_mono",
+            "encoding": {
+              "mp3_abr": {
+                "kbps": 160
+              }
+            }
+          }
+        },
+        "expected": "544297bf7aeca72d0d7e12053cad173b:37e983b2d150441b2e7720550112fa96:3",
+        "inputs": [
+          "544297bf7aeca72d0d7e12053cad173b:33e73aec2cf39dedc88bbb8c3997a678@1"
+        ],
+        "file": "tom-video-mp3-2.mp3",
+        "max_bytes": 524288000
+      },
+      "host": [
+        {
+          "seconds": 1.25030055642128e-07,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6176768,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13738,
+              "parent_pid": 13542,
+              "rss_bytes": 262144,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13739,
+              "parent_pid": 13738,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13740,
+              "parent_pid": 13542,
+              "rss_bytes": 442368,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13741,
+              "parent_pid": 13740,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7668236288,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 544260096
+          }
+        },
+        {
+          "seconds": 0.2441369170555845,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6176768,
+              "cpu_pct": 0.4
+            },
+            {
+              "pid": 13738,
+              "parent_pid": 13542,
+              "rss_bytes": 28180480,
+              "cpu_pct": 33.1
+            },
+            {
+              "pid": 13739,
+              "parent_pid": 13738,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13740,
+              "parent_pid": 13542,
+              "rss_bytes": 2113536,
+              "cpu_pct": 53.6
+            },
+            {
+              "pid": 13741,
+              "parent_pid": 13740,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.46946954203303903,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6176768,
+              "cpu_pct": 0.4
+            },
+            {
+              "pid": 13738,
+              "parent_pid": 13542,
+              "rss_bytes": 28180480,
+              "cpu_pct": 39.7
+            },
+            {
+              "pid": 13739,
+              "parent_pid": 13738,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13740,
+              "parent_pid": 13542,
+              "rss_bytes": 2113536,
+              "cpu_pct": 72.1
+            },
+            {
+              "pid": 13741,
+              "parent_pid": 13740,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.6935848340508528,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6176768,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13738,
+              "parent_pid": 13542,
+              "rss_bytes": 28196864,
+              "cpu_pct": 45.0
+            },
+            {
+              "pid": 13739,
+              "parent_pid": 13738,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13740,
+              "parent_pid": 13542,
+              "rss_bytes": 2113536,
+              "cpu_pct": 86.9
+            },
+            {
+              "pid": 13741,
+              "parent_pid": 13740,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.9198412920231931,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6176768,
+              "cpu_pct": 0.4
+            },
+            {
+              "pid": 13738,
+              "parent_pid": 13542,
+              "rss_bytes": 28196864,
+              "cpu_pct": 48.4
+            },
+            {
+              "pid": 13739,
+              "parent_pid": 13738,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13740,
+              "parent_pid": 13542,
+              "rss_bytes": 2113536,
+              "cpu_pct": 96.3
+            },
+            {
+              "pid": 13741,
+              "parent_pid": 13740,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.1416632500477135,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6176768,
+              "cpu_pct": 0.3
+            }
+          ]
+        }
+      ],
+      "bytes": 4394352,
+      "allocated_bytes": 5017600
+    },
+    "wordcut": {
+      "host": [
+        {
+          "seconds": 1.66997779160738e-07,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143851520,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13726,
+              "parent_pid": 13555,
+              "rss_bytes": 294912,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7669465088,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 543293440
+          }
+        },
+        {
+          "seconds": 0.2424167090211995,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143851520,
+              "cpu_pct": 0.1
+            },
+            {
+              "pid": 13726,
+              "parent_pid": 13555,
+              "rss_bytes": 26279936,
+              "cpu_pct": 57.8
+            }
+          ]
+        },
+        {
+          "seconds": 0.46923708397662267,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143900672,
+              "cpu_pct": 9.5
+            },
+            {
+              "pid": 13731,
+              "parent_pid": 13555,
+              "rss_bytes": 15237120,
+              "cpu_pct": 43.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.6904014170286246,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143917056,
+              "cpu_pct": 13.8
+            },
+            {
+              "pid": 13731,
+              "parent_pid": 13555,
+              "rss_bytes": 15302656,
+              "cpu_pct": 83.5
+            }
+          ]
+        },
+        {
+          "seconds": 0.9144066250300966,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143917056,
+              "cpu_pct": 11.5
+            },
+            {
+              "pid": 13731,
+              "parent_pid": 13555,
+              "rss_bytes": 15384576,
+              "cpu_pct": 98.8
+            }
+          ]
+        },
+        {
+          "seconds": 1.139211500005331,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143917056,
+              "cpu_pct": 10.2
+            },
+            {
+              "pid": 13731,
+              "parent_pid": 13555,
+              "rss_bytes": 15466496,
+              "cpu_pct": 105.2
+            }
+          ]
+        }
+      ],
+      "state": "complete",
+      "kind": "video-mp3",
+      "tag": "wordcut-video-mp3-2",
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/wordcut-video-mp3-2.mp3",
+      "seconds": 1.2681723330000023,
+      "render_seconds": 1.2679561659999998,
+      "bytes": 4394156,
+      "hardware_decode": false,
+      "hardware_encode": false,
+      "spec": {
+        "kind": "audio",
+        "mix": [
+          {
+            "mediaId": "58df2020-713b-4f6a-970d-392cbf399e3d",
+            "start": 0,
+            "end": 300,
+            "at": 0,
+            "trackId": "track-a"
+          }
+        ],
+        "keepRanges": [
+          {
+            "start": 0,
+            "end": 300,
+            "silence": true
+          }
+        ],
+        "editedDuration": 300,
+        "startTime": 0,
+        "options": {
+          "format": "mp3"
+        }
+      }
+    },
+    "direct": {
+      "seconds": 1.2504655409720726,
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-nostdin",
+        "-n",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/resources/test-1080p.mp4",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-af",
+        "atrim=end_sample=14400000,asetpts=PTS-STARTPTS,aformat=sample_fmts=flt:channel_layouts=mono",
+        "-ar",
+        "48000",
+        "-c:a",
+        "libmp3lame",
+        "-abr",
+        "1",
+        "-b:a",
+        "160k",
+        "-f",
+        "mp3",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-video-mp3-2.mp3"
+      ],
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-video-mp3-2.mp3",
+      "host": [
+        {
+          "seconds": 3.2079988159239292e-06,
+          "tree": [
+            {
+              "pid": 13749,
+              "parent_pid": 13537,
+              "rss_bytes": 442368,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7471104000,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 542867456
+          }
+        },
+        {
+          "seconds": 0.2420206250390038,
+          "tree": [
+            {
+              "pid": 13749,
+              "parent_pid": 13537,
+              "rss_bytes": 25706496,
+              "cpu_pct": 74.2
+            }
+          ]
+        },
+        {
+          "seconds": 0.4634970830520615,
+          "tree": [
+            {
+              "pid": 13749,
+              "parent_pid": 13537,
+              "rss_bytes": 25706496,
+              "cpu_pct": 116.7
+            }
+          ]
+        },
+        {
+          "seconds": 0.6882089580176398,
+          "tree": [
+            {
+              "pid": 13749,
+              "parent_pid": 13537,
+              "rss_bytes": 25722880,
+              "cpu_pct": 126.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.9095061250263825,
+          "tree": [
+            {
+              "pid": 13749,
+              "parent_pid": 13537,
+              "rss_bytes": 25722880,
+              "cpu_pct": 138.9
+            }
+          ]
+        },
+        {
+          "seconds": 1.1301738750189543,
+          "tree": [
+            {
+              "pid": 13749,
+              "parent_pid": 13537,
+              "rss_bytes": 25722880,
+              "cpu_pct": 143.5
+            }
+          ]
+        }
+      ],
+      "bytes": 4394595
+    }
+  },
+  {
+    "trial": 3,
+    "kind": "wave-mp3",
+    "tom": {
+      "seconds": 1.1249115839600563,
+      "result": {
+        "object": null,
+        "state": "committed"
+      },
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/tom-wave-mp3-3.mp3",
+      "spec": {
+        "program": {
+          "audio_file": {
+            "input": 0,
+            "sample": 0,
+            "extent": 14400000,
+            "rate": 48000,
+            "channels": "downmix_mono",
+            "encoding": {
+              "mp3_abr": {
+                "kbps": 160
+              }
+            }
+          }
+        },
+        "expected": "544297bf7aeca72d0d7e12053cad173b:37e983b2d150441b2e7720550112fa96:3",
+        "inputs": [
+          "544297bf7aeca72d0d7e12053cad173b:5875044ba3e01f6813cb10bd9b6eb231@1"
+        ],
+        "file": "tom-wave-mp3-3.mp3",
+        "max_bytes": 524288000
+      },
+      "host": [
+        {
+          "seconds": 1.66997779160738e-07,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6209536,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13759,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13760,
+              "parent_pid": 13759,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7471104000,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 542916608
+          }
+        },
+        {
+          "seconds": 0.24499750003451481,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6209536,
+              "cpu_pct": 0.2
+            },
+            {
+              "pid": 13759,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 53.5
+            },
+            {
+              "pid": 13760,
+              "parent_pid": 13759,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.4651057500159368,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6209536,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13759,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 80.5
+            },
+            {
+              "pid": 13760,
+              "parent_pid": 13759,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.6876619590329938,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6209536,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13759,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 89.0
+            },
+            {
+              "pid": 13760,
+              "parent_pid": 13759,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.9104219170403667,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6209536,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13759,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 94.3
+            },
+            {
+              "pid": 13760,
+              "parent_pid": 13759,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        }
+      ],
+      "bytes": 4550928,
+      "allocated_bytes": 5230592
+    },
+    "wordcut": {
+      "host": [
+        {
+          "seconds": 1.25030055642128e-07,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143917056,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13769,
+              "parent_pid": 13555,
+              "rss_bytes": 294912,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7472234496,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 544178176
+          }
+        },
+        {
+          "seconds": 0.24617791699711233,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143917056,
+              "cpu_pct": 15.1
+            },
+            {
+              "pid": 13771,
+              "parent_pid": 13555,
+              "rss_bytes": 15138816,
+              "cpu_pct": 20.4
+            }
+          ]
+        },
+        {
+          "seconds": 0.4691257079830393,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143917056,
+              "cpu_pct": 11.6
+            },
+            {
+              "pid": 13771,
+              "parent_pid": 13555,
+              "rss_bytes": 15286272,
+              "cpu_pct": 74.2
+            }
+          ]
+        },
+        {
+          "seconds": 0.6920974170207046,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143917056,
+              "cpu_pct": 10.9
+            },
+            {
+              "pid": 13771,
+              "parent_pid": 13555,
+              "rss_bytes": 15351808,
+              "cpu_pct": 86.1
+            }
+          ]
+        },
+        {
+          "seconds": 0.9187884170096368,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143917056,
+              "cpu_pct": 10.2
+            },
+            {
+              "pid": 13771,
+              "parent_pid": 13555,
+              "rss_bytes": 15433728,
+              "cpu_pct": 100.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.1398748329957016,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143917056,
+              "cpu_pct": 9.7
+            },
+            {
+              "pid": 13771,
+              "parent_pid": 13555,
+              "rss_bytes": 15499264,
+              "cpu_pct": 104.6
+            }
+          ]
+        }
+      ],
+      "state": "complete",
+      "kind": "wave-mp3",
+      "tag": "wordcut-wave-mp3-3",
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/wordcut-wave-mp3-3.mp3",
+      "seconds": 1.1900935419999987,
+      "render_seconds": 1.1898980420000007,
+      "bytes": 4551020,
+      "hardware_decode": false,
+      "hardware_encode": false,
+      "spec": {
+        "kind": "audio",
+        "mix": [
+          {
+            "mediaId": "a47bb506-b0d4-45f1-8bf1-783750412b6c",
+            "start": 0,
+            "end": 300,
+            "at": 0,
+            "trackId": "track-a"
+          }
+        ],
+        "keepRanges": [
+          {
+            "start": 0,
+            "end": 300,
+            "silence": true
+          }
+        ],
+        "editedDuration": 300,
+        "startTime": 0,
+        "options": {
+          "format": "mp3"
+        }
+      }
+    },
+    "direct": {
+      "seconds": 1.2844421250047162,
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-nostdin",
+        "-n",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/resources/test-audio.wav",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-af",
+        "atrim=end_sample=14400000,asetpts=PTS-STARTPTS,aformat=sample_fmts=flt:channel_layouts=mono",
+        "-ar",
+        "48000",
+        "-c:a",
+        "libmp3lame",
+        "-abr",
+        "1",
+        "-b:a",
+        "160k",
+        "-f",
+        "mp3",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-wave-mp3-3.mp3"
+      ],
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-wave-mp3-3.mp3",
+      "host": [
+        {
+          "seconds": 1.3750395737588406e-06,
+          "tree": [
+            {
+              "pid": 13778,
+              "parent_pid": 13537,
+              "rss_bytes": 671744,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7471529984,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 543604736
+          }
+        },
+        {
+          "seconds": 0.24612925003748387,
+          "tree": [
+            {
+              "pid": 13778,
+              "parent_pid": 13537,
+              "rss_bytes": 18006016,
+              "cpu_pct": 45.6
+            }
+          ]
+        },
+        {
+          "seconds": 0.47233100002631545,
+          "tree": [
+            {
+              "pid": 13778,
+              "parent_pid": 13537,
+              "rss_bytes": 18137088,
+              "cpu_pct": 87.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.6930455410038121,
+          "tree": [
+            {
+              "pid": 13778,
+              "parent_pid": 13537,
+              "rss_bytes": 18202624,
+              "cpu_pct": 104.3
+            }
+          ]
+        },
+        {
+          "seconds": 0.917042458022479,
+          "tree": [
+            {
+              "pid": 13778,
+              "parent_pid": 13537,
+              "rss_bytes": 18219008,
+              "cpu_pct": 110.5
+            }
+          ]
+        },
+        {
+          "seconds": 1.1418892500223592,
+          "tree": [
+            {
+              "pid": 13778,
+              "parent_pid": 13537,
+              "rss_bytes": 18235392,
+              "cpu_pct": 112.6
+            }
+          ]
+        }
+      ],
+      "bytes": 4551116
+    }
+  },
+  {
+    "trial": 3,
+    "kind": "video-mp3",
+    "tom": {
+      "seconds": 1.2000972499954514,
+      "result": {
+        "object": null,
+        "state": "committed"
+      },
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/tom-video-mp3-3.mp3",
+      "spec": {
+        "program": {
+          "audio_file": {
+            "input": 0,
+            "sample": 0,
+            "extent": 14400000,
+            "rate": 48000,
+            "channels": "downmix_mono",
+            "encoding": {
+              "mp3_abr": {
+                "kbps": 160
+              }
+            }
+          }
+        },
+        "expected": "544297bf7aeca72d0d7e12053cad173b:37e983b2d150441b2e7720550112fa96:3",
+        "inputs": [
+          "544297bf7aeca72d0d7e12053cad173b:33e73aec2cf39dedc88bbb8c3997a678@1"
+        ],
+        "file": "tom-video-mp3-3.mp3",
+        "max_bytes": 524288000
+      },
+      "host": [
+        {
+          "seconds": 2.0797597244381905e-07,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6242304,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13788,
+              "parent_pid": 13542,
+              "rss_bytes": 294912,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13789,
+              "parent_pid": 13788,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13790,
+              "parent_pid": 13542,
+              "rss_bytes": 114688,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13791,
+              "parent_pid": 13790,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7471087616,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 543162368
+          }
+        },
+        {
+          "seconds": 0.24226491700392216,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6242304,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13788,
+              "parent_pid": 13542,
+              "rss_bytes": 28131328,
+              "cpu_pct": 31.3
+            },
+            {
+              "pid": 13789,
+              "parent_pid": 13788,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13790,
+              "parent_pid": 13542,
+              "rss_bytes": 2113536,
+              "cpu_pct": 50.9
+            },
+            {
+              "pid": 13791,
+              "parent_pid": 13790,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.4635702499654144,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6242304,
+              "cpu_pct": 0.4
+            },
+            {
+              "pid": 13788,
+              "parent_pid": 13542,
+              "rss_bytes": 28131328,
+              "cpu_pct": 38.0
+            },
+            {
+              "pid": 13789,
+              "parent_pid": 13788,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13790,
+              "parent_pid": 13542,
+              "rss_bytes": 2113536,
+              "cpu_pct": 69.4
+            },
+            {
+              "pid": 13791,
+              "parent_pid": 13790,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.688833916967269,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6242304,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13788,
+              "parent_pid": 13542,
+              "rss_bytes": 28213248,
+              "cpu_pct": 43.7
+            },
+            {
+              "pid": 13789,
+              "parent_pid": 13788,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13790,
+              "parent_pid": 13542,
+              "rss_bytes": 2113536,
+              "cpu_pct": 83.8
+            },
+            {
+              "pid": 13791,
+              "parent_pid": 13790,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.9089060419937596,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6242304,
+              "cpu_pct": 0.4
+            },
+            {
+              "pid": 13788,
+              "parent_pid": 13542,
+              "rss_bytes": 28213248,
+              "cpu_pct": 47.9
+            },
+            {
+              "pid": 13789,
+              "parent_pid": 13788,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13790,
+              "parent_pid": 13542,
+              "rss_bytes": 2113536,
+              "cpu_pct": 91.0
+            },
+            {
+              "pid": 13791,
+              "parent_pid": 13790,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.1302324999705888,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6242304,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13788,
+              "parent_pid": 13542,
+              "rss_bytes": 28213248,
+              "cpu_pct": 47.0
+            },
+            {
+              "pid": 13789,
+              "parent_pid": 13788,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13790,
+              "parent_pid": 13542,
+              "rss_bytes": 2113536,
+              "cpu_pct": 93.7
+            },
+            {
+              "pid": 13791,
+              "parent_pid": 13790,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        }
+      ],
+      "bytes": 4394352,
+      "allocated_bytes": 4845568
+    },
+    "wordcut": {
+      "host": [
+        {
+          "seconds": 2.500019036233425e-07,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143917056,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13800,
+              "parent_pid": 13555,
+              "rss_bytes": 294912,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7471087616,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 543162368
+          }
+        },
+        {
+          "seconds": 0.24197108403313905,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143917056,
+              "cpu_pct": 0.1
+            },
+            {
+              "pid": 13800,
+              "parent_pid": 13555,
+              "rss_bytes": 24985600,
+              "cpu_pct": 62.2
+            }
+          ]
+        },
+        {
+          "seconds": 0.4688240420073271,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143982592,
+              "cpu_pct": 13.8
+            },
+            {
+              "pid": 13803,
+              "parent_pid": 13555,
+              "rss_bytes": 15237120,
+              "cpu_pct": 43.4
+            }
+          ]
+        },
+        {
+          "seconds": 0.6899595420109108,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143982592,
+              "cpu_pct": 11.2
+            },
+            {
+              "pid": 13803,
+              "parent_pid": 13555,
+              "rss_bytes": 15319040,
+              "cpu_pct": 83.1
+            }
+          ]
+        },
+        {
+          "seconds": 0.9139694170444272,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143982592,
+              "cpu_pct": 10.4
+            },
+            {
+              "pid": 13803,
+              "parent_pid": 13555,
+              "rss_bytes": 15400960,
+              "cpu_pct": 98.6
+            }
+          ]
+        },
+        {
+          "seconds": 1.1344429590390064,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 143982592,
+              "cpu_pct": 9.9
+            },
+            {
+              "pid": 13803,
+              "parent_pid": 13555,
+              "rss_bytes": 15466496,
+              "cpu_pct": 101.0
+            }
+          ]
+        }
+      ],
+      "state": "complete",
+      "kind": "video-mp3",
+      "tag": "wordcut-video-mp3-3",
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/wordcut-video-mp3-3.mp3",
+      "seconds": 1.2842455420000005,
+      "render_seconds": 1.2837734999999992,
+      "bytes": 4394156,
+      "hardware_decode": false,
+      "hardware_encode": false,
+      "spec": {
+        "kind": "audio",
+        "mix": [
+          {
+            "mediaId": "58df2020-713b-4f6a-970d-392cbf399e3d",
+            "start": 0,
+            "end": 300,
+            "at": 0,
+            "trackId": "track-a"
+          }
+        ],
+        "keepRanges": [
+          {
+            "start": 0,
+            "end": 300,
+            "silence": true
+          }
+        ],
+        "editedDuration": 300,
+        "startTime": 0,
+        "options": {
+          "format": "mp3"
+        }
+      }
+    },
+    "direct": {
+      "seconds": 1.2522362919989973,
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-nostdin",
+        "-n",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/resources/test-1080p.mp4",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-af",
+        "atrim=end_sample=14400000,asetpts=PTS-STARTPTS,aformat=sample_fmts=flt:channel_layouts=mono",
+        "-ar",
+        "48000",
+        "-c:a",
+        "libmp3lame",
+        "-abr",
+        "1",
+        "-b:a",
+        "160k",
+        "-f",
+        "mp3",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-video-mp3-3.mp3"
+      ],
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-video-mp3-3.mp3",
+      "host": [
+        {
+          "seconds": 1.167005393654108e-06,
+          "tree": [
+            {
+              "pid": 13809,
+              "parent_pid": 13537,
+              "rss_bytes": 458752,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7471529984,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 543604736
+          }
+        },
+        {
+          "seconds": 0.23798720899503678,
+          "tree": [
+            {
+              "pid": 13809,
+              "parent_pid": 13537,
+              "rss_bytes": 25739264,
+              "cpu_pct": 51.1
+            }
+          ]
+        },
+        {
+          "seconds": 0.45932645903667435,
+          "tree": [
+            {
+              "pid": 13809,
+              "parent_pid": 13537,
+              "rss_bytes": 25739264,
+              "cpu_pct": 107.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.6848643340053968,
+          "tree": [
+            {
+              "pid": 13809,
+              "parent_pid": 13537,
+              "rss_bytes": 25755648,
+              "cpu_pct": 127.2
+            }
+          ]
+        },
+        {
+          "seconds": 0.9046589590143412,
+          "tree": [
+            {
+              "pid": 13809,
+              "parent_pid": 13537,
+              "rss_bytes": 25755648,
+              "cpu_pct": 136.4
+            }
+          ]
+        },
+        {
+          "seconds": 1.1259985840297304,
+          "tree": [
+            {
+              "pid": 13809,
+              "parent_pid": 13537,
+              "rss_bytes": 25755648,
+              "cpu_pct": 139.4
+            }
+          ]
+        }
+      ],
+      "bytes": 4394595
+    }
+  },
+  {
+    "trial": 4,
+    "kind": "wave-mp3",
+    "tom": {
+      "seconds": 1.1282494580373168,
+      "result": {
+        "object": null,
+        "state": "committed"
+      },
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/tom-wave-mp3-4.mp3",
+      "spec": {
+        "program": {
+          "audio_file": {
+            "input": 0,
+            "sample": 0,
+            "extent": 14400000,
+            "rate": 48000,
+            "channels": "downmix_mono",
+            "encoding": {
+              "mp3_abr": {
+                "kbps": 160
+              }
+            }
+          }
+        },
+        "expected": "544297bf7aeca72d0d7e12053cad173b:37e983b2d150441b2e7720550112fa96:3",
+        "inputs": [
+          "544297bf7aeca72d0d7e12053cad173b:5875044ba3e01f6813cb10bd9b6eb231@1"
+        ],
+        "file": "tom-wave-mp3-4.mp3",
+        "max_bytes": 524288000
+      },
+      "host": [
+        {
+          "seconds": 1.66997779160738e-07,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6307840,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13830,
+              "parent_pid": 13542,
+              "rss_bytes": 376832,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13831,
+              "parent_pid": 13830,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7467368448,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 543195136
+          }
+        },
+        {
+          "seconds": 0.2413086669985205,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6307840,
+              "cpu_pct": 0.2
+            },
+            {
+              "pid": 13830,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 47.8
+            },
+            {
+              "pid": 13831,
+              "parent_pid": 13830,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.46446450002258644,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6307840,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13830,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 78.1
+            },
+            {
+              "pid": 13831,
+              "parent_pid": 13830,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.686629833013285,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6307840,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13830,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 91.4
+            },
+            {
+              "pid": 13831,
+              "parent_pid": 13830,
+              "rss_bytes": 1081344,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.9081510829855688,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6307840,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13830,
+              "parent_pid": 13542,
+              "rss_bytes": 2162688,
+              "cpu_pct": 93.4
+            },
+            {
+              "pid": 13831,
+              "parent_pid": 13830,
+              "rss_bytes": 1081344,
+              "cpu_pct": 0.0
+            }
+          ]
+        }
+      ],
+      "bytes": 4550928,
+      "allocated_bytes": 5189632
+    },
+    "wordcut": {
+      "host": [
+        {
+          "seconds": 1.66997779160738e-07,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 144048128,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13819,
+              "parent_pid": 13555,
+              "rss_bytes": 294912,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7471529984,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 543604736
+          }
+        },
+        {
+          "seconds": 0.2427104579983279,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 144048128,
+              "cpu_pct": 3.4
+            },
+            {
+              "pid": 13822,
+              "parent_pid": 13555,
+              "rss_bytes": 15138816,
+              "cpu_pct": 32.3
+            }
+          ]
+        },
+        {
+          "seconds": 0.4672778749954887,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 144048128,
+              "cpu_pct": 5.9
+            },
+            {
+              "pid": 13822,
+              "parent_pid": 13555,
+              "rss_bytes": 15286272,
+              "cpu_pct": 61.6
+            }
+          ]
+        },
+        {
+          "seconds": 0.6886113749933429,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 144064512,
+              "cpu_pct": 8.0
+            },
+            {
+              "pid": 13822,
+              "parent_pid": 13555,
+              "rss_bytes": 15351808,
+              "cpu_pct": 90.3
+            }
+          ]
+        },
+        {
+          "seconds": 0.9142610419658013,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 144097280,
+              "cpu_pct": 9.5
+            },
+            {
+              "pid": 13822,
+              "parent_pid": 13555,
+              "rss_bytes": 15433728,
+              "cpu_pct": 101.3
+            }
+          ]
+        },
+        {
+          "seconds": 1.1415221669594757,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 144097280,
+              "cpu_pct": 9.5
+            },
+            {
+              "pid": 13822,
+              "parent_pid": 13555,
+              "rss_bytes": 15499264,
+              "cpu_pct": 104.3
+            }
+          ]
+        }
+      ],
+      "state": "complete",
+      "kind": "wave-mp3",
+      "tag": "wordcut-wave-mp3-4",
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/wordcut-wave-mp3-4.mp3",
+      "seconds": 1.185442959,
+      "render_seconds": 1.185242250000003,
+      "bytes": 4551020,
+      "hardware_decode": false,
+      "hardware_encode": false,
+      "spec": {
+        "kind": "audio",
+        "mix": [
+          {
+            "mediaId": "a47bb506-b0d4-45f1-8bf1-783750412b6c",
+            "start": 0,
+            "end": 300,
+            "at": 0,
+            "trackId": "track-a"
+          }
+        ],
+        "keepRanges": [
+          {
+            "start": 0,
+            "end": 300,
+            "silence": true
+          }
+        ],
+        "editedDuration": 300,
+        "startTime": 0,
+        "options": {
+          "format": "mp3"
+        }
+      }
+    },
+    "direct": {
+      "seconds": 1.2817124580033123,
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-nostdin",
+        "-n",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/resources/test-audio.wav",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-af",
+        "atrim=end_sample=14400000,asetpts=PTS-STARTPTS,aformat=sample_fmts=flt:channel_layouts=mono",
+        "-ar",
+        "48000",
+        "-c:a",
+        "libmp3lame",
+        "-abr",
+        "1",
+        "-b:a",
+        "160k",
+        "-f",
+        "mp3",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-wave-mp3-4.mp3"
+      ],
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-wave-mp3-4.mp3",
+      "host": [
+        {
+          "seconds": 1.4999532140791416e-06,
+          "tree": [
+            {
+              "pid": 13838,
+              "parent_pid": 13537,
+              "rss_bytes": 458752,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7467335680,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 543162368
+          }
+        },
+        {
+          "seconds": 0.24194699997315183,
+          "tree": [
+            {
+              "pid": 13838,
+              "parent_pid": 13537,
+              "rss_bytes": 17973248,
+              "cpu_pct": 53.9
+            }
+          ]
+        },
+        {
+          "seconds": 0.4659305829554796,
+          "tree": [
+            {
+              "pid": 13838,
+              "parent_pid": 13537,
+              "rss_bytes": 18120704,
+              "cpu_pct": 91.7
+            }
+          ]
+        },
+        {
+          "seconds": 0.6872003749595024,
+          "tree": [
+            {
+              "pid": 13838,
+              "parent_pid": 13537,
+              "rss_bytes": 18186240,
+              "cpu_pct": 105.4
+            }
+          ]
+        },
+        {
+          "seconds": 0.9112662919797003,
+          "tree": [
+            {
+              "pid": 13838,
+              "parent_pid": 13537,
+              "rss_bytes": 18202624,
+              "cpu_pct": 108.5
+            }
+          ]
+        },
+        {
+          "seconds": 1.1378768329741433,
+          "tree": [
+            {
+              "pid": 13838,
+              "parent_pid": 13537,
+              "rss_bytes": 18219008,
+              "cpu_pct": 111.5
+            }
+          ]
+        }
+      ],
+      "bytes": 4551116
+    }
+  },
+  {
+    "trial": 4,
+    "kind": "video-mp3",
+    "tom": {
+      "seconds": 1.1725487080402672,
+      "result": {
+        "object": null,
+        "state": "committed"
+      },
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/tom-video-mp3-4.mp3",
+      "spec": {
+        "program": {
+          "audio_file": {
+            "input": 0,
+            "sample": 0,
+            "extent": 14400000,
+            "rate": 48000,
+            "channels": "downmix_mono",
+            "encoding": {
+              "mp3_abr": {
+                "kbps": 160
+              }
+            }
+          }
+        },
+        "expected": "544297bf7aeca72d0d7e12053cad173b:37e983b2d150441b2e7720550112fa96:3",
+        "inputs": [
+          "544297bf7aeca72d0d7e12053cad173b:33e73aec2cf39dedc88bbb8c3997a678@1"
+        ],
+        "file": "tom-video-mp3-4.mp3",
+        "max_bytes": 524288000
+      },
+      "host": [
+        {
+          "seconds": 8.300412446260452e-08,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6340608,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13858,
+              "parent_pid": 13542,
+              "rss_bytes": 311296,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13859,
+              "parent_pid": 13858,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13860,
+              "parent_pid": 13542,
+              "rss_bytes": 114688,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13861,
+              "parent_pid": 13860,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7467778048,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 543604736
+          }
+        },
+        {
+          "seconds": 0.2423297080094926,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6340608,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13858,
+              "parent_pid": 13542,
+              "rss_bytes": 28082176,
+              "cpu_pct": 30.8
+            },
+            {
+              "pid": 13859,
+              "parent_pid": 13858,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13860,
+              "parent_pid": 13542,
+              "rss_bytes": 2129920,
+              "cpu_pct": 49.6
+            },
+            {
+              "pid": 13861,
+              "parent_pid": 13860,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.46377062500687316,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6340608,
+              "cpu_pct": 0.4
+            },
+            {
+              "pid": 13858,
+              "parent_pid": 13542,
+              "rss_bytes": 28082176,
+              "cpu_pct": 36.3
+            },
+            {
+              "pid": 13859,
+              "parent_pid": 13858,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13860,
+              "parent_pid": 13542,
+              "rss_bytes": 2129920,
+              "cpu_pct": 65.0
+            },
+            {
+              "pid": 13861,
+              "parent_pid": 13860,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.6854320830316283,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6340608,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13858,
+              "parent_pid": 13542,
+              "rss_bytes": 28098560,
+              "cpu_pct": 45.1
+            },
+            {
+              "pid": 13859,
+              "parent_pid": 13858,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13860,
+              "parent_pid": 13542,
+              "rss_bytes": 2129920,
+              "cpu_pct": 86.0
+            },
+            {
+              "pid": 13861,
+              "parent_pid": 13860,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 0.9120688330149278,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6340608,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13858,
+              "parent_pid": 13542,
+              "rss_bytes": 28098560,
+              "cpu_pct": 47.4
+            },
+            {
+              "pid": 13859,
+              "parent_pid": 13858,
+              "rss_bytes": 1064960,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13860,
+              "parent_pid": 13542,
+              "rss_bytes": 2129920,
+              "cpu_pct": 93.0
+            },
+            {
+              "pid": 13861,
+              "parent_pid": 13860,
+              "rss_bytes": 1048576,
+              "cpu_pct": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.1369617499876767,
+          "tree": [
+            {
+              "pid": 13542,
+              "parent_pid": 13537,
+              "rss_bytes": 6340608,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13858,
+              "parent_pid": 13542,
+              "rss_bytes": 0,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13860,
+              "parent_pid": 13542,
+              "rss_bytes": 0,
+              "cpu_pct": 0.0
+            }
+          ]
+        }
+      ],
+      "bytes": 4394352,
+      "allocated_bytes": 4915200
+    },
+    "wordcut": {
+      "host": [
+        {
+          "seconds": 7.500057108700275e-07,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 144097280,
+              "cpu_pct": 0.0
+            },
+            {
+              "pid": 13848,
+              "parent_pid": 13555,
+              "rss_bytes": 294912,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7467335680,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 543162368
+          }
+        },
+        {
+          "seconds": 0.24737975001335144,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 144097280,
+              "cpu_pct": 0.3
+            },
+            {
+              "pid": 13848,
+              "parent_pid": 13555,
+              "rss_bytes": 26804224,
+              "cpu_pct": 60.1
+            }
+          ]
+        },
+        {
+          "seconds": 0.47584995900979266,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 144146432,
+              "cpu_pct": 10.3
+            },
+            {
+              "pid": 13851,
+              "parent_pid": 13555,
+              "rss_bytes": 15286272,
+              "cpu_pct": 39.8
+            }
+          ]
+        },
+        {
+          "seconds": 0.6994953340035863,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 144146432,
+              "cpu_pct": 13.0
+            },
+            {
+              "pid": 13851,
+              "parent_pid": 13555,
+              "rss_bytes": 15351808,
+              "cpu_pct": 82.3
+            }
+          ]
+        },
+        {
+          "seconds": 0.9208809999981895,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 144146432,
+              "cpu_pct": 11.2
+            },
+            {
+              "pid": 13851,
+              "parent_pid": 13555,
+              "rss_bytes": 15433728,
+              "cpu_pct": 98.4
+            }
+          ]
+        },
+        {
+          "seconds": 1.1448494590003975,
+          "tree": [
+            {
+              "pid": 13555,
+              "parent_pid": 13537,
+              "rss_bytes": 144146432,
+              "cpu_pct": 10.3
+            },
+            {
+              "pid": 13851,
+              "parent_pid": 13555,
+              "rss_bytes": 15499264,
+              "cpu_pct": 104.0
+            }
+          ]
+        }
+      ],
+      "state": "complete",
+      "kind": "video-mp3",
+      "tag": "wordcut-video-mp3-4",
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/wordcut-video-mp3-4.mp3",
+      "seconds": 1.2940139170000038,
+      "render_seconds": 1.2938226250000007,
+      "bytes": 4394156,
+      "hardware_decode": false,
+      "hardware_encode": false,
+      "spec": {
+        "kind": "audio",
+        "mix": [
+          {
+            "mediaId": "58df2020-713b-4f6a-970d-392cbf399e3d",
+            "start": 0,
+            "end": 300,
+            "at": 0,
+            "trackId": "track-a"
+          }
+        ],
+        "keepRanges": [
+          {
+            "start": 0,
+            "end": 300,
+            "silence": true
+          }
+        ],
+        "editedDuration": 300,
+        "startTime": 0,
+        "options": {
+          "format": "mp3"
+        }
+      }
+    },
+    "direct": {
+      "seconds": 1.304542500001844,
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-nostdin",
+        "-n",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/resources/test-1080p.mp4",
+        "-map",
+        "0:a:0",
+        "-vn",
+        "-af",
+        "atrim=end_sample=14400000,asetpts=PTS-STARTPTS,aformat=sample_fmts=flt:channel_layouts=mono",
+        "-ar",
+        "48000",
+        "-c:a",
+        "libmp3lame",
+        "-abr",
+        "1",
+        "-b:a",
+        "160k",
+        "-f",
+        "mp3",
+        "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-video-mp3-4.mp3"
+      ],
+      "output": "/private/tmp/tom-pme-dev-20261211/runs/wordcut-mp3-packed-default/direct-video-mp3-4.mp3",
+      "host": [
+        {
+          "seconds": 1.1249794624745846e-06,
+          "tree": [
+            {
+              "pid": 13869,
+              "parent_pid": 13537,
+              "rss_bytes": 540672,
+              "cpu_pct": 0.0
+            }
+          ],
+          "system_gpu": {
+            "Alloc system memory": 7467368448,
+            "Tiler Utilization %": 7,
+            "Renderer Utilization %": 7,
+            "Device Utilization %": 7,
+            "In use system memory": 543195136
+          }
+        },
+        {
+          "seconds": 0.24380095797823742,
+          "tree": [
+            {
+              "pid": 13869,
+              "parent_pid": 13537,
+              "rss_bytes": 25706496,
+              "cpu_pct": 66.1
+            }
+          ]
+        },
+        {
+          "seconds": 0.4678254169994034,
+          "tree": [
+            {
+              "pid": 13869,
+              "parent_pid": 13537,
+              "rss_bytes": 25706496,
+              "cpu_pct": 113.2
+            }
+          ]
+        },
+        {
+          "seconds": 0.6917833330226131,
+          "tree": [
+            {
+              "pid": 13869,
+              "parent_pid": 13537,
+              "rss_bytes": 25722880,
+              "cpu_pct": 130.1
+            }
+          ]
+        },
+        {
+          "seconds": 0.9157824169960804,
+          "tree": [
+            {
+              "pid": 13869,
+              "parent_pid": 13537,
+              "rss_bytes": 25722880,
+              "cpu_pct": 120.8
+            }
+          ]
+        },
+        {
+          "seconds": 1.137136792007368,
+          "tree": [
+            {
+              "pid": 13869,
+              "parent_pid": 13537,
+              "rss_bytes": 25722880,
+              "cpu_pct": 132.0
+            }
+          ]
+        }
+      ],
+      "bytes": 4394595
+    }
+  }
+]
