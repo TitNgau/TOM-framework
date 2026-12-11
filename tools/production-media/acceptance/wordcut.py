@@ -157,8 +157,29 @@ def direct_measure(root, kind, run):
     return dict(seconds=duration, argv=argv, output=sink.as_posix(), host=observed, bytes=sink.stat().st_size)
 
 
+def environment(binary, root):
+    bundle=Path("/Applications/WordCut.app/Contents")
+    product_ffmpeg=bundle/"Resources/NativeResources/ffmpeg/ffmpeg"
+    native=bundle/"Resources/local-engine/native-services.cjs"
+    def result(*argv):
+        return subprocess.check_output(argv,text=True).strip()
+    product=result("/usr/libexec/PlistBuddy","-c","Print :CFBundleShortVersionString",bundle/"Info.plist")
+    snapshot=dict(product=product,product_ffmpeg=result(product_ffmpeg,"-version"),
+        product_backend_sha256=digest(native),product_ffmpeg_sha256=digest(product_ffmpeg),
+        native_ffmpeg=result("ffmpeg","-version"),node=result("node","--version"),
+        system=result("sw_vers"),hardware=result("sysctl","hw.model","hw.ncpu","hw.memsize"),
+        tom_sha256=digest(binary),resources={path.name:dict(bytes=path.stat().st_size,sha256=digest(path))
+                                            for path in (root/"resources").iterdir()})
+    writer=binary.with_name("tom-mp3-writer")
+    if writer.is_file():
+        snapshot["mp3_adapter"]=dict(sha256=digest(writer),version=result(writer,"--version"))
+    record(root/"paired-environment.json",snapshot)
+    assert product=="2.0.12",product
+
+
 def main(binary, fixtures, root, repetitions, measure_direct, audio_only):
     setup(binary, root, {name: fixtures / name for name in ("test-1080p.mp4", "test-audio.wav")})
+    environment(binary, root)
     sandbox = root / "temp"
     sandbox.mkdir()
     env = dict(os.environ, TMPDIR=str(sandbox), TOM_WORDCUT_TRACE=str(root / "wordcut-argv.jsonl"))
