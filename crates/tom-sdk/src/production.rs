@@ -376,6 +376,18 @@ pub struct StreamExport {
     pub deadline_ms: Option<u64>,
 }
 
+/// Transfer an adapter-owned temporary file into the host publication protocol.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PreparedOutput {
+    pub expected: Revision,
+    pub inputs: Vec<ObjectRef>,
+    pub temporary: String,
+    pub file: String,
+    pub max_bytes: u64,
+    pub deadline_ms: Option<u64>,
+}
+
 impl Production {
     fn add(
         &mut self,
@@ -811,6 +823,109 @@ impl Session {
         )
     }
 
+    /// Adopt a completed file from a project-owned stage on the output filesystem.
+    /// The adapter closes all writers and retains responsibility for its temporary link.
+    pub fn adopt_prepared_output(
+        &mut self,
+        access: Access,
+        name: &str,
+        request: PreparedOutput,
+    ) -> Result<JobStatus> {
+        use std::{fs, os::unix::fs::MetadataExt};
+        access.require(Access::Full)?;
+        if request.max_bytes == 0 || request.max_bytes > self.production.policy.max_output_bytes {
+            return Err(tom_media::Error::Limit.into());
+        }
+        let fingerprint =
+            Sha256::digest(serde_json::to_vec(&("prepared-output-v1", &request))?).into();
+        if let Some(job) = self.production.jobs.get(name) {
+            if job.hash != fingerprint {
+                return Err(Error::Conflict);
+            }
+            return Ok(lock(&job.state)?.status());
+        }
+        if let Some(published) =
+            crate::production_receipt::published(&self.project, &self.outputs, name)?
+        {
+            if published != fingerprint {
+                return Err(Error::Conflict);
+            }
+            return Ok(JobStatus::Committed { object: None });
+        }
+        if request.expected != self.project.query().revision() {
+            return Err(Error::Conflict);
+        }
+        let target = crate::session::output_path(&self.outputs, &request.file)?;
+        let temporary = crate::session::output_path(&self.outputs, &request.temporary)?;
+        let namespace = self.project.issuer().to_string();
+        if !StagedOutput::owns_stage_path(&self.outputs, &namespace, &temporary)
+            || target.exists()
+            || !temporary.symlink_metadata()?.is_file()
+        {
+            return Err(Error::invalid("prepared output path"));
+        }
+        let mut bindings = request
+            .inputs
+            .iter()
+            .map(|key| -> Result<_> {
+                let (_, binding) = self.project.original(key)?;
+                Self::check_resource(&self.resources, binding)?;
+                Ok(binding.clone())
+            })
+            .collect::<Result<Vec<_>>>()?;
+        let outputs = self.outputs.clone();
+        self.production.add(
+            name,
+            fingerprint,
+            request.deadline_ms,
+            request.max_bytes,
+            move |cancel, progress| {
+                for binding in &bindings {
+                    cancel.check()?;
+                    binding.open()?;
+                }
+                let original = temporary.symlink_metadata()?;
+                if !original.is_file() || original.len() == 0 || original.len() > request.max_bytes
+                {
+                    return Err(tom_media::Error::Limit.into());
+                }
+                let staged = StagedOutput::create(&outputs, &namespace, target)?;
+                fs::hard_link(&temporary, &staged.file)?;
+                let received = staged.file.symlink_metadata()?;
+                if !received.is_file()
+                    || (
+                        received.dev(),
+                        received.ino(),
+                        received.len(),
+                        received.mtime(),
+                        received.mtime_nsec(),
+                    ) != (
+                        original.dev(),
+                        original.ino(),
+                        original.len(),
+                        original.mtime(),
+                        original.mtime_nsec(),
+                    )
+                {
+                    return Err(tom_media::Error::Replaced.into());
+                }
+                let file = File::open(&staged.file)?;
+                file.sync_all()?;
+                bindings.push(OriginalBinding {
+                    path: staged.file.clone(),
+                    stamp: FileStamp::read(&file.metadata()?)?,
+                });
+                cancel.check()?;
+                progress.report(ProgressSnapshot {
+                    frames: 0,
+                    micros: 0,
+                    bytes: received.len(),
+                });
+                Ok(Artifact::Output(staged, bindings, request.expected))
+            },
+        )
+    }
+
     pub fn production_status(&self, access: Access, request: &str) -> Result<JobStatus> {
         access.require(Access::Query)?;
         if self.production.jobs.contains_key(request) {
@@ -886,7 +1001,15 @@ impl Session {
                     return Err(Error::Conflict);
                 }
                 for binding in bindings {
-                    binding.open()?;
+                    if binding.path == staged.file && staged.is_linked()? {
+                        if crate::production_receipt::published(&self.project, &self.outputs, name)?
+                            != Some(job.hash)
+                        {
+                            return Err(tom_media::Error::Replaced.into());
+                        }
+                    } else {
+                        binding.open()?;
+                    }
                 }
                 crate::production_receipt::write(
                     &self.project,
@@ -911,6 +1034,15 @@ impl Session {
     pub fn original_media(&self, access: Access, key: ObjectRef) -> Result<&OriginalMedia> {
         access.require(Access::Query)?;
         Ok(self.project.original(&key)?.0)
+    }
+
+    /// Check that the original is still accessible with its verified file identity.
+    pub fn verify_original(&self, access: Access, key: ObjectRef) -> Result<&OriginalMedia> {
+        access.require(Access::Read)?;
+        let (media, binding) = self.project.original(&key)?;
+        Self::check_resource(&self.resources, binding)?;
+        binding.open()?;
+        Ok(media)
     }
 
     pub fn open_original_wave(&self, access: Access, key: ObjectRef) -> Result<VerifiedWave> {
@@ -1086,6 +1218,11 @@ impl Session {
                 task()?,
                 val(req, "spec")?
             )?)),
+            "production_adopt_output" => Ok(json!(self.adopt_prepared_output(
+                access,
+                task()?,
+                val(req, "spec")?
+            )?)),
             "production_progress" => Ok(json!(self.production_progress(access, task()?)?)),
             "production_task" => Ok(json!(self.production_status(access, task()?)?)),
             "production_cancel" => Ok(json!(self.cancel_production(access, task()?)?)),
@@ -1191,6 +1328,9 @@ impl Session {
                 Ok(json!({"revision":committed,"object":key,"scalars":scalars}))
             }
             "production_original" => Ok(json!(self.original_media(access, val(req, "key")?)?)),
+            "production_check_original" => {
+                Ok(json!(self.verify_original(access, val(req, "key")?)?))
+            }
             "production_audio_range" => {
                 if req.get("file").is_some() {
                     access.require(Access::Full)?;

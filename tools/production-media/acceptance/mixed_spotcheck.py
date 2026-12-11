@@ -140,19 +140,21 @@ def read_audio_windows(artifact, positions):
         assert process.wait()==0
 
 
-def run(tom, root):
-    config=json.loads((root/"mixed-configuration.json").read_text())["Streaming"]
+def run(tom, root, artifact=None, evidence=None):
+    artifact = artifact or root/"mixed.mp4"
+    evidence = evidence or root
+    config=json.loads((evidence/"mixed-configuration.json").read_text())["Streaming"]
     plan=json.loads(config["configuration"])
     files={key:name for name,key in json.loads((root/"inputs.json").read_text()).items()}
     sdk=Server(tom,root)
     try:
-        pictures=[picture(sdk,root,files,plan["visual_tracks"],plan["settings"],sec)
+        pictures=[picture(sdk,root,files,plan["visual_tracks"],plan["settings"],sec,artifact=artifact)
                   for sec in (0,22,45,1204,2726,5438)]
         sound=[audio(sdk,root,files,plan["audio_tracks"],sec,raw,decoder)
-               for sec,raw,decoder in read_audio_windows(root/"mixed.mp4",(1,23,45,1800,3598,5446))]
+               for sec,raw,decoder in read_audio_windows(artifact,(1,23,45,1800,3598,5446))]
     finally:
         sdk.close()
-    record(root/"mixed-content-comparison.json",
+    record(evidence/"mixed-content-comparison.json",
            dict(picture_reference=pictures,audio_reference=sound,computation=config["key"]))
 
 

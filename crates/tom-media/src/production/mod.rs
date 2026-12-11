@@ -3,6 +3,7 @@ mod audio_preview;
 mod audio_range;
 pub use audio_preview::AudioPreviewStream;
 mod envelope;
+mod front_index;
 mod pcm_mix;
 pub mod pipeline;
 pub use audio_range::read_audio_range;

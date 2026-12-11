@@ -82,10 +82,14 @@ def verify(path, expected, evidence):
                                                  audio_sha256=sha.hexdigest(),sha256=digest(path)))
 
 
-def run(binary, root, test_input, cancel_test):
+def run(binary, root, test_input, cancel_test, file="mixed.mp4", evidence=None):
     smoke=test_input is not None
     if smoke:
         fixture(binary, root, test_input)
+    if evidence is None:
+        evidence = root
+    else:
+        evidence.mkdir(mode=0o700)
     config = configuration(smoke)
     audio = {domain:round(.15+.01*(index%7),2) for index,domain in enumerate(DOMAINS[:1 if smoke else 32])}
     picture = {DOMAINS[32]:dict(target=rect(0,0,3840,2160),sampling="lanczos",flip_x=True)}
@@ -94,7 +98,7 @@ def run(binary, root, test_input, cancel_test):
     sdk = Server(binary,root)
     try:
         computation = save_configuration(sdk.call,config,audio,picture)
-        record(root/"mixed-configuration.json",sdk.call("computation_get",key=computation))
+        record(evidence/"mixed-configuration.json",sdk.call("computation_get",key=computation))
         sdk.call("save")
     finally:
         sdk.close()
@@ -111,21 +115,22 @@ def run(binary, root, test_input, cancel_test):
                 return False
             return current["frames"]>=3
         try:
-            output = render(auth,root,"mixed.mp4",config,audio,picture,root/"mixed-windows.jsonl",cancelled=stopped)
+            output = render(auth,root,file,config,audio,picture,evidence/"mixed-windows.jsonl",
+                            request="timeline" if cancel_test else None,cancelled=stopped)
         except RenderCancelled:
-            assert cancel_test and not (root/"mixed.mp4").exists() and not (root/".timeline-output").exists()
+            assert cancel_test and not (root/file).exists() and not list(root.glob(".tom-stream-*"))
             state=sdk.call("production_task",request="timeline-window-0",role="observer")
             assert state["state"]=="cancelled",state
-            record(root/"mixed-cancelled.json",state)
+            record(evidence/"mixed-cancelled.json",state)
             return
         assert not cancel_test
-        record(root/"mixed-output.json",output)
+        record(evidence/"mixed-output.json",output)
     finally:
         sdk.close()
-    verify(root/"mixed.mp4",config.frames,root)
+    verify(root/file,config.frames,evidence)
     if not smoke:
         from mixed_spotcheck import run as check_content
-        check_content(binary,root)
+        check_content(binary,root,root/file,evidence)
     print(json.dumps({key:output[key] for key in ("seconds","windows","output_bytes","control_p95_ms")}),flush=True)
 
 
@@ -135,7 +140,10 @@ if __name__=="__main__":
     parser.add_argument("root",type=Path)
     parser.add_argument("--smoke-source",type=Path)
     parser.add_argument("--cancel-smoke",action="store_true")
+    parser.add_argument("--file",default="mixed.mp4")
+    parser.add_argument("--evidence",type=Path)
     args=parser.parse_args()
     if args.cancel_smoke and not args.smoke_source:
         parser.error("--cancel-smoke requires --smoke-source")
-    run(args.tom.resolve(),args.root.resolve(),args.smoke_source.resolve() if args.smoke_source else None,args.cancel_smoke)
+    run(args.tom.resolve(),args.root.resolve(),args.smoke_source.resolve() if args.smoke_source else None,
+        args.cancel_smoke,args.file,args.evidence.resolve() if args.evidence else None)

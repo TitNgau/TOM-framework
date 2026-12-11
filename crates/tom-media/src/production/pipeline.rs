@@ -326,6 +326,24 @@ impl StagedOutput {
         })
     }
 
+    pub fn owns_stage_path(outputs: &Path, namespace: &str, path: &Path) -> bool {
+        let prefix = format!(".tom-stream-{namespace}-");
+        path.file_name().is_some_and(|name| name == "output")
+            && path.parent().is_some_and(|directory| {
+                directory.parent() == Some(outputs)
+                    && directory
+                        .file_name()
+                        .and_then(|name| name.to_str())
+                        .is_some_and(|name| Self::is_stage_name(&prefix, name))
+            })
+    }
+
+    fn is_stage_name(prefix: &str, name: &str) -> bool {
+        name.strip_prefix(prefix).is_some_and(|suffix| {
+            suffix.len() == 32 && suffix.bytes().all(|b| b.is_ascii_hexdigit())
+        })
+    }
+
     pub fn recover(outputs: &Path, namespace: &str) -> Result<()> {
         let prefix = format!(".tom-stream-{namespace}-");
         for entry in fs::read_dir(outputs)? {
@@ -334,10 +352,7 @@ impl StagedOutput {
                 && entry
                     .file_name()
                     .to_str()
-                    .and_then(|name| name.strip_prefix(&prefix))
-                    .is_some_and(|suffix| {
-                        suffix.len() == 32 && suffix.bytes().all(|b| b.is_ascii_hexdigit())
-                    })
+                    .is_some_and(|name| Self::is_stage_name(&prefix, name))
             {
                 let directory = entry.path();
                 match fs::remove_file(directory.join("output")) {
@@ -507,6 +522,7 @@ impl Execution<'_> {
                 descriptors,
                 self.worker_bytes,
                 false,
+                super::front_index::reservation(video, &inputs, self.output_bytes),
             )?,
             Program::Adapter(_) => return Err(Error::Unsupported("adapter-specific program")),
         }
@@ -909,9 +925,15 @@ pub fn check_program(
     match program {
         Program::Audio(mix) => compile_audio(&mut command, mix, sources, &fds, &[]),
         Program::AudioFile(audio) => compile_audio_file(&mut command, audio, sources, &fds, false),
-        Program::Video(plan) => {
-            compile_video(&mut command, plan, sources, &fds, workspace_bytes, false)
-        }
+        Program::Video(plan) => compile_video(
+            &mut command,
+            plan,
+            sources,
+            &fds,
+            workspace_bytes,
+            false,
+            None,
+        ),
         Program::Adapter(_) => Err(Error::Unsupported("adapter-specific program")),
     }
 }
@@ -951,6 +973,7 @@ fn compile_video(
     fds: &[i32],
     worker_bytes: u64,
     preview: bool,
+    front_index: Option<u32>,
 ) -> Result<()> {
     if plan.layers.is_empty() && !preview {
         return Err(Error::Invalid("missing visual layers".into()));
@@ -1328,7 +1351,11 @@ fn compile_video(
             command.args(["-video_track_timescale", &scale.to_string()]);
         }
         if tuning.fast_start {
-            command.args(["-movflags", "+faststart"]);
+            if let Some(bytes) = front_index {
+                command.args(["-moov_size", &bytes.to_string()]);
+            } else {
+                command.args(["-movflags", "+faststart"]);
+            }
         }
     }
     command.args([
@@ -1393,6 +1420,7 @@ impl VideoPreviewStream {
             &grants.descriptors,
             workspace_bytes,
             true,
+            None,
         )?;
         let child = command
             .stdin(Stdio::null())

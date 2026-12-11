@@ -4,12 +4,13 @@ The caller supplies an authenticated SDK call function and an authorized output
 root. Complete windows travel through an MPEG transport stream into an MP4
 muxer. Only one compressed window and a compressed soundtrack are staged.
 """
+from contextlib import ExitStack, contextmanager
 from dataclasses import asdict, dataclass
 from fractions import Fraction
 import hashlib
 import json
-import os
 from pathlib import Path
+import secrets
 import subprocess
 import time
 
@@ -186,6 +187,10 @@ def run_job(call, expected, tag, program, keys, file, limit, cancelled, interact
         raise RenderCancelled(tag)
     call("production_export", request=tag, spec=dict(program=program, inputs=keys, file=file,
                                                      max_bytes=limit, expected=expected))
+    return finish_job(call, expected, tag, cancelled, interactions)
+
+
+def finish_job(call, expected, tag, cancelled, interactions):
     stopping = False
     while True:
         began = time.monotonic()
@@ -202,7 +207,11 @@ def run_job(call, expected, tag, program, keys, file, limit, cancelled, interact
                 raise RuntimeError(state)
             break
         time.sleep(.025)
-    return call("production_commit", request=tag, expected=expected)
+    try:
+        return call("production_commit", request=tag, expected=expected)
+    except RuntimeError:
+        call("production_cancel", request=tag)
+        raise
 
 
 def wait_worker(worker, cancelled):
@@ -216,7 +225,23 @@ def wait_worker(worker, cancelled):
         raise RuntimeError("stream muxing failed")
 
 
-def render(timeline, root, output, config, audio_tracks, visual_tracks, trace, *, cancelled=lambda: False):
+@contextmanager
+def staging_slot(root, owner):
+    if len(owner) != 32 or any(symbol not in "0123456789abcdef" for symbol in owner):
+        raise ValueError("invalid staging owner")
+    directory = root/f".tom-stream-{owner}-{secrets.token_hex(16)}"
+    directory.mkdir(mode=0o700)
+    output = directory/"output"
+    try:
+        yield output
+    finally:
+        output.unlink(missing_ok=True)
+        if directory.exists():
+            directory.rmdir()
+
+
+def render(timeline, root, output, config, audio_tracks, visual_tracks, trace, *,
+           request=None, cancelled=lambda: False):
     """Render a pinned project with one rolling compressed window per worker."""
     root = Path(root).resolve()
     target = root / output
@@ -231,12 +256,8 @@ def render(timeline, root, output, config, audio_tracks, visual_tracks, trace, *
     audio_keys, mix = timeline.audio(audio_tracks, config.sample_rate, audio_frames)
     layers = timeline.picture(visual_tracks, config.frame_rate)
     mix["aac_bitrate"] = config.audio_bitrate
-    temporary = root / ".timeline-output"
-    temporary.mkdir(mode=0o700)
-    # The public production jobs use paths in this same authorized root.
-    soundtrack = temporary / "sound.m4a"
-    stage = temporary / "final.mp4"
-    active = temporary / "window.mp4"
+    owner = timeline.expected.split(":",1)[0]
+    request = request or f"timeline-{secrets.token_hex(10)}"
     cap = config.max_output_bytes
     mux = None
     window_peak = 0
@@ -245,10 +266,12 @@ def render(timeline, root, output, config, audio_tracks, visual_tracks, trace, *
     begun = time.monotonic()
     audio_budget = min(cap, (audio_frames * config.audio_bitrate + 4*config.sample_rate-1)
                             // (4*config.sample_rate) + 1024**2)
+    slots = ExitStack()
     try:
-        run_job(timeline.call, timeline.expected, "timeline-audio", {"audio":mix}, audio_keys,
+        soundtrack, stage, active = [slots.enter_context(staging_slot(root,owner)) for _ in range(3)]
+        run_job(timeline.call, timeline.expected, f"{request}-audio", {"audio":mix}, audio_keys,
                 str(soundtrack.relative_to(root)), audio_budget, cancelled, interactions)
-        log_path = temporary / "mux.log"
+        log_path = Path(trace).with_suffix(".mux.log")
         mux_args = ["ffmpeg", "-v", "warning", "-nostdin", "-n", "-copyts", "-f", "mpegts", "-i", "pipe:0",
                     "-i", str(soundtrack), "-map", "0:v:0", "-map", "1:a:0", "-c", "copy",
                     "-video_track_timescale", "90000", "-fs", str(cap), "-f", "mp4", str(stage)]
@@ -273,7 +296,7 @@ def render(timeline, root, output, config, audio_tracks, visual_tracks, trace, *
                     plan = dict(width=config.width, height=config.height, frames=end-tip, rate=clock(config.frame_rate),
                                 layers=window, codec="h264_videotoolbox", container="mp4", audio=None,
                                 bitrate=config.video_bitrate, hardware_decode=True)
-                    tag = f"timeline-window-{tip}"
+                    tag = f"{request}-window-{tip}"
                     run_job(timeline.call, timeline.expected, tag, {"video":plan}, keys, str(active.relative_to(root)),
                             min(cap, max(16*1024**2, config.video_bitrate * config.window_frames //
                                             int(config.frame_rate) // 4)), cancelled, interactions)
@@ -299,18 +322,20 @@ def render(timeline, root, output, config, audio_tracks, visual_tracks, trace, *
         picture, audio = streams
         if (picture["width"], picture["height"], int(picture["nb_frames"])) != (config.width, config.height, total):
             raise RuntimeError("incomplete staged visual output")
-        if abs(Fraction(audio["duration"]) - Fraction(total)/config.frame_rate) > Fraction(1, 30):
-            raise RuntimeError("incomplete staged audio output")
-        if timeline.call("revision", role="observer")["revision"] != timeline.expected:
-            raise RuntimeError("project changed before final publication")
-        if stage.stat().st_size > cap:
-            raise RuntimeError("output budget exhausted")
+        audio_extent = int(audio["duration_ts"])*Fraction(audio["time_base"])
+        if abs(audio_extent - Fraction(total)/config.frame_rate)*config.sample_rate > 1:
+            raise RuntimeError("staged audio differs from the configured sample extent")
         if cancelled():
             raise RenderCancelled("publication")
-        with stage.open("rb") as staged:
-            os.fsync(staged.fileno())
-        os.link(stage, target)
+        tag = f"{request}-final"
+        input_keys = sorted(set(audio_keys) | {layer.key for layer in layers})
+        adoption = dict(expected=timeline.expected,inputs=input_keys,
+                        temporary=stage.relative_to(root).as_posix(),
+                        file=target.relative_to(root).as_posix(),max_bytes=cap)
+        timeline.call("production_adopt_output",request=tag,spec=adoption)
+        finish_job(timeline.call,timeline.expected,tag,cancelled,interactions)
         return dict(seconds=time.monotonic()-begun, output=target.as_posix(), mux_argv=mux_args, probe=probe,
+                    publication=dict(request=tag,spec=adoption),
                     windows=(total+config.window_frames-1)//config.window_frames,
                     max_window_bytes=window_peak, aac_bytes=soundtrack.stat().st_size,
                     max_temporary_compressed_bytes=working_peak, control_samples=len(interactions),
@@ -319,9 +344,9 @@ def render(timeline, root, output, config, audio_tracks, visual_tracks, trace, *
                     layers=len(layers), audio_clips=len(mix["clips"]),
                     streams=streams, owner_revision=timeline.expected)
     finally:
-        if mux is not None and mux.poll() is None:
-            mux.kill()
-            mux.wait()
-        for name in (active, soundtrack, stage, temporary / "mux.log"):
-            name.unlink(missing_ok=True)
-        temporary.rmdir()
+        try:
+            if mux is not None and mux.poll() is None:
+                mux.kill()
+                mux.wait()
+        finally:
+            slots.close()
