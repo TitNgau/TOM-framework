@@ -1,0 +1,26 @@
+ .github/workflows/ci.yml                  |  4 +--
+ CHANGELOG.md                              |  6 ++++
+ CONTRIBUTING.md                           |  8 ++----
+ Cargo.lock                                | 14 ++++-----
+ Cargo.toml                                |  2 +-
+ README.md                                 | 47 ++++++++++++++++---------------
+ README.zh-CN.md                           | 47 ++++++++++++++++---------------
+ SECURITY.md                               |  2 +-
+ crates/tom-exchange/src/main.rs           |  5 +++-
+ crates/tom-media/src/general/compose.rs   |  3 +-
+ crates/tom-sdk/examples/general_media.rs  |  7 +++--
+ crates/tom-sdk/examples/native_closure.rs |  5 ++--
+ docs/2.0/api.md                           | 35 +++++++++++++++++++++++
+ docs/2.0/architecture.md                  | 15 ++++++++++
+ docs/2.0/computation.md                   | 22 +++++++++++++++
+ docs/2.0/quickstart.md                    | 37 ++++++++++++++++++++++++
+ docs/2.0/release-notes.md                 | 35 +++++++++++++++++++++++
+ docs/2.0/resources.md                     | 29 +++++++++++++++++++
+ docs/2.0/support.md                       | 17 +++++++++++
+ docs/2.0/text-exchange.md                 | 21 ++++++++++++++
+ docs/third-party.md                       | 10 +++----
+ examples/general-media/closure.py         | 36 +++++++++++++++++++----
+ examples/general-media/targeted_review.py | 38 ++++++++++++++++++++++++-
+ tools/check-2.0.sh                        | 32 +++++++++++++++++++++
+ tools/check-general-media.sh              | 15 +++++++---
+ 25 files changed, 407 insertions(+), 85 deletions(-)

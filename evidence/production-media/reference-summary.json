@@ -1,0 +1,747 @@
+{
+  "reference-4k30": {
+    "setup": {
+      "case": "4k30",
+      "seconds": 5460,
+      "quick": false,
+      "ffmpeg": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.1.1.101)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.0.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon\nlibavutil      61.  1.101 / 61.  1.101\nlibavcodec     63.  1.101 / 63.  1.101\nlibavformat    63.  1.101 / 63.  1.101\nlibavdevice    63.  1.101 / 63.  1.101\nlibavfilter    12.  1.101 / 12.  1.101\nlibswscale     10.  1.101 / 10.  1.101\nlibswresample   7.  1.101 /  7.  1.101\n\nExiting with exit code 0\n",
+      "ffprobe": "ffprobe version 9.0.1 Copyright (c) 2007-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.1.1.101)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.0.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon\nlibavutil      61.  1.101 / 61.  1.101\nlibavcodec     63.  1.101 / 63.  1.101\nlibavformat    63.  1.101 / 63.  1.101\nlibavdevice    63.  1.101 / 63.  1.101\nlibavfilter    12.  1.101 / 12.  1.101\nlibswscale     10.  1.101 / 10.  1.101\nlibswresample   7.  1.101 /  7.  1.101\n",
+      "os": [
+        "Darwin",
+        "MacBookAir.local",
+        "25.6.0",
+        "Darwin Kernel Version 25.6.0: Mon Oct 12 00:40:37 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_T8112",
+        "arm64"
+      ]
+    },
+    "steps": {
+      "export_sha256": {
+        "seconds": 63.3175647080061,
+        "returncode": 0,
+        "peak_root_rss_bytes": 6881280,
+        "peak_sampled_process_tree_rss_bytes": 6881280,
+        "peak_sampled_media_allocated_bytes": 44876726272,
+        "maximum_system_gpu_metrics": {
+          "Device Utilization %": 98,
+          "In use system memory": 1509588992,
+          "In use system memory (driver)": 0,
+          "Renderer Utilization %": 98,
+          "Tiler Utilization %": 98
+        },
+        "final_files": {
+          "logical_bytes": 44856895678,
+          "allocated_bytes": 44876726272
+        }
+      },
+      "full-export": {
+        "seconds": 2909.7284178329865,
+        "returncode": 0,
+        "peak_root_rss_bytes": 501055488,
+        "peak_sampled_process_tree_rss_bytes": 500842496,
+        "peak_sampled_media_allocated_bytes": 41387061248,
+        "maximum_system_gpu_metrics": {
+          "Device Utilization %": 100,
+          "In use system memory": 2533539840,
+          "In use system memory (driver)": 0,
+          "Renderer Utilization %": 100,
+          "Tiler Utilization %": 100
+        },
+        "final_files": {
+          "logical_bytes": 41376878187,
+          "allocated_bytes": 41387061248
+        },
+        "frame": "163440",
+        "fps": "56.17",
+        "drop_frames": "0",
+        "dup_frames": "0",
+        "out_time_us": "5448016000",
+        "total_size": "20583008810"
+      },
+      "packets": {
+        "seconds": 8.92822962498758,
+        "returncode": 0,
+        "peak_root_rss_bytes": 65503232,
+        "peak_sampled_process_tree_rss_bytes": 64569344,
+        "peak_sampled_media_allocated_bytes": 20800888832,
+        "maximum_system_gpu_metrics": {
+          "Device Utilization %": 37,
+          "In use system memory": 1224310784,
+          "In use system memory (driver)": 0,
+          "Renderer Utilization %": 37,
+          "Tiler Utilization %": 37
+        },
+        "final_files": {
+          "logical_bytes": 20793869377,
+          "allocated_bytes": 20800888832
+        }
+      },
+      "proxy": {
+        "seconds": 1084.1614566670032,
+        "returncode": 0,
+        "peak_root_rss_bytes": 363741184,
+        "peak_sampled_process_tree_rss_bytes": 363577344,
+        "peak_sampled_media_allocated_bytes": 44876726272,
+        "maximum_system_gpu_metrics": {
+          "Device Utilization %": 97,
+          "In use system memory": 1804517376,
+          "In use system memory (driver)": 0,
+          "Renderer Utilization %": 97,
+          "Tiler Utilization %": 97
+        },
+        "final_files": {
+          "logical_bytes": 44856895678,
+          "allocated_bytes": 44876726272
+        },
+        "frame": "163800",
+        "fps": "151.11",
+        "drop_frames": "0",
+        "dup_frames": "0",
+        "out_time_us": "5460000000",
+        "total_size": "3480017491"
+      },
+      "source_sha256": {
+        "seconds": 66.89472495898372,
+        "returncode": 0,
+        "peak_root_rss_bytes": 7127040,
+        "peak_sampled_process_tree_rss_bytes": 7127040,
+        "peak_sampled_media_allocated_bytes": 20800888832,
+        "maximum_system_gpu_metrics": {
+          "Device Utilization %": 53,
+          "In use system memory": 1468465152,
+          "In use system memory (driver)": 0,
+          "Renderer Utilization %": 52,
+          "Tiler Utilization %": 52
+        },
+        "final_files": {
+          "logical_bytes": 20793869377,
+          "allocated_bytes": 20800888832
+        }
+      }
+    },
+    "random_seek_ms": {
+      "n": 40,
+      "p95": 709.7607920295559
+    },
+    "output": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "High",
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "mime_codec_string": "avc1.640033",
+          "width": 3840,
+          "height": 2160,
+          "coded_width": 3840,
+          "coded_height": 2160,
+          "has_b_frames": 0,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "16:9",
+          "pix_fmt": "yuv420p",
+          "level": 51,
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "chroma_location": "left",
+          "field_order": "progressive",
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/90000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 490320000,
+          "duration": "5448.000000",
+          "bit_rate": "29995911",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "163440",
+          "nb_read_packets": "163440",
+          "extradata_size": 35,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler",
+            "encoder": "Lavc63.1.101 h264_videotoolbox"
+          }
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_long_name": "AAC (Advanced Audio Coding)",
+          "profile": "LC",
+          "codec_type": "audio",
+          "codec_tag_string": "mp4a",
+          "codec_tag": "0x6134706d",
+          "mime_codec_string": "mp4a.40.2",
+          "sample_fmt": "fltp",
+          "sample_rate": "48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "bits_per_sample": 0,
+          "initial_padding": 256,
+          "id": "0x2",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 261504768,
+          "duration": "5448.016000",
+          "bit_rate": "219932",
+          "nb_frames": "255376",
+          "nb_read_packets": "255376",
+          "extradata_size": 5,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "SoundHandler"
+          }
+        }
+      ],
+      "format": {
+        "filename": "export.mp4",
+        "nb_streams": 2,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "format_long_name": "QuickTime / MOV",
+        "start_time": "0.000000",
+        "duration": "5448.016000",
+        "size": "20583008810",
+        "bit_rate": "30224593",
+        "probe_score": 100,
+        "tags": {
+          "major_brand": "isom",
+          "minor_version": "512",
+          "compatible_brands": "isomiso2avc1mp41",
+          "encoder": "Lavf63.1.101"
+        }
+      }
+    },
+    "extent_check": {
+      "original.mp4": {
+        "exact_packets": 163800,
+        "keyframes": 2730,
+        "step_ticks": 3000,
+        "end_ticks": 491400000,
+        "sha256": "ffb607cb32fcac03d0d402c0ed1fbffba77cc8a49459d5dd9b71f15fa2dec025"
+      },
+      "proxy.mp4": {
+        "exact_packets": 163800,
+        "keyframes": 2730,
+        "step_ticks": 3000,
+        "end_ticks": 491400000,
+        "sha256": "ffb607cb32fcac03d0d402c0ed1fbffba77cc8a49459d5dd9b71f15fa2dec025"
+      },
+      "export.mp4": {
+        "exact_packets": 163440,
+        "keyframes": 2724,
+        "step_ticks": 3000,
+        "end_ticks": 490320000,
+        "sha256": "11960e2703504547a7a6bd31a6252a2ae95d1460750ffea319ca1c1eae16694f"
+      }
+    },
+    "source_sha256": {
+      "original.mp4": "897422f0ade2a44c4f04e6c79dbb72f414f0b2f234d16313743d3ffed7b86f89"
+    },
+    "export_sha256": {
+      "export.mp4": "60de0e037bdf7f1abb587dc0e3f9460f77b6bfbea99f957c2578acbf6bec2833"
+    }
+  },
+  "reference-4k60": {
+    "setup": {
+      "case": "4k60",
+      "seconds": 660,
+      "quick": false,
+      "ffmpeg": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.1.1.101)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.0.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon\nlibavutil      61.  1.101 / 61.  1.101\nlibavcodec     63.  1.101 / 63.  1.101\nlibavformat    63.  1.101 / 63.  1.101\nlibavdevice    63.  1.101 / 63.  1.101\nlibavfilter    12.  1.101 / 12.  1.101\nlibswscale     10.  1.101 / 10.  1.101\nlibswresample   7.  1.101 /  7.  1.101\n\nExiting with exit code 0\n",
+      "ffprobe": "ffprobe version 9.0.1 Copyright (c) 2007-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.1.1.101)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.0.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon\nlibavutil      61.  1.101 / 61.  1.101\nlibavcodec     63.  1.101 / 63.  1.101\nlibavformat    63.  1.101 / 63.  1.101\nlibavdevice    63.  1.101 / 63.  1.101\nlibavfilter    12.  1.101 / 12.  1.101\nlibswscale     10.  1.101 / 10.  1.101\nlibswresample   7.  1.101 /  7.  1.101\n",
+      "os": [
+        "Darwin",
+        "MacBookAir.local",
+        "25.6.0",
+        "Darwin Kernel Version 25.6.0: Mon Oct 12 00:40:37 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_T8112",
+        "arm64"
+      ]
+    },
+    "steps": {
+      "export_sha256": {
+        "seconds": 11.282961040968075,
+        "returncode": 0,
+        "peak_root_rss_bytes": 7110656,
+        "peak_sampled_process_tree_rss_bytes": 7110656,
+        "peak_sampled_media_allocated_bytes": 8264589312,
+        "maximum_system_gpu_metrics": {
+          "Device Utilization %": 22,
+          "In use system memory": 785514496,
+          "In use system memory (driver)": 0,
+          "Renderer Utilization %": 21,
+          "Tiler Utilization %": 22
+        },
+        "final_files": {
+          "logical_bytes": 8228371975,
+          "allocated_bytes": 8264589312
+        }
+      },
+      "full-export": {
+        "seconds": 700.1532485419884,
+        "returncode": 0,
+        "peak_root_rss_bytes": 2445131776,
+        "peak_sampled_process_tree_rss_bytes": 2440347648,
+        "peak_sampled_media_allocated_bytes": 8264589312,
+        "maximum_system_gpu_metrics": {
+          "Device Utilization %": 61,
+          "In use system memory": 1591394304,
+          "In use system memory (driver)": 0,
+          "Renderer Utilization %": 60,
+          "Tiler Utilization %": 61
+        },
+        "final_files": {
+          "logical_bytes": 8228371975,
+          "allocated_bytes": 8264589312
+        },
+        "frame": "39600",
+        "fps": "56.57",
+        "drop_frames": "0",
+        "dup_frames": "0",
+        "out_time_us": "660000000",
+        "total_size": "3732903069"
+      },
+      "packets": {
+        "seconds": 0.629246124997735,
+        "returncode": 0,
+        "peak_root_rss_bytes": 42254336,
+        "peak_sampled_process_tree_rss_bytes": 294912,
+        "peak_sampled_media_allocated_bytes": 3848548352,
+        "maximum_system_gpu_metrics": {
+          "Device Utilization %": 9,
+          "In use system memory": 862044160,
+          "In use system memory (driver)": 0,
+          "Renderer Utilization %": 9,
+          "Tiler Utilization %": 9
+        },
+        "final_files": {
+          "logical_bytes": 3821838483,
+          "allocated_bytes": 3848548352
+        }
+      },
+      "source_sha256": {
+        "seconds": 12.302781415986829,
+        "returncode": 0,
+        "peak_root_rss_bytes": 7127040,
+        "peak_sampled_process_tree_rss_bytes": 7127040,
+        "peak_sampled_media_allocated_bytes": 3848548352,
+        "maximum_system_gpu_metrics": {
+          "Device Utilization %": 39,
+          "In use system memory": 1247395840,
+          "In use system memory (driver)": 0,
+          "Renderer Utilization %": 38,
+          "Tiler Utilization %": 39
+        },
+        "final_files": {
+          "logical_bytes": 3821838483,
+          "allocated_bytes": 3848548352
+        }
+      }
+    },
+    "random_seek_ms": {
+      "n": 40,
+      "p95": 1252.554707985837
+    },
+    "output": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "High",
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "mime_codec_string": "avc1.640033",
+          "width": 3840,
+          "height": 2160,
+          "coded_width": 3840,
+          "coded_height": 2160,
+          "has_b_frames": 0,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "16:9",
+          "pix_fmt": "yuv420p",
+          "level": 51,
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "chroma_location": "left",
+          "field_order": "progressive",
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "60/1",
+          "avg_frame_rate": "60/1",
+          "time_base": "1/90000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 59400000,
+          "duration": "660.000000",
+          "bit_rate": "45018445",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "39600",
+          "nb_read_packets": "39600",
+          "extradata_size": 35,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler",
+            "encoder": "Lavc63.1.101 h264_videotoolbox"
+          }
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_long_name": "AAC (Advanced Audio Coding)",
+          "profile": "LC",
+          "codec_type": "audio",
+          "codec_tag_string": "mp4a",
+          "codec_tag": "0x6134706d",
+          "mime_codec_string": "mp4a.40.2",
+          "sample_fmt": "fltp",
+          "sample_rate": "48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "bits_per_sample": 0,
+          "initial_padding": 1024,
+          "id": "0x2",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 31680000,
+          "duration": "660.000000",
+          "bit_rate": "219884",
+          "nb_frames": "30939",
+          "nb_read_packets": "30939",
+          "extradata_size": 5,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "SoundHandler"
+          }
+        }
+      ],
+      "format": {
+        "filename": "export.mp4",
+        "nb_streams": 2,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "format_long_name": "QuickTime / MOV",
+        "start_time": "0.000000",
+        "duration": "660.000000",
+        "size": "3732903069",
+        "bit_rate": "45247309",
+        "probe_score": 100,
+        "tags": {
+          "major_brand": "isom",
+          "minor_version": "512",
+          "compatible_brands": "isomiso2avc1mp41",
+          "encoder": "Lavf63.1.101"
+        }
+      }
+    },
+    "extent_check": {
+      "original.mp4": {
+        "exact_packets": 39600,
+        "keyframes": 330,
+        "step_ticks": 1500,
+        "end_ticks": 59400000,
+        "sha256": "f048025091bb5ca0c1c97628074befe9d30c6bf9459ffcb6d6ed0741a83d2e8a"
+      },
+      "overlay.mp4": {
+        "exact_packets": 39600,
+        "keyframes": 330,
+        "step_ticks": 1500,
+        "end_ticks": 59400000,
+        "sha256": "f048025091bb5ca0c1c97628074befe9d30c6bf9459ffcb6d6ed0741a83d2e8a"
+      },
+      "export.mp4": {
+        "exact_packets": 39600,
+        "keyframes": 330,
+        "step_ticks": 1500,
+        "end_ticks": 59400000,
+        "sha256": "f048025091bb5ca0c1c97628074befe9d30c6bf9459ffcb6d6ed0741a83d2e8a"
+      }
+    },
+    "source_sha256": {
+      "original.mp4": "5a1ab33fa2a4e9d7a521f391a1c0f514ab4b28af8d542575f866ca6a3b5c7192"
+    },
+    "export_sha256": {
+      "export.mp4": "5b2b6e2f99b7e9905e35695840cbedb0444b4a35684cb1a0104cac5f0d03ac51"
+    }
+  },
+  "reference-audio32": {
+    "setup": {
+      "case": "audio32",
+      "seconds": 7200,
+      "quick": false,
+      "ffmpeg": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.1.1.101)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.0.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon\nlibavutil      61.  1.101 / 61.  1.101\nlibavcodec     63.  1.101 / 63.  1.101\nlibavformat    63.  1.101 / 63.  1.101\nlibavdevice    63.  1.101 / 63.  1.101\nlibavfilter    12.  1.101 / 12.  1.101\nlibswscale     10.  1.101 / 10.  1.101\nlibswresample   7.  1.101 /  7.  1.101\n\nExiting with exit code 0\n",
+      "ffprobe": "ffprobe version 9.0.1 Copyright (c) 2007-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.1.1.101)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.0.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon\nlibavutil      61.  1.101 / 61.  1.101\nlibavcodec     63.  1.101 / 63.  1.101\nlibavformat    63.  1.101 / 63.  1.101\nlibavdevice    63.  1.101 / 63.  1.101\nlibavfilter    12.  1.101 / 12.  1.101\nlibswscale     10.  1.101 / 10.  1.101\nlibswresample   7.  1.101 /  7.  1.101\n",
+      "os": [
+        "Darwin",
+        "MacBookAir.local",
+        "25.6.0",
+        "Darwin Kernel Version 25.6.0: Mon Oct 12 00:40:37 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_T8112",
+        "arm64"
+      ]
+    },
+    "steps": {
+      "export_sha256": {
+        "seconds": 8.332332250021864,
+        "returncode": 0,
+        "peak_root_rss_bytes": 7143424,
+        "peak_sampled_process_tree_rss_bytes": 7143424,
+        "peak_sampled_media_allocated_bytes": 24887848960,
+        "maximum_system_gpu_metrics": {
+          "Device Utilization %": 0,
+          "In use system memory": 624951296,
+          "In use system memory (driver)": 0,
+          "Renderer Utilization %": 0,
+          "Tiler Utilization %": 0
+        },
+        "final_files": {
+          "logical_bytes": 24883201536,
+          "allocated_bytes": 24887848960
+        }
+      },
+      "full-export": {
+        "seconds": 58.296167416963726,
+        "returncode": 0,
+        "peak_root_rss_bytes": 90963968,
+        "peak_sampled_process_tree_rss_bytes": 90849280,
+        "peak_sampled_media_allocated_bytes": 24887848960,
+        "maximum_system_gpu_metrics": {
+          "Device Utilization %": 60,
+          "In use system memory": 1301987328,
+          "In use system memory (driver)": 0,
+          "Renderer Utilization %": 59,
+          "Tiler Utilization %": 60
+        },
+        "final_files": {
+          "logical_bytes": 24883201536,
+          "allocated_bytes": 24887848960
+        },
+        "drop_frames": "0",
+        "dup_frames": "0",
+        "out_time_us": "7200000000",
+        "total_size": "2764800128"
+      },
+      "source_sha256": {
+        "seconds": 71.14560099999653,
+        "returncode": 0,
+        "peak_root_rss_bytes": 6930432,
+        "peak_sampled_process_tree_rss_bytes": 6930432,
+        "peak_sampled_media_allocated_bytes": 22119346176,
+        "maximum_system_gpu_metrics": {
+          "Device Utilization %": 50,
+          "In use system memory": 1473724416,
+          "In use system memory (driver)": 0,
+          "Renderer Utilization %": 50,
+          "Tiler Utilization %": 50
+        },
+        "final_files": {
+          "logical_bytes": 22118401408,
+          "allocated_bytes": 22119346176
+        }
+      }
+    },
+    "output": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "pcm_f32le",
+          "codec_long_name": "PCM 32-bit floating point little-endian",
+          "codec_type": "audio",
+          "codec_tag_string": "[3][0][0][0]",
+          "codec_tag": "0x0003",
+          "sample_fmt": "flt",
+          "sample_rate": "48000",
+          "channels": 2,
+          "bits_per_sample": 32,
+          "initial_padding": 0,
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "duration_ts": 345600000,
+          "duration": "7200.000000",
+          "bit_rate": "3072000",
+          "nb_read_packets": "84375",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        }
+      ],
+      "format": {
+        "filename": "mix.wav",
+        "nb_streams": 1,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "wav",
+        "format_long_name": "WAV / WAVE (Waveform Audio)",
+        "duration": "7200.000000",
+        "size": "2764800128",
+        "bit_rate": "3072000",
+        "probe_score": 99,
+        "tags": {
+          "encoder": "Lavf63.1.101"
+        }
+      }
+    },
+    "extent_check": {
+      "tracks": 32,
+      "source_samples_each": 345600000,
+      "source_seconds": 7200,
+      "source_rate": 48000
+    },
+    "source_sha256": {
+      "stem-00.wav": "58d3ed46a8141b7cf3c928c7e0ad2b666cf5c1b5f46208c0439b1e4a0ddeff85",
+      "stem-01.wav": "f79c2c3640cee78826240da2e262c8043119bfee9350c15d50f9b8914e471f1d",
+      "stem-02.wav": "9203d1cce4df2ff3c7658dd7fd2aa86404fe7b4824b3a1b430e2cca5baacc333",
+      "stem-03.wav": "24f649cee7cf58571a6d40818129b7e4cd7edbdbd25af4fde87f61c7c3d93f5f",
+      "stem-04.wav": "82288695568f4a58b92f08f47076964e320d405dd2735499f2b687ad4c87fccf",
+      "stem-05.wav": "d7c0c8e62554a9912fca82d5d5438ae181e3af9ef107a8a70a2fbd1c52fbcb8e",
+      "stem-06.wav": "14b6dadd4df7cca45dc8696112765f7629cbc0921be00e4b369a126adbf29ef4",
+      "stem-07.wav": "682b841d99549741699ca669704dc613da4300c83e2c798c661b4e2ab05fdeb3",
+      "stem-08.wav": "5d76fdb864e892eaecec9199f7db2d5a6b1343332a245a34ed974edebb769ef5",
+      "stem-09.wav": "64d548cfd0bc89ae8e8574a648538b75a5f2b101ab04bb79463770f0a4e46e75",
+      "stem-10.wav": "65311e3e85719cf3fb6607a845bf07629e6ff50c2cec014de1552facaa43c150",
+      "stem-11.wav": "a26f688615b7eaec4938658900b794a984f27bb3e034a997e760cb8f3ea01e74",
+      "stem-12.wav": "0742fc8d30c5126722e2592b75da7a0d464891248c054184d039c9e46758a772",
+      "stem-13.wav": "249f800baf633b0097ba6e92d2067a00eff3b296325742bdbfb6536d30c69874",
+      "stem-14.wav": "a0aa764fbbc1345add3b65f5a64cedc515c6136c1a033de47937ee64cf742fa8",
+      "stem-15.wav": "4e82761c2ddb8a77e9b8871f79c4cbe4c08811a68fa9e199ec497a23f9d70a1f",
+      "stem-16.wav": "c843002b24124dfd647ec86b991c9a4f1c4a3ac6726211cd8c79754457ba9fd3",
+      "stem-17.wav": "6c8dc351e6f503145a5994a3596bad3bc44d1b523f04f4324b0fd425fd7d254d",
+      "stem-18.wav": "92c9ba4b8b6627958db7a5f39b9acec84c9cb78000dc49a943c4127f420447d7",
+      "stem-19.wav": "665f55356d3bd757c11a794393cd0fb288539efaea98c5d425746188d3f7ac1d",
+      "stem-20.wav": "4c9d050302e58720bbd9d89a1b635c6d09e3fc3d54fef06f40db4f69e3c0a3e5",
+      "stem-21.wav": "923cba1c2b3781f22979a0ecabc440df0f1d77a672d7f8bc22988a6a2d2a6be9",
+      "stem-22.wav": "cb10f857d9e32f74d56b703aca6d93199d9ea78a190857e347cd8abf11a134c7",
+      "stem-23.wav": "fbda216cc7bf16ce9d4908428db6a8a35bcf0fedd8fce2076ee8eb950d6be3c9",
+      "stem-24.wav": "4d3797170dc957c93c22a2122200f5fe7ad93a2f3575ba7eea22a4ffb797f2dd",
+      "stem-25.wav": "7dffb9868cd14f19f319c39505af52cfeb4ac7bc734ff8c368aef80fa84f438d",
+      "stem-26.wav": "5351d3bb3f8a4ecf769ed04c2dd22446ab0f9681022596b343f51e6d0a9f7572",
+      "stem-27.wav": "b3e703ecb057e4340b7695676f0535237f44781bcab482458f34a52aad95579e",
+      "stem-28.wav": "5d648d38a94ddeb39a92c87e6e57badce9e6f5285e11357644fb28e53a0d5623",
+      "stem-29.wav": "cb5cb1a762d9c424862ac9837546a94f9780ae1392fbe63528f6fd53a238ce81",
+      "stem-30.wav": "401f6217ba26648bf133cae8835479bfd1bb71160120bb96ded7df7f2d8cad2d",
+      "stem-31.wav": "10b20c2ea028e3c3ba754235b0505ee8e8a506e6deb42e0e724d8cebfd4837f3"
+    },
+    "export_sha256": {
+      "mix.wav": "06a9bc006ae995eef0264c9819769e3c31af6282b224fe79088f374cbbe3afe9"
+    }
+  }
+}

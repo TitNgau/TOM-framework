@@ -1,0 +1,10 @@
+{
+  "requested_seconds": 60,
+  "expected_frames": 1800,
+  "delivered_frames": 1800,
+  "missing_frames": 0,
+  "first_frame_ms": 253.48808302078396,
+  "delivery_fps": 30.204290027154517,
+  "over_one_frame_deadline": 0,
+  "lateness_p95_ms": -404.1625827085227
+}

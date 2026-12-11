@@ -1,0 +1,8 @@
+   Compiling tom-coreaudio v2.0.0 (/Users/yy/.codex/worktrees/tom-production-media/TOM-framework/crates/tom-coreaudio)
+    Checking tom-core v2.0.0 (/Users/yy/.codex/worktrees/tom-production-media/TOM-framework/crates/tom-core)
+    Checking tom-media v2.0.0 (/Users/yy/.codex/worktrees/tom-production-media/TOM-framework/crates/tom-media)
+    Checking tom-local v2.0.0 (/Users/yy/.codex/worktrees/tom-production-media/TOM-framework/crates/tom-local)
+    Checking tom-exchange v2.0.0 (/Users/yy/.codex/worktrees/tom-production-media/TOM-framework/crates/tom-exchange)
+    Checking tom-sdk v2.0.0 (/Users/yy/.codex/worktrees/tom-production-media/TOM-framework/crates/tom-sdk)
+    Checking tom-cli v2.0.0 (/Users/yy/.codex/worktrees/tom-production-media/TOM-framework/crates/tom-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.64s

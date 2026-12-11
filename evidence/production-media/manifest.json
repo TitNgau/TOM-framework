@@ -1,0 +1,122 @@
+{
+  "cli-build.log": {
+    "bytes": 62,
+    "sha256": "3997fc6790b8063b86c119e91f87ac7395ac6cf26135da637dcb229006bc32dc"
+  },
+  "coreaudio-check.log": {
+    "bytes": 923,
+    "sha256": "b45a9cb97a3eeaa0a17650b197ee32eea766444e8fae9ae4b4615efced67c59d"
+  },
+  "framework-regression.log": {
+    "bytes": 9455,
+    "sha256": "acaa0cd50b9fcfe3dc86429dc79c4714ed1844e7ca4a8b3424373bac08bd4064"
+  },
+  "framework-sandbox-attempt.log": {
+    "bytes": 8531,
+    "sha256": "5e51f4ea942bee1933b919a9029de3c0cd2656c8070980dd62ceb3d77056ba97"
+  },
+  "general2-to-v2-rust.diff": {
+    "bytes": 3995,
+    "sha256": "21d98af6b510588b0075929f1f0d931ec0c0237c80665de511e19ec3f3ef5a8d"
+  },
+  "general2-to-v2-stat.txt": {
+    "bytes": 1607,
+    "sha256": "1bde8cd54000459178e08264f93eb51b0e2cf85f8434544782f1bef3ed28f637"
+  },
+  "host.log": {
+    "bytes": 5785,
+    "sha256": "958850cac697e911431755e89c2d1db58fe9555771ee3bbb1bec7c82af147aaf"
+  },
+  "native-regression.log": {
+    "bytes": 5778,
+    "sha256": "98d294087fd848650ca5d78c177c40ffe8f81149106790fb1315bd3b24348559"
+  },
+  "optional-chromium.log": {
+    "bytes": 467,
+    "sha256": "bebbb63a9ef547ba1cba65d6bc66eb2d0218154148f40ee5f8422c7174a53715"
+  },
+  "optional-continuous.log": {
+    "bytes": 355,
+    "sha256": "de911c6b3693f2c08ab535583195477aadac487d690b2ce7992b69c9228e86c3"
+  },
+  "proxy-preview.json": {
+    "bytes": 259,
+    "sha256": "03d476fc9c6f65f5847d0ce09e7f4596591d2d8440d62659365dbeea09aecfb6"
+  },
+  "reference-backend-logs.tar.gz": {
+    "bytes": 6177248,
+    "sha256": "30f34fd2687630da1ba2aa5960db5de875d97b102a382f6f368a0dbf96520dde"
+  },
+  "reference-summary.json": {
+    "bytes": 29832,
+    "sha256": "f3fa71bb7b3edefd41223f7347abdf650d9a92974f91f3e1bab2c2cd89d9627d"
+  },
+  "sdk-authority-long-history.json": {
+    "bytes": 66003,
+    "sha256": "09cd349cd84fa6095864d1c7decd4e34e6ca2ec7a17378eb4f9e8bf630cb5568"
+  },
+  "sdk-authority-server.log": {
+    "bytes": 44,
+    "sha256": "ded5110492c90593b75c11eb9362d8ceeaeb5d0f035c825ef22c94ffc64306ec"
+  },
+  "sdk-authority.json": {
+    "bytes": 10504,
+    "sha256": "6c80d7307437dc8cbd6b3831d6e499958bf9edbe876f499321aed901ac199b46"
+  },
+  "sdk-limits-server.log": {
+    "bytes": 180,
+    "sha256": "2c0ead73d12a7c368d97df9ee290f7670bc6e6ac5cc4ba306857011b6c7ed03c"
+  },
+  "sdk-limits.json": {
+    "bytes": 8239,
+    "sha256": "6facc309592d011f758502c92c775506f2126c1c49b3026825ba354ec64d8f64"
+  },
+  "source-capacity-lines.txt": {
+    "bytes": 27861,
+    "sha256": "7d7e4a1f794cd367bdc12bdf5338c13bbeb0a5773c5f3fa7e69bbbd1cb19d0b1"
+  },
+  "upstream-release-ref.json": {
+    "bytes": 376,
+    "sha256": "912bcbf7d3e31447586dc4f75ff6c54171917b4cbf1b24cd289f19c202ae6b64"
+  },
+  "upstream-release-tag.json": {
+    "bytes": 889,
+    "sha256": "5c780fb074a6a690cd80c90727d7020e88add4b294f63771c2f6e09b61c38f39"
+  },
+  "upstream-release.json": {
+    "bytes": 12458,
+    "sha256": "9f50fd4b3a8d4b9ef40471adae416ed4421f01ab62a97149461afa03789453fc"
+  },
+  "v2-coreaudio-check.log": {
+    "bytes": 853,
+    "sha256": "f6169961a3e86bdc031e66c7f322bbff21581517b1f92a182e908fa1c12ac813"
+  },
+  "v2-optional-chromium.log": {
+    "bytes": 470,
+    "sha256": "9e755fa04d6b34fc837548cda05dc7e20707e51118d0751adf80e0634e8b43dd"
+  },
+  "v2-optional-continuous.log": {
+    "bytes": 358,
+    "sha256": "4255f129e1efb0da30c9a02f0799c7b81b3ce3acc0a8b2bf11a549700339856e"
+  },
+  "v2-release-regression.log": {
+    "bytes": 13381,
+    "sha256": "c8cca58c336104886c7c8f71faa06bb4d3fb0bcdd585be550d0e3c6fe0c25a04"
+  },
+  "v2-sdk-authority-server.log": {
+    "bytes": 44,
+    "sha256": "ded5110492c90593b75c11eb9362d8ceeaeb5d0f035c825ef22c94ffc64306ec"
+  },
+  "v2-sdk-authority.json": {
+    "bytes": 10522,
+    "sha256": "fd510a1350ced47add75bc02c232b6ffc0dc612dc8a74a437ec18a37d48ad6ce"
+  },
+  "v2-sdk-limits-server.log": {
+    "bytes": 183,
+    "sha256": "727b95aecf38649220ed5786321badd15b580d152151eb36b6fa0752ee1ca8d3"
+  },
+  "v2-sdk-limits.json": {
+    "bytes": 8006,
+    "sha256": "100aaae134ebb2d801840b773e553edc18baf0c29a777eaa386b445284b9c528"
+  }
+}

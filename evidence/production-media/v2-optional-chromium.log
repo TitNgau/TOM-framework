@@ -1,0 +1,10 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/f4_cancel.rs (/private/tmp/tom-pme0-20261211/v2-target/release/deps/f4_cancel-af241a3ee7b94955)
+
+running 1 test
+tom.chromium started pid=80921
+real Chromium pid=80921 cancelled and reaped; no output and scratch removed
+test real_chromium_is_reaped_when_public_rust_request_is_cancelled ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 3.21s
+

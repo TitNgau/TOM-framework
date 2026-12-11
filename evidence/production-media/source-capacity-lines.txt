@@ -1,0 +1,299 @@
+crates/tom-sdk/src/capability.rs:108:            && self.resources.len() <= 16
+crates/tom-media/src/continuous/mod.rs:60:    pub fn block_bytes(self, max_units: usize) -> Result<usize> {
+crates/tom-media/src/continuous/mod.rs:62:            Self::Audio { rate, channels } if rate > 0 && channels > 0 && max_units > 0 => {
+crates/tom-media/src/continuous/mod.rs:63:                max_units
+crates/tom-media/src/continuous/mod.rs:67:            Self::Visual { width, height } if width > 0 && height > 0 && max_units == 1 => (width
+crates/tom-media/src/continuous/mod.rs:138:            data.try_reserve_exact(len).map_err(|_| Fault::Limit)?;
+crates/tom-media/src/continuous/mod.rs:239:    fn negotiate(&self, format: Format, max_units: usize) -> Result<()> {
+crates/tom-media/src/continuous/mod.rs:240:        format.block_bytes(max_units).map(|_| ())
+crates/tom-media/src/continuous/mod.rs:242:    fn activate(&mut self, format: Format, max_units: usize, control: &Control) -> Result<()>;
+crates/tom-media/src/continuous/mod.rs:284:    pub max_units: usize,
+crates/tom-media/src/continuous/mod.rs:290:    pub max_tail_units: u64,
+crates/tom-core/src/lib.rs:24:    Endpoint, MAX_TEXT_BYTES, MappingPrecision, OwnedProperty, RelationKind, SemanticRelation,
+crates/tom-sdk/src/visual.rs:16:pub(crate) const MAX_BATCH_BYTES: usize = 96 * 1024 * 1024;
+crates/tom-sdk/src/visual.rs:17:pub(crate) const MAX_OUTPUT_FRAMES: u64 = 3600;
+crates/tom-sdk/src/visual.rs:117:            || manifest.resources.len() > 12
+crates/tom-sdk/src/visual.rs:220:            || serde_json::to_vec(&instance.parameters)?.len() > 64 * 1024
+crates/tom-sdk/src/transport.rs:15:const LIMIT: u64 = 4 * 1024 * 1024;
+crates/tom-sdk/src/transport.rs:16:const TIMEOUT: Duration = Duration::from_secs(45);
+crates/tom-sdk/src/transport.rs:37:        values.iter().all(|s| s.len() >= 16)
+crates/tom-sdk/src/transport.rs:57:    let mut reader = BufReader::new(stream).take(LIMIT + 1);
+crates/tom-sdk/src/computation.rs:12:pub const PACKAGE_LIMIT: usize = 8 * 1024 * 1024;
+crates/tom-sdk/src/computation.rs:28:            .take(PACKAGE_LIMIT as u64 + 1)
+crates/tom-sdk/src/computation.rs:30:        if bytes.len() > PACKAGE_LIMIT {
+crates/tom-sdk/src/computation.rs:42:        if bytes.len() > PACKAGE_LIMIT {
+crates/tom-sdk/src/computation.rs:61:            || self.definitions.len() > MAX_NODES
+crates/tom-sdk/src/computation.rs:62:            || self.configurations.len() > MAX_NODES
+crates/tom-sdk/src/computation.rs:378:        .take(PACKAGE_LIMIT as u64 + 1)
+crates/tom-sdk/src/computation.rs:380:    if bytes.len() > PACKAGE_LIMIT {
+crates/tom-sdk/src/computation.rs:427:                tom_core::MAX_TEXT_BYTES,
+crates/tom-sdk/src/computation.rs:527:                read_granted(root, &file, proof.max_bytes as usize, &proof.sha256, cancel)?,
+crates/tom-sdk/src/extension.rs:17:const LIMIT: usize = 1_048_576;
+crates/tom-sdk/src/extension.rs:128:    if f.metadata()?.len() > 16 * LIMIT as u64 {
+crates/tom-sdk/src/extension.rs:133:    if bytes.len() > 16 * LIMIT {
+crates/tom-sdk/src/extension.rs:143:        Duration::from_secs(5),
+crates/tom-sdk/src/extension.rs:181:    if data.as_ref().is_some_and(|v| v.len() > 4 * LIMIT) {
+crates/tom-sdk/src/extension.rs:223:            match recv.recv_timeout(Duration::from_millis(5)) {
+crates/tom-sdk/src/extension.rs:242:            thread::sleep(Duration::from_millis(5));
+crates/tom-local/src/store.rs:13:    Checkpoint, Edit, IssuerId, MAX_TEXT_BYTES, Model, ObjectId, ObjectRef, ObjectVersion, Query,
+crates/tom-local/src/store.rs:20:const MAX_SNAPSHOT: u64 = 256 * 1024 * 1024;
+crates/tom-local/src/store.rs:21:const MAX_TEXT_RESOURCES: usize = 256 * 1024 * 1024;
+crates/tom-local/src/store.rs:155:            let bytes = read_bounded(&root.join(SNAPSHOT), MAX_SNAPSHOT)?;
+crates/tom-local/src/store.rs:172:        let bytes = read_bounded(input, MAX_SNAPSHOT)?;
+crates/tom-local/src/store.rs:215:            let text = self.read_text(digest, MAX_TEXT_RESOURCES - total)?;
+crates/tom-local/src/store.rs:440:                if bytes > MAX_TEXT_RESOURCES {
+crates/tom-local/src/store.rs:528:        let bytes = read_bounded(&path, MAX_TEXT_BYTES.min(budget) as u64)?;
+crates/tom-local/src/store.rs:540:            Ok(_) => return self.read_text(digest, MAX_TEXT_BYTES).map(|_| ()),
+crates/tom-local/src/store.rs:566:            if text.len() > MAX_TEXT_RESOURCES - total {
+crates/tom-local/src/store.rs:649:            remaining: MAX_SNAPSHOT - (header.len() + 64 + suffix.len() + 1) as u64,
+crates/tom-cli/src/main.rs:120:        ["new-ref", dir] | ["new-ref", dir, ..] if args.len() <= 3 => {
+crates/tom-cli/src/main.rs:128:            let max = tom_core::MAX_TEXT_BYTES;
+crates/tom-cli/src/main.rs:318:            if bytes.len() > 4 * 1024 * 1024 {
+crates/tom-cli/src/main.rs:381:    const MAX_POLICY_BYTES: u64 = 16 * 1024;
+crates/tom-cli/src/main.rs:385:            .take(MAX_POLICY_BYTES + 1)
+crates/tom-cli/src/main.rs:387:        if json.len() as u64 > MAX_POLICY_BYTES {
+crates/tom-cli/src/main.rs:455:    const LIMIT: u64 = 16 * 1024 * 1024;
+crates/tom-cli/src/main.rs:457:    File::open(batch)?.take(LIMIT + 1).read_to_end(&mut bytes)?;
+crates/tom-core/src/types.rs:112:                && (self.boundaries.len() < 2 || self.boundaries.first() != Some(&Time::ZERO)))
+crates/tom-sdk/src/computation_service.rs:305:            run.finished.is_none() || run.created.elapsed() < Duration::from_secs(600)
+crates/tom-sdk/src/computation_service.rs:307:        if self.runs.0.len() >= 4 {
+crates/tom-sdk/src/computation_service.rs:419:            if bytes as u64 > c::MAX_BUFFER_BYTES {
+crates/tom-sdk/src/computation_service.rs:526:                            Duration::from_secs(5),
+crates/tom-core/src/scoped.rs:20:        && s.len() <= 96
+crates/tom-core/src/scoped.rs:181:        if edits.is_empty() || edits.len() > 64 {
+crates/tom-core/src/model.rs:278:            if path.len() >= 32 || spec.members.len() > 4096 {
+crates/tom-core/src/model.rs:289:                if member.role.len() > 96
+crates/tom-core/src/model.rs:508:            if roles.is_empty() || roles.len() > 64 {
+crates/tom-core/src/model.rs:591:                if value.len() > 65536 {
+crates/tom-core/src/model.rs:602:                if ends.is_empty() || ends.len() > 64 {
+crates/tom-core/src/model.rs:753:        if value.parameters.len() > 64 {
+crates/tom-core/src/relation.rs:18:        if self.actor.len() + self.method.len() + self.detail.len() > 4096 {
+crates/tom-core/src/relation.rs:290:                if pairs.len() > 4096 {
+crates/tom-core/src/computation.rs:6:pub const MAX_DEPTH: usize = 32;
+crates/tom-core/src/computation.rs:7:pub const MAX_NODES: usize = 1024;
+crates/tom-core/src/computation.rs:8:pub const MAX_EDGES: usize = 4096;
+crates/tom-core/src/computation.rs:9:pub const MAX_BUFFER_BYTES: u64 = 64 * 1024 * 1024;
+crates/tom-core/src/computation.rs:42:                    && 25 * 4 * u64::from(*width) * u64::from(*height) <= MAX_BUFFER_BYTES =>
+crates/tom-core/src/computation.rs:136:    pub max_bytes: u64,
+crates/tom-core/src/computation.rs:141:        || s.len() > 96
+crates/tom-core/src/computation.rs:162:    if resources.len() > 32 {
+crates/tom-core/src/computation.rs:169:        if !ids.insert(&r.id) || r.max_bytes == 0 || r.max_bytes > MAX_BUFFER_BYTES {
+crates/tom-core/src/computation.rs:255:            || self.inputs.len() > 32
+crates/tom-core/src/computation.rs:256:            || self.outputs.len() > 32
+crates/tom-core/src/computation.rs:257:            || self.parameters.len() > 64
+crates/tom-core/src/computation.rs:259:            || self.bytes > MAX_BUFFER_BYTES
+crates/tom-core/src/computation.rs:316:            Body::Composite(g) if g.members.is_empty() || g.members.len() > MAX_NODES => {
+crates/tom-core/src/computation.rs:469:            .try_fold(0u64, |bytes, r| bytes.checked_add(r.max_bytes))
+crates/tom-core/src/computation.rs:470:            .is_none_or(|n| n > MAX_BUFFER_BYTES)
+crates/tom-core/src/computation.rs:479:        if self.edges > MAX_EDGES {
+crates/tom-core/src/computation.rs:492:        if self.path.len() >= MAX_DEPTH || self.nodes == MAX_NODES {
+crates/tom-core/src/computation.rs:510:                    .filter(|b| *b <= MAX_BUFFER_BYTES)
+crates/tom-core/src/computation.rs:552:                    if targets.is_empty() || targets.len() > MAX_NODES {
+crates/tom-sdk/src/computation/execute.rs:14:const MAX_AUDIO: usize = 1_000_000;
+crates/tom-sdk/src/computation/execute.rs:15:const MAX_TEXT: usize = tom_core::MAX_TEXT_BYTES;
+crates/tom-sdk/src/computation/execute.rs:46:                    || samples.len() > MAX_AUDIO
+crates/tom-sdk/src/computation/execute.rs:54:                if value.len() > MAX_TEXT {
+crates/tom-sdk/src/computation/execute.rs:263:        if compiled.steps.len() > MAX_NODES
+crates/tom-sdk/src/computation/execute.rs:264:            || compiled.edges > MAX_EDGES
+crates/tom-sdk/src/computation/execute.rs:265:            || compiled.bytes > MAX_BUFFER_BYTES
+crates/tom-sdk/src/computation/execute.rs:283:        if input_bytes > MAX_BUFFER_BYTES as usize {
+crates/tom-sdk/src/computation/execute.rs:296:            if bytes.len() as u64 > grant.max_bytes || hash != grant.sha256 {
+crates/tom-sdk/src/computation/execute.rs:414:                if start.elapsed() >= Duration::from_millis(self.options.timeout_ms) {
+crates/tom-sdk/src/computation/execute.rs:450:                    if retained_bytes > MAX_BUFFER_BYTES as usize {
+crates/tom-sdk/src/computation/execute.rs:467:        if start.elapsed() >= Duration::from_millis(self.options.timeout_ms) {
+crates/tom-sdk/src/computation/execute.rs:630:            control.wait(Duration::from_millis(self.wait_ms))?;
+crates/tom-sdk/src/computation/execute.rs:649:    if frames == 0 || frames + tail > MAX_AUDIO || stages.len() > 32 {
+crates/tom-sdk/src/computation/execute.rs:655:        max_units: opts.block_units,
+crates/tom-sdk/src/computation/execute.rs:661:        max_tail_units: tail as u64,
+crates/tom-sdk/src/computation/execute.rs:670:        if start.elapsed() >= Duration::from_millis(opts.timeout_ms) {
+crates/tom-sdk/src/computation/execute.rs:679:        std::thread::sleep(Duration::from_millis(1));
+crates/tom-sdk/src/computation/execute.rs:724:    if frames + tail > MAX_AUDIO {
+crates/tom-sdk/src/computation/execute.rs:847:            if a.len() + b.len() > MAX_TEXT {
+crates/tom-sdk/src/general/mod.rs:47:            || self.working_bytes > policy::MAX_WORKING_BYTES
+crates/tom-sdk/src/general/mod.rs:125:    pub max_bytes: u64,
+crates/tom-sdk/src/general/mod.rs:134:    pub max_bytes: u64,
+crates/tom-media/src/general/compose.rs:116:const MAX_LAYERS: usize = 128;
+crates/tom-media/src/general/compose.rs:117:const MAX_FRAMES: u32 = 18_000;
+crates/tom-media/src/general/compose.rs:118:const MAX_DIMENSION: u32 = 1920;
+crates/tom-media/src/general/compose.rs:123:            || self.frames > MAX_FRAMES
+crates/tom-media/src/general/compose.rs:129:            || self.width > MAX_DIMENSION
+crates/tom-media/src/general/compose.rs:130:            || self.height > MAX_DIMENSION
+crates/tom-media/src/general/compose.rs:350:        if inputs.is_empty() || inputs.len() > MAX_LAYERS {
+crates/tom-exchange/src/wire.rs:398:        || s.len() > 96
+crates/tom-exchange/src/wire.rs:409:    if s.is_empty() || (s.len() > 1 && s.starts_with('0')) || !s.bytes().all(|b| b.is_ascii_digit())
+crates/tom-media/src/continuous/endpoints.rs:397:    fn negotiate(&self, format: Format, max_units: usize) -> Result<()> {
+crates/tom-media/src/continuous/endpoints.rs:398:        format.block_bytes(max_units)?;
+crates/tom-media/src/general/mod.rs:59:        max_bytes: u64,
+crates/tom-media/src/general/ffmpeg.rs:16:const MAX_PROBE: usize = 8 * 1024 * 1024;
+crates/tom-media/src/general/ffmpeg.rs:17:const MAX_FRAMES: usize = 18_000;
+crates/tom-media/src/general/ffmpeg.rs:18:const MAX_FRAME_BYTES: u64 = 1920 * 1080 * 4;
+crates/tom-media/src/general/ffmpeg.rs:157:        max_bytes: u64,
+crates/tom-media/src/general/ffmpeg.rs:179:            if bytes > max_bytes {
+crates/tom-media/src/general/ffmpeg.rs:201:        let probe: Probe = decode_json(&capture(&mut cmd, MAX_PROBE, cancel)?)?;
+crates/tom-media/src/general/ffmpeg.rs:202:        if probe.streams.len() > 64 {
+crates/tom-media/src/general/ffmpeg.rs:493:        if format.frame_bytes()? > MAX_FRAME_BYTES {
+crates/tom-media/src/general/ffmpeg.rs:579:        let Frames { frames } = decode_json(&capture(&mut cmd, MAX_PROBE, cancel)?)?;
+crates/tom-media/src/general/ffmpeg.rs:580:        if frames.len() > MAX_FRAMES {
+crates/tom-core/src/expression.rs:7:pub const MAX_TEXT_BYTES: usize = 8 * 1024 * 1024;
+crates/tom-core/src/expression.rs:38:        if content.len() > MAX_TEXT_BYTES {
+crates/tom-core/src/expression.rs:67:        if content.len() > MAX_TEXT_BYTES {
+crates/tom-media/src/general/mux.rs:15:        if format.boundaries.len() < 2
+crates/tom-media/src/continuous/vst3.rs:15:const MAX_MESSAGE: usize = 256 * 1024;
+crates/tom-media/src/continuous/vst3.rs:16:const POLL: Duration = Duration::from_millis(2);
+crates/tom-media/src/continuous/vst3.rs:35:    pub max_frames: usize,
+crates/tom-media/src/continuous/vst3.rs:80:pub fn supports_format(format: Format, max_units: usize) -> Result<()> {
+crates/tom-media/src/continuous/vst3.rs:87:    ) && (1..=8192).contains(&max_units)
+crates/tom-media/src/continuous/vst3.rs:96:    fn start(settings: &Settings, format: Format, max_frames: usize) -> Result<Self> {
+crates/tom-media/src/continuous/vst3.rs:97:        supports_format(format, max_frames)?;
+crates/tom-media/src/continuous/vst3.rs:101:        if settings.timeout.is_zero() || settings.timeout > Duration::from_secs(60) {
+crates/tom-media/src/continuous/vst3.rs:111:            .arg(max_frames.to_string())
+crates/tom-media/src/continuous/vst3.rs:140:                        if size > MAX_MESSAGE {
+crates/tom-media/src/continuous/vst3.rs:168:            buffer: Vec::with_capacity(max_frames * usize::from(channels) * 4),
+crates/tom-media/src/continuous/vst3.rs:325:        if initial.len() > 128 || initial.iter().any(|(_, v)| !(0.0..=1.0).contains(v)) {
+crates/tom-media/src/continuous/vst3.rs:368:    fn negotiate(&self, format: Format, max_units: usize) -> Result<()> {
+crates/tom-media/src/continuous/vst3.rs:369:        supports_format(format, max_units)
+crates/tom-media/src/continuous/vst3.rs:407:        if (active.sample_rate, active.channels, active.max_frames) != (rate, channels, limit)
+crates/tom-media/src/continuous/vst3.rs:445:        if timings.calls.is_multiple_of(8) && timings.sampled_ns.len() < 4096 {
+crates/tom-sdk/src/protocol.rs:9:pub const DOCUMENT_LIMIT: usize = 1_048_576;
+crates/tom-sdk/src/protocol.rs:75:    if v.len() > DOCUMENT_LIMIT {
+crates/tom-sdk/src/protocol.rs:90:        && s.len() <= 160
+crates/tom-media/src/lib.rs:28:pub const MAX_FRAME_BYTES: usize = 1920 * 1080 * 3;
+crates/tom-media/src/lib.rs:79:    pub fn with_timeout(timeout: std::time::Duration) -> Result<Self> {
+crates/tom-media/src/lib.rs:126:        if count == 0 || count > (MAX_FRAME_BYTES / 3) as u64 {
+crates/tom-exchange/src/lib.rs:22:pub const MAX_DOCUMENT: usize = 128 * 1024 * 1024;
+crates/tom-exchange/src/lib.rs:23:pub const MAX_LINE: usize = 64 * 1024;
+crates/tom-exchange/src/lib.rs:24:pub const MAX_ROWS: usize = 300_000;
+crates/tom-exchange/src/lib.rs:25:pub const MAX_LINKS: usize = 1_000_000;
+crates/tom-exchange/src/lib.rs:26:pub const MAX_TEXT: usize = 8 * 1024 * 1024;
+crates/tom-exchange/src/lib.rs:27:pub const MAX_TEXT_TOTAL: usize = 32 * 1024 * 1024;
+crates/tom-exchange/src/lib.rs:28:pub const MAX_CHUNK: usize = 32 * 1024;
+crates/tom-exchange/src/lib.rs:29:pub const MAX_PAGE: usize = 512 * 1024;
+crates/tom-exchange/src/lib.rs:149:                    || whole.len() > 1 && whole.starts_with('0')
+crates/tom-exchange/src/lib.rs:185:        if take > MAX_LINE - line.len() {
+crates/tom-exchange/src/lib.rs:307:            if line.len() > MAX_DOCUMENT - size {
+crates/tom-exchange/src/lib.rs:325:            if entries.len() == MAX_ROWS {
+crates/tom-exchange/src/lib.rs:338:            if links > MAX_LINKS {
+crates/tom-exchange/src/lib.rs:358:                    let valid = |source: &str| !source.trim().is_empty() && source.len() <= 4096;
+crates/tom-exchange/src/lib.rs:373:                    if bytes > MAX_TEXT as u64
+crates/tom-exchange/src/lib.rs:374:                        || bytes > MAX_TEXT_TOTAL as u64 - total_text
+crates/tom-exchange/src/lib.rs:375:                        || remaining > MAX_ROWS as u64
+crates/tom-exchange/src/lib.rs:401:                        || value.len() > MAX_CHUNK
+crates/tom-exchange/src/lib.rs:438:                        || endpoints.len() > 64
+crates/tom-exchange/src/lib.rs:475:                    if links.len() > 64 {
+crates/tom-exchange/src/lib.rs:733:            if rows.len() == limit || bytes + row_size > MAX_PAGE {
+crates/tom-exchange/src/lib.rs:818:    if line.len() > MAX_LINE {
+crates/tom-exchange/src/lib.rs:829:        if line.len() > MAX_LINE || line.len() > MAX_DOCUMENT - total || count > MAX_ROWS {
+crates/tom-media/src/render.rs:3:    AudioBlocks, BLOCK, Cancel, Error, Ffmpeg, Format, MAX_FRAME_BYTES, Member, Provider, Result,
+crates/tom-media/src/render.rs:108:    if subtitles.len() > 1024 {
+crates/tom-media/src/render.rs:113:        || c.audio.len() > 8
+crates/tom-media/src/render.rs:114:        || c.visual.len() > 8
+crates/tom-media/src/render.rs:115:        || overlays.len() > 8
+crates/tom-media/src/render.rs:125:        || frame_bytes > MAX_FRAME_BYTES as u64
+crates/tom-media/src/render.rs:386:        || frames.len() > 64 * 1024 * 1024
+crates/tom-media/src/device.rs:303:        || plan.max_units == 0
+crates/tom-media/src/device.rs:306:        || plan.max_units > period
+crates/tom-media/src/device.rs:317:        || b.high - b.low < plan.max_units
+crates/tom-media/src/device.rs:324:        || (d.pcm && (d.slots == 0 || d.slots.saturating_mul(period) > 8 * 1024 * 1024))
+crates/tom-media/src/device.rs:332:        stage.negotiate(request.input, plan.max_units)?;
+crates/tom-media/src/device.rs:345:        block: plan.max_units,
+crates/tom-media/src/device.rs:623:                    || (shared.started.load(ACQUIRE) && moved.elapsed() > Duration::from_secs(4))
+crates/tom-media/src/device.rs:626:                } else if health.elapsed() > Duration::from_millis(250) {
+crates/tom-media/src/device.rs:634:                thread::sleep(Duration::from_millis(2));
+crates/tom-media/src/device.rs:641:                let until = Instant::now() + Duration::from_secs(4);
+crates/tom-media/src/device.rs:651:                        thread::sleep(Duration::from_millis(2));
+crates/tom-media/src/device.rs:655:                    thread::sleep(Duration::from_millis(150));
+crates/tom-media/src/continuous/runtime.rs:13:const POLL: Duration = Duration::from_millis(2);
+crates/tom-media/src/continuous/runtime.rs:14:const MAX_PARAMS: usize = 128;
+crates/tom-media/src/continuous/runtime.rs:108:        if params.pending.len() == MAX_PARAMS {
+crates/tom-media/src/continuous/runtime.rs:122:        let mut ready = [None; MAX_PARAMS];
+crates/tom-media/src/continuous/runtime.rs:145:            if params.recent.len() == MAX_PARAMS {
+crates/tom-media/src/continuous/runtime.rs:408:                if units > self.plan.max_units
+crates/tom-media/src/continuous/runtime.rs:516:            let units = remaining.min(self.plan.max_units as u64) as usize;
+crates/tom-media/src/continuous/runtime.rs:632:const MAX_POOL_BYTES: usize = 256 * 1024 * 1024;
+crates/tom-media/src/continuous/runtime.rs:654:    let bytes = format.block_bytes(plan.max_units)?;
+crates/tom-media/src/continuous/runtime.rs:666:    if total_bytes > plan.byte_budget || total_bytes > MAX_POOL_BYTES {
+crates/tom-media/src/continuous/runtime.rs:707:    if stages.len() > 32
+crates/tom-media/src/continuous/runtime.rs:717:        stage.negotiate(format, plan.max_units)?;
+crates/tom-media/src/continuous/runtime.rs:723:        storage.try_reserve_exact(n).map_err(|_| Fault::Limit)?;
+crates/tom-media/src/continuous/runtime.rs:777:                    stage.activate(format, path.plan.max_units, &ctl)?;
+crates/tom-media/src/continuous/runtime.rs:792:                if tail > path.plan.max_tail_units
+crates/tom-exchange/src/native.rs:209:        .any(|s| s.trim().is_empty() || s.len() > 512)
+crates/tom-core/src/media.rs:152:            && (self.boundaries.len() < 2 || self.boundaries[0] != Time::ZERO))
+crates/tom-core/src/media.rs:259:                    if field.len() > 512 {
+crates/tom-core/src/media.rs:280:                    || inputs.len() > 256
+crates/tom-core/src/media.rs:283:                    || parameters.len() > 64
+crates/tom-sdk/src/general/policy.rs:6:pub(super) const MAX_WORKING_BYTES: u64 = 64 * 1024 * 1024;
+crates/tom-sdk/src/general/policy.rs:13:    pub max_task_working_bytes: u64,
+crates/tom-sdk/src/general/policy.rs:15:    pub max_task_temporary_bytes: u64,
+crates/tom-sdk/src/general/policy.rs:17:    pub max_session_temporary_bytes: u64,
+crates/tom-sdk/src/general/policy.rs:20:    pub max_project_canonical_bytes: u64,
+crates/tom-sdk/src/general/policy.rs:23:    pub max_export_bytes: u64,
+crates/tom-sdk/src/general/policy.rs:29:            max_task_working_bytes: MAX_WORKING_BYTES,
+crates/tom-sdk/src/general/policy.rs:30:            max_task_temporary_bytes: DEFAULT_TEMPORARY_BYTES,
+crates/tom-sdk/src/general/policy.rs:31:            max_session_temporary_bytes: 4 * DEFAULT_TEMPORARY_BYTES,
+crates/tom-sdk/src/general/policy.rs:32:            max_project_canonical_bytes: u64::MAX,
+crates/tom-sdk/src/general/policy.rs:33:            max_export_bytes: DEFAULT_TEMPORARY_BYTES,
+crates/tom-sdk/src/general/policy.rs:40:        if self.max_task_temporary_bytes == 0
+crates/tom-sdk/src/general/policy.rs:41:            || self.max_task_temporary_bytes > self.max_session_temporary_bytes
+crates/tom-sdk/src/general/policy.rs:42:            || !(1..=MAX_WORKING_BYTES).contains(&self.max_task_working_bytes)
+crates/tom-sdk/src/general/policy.rs:54:            self.max_task_working_bytes,
+crates/tom-sdk/src/general/policy.rs:59:            self.max_task_temporary_bytes,
+crates/tom-sdk/src/general/policy.rs:67:        check_bytes("host export output", requested, self.max_export_bytes)
+crates/tom-sdk/src/device_service.rs:47:        max_units: r.expected_period,
+crates/tom-sdk/src/device_service.rs:53:        max_tail_units: 0,
+crates/tom-media/src/ffmpeg.rs:19:const CONTAINER_LIMIT: u64 = 2 * 1024 * 1024 * 1024;
+crates/tom-media/src/ffmpeg.rs:21:const PROBE_LIMIT: usize = 4 * 1024 * 1024;
+crates/tom-media/src/ffmpeg.rs:22:const MAX_VIDEO_FRAMES: usize = 18_000;
+crates/tom-media/src/ffmpeg.rs:63:            let data: PixelFormats = json(&capture(&mut cmd, PROBE_LIMIT, cancel)?)?;
+crates/tom-media/src/ffmpeg.rs:121:            if total > CONTAINER_LIMIT {
+crates/tom-media/src/ffmpeg.rs:148:        let probe: Probe = json(&capture(&mut command, PROBE_LIMIT, cancel)?)?;
+crates/tom-media/src/ffmpeg.rs:380:            let frames: Frames = json(&capture(&mut cmd, PROBE_LIMIT, cancel)?)?;
+crates/tom-media/src/ffmpeg.rs:381:            if frames.frames.is_empty() || frames.frames.len() > MAX_VIDEO_FRAMES {
+crates/tom-media/src/ffmpeg.rs:524:            if total > CONTAINER_LIMIT * 4 {
+crates/tom-sdk/src/content_service.rs:134:                        .min(self.media_policy().max_task_working_bytes),
+crates/tom-sdk/src/content_service.rs:246:        if proofs.len() > 1024 {
+crates/tom-sdk/src/content_service.rs:253:                || proof.issued.elapsed() > Duration::from_secs(120)
+crates/tom-sdk/src/content_service.rs:552:            .retain(|_, handle| handle.last.elapsed() < Duration::from_secs(120));
+crates/tom-sdk/src/content_service.rs:553:        if state.docs.len() >= 16
+crates/tom-sdk/src/content_service.rs:579:        if handle.access != access || handle.last.elapsed() >= Duration::from_secs(120) {
+crates/tom-sdk/src/content_service.rs:669:                    .retain(|_, p| p.issued.elapsed() < Duration::from_secs(120));
+crates/tom-sdk/src/content_service.rs:670:                if self.exchange_state.proofs.len() >= 1024 {
+crates/tom-sdk/src/content_service.rs:680:                if ids.len() > 1024 {
+crates/tom-sdk/src/content_service.rs:733:                    .retain(|_, v| v.last.elapsed() < Duration::from_secs(120));
+crates/tom-sdk/src/content_service.rs:748:                    || expected > tom_exchange::MAX_DOCUMENT
+crates/tom-sdk/src/content_service.rs:750:                    || self.exchange_state.uploads.len() >= 4
+crates/tom-sdk/src/content_service.rs:780:                if state.last.elapsed() >= Duration::from_secs(120)
+crates/tom-sdk/src/content_service.rs:784:                    || hex.len() > 524288
+crates/tom-sdk/src/content_service.rs:809:                if state.bytes != state.expected || state.last.elapsed() >= Duration::from_secs(120)
+crates/tom-sdk/src/content_service.rs:915:                if bytes > tom_exchange::MAX_PAGE {
+crates/tom-sdk/src/content_service.rs:1094:                    if self.audio.len() >= 8 {
+crates/tom-sdk/src/content_service.rs:1119:                    if self.visual.len() >= 8 || member.role != "picture" {
+crates/tom-sdk/src/content_service.rs:1154:                    if self.subtitles.len() >= 1024 || self.subtitle_bytes > 1024 * 1024 {
+crates/tom-sdk/src/session.rs:16:    visual::{Component, Instance, Layer, MAX_BATCH_BYTES, MAX_OUTPUT_FRAMES, OverlayBatch},
+crates/tom-sdk/src/session.rs:637:        if raw.len() > 262144 {
+crates/tom-sdk/src/session.rs:879:            MAX_BATCH_BYTES,
+crates/tom-sdk/src/session.rs:902:        if layers.len() > 8
+crates/tom-sdk/src/session.rs:906:            || composition.end.ceil_sample(composition.frames_per_second)? > MAX_OUTPUT_FRAMES
+crates/tom-sdk/src/session.rs:912:        let mut remaining = MAX_BATCH_BYTES;
+crates/tom-sdk/src/session.rs:979:        if audio_spec.len() > 8 || visual_spec.len() > 8 {
+crates/tom-sdk/src/session.rs:1068:    Ok(Duration::from_millis(millis))
+crates/tom-sdk/src/general/instances.rs:61:                if edits.len() > 64 {
+crates/tom-sdk/src/general/service.rs:23:const MAX_JOBS: usize = 4;
+crates/tom-sdk/src/general/service.rs:24:const MAX_RECORDS: usize = 64;
+crates/tom-sdk/src/general/service.rs:270:        let remaining = self.policy.max_session_temporary_bytes - reserved;
+crates/tom-sdk/src/general/service.rs:276:        if active >= MAX_JOBS {
+crates/tom-sdk/src/general/service.rs:279:        if self.jobs.len() >= MAX_RECORDS {
+crates/tom-sdk/src/general/service.rs:293:            Some(ms) => Cancel::with_timeout(Duration::from_millis(ms.into()))?,
+crates/tom-sdk/src/general/service.rs:365:            .max_task_temporary_bytes
+crates/tom-sdk/src/general/service.rs:366:            .min(policy.max_session_temporary_bytes - reserved))
+crates/tom-sdk/src/general/service.rs:373:        let limit = self.media_policy().max_project_canonical_bytes;
+crates/tom-sdk/src/general/service.rs:391:            || self.general.providers.len() >= 32
+crates/tom-sdk/src/general/service.rs:407:        if !token(request) || request.len() > 96 {
+crates/tom-sdk/src/general/service.rs:669:        if info.id.starts_with("tom.") || self.general.audio_backends.len() >= 32 {
+crates/tom-sdk/src/general/service.rs:789:            || self.general.visual_backends.len() >= 32
+crates/tom-sdk/src/general/service.rs:863:        if plan.layers.is_empty() || plan.layers.len() > 128 {
+crates/tom-sdk/src/general/service.rs:967:        self.media_policy().check_export(command.max_bytes)?;
+crates/tom-sdk/src/general/service.rs:1001:            command.max_bytes,
+crates/tom-sdk/src/general/service.rs:1010:        self.media_policy().check_export(command.max_bytes)?;
+crates/tom-sdk/src/general/service.rs:1048:            command.max_bytes,
+crates/tom-sdk/src/general/native_exchange.rs:59:                    if text_bytes > tom_exchange::MAX_TEXT_TOTAL {

@@ -1,0 +1,300 @@
+{
+  "frame-ceiling": {
+    "status": {
+      "code": null,
+      "completed": "165888000",
+      "detail": null,
+      "object": "85585829b65872332be6becbf213b37d:8c2d89ea129304e1c13329863a1b305f@1",
+      "sources": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "sha256": "61000574aa0e237e6e1f9c4ac882ca1b68c2b087f68daa898bf0c2b9c8c20069",
+        "streams": [
+          {
+            "channel_count": null,
+            "channel_layout": null,
+            "codec": "h264",
+            "source_start": [
+              "0",
+              "1"
+            ],
+            "stream": 0,
+            "time_base": [
+              "1",
+              "15360"
+            ]
+          }
+        ]
+      },
+      "state": "ready"
+    },
+    "wall_ms": 1070.8745419979095,
+    "revision": {
+      "samples": [
+        0.04937499761581421,
+        0.13554200995713472,
+        0.40791695937514305,
+        0.10804197518154979,
+        0.10637502418830991,
+        0.232374994084239,
+        0.12079102452844381,
+        0.11679099407047033,
+        0.12695795157924294,
+        0.1427080132998526,
+        0.23191695800051093,
+        0.3739579697139561,
+        0.5220840102992952,
+        0.1289999927394092,
+        0.19291701028123498,
+        0.36800000816583633,
+        0.14920899411663413,
+        0.15295797493308783,
+        0.7305840263143182,
+        0.39604201447218657,
+        0.2687909873202443,
+        0.25870901299640536,
+        0.35962503170594573,
+        0.13833300909027457,
+        0.39016600931063294,
+        0.1355829881504178,
+        0.44074998004361987,
+        0.3252080059610307,
+        0.3000000142492354,
+        0.21541700698435307,
+        1.2497080024331808,
+        1.672999991569668,
+        0.7746670162305236,
+        1.5640000347048044,
+        0.14174997340887785,
+        0.13862497871741652,
+        2.1985420025885105
+      ],
+      "p50_ms": 0.232374994084239,
+      "p95_ms": 1.672999991569668
+    },
+    "scratch_logical_bytes_sampled": 166767605,
+    "object": "85585829b65872332be6becbf213b37d:8c2d89ea129304e1c13329863a1b305f@1",
+    "probe": {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "0",
+        "-show_frames",
+        "-show_entries",
+        "frame=pts,best_effort_timestamp,duration,pkt_duration,width,height",
+        "-of",
+        "json",
+        "-format_whitelist",
+        "mov,wav,flac,mp3,matroska,png_pipe,jpeg_pipe",
+        "-protocol_whitelist",
+        "file",
+        "-i",
+        "/private/tmp/tom-pme0-20261211/runs/sdk-limits/resources/frame-ceiling.mp4"
+      ],
+      "bytes": 3123504,
+      "sha256": "f6ad9fe243074cf596806454351955cdce13367b1946d80bfbc5aa50e8d97cbe",
+      "frames": 18000
+    }
+  },
+  "frame-over": {
+    "status": {
+      "code": "limit",
+      "completed": "0",
+      "detail": "media resource limit exceeded",
+      "object": "85585829b65872332be6becbf213b37d:5c44fb732454baa39b5d07c565c93ef0@1",
+      "sources": null,
+      "state": "failed"
+    },
+    "wall_ms": 294.8280419805087,
+    "revision": {
+      "samples": [
+        0.06900000153109431,
+        0.16787496861070395,
+        0.12779200915247202,
+        0.42045803274959326,
+        0.11870800517499447,
+        0.1801660400815308,
+        0.21712505258619785,
+        0.11604197788983583,
+        0.13458298053592443,
+        0.10366697097197175,
+        0.13895798474550247
+      ],
+      "p50_ms": 0.13458298053592443,
+      "p95_ms": 0.42045803274959326
+    },
+    "scratch_logical_bytes_sampled": 881722,
+    "probe": {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "0",
+        "-show_frames",
+        "-show_entries",
+        "frame=pts,best_effort_timestamp,duration,pkt_duration,width,height",
+        "-of",
+        "json",
+        "-format_whitelist",
+        "mov,wav,flac,mp3,matroska,png_pipe,jpeg_pipe",
+        "-protocol_whitelist",
+        "file",
+        "-i",
+        "/private/tmp/tom-pme0-20261211/runs/sdk-limits/resources/frame-over.mp4"
+      ],
+      "bytes": 3123678,
+      "sha256": "e29b8e822c4cef374efb03c98c800e7a68b63741194ab486f7a09e22e36a8e79",
+      "frames": 18001
+    }
+  },
+  "probe-over": {
+    "status": {
+      "code": "limit",
+      "completed": "0",
+      "detail": "media resource limit exceeded",
+      "object": "85585829b65872332be6becbf213b37d:c8b7f0cc867843b24fdc4f2e3e85a981@1",
+      "sources": null,
+      "state": "failed"
+    },
+    "wall_ms": 591.0765000153333,
+    "revision": {
+      "samples": [
+        0.058416975662112236,
+        0.1373330014757812,
+        0.13150001177564263,
+        0.12445804895833135,
+        0.1109589939005673,
+        0.13445899821817875,
+        0.350042013451457,
+        0.12104201596230268,
+        0.15599996550008655,
+        0.4589160089381039,
+        0.11612498201429844,
+        0.222291040699929,
+        0.14770799316465855,
+        0.12670800788328052,
+        0.1385000068694353,
+        0.11212500976398587,
+        0.11658301809802651,
+        0.09787501767277718,
+        0.12416701065376401,
+        0.13108301209285855,
+        0.16179197700694203,
+        0.225124997086823
+      ],
+      "p50_ms": 0.13108301209285855,
+      "p95_ms": 0.350042013451457
+    },
+    "scratch_logical_bytes_sampled": 2482506,
+    "probe": {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "0",
+        "-show_frames",
+        "-show_entries",
+        "frame=pts,best_effort_timestamp,duration,pkt_duration,width,height",
+        "-of",
+        "json",
+        "-format_whitelist",
+        "mov,wav,flac,mp3,matroska,png_pipe,jpeg_pipe",
+        "-protocol_whitelist",
+        "file",
+        "-i",
+        "/private/tmp/tom-pme0-20261211/runs/sdk-limits/resources/probe-over.mp4"
+      ],
+      "bytes": 8713378,
+      "sha256": "81aa25f8aeeade63a8676631443d4d2c79540b26cdae6e928c1aca7f3ddb12fb",
+      "frames": 50000
+    }
+  },
+  "uhd": {
+    "status": {
+      "code": "limit",
+      "completed": "0",
+      "detail": "media resource limit exceeded",
+      "object": "85585829b65872332be6becbf213b37d:f033ba6ec8582736cf01dffc1414a12a@1",
+      "sources": null,
+      "state": "failed"
+    },
+    "wall_ms": 172.06004197942093,
+    "revision": {
+      "samples": [
+        0.21425000159069896,
+        0.11025002459064126,
+        0.11579104466363788,
+        0.1188750029541552,
+        0.14666694914922118,
+        0.13041700003668666,
+        0.1729580108076334
+      ],
+      "p50_ms": 0.13041700003668666,
+      "p95_ms": 0.21425000159069896
+    },
+    "scratch_logical_bytes_sampled": 1515034,
+    "probe": {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "0",
+        "-show_frames",
+        "-show_entries",
+        "frame=pts,best_effort_timestamp,duration,pkt_duration,width,height",
+        "-of",
+        "json",
+        "-format_whitelist",
+        "mov,wav,flac,mp3,matroska,png_pipe,jpeg_pipe",
+        "-protocol_whitelist",
+        "file",
+        "-i",
+        "/private/tmp/tom-pme0-20261211/runs/sdk-limits/resources/uhd.mp4"
+      ],
+      "bytes": 1216,
+      "sha256": "4c3ff786733d547b576d3e73616b6adfbbc031393d9441d73fa07f878953b6a5",
+      "frames": 6
+    }
+  },
+  "uses-128": {
+    "status": {
+      "code": null,
+      "completed": "1",
+      "detail": null,
+      "object": "85585829b65872332be6becbf213b37d:9628f7885c48b31d46c8a03841cddcb2@1",
+      "sources": null,
+      "state": "ready"
+    },
+    "wall_ms": 30.329166038427502,
+    "revision": {
+      "samples": [
+        0.0683749676682055,
+        0.15366601292043924
+      ],
+      "p50_ms": 0.0683749676682055,
+      "p95_ms": 0.15366601292043924
+    },
+    "scratch_logical_bytes_sampled": 9216
+  },
+  "uses-129": "media resource limit exceeded",
+  "output-uhd": "media resource limit exceeded",
+  "output-18001": "media resource limit exceeded",
+  "working-64mib-plus-one": "media resource limit exceeded",
+  "restart": {
+    "server_returncode": -9,
+    "orphan_before": [
+      "pending-9c1abb53bd47f58cbc727ceaaa22081e"
+    ],
+    "orphan_after": [],
+    "history": [
+      3,
+      0
+    ],
+    "stale_socket_removed": true
+  },
+  "server_wait4_rss_bytes": 55492608
+}

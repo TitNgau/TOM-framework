@@ -1,0 +1,78 @@
+diff --git a/crates/tom-exchange/src/main.rs b/crates/tom-exchange/src/main.rs
+index ff786d7..6d16dbd 100644
+--- a/crates/tom-exchange/src/main.rs
++++ b/crates/tom-exchange/src/main.rs
+@@ -9,6 +9,9 @@ use tom_exchange::{Document, Header, Row};
+ fn main() -> Result<(), Box<dyn std::error::Error>> {
+     let arguments: Vec<String> = env::args().skip(1).collect();
+     match arguments.as_slice() {
++        [op] if op == "--version" => {
++            println!("{}", serde_json::json!({"version": env!("CARGO_PKG_VERSION")}));
++        }
+         [op, input] if op == "validate" => {
+             let doc = Document::open(File::open(input)?)?;
+             println!("{}", serde_json::json!({"sha256":doc.digest,"rows":doc.len(),"bytes":doc.byte_len()}));
+@@ -42,7 +45,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+                 result
+             })?;
+         }
+-        _ => return Err("usage: tom-exchange validate FILE | text FILE ID | roundtrip FILE OUTPUT | select FILE OUTPUT ID... | write HEADER-AND-BODY OUTPUT".into()),
++        _ => return Err("usage: tom-exchange --version | validate FILE | text FILE ID | roundtrip FILE OUTPUT | select FILE OUTPUT ID... | write HEADER-AND-BODY OUTPUT".into()),
+     }
+     Ok(())
+ }
+diff --git a/crates/tom-media/src/general/compose.rs b/crates/tom-media/src/general/compose.rs
+index a61babc..74cffeb 100644
+--- a/crates/tom-media/src/general/compose.rs
++++ b/crates/tom-media/src/general/compose.rs
+@@ -390,7 +390,8 @@ impl CompositionExecution<'_> {
+             for input in &mut layers {
+                 input.paint(&mut ctx, *time)?;
+             }
+-            for (data, pixel) in linear.iter().zip(output.chunks_exact_mut(4)) {
++            let (pixels, _) = output.as_chunks_mut::<4>();
++            for (data, pixel) in linear.iter().zip(pixels) {
+                 if data[3] > 0.0 {
+                     for c in 0..3 {
+                         pixel[c] = encode_srgb(data[c] / data[3]);
+diff --git a/crates/tom-sdk/examples/general_media.rs b/crates/tom-sdk/examples/general_media.rs
+index 8f1b0de..a2a6947 100644
+--- a/crates/tom-sdk/examples/general_media.rs
++++ b/crates/tom-sdk/examples/general_media.rs
+@@ -107,7 +107,7 @@ impl FiniteSource for SignalBytes {
+         let channel = (!self.visual).then_some(0);
+         if request.member != (Member { stream: 0, channel })
+             || (self.visual && self.data.len() != 16 * 16 * 4)
+-            || self.data.len() % 2 != 0
++            || !self.data.len().is_multiple_of(2)
+         {
+             return Err(tom_media::Error::Unsupported("example stream or extent"));
+         }
+@@ -187,8 +187,9 @@ impl AudioBackend for Negate {
+             job.cancel.check()?;
+             let count = (frames - done).min(block as u64) as usize;
+             input.data.read_exact(&mut raw[..count * 2])?;
+-            for bytes in raw[..count * 2].chunks_exact_mut(2) {
+-                let n = i16::from_le_bytes(bytes.try_into().unwrap())
++            let (samples, _) = raw[..count * 2].as_chunks_mut::<2>();
++            for bytes in samples {
++                let n = i16::from_le_bytes(*bytes)
+                     .checked_neg()
+                     .ok_or_else(|| tom_media::Error::Invalid("negate would clip".into()))?;
+                 bytes.copy_from_slice(&n.to_le_bytes());
+diff --git a/crates/tom-sdk/examples/native_closure.rs b/crates/tom-sdk/examples/native_closure.rs
+index 8cdfcc9..c1a2a5f 100644
+--- a/crates/tom-sdk/examples/native_closure.rs
++++ b/crates/tom-sdk/examples/native_closure.rs
+@@ -110,8 +110,9 @@ impl VisualBackend for Checker {
+         let mut raw = [0; 16];
+         input.data.seek(SeekFrom::Start(0))?;
+         input.data.read_exact(&mut raw)?;
+-        if raw
+-            .chunks_exact(4)
++        let (pixels, _) = raw.as_chunks::<4>();
++        if pixels
++            .iter()
+             .any(|p| p[3] != 255 || p[..3].iter().any(|&c| c != 0 && c != 255))
+         {
+             return Err(tom_media::Error::Unsupported(

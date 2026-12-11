@@ -1,0 +1,291 @@
+{
+  "frame-ceiling": {
+    "status": {
+      "code": null,
+      "completed": "165888000",
+      "detail": null,
+      "object": "89aaf5d02d53611492931ff749768e59:8c2d89ea129304e1c13329863a1b305f@1",
+      "sources": {
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "sha256": "61000574aa0e237e6e1f9c4ac882ca1b68c2b087f68daa898bf0c2b9c8c20069",
+        "streams": [
+          {
+            "channel_count": null,
+            "channel_layout": null,
+            "codec": "h264",
+            "source_start": [
+              "0",
+              "1"
+            ],
+            "stream": 0,
+            "time_base": [
+              "1",
+              "15360"
+            ]
+          }
+        ]
+      },
+      "state": "ready"
+    },
+    "wall_ms": 903.4282920183614,
+    "revision": {
+      "samples": [
+        0.050665985327214,
+        0.10083301458507776,
+        0.11241697939112782,
+        0.13345800107344985,
+        0.4646669840440154,
+        0.11370802531018853,
+        0.0967920059338212,
+        0.41274999966844916,
+        0.10412500705569983,
+        0.1015839516185224,
+        0.15529198572039604,
+        0.1087500131689012,
+        0.10266696335747838,
+        0.13829104136675596,
+        0.29958400409668684,
+        0.11816597543656826,
+        0.10129198199138045,
+        0.18116598948836327,
+        0.10858301538974047,
+        0.1041659852489829,
+        0.12266595149412751,
+        0.10933401063084602,
+        0.11058303061872721,
+        0.10587502038106322,
+        0.11804100358858705,
+        0.09591603884473443,
+        0.1157920341938734,
+        0.12366700684651732,
+        0.1004580408334732,
+        0.1739590079523623,
+        0.14349998673424125
+      ],
+      "p50_ms": 0.11241697939112782,
+      "p95_ms": 0.41274999966844916
+    },
+    "scratch_logical_bytes_sampled": 166767605,
+    "object": "89aaf5d02d53611492931ff749768e59:8c2d89ea129304e1c13329863a1b305f@1",
+    "probe": {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "0",
+        "-show_frames",
+        "-show_entries",
+        "frame=pts,best_effort_timestamp,duration,pkt_duration,width,height",
+        "-of",
+        "json",
+        "-format_whitelist",
+        "mov,wav,flac,mp3,matroska,png_pipe,jpeg_pipe",
+        "-protocol_whitelist",
+        "file",
+        "-i",
+        "/private/tmp/tom-pme0-20261211/runs/v2-sdk-limits/resources/frame-ceiling.mp4"
+      ],
+      "bytes": 3123504,
+      "sha256": "f6ad9fe243074cf596806454351955cdce13367b1946d80bfbc5aa50e8d97cbe",
+      "frames": 18000
+    }
+  },
+  "frame-over": {
+    "status": {
+      "code": "limit",
+      "completed": "0",
+      "detail": "media resource limit exceeded",
+      "object": "89aaf5d02d53611492931ff749768e59:5c44fb732454baa39b5d07c565c93ef0@1",
+      "sources": null,
+      "state": "failed"
+    },
+    "wall_ms": 269.26700002513826,
+    "revision": {
+      "samples": [
+        0.046874978579580784,
+        0.11529197217896581,
+        0.10362500324845314,
+        0.09695801418274641,
+        0.108207983430475,
+        0.0956669682636857,
+        0.0991669949144125,
+        0.10229198960587382,
+        0.1269589993171394,
+        0.14129100600257516
+      ],
+      "p50_ms": 0.10229198960587382,
+      "p95_ms": 0.14129100600257516
+    },
+    "scratch_logical_bytes_sampled": 881722,
+    "probe": {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "0",
+        "-show_frames",
+        "-show_entries",
+        "frame=pts,best_effort_timestamp,duration,pkt_duration,width,height",
+        "-of",
+        "json",
+        "-format_whitelist",
+        "mov,wav,flac,mp3,matroska,png_pipe,jpeg_pipe",
+        "-protocol_whitelist",
+        "file",
+        "-i",
+        "/private/tmp/tom-pme0-20261211/runs/v2-sdk-limits/resources/frame-over.mp4"
+      ],
+      "bytes": 3123678,
+      "sha256": "e29b8e822c4cef374efb03c98c800e7a68b63741194ab486f7a09e22e36a8e79",
+      "frames": 18001
+    }
+  },
+  "probe-over": {
+    "status": {
+      "code": "limit",
+      "completed": "0",
+      "detail": "media resource limit exceeded",
+      "object": "89aaf5d02d53611492931ff749768e59:c8b7f0cc867843b24fdc4f2e3e85a981@1",
+      "sources": null,
+      "state": "failed"
+    },
+    "wall_ms": 604.9401250202209,
+    "revision": {
+      "samples": [
+        0.049749971367418766,
+        0.10274996748194098,
+        0.09112502448260784,
+        0.36562501918524504,
+        0.1045000390149653,
+        0.10008300887420774,
+        0.1324999611824751,
+        0.09091699030250311,
+        0.09349995525553823,
+        0.17324998043477535,
+        0.19274995429441333,
+        0.08975004311650991,
+        0.10250002378597856,
+        0.10791595559567213,
+        0.10279100388288498,
+        0.09104196215048432,
+        0.11149997590109706,
+        0.10374997509643435,
+        0.09433302329853177,
+        0.10433403076604009,
+        0.2394999610260129
+      ],
+      "p50_ms": 0.10279100388288498,
+      "p95_ms": 0.2394999610260129
+    },
+    "scratch_logical_bytes_sampled": 2482506,
+    "probe": {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "0",
+        "-show_frames",
+        "-show_entries",
+        "frame=pts,best_effort_timestamp,duration,pkt_duration,width,height",
+        "-of",
+        "json",
+        "-format_whitelist",
+        "mov,wav,flac,mp3,matroska,png_pipe,jpeg_pipe",
+        "-protocol_whitelist",
+        "file",
+        "-i",
+        "/private/tmp/tom-pme0-20261211/runs/v2-sdk-limits/resources/probe-over.mp4"
+      ],
+      "bytes": 8713378,
+      "sha256": "81aa25f8aeeade63a8676631443d4d2c79540b26cdae6e928c1aca7f3ddb12fb",
+      "frames": 50000
+    }
+  },
+  "uhd": {
+    "status": {
+      "code": "limit",
+      "completed": "0",
+      "detail": "media resource limit exceeded",
+      "object": "89aaf5d02d53611492931ff749768e59:f033ba6ec8582736cf01dffc1414a12a@1",
+      "sources": null,
+      "state": "failed"
+    },
+    "wall_ms": 150.9216669946909,
+    "revision": {
+      "samples": [
+        0.038458965718746185,
+        0.10812497930601239,
+        0.09716697968542576,
+        0.11704204371199012,
+        0.12345804134383798,
+        0.13479101471602917
+      ],
+      "p50_ms": 0.10812497930601239,
+      "p95_ms": 0.13479101471602917
+    },
+    "scratch_logical_bytes_sampled": 1515034,
+    "probe": {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "0",
+        "-show_frames",
+        "-show_entries",
+        "frame=pts,best_effort_timestamp,duration,pkt_duration,width,height",
+        "-of",
+        "json",
+        "-format_whitelist",
+        "mov,wav,flac,mp3,matroska,png_pipe,jpeg_pipe",
+        "-protocol_whitelist",
+        "file",
+        "-i",
+        "/private/tmp/tom-pme0-20261211/runs/v2-sdk-limits/resources/uhd.mp4"
+      ],
+      "bytes": 1216,
+      "sha256": "4c3ff786733d547b576d3e73616b6adfbbc031393d9441d73fa07f878953b6a5",
+      "frames": 6
+    }
+  },
+  "uses-128": {
+    "status": {
+      "code": null,
+      "completed": "1",
+      "detail": null,
+      "object": "89aaf5d02d53611492931ff749768e59:9628f7885c48b31d46c8a03841cddcb2@1",
+      "sources": null,
+      "state": "ready"
+    },
+    "wall_ms": 31.563042022753507,
+    "revision": {
+      "samples": [
+        0.8308329852297902,
+        0.1299590221606195
+      ],
+      "p50_ms": 0.1299590221606195,
+      "p95_ms": 0.8308329852297902
+    },
+    "scratch_logical_bytes_sampled": 9216
+  },
+  "uses-129": "media resource limit exceeded",
+  "output-uhd": "media resource limit exceeded",
+  "output-18001": "media resource limit exceeded",
+  "working-64mib-plus-one": "media resource limit exceeded",
+  "restart": {
+    "server_returncode": -9,
+    "orphan_before": [
+      "pending-af92fa3451cbbe9a35b7553dc83abe0a"
+    ],
+    "orphan_after": [],
+    "history": [
+      3,
+      0
+    ],
+    "stale_socket_removed": true
+  },
+  "server_wait4_rss_bytes": 56033280
+}

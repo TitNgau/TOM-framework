@@ -1,0 +1,196 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s
+    Finished `release` profile [optimized] target(s) in 0.07s
+     Running unittests src/main.rs (/private/tmp/tom-pme0-20261211/target/release/deps/tom-5f65b64155fdda4e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/public_api.rs (/private/tmp/tom-pme0-20261211/target/release/deps/public_api-4ead0e2a80549457)
+
+running 1 test
+test actual_pcm_binding_history_and_independent_cli ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.47s
+
+     Running unittests src/lib.rs (/private/tmp/tom-pme0-20261211/target/release/deps/tom_core-29a0bd6d3c54c3e0)
+
+running 5 tests
+test time::tests::normalization_checks_the_reduced_fraction ... ok
+test model::tests::revision_overflow_does_not_publish_or_push_history ... ok
+test model::tests::rejects_invalid_history_even_if_current_state_is_valid ... ok
+test model::tests::text_in_a_media_free_model_and_immutable_version_after_undo ... ok
+test model::tests::unwinding_edit_source_rolls_back_reserved_versions ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/r2_authority.rs (/private/tmp/tom-pme0-20261211/target/release/deps/r2_authority-37683ab9fa246ab5)
+
+running 2 tests
+test standalone_text_immutable_versions_idempotence_and_independent_issuer ... ok
+test placement_properties_atomicity_paging_and_history ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/scoped_dependent_creation.rs (/private/tmp/tom-pme0-20261211/target/release/deps/scoped_dependent_creation-deb70197bfce9f49)
+
+running 2 tests
+test consecutive_scoped_undo_after_dependent_creation ... ok
+test configuration_dependency_survives_only_while_effective ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/semantics.rs (/private/tmp/tom-pme0-20261211/target/release/deps/semantics-035549ff5aaa31b4)
+
+running 7 tests
+test exact_time_and_mixed_clocks ... ok
+test range_boundaries_and_overflows ... ok
+test absolute_conversion_preserves_every_cut ... ok
+test state_validates_ids_references_and_media_bounds ... ok
+test conflicts_and_partial_failures_preserve_state_and_both_history_branches ... ok
+test projection_requires_a_matching_version_and_explicit_scope ... ok
+test immutable_versions_survive_undo_and_restore ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/private/tmp/tom-pme0-20261211/target/release/deps/tom_coreaudio-f8a7b08921c61270)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/private/tmp/tom-pme0-20261211/target/release/deps/tom_exchange-878cc8cff76d4fa8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/private/tmp/tom-pme0-20261211/target/release/deps/tom_exchange-872d3e76587d3b40)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/private/tmp/tom-pme0-20261211/target/release/deps/tom_local-e1605a904928588f)
+
+running 5 tests
+test store::tests::old_project_without_lock_is_not_mutated ... ok
+test store::tests::format_and_checksum_are_rejected_without_replacement ... ok
+test store::tests::write_failure_preserves_last_published_state ... ok
+test store::tests::text_resources_publish_before_checkpoint_and_interruption_preserves_authority ... ok
+test store::tests::fork_preserves_both_branches_and_original_bytes ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running unittests src/lib.rs (/private/tmp/tom-pme0-20261211/target/release/deps/tom_media-943f7e178ee9c0e4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/direct.rs (/private/tmp/tom-pme0-20261211/target/release/deps/direct-e0f7707ea67c2cdc)
+
+running 1 test
+test finite_computation_with_no_object_or_authority ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests/f2.rs (/private/tmp/tom-pme0-20261211/target/release/deps/f2-13aa74dda80f3f7d)
+
+running 3 tests
+[concat @ 0xaed020000] Format not on whitelist 'mov,wav,flac,png_pipe,matroska'
+/var/folders/j_/z8qp0pqd7zv9qn2wv7bcs89w0000gn/T/tom-media-de2202c3ef18357ab489cf740db5cc3b/input: Invalid argument
+test f2_01_02_03_rebinding_members_audio_and_visual ... ok
+test f2_06_long_bounded_and_cancel ... ok
+test f2_04_05_07_08_model_runtime_output_and_compatibility ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.03s
+
+     Running unittests src/lib.rs (/private/tmp/tom-pme0-20261211/target/release/deps/tom_sdk-e3f93f73210e2579)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/f4_cancel.rs (/private/tmp/tom-pme0-20261211/target/release/deps/f4_cancel-0a563ec2d75cb98c)
+
+running 2 tests
+test real_chromium_is_reaped_when_public_rust_request_is_cancelled ... ignored, requires the configured local Chromium and E04 Node dependencies
+test visual_cancellation_reaps_direct_worker_and_child_and_leaves_no_output ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.46s
+
+     Running tests/f5_continuous.rs (/private/tmp/tom-pme0-20261211/target/release/deps/f5_continuous-fa003ff952367168)
+
+running 8 tests
+test minute_outputs_and_twenty_minute_bounded_history ... ignored, release-mode 60 second file and 20 minute sample-by-sample acceptance
+test negotiate_real_stereo_time_grid_and_reject_unsupported_history ... ok
+test mix_uses_declared_coordinates_with_different_supply_boundaries ... ok
+test invalid_media_overload_and_cooperative_cancel_leave_files_intact ... ok
+test unknown_end_without_model_and_observable_throttling ... ok
+test exact_audio_across_blocks_tail_parameters_and_replayed_range ... ok
+test visual_frame_identity_time_backpressure_and_cancel ... ok
+test slow_detachable_branch_and_required_backpressure ... ok
+
+test result: ok. 7 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.47s
+
+     Running tests/migration.rs (/private/tmp/tom-pme0-20261211/target/release/deps/migration-f152876e2f15db70)
+
+running 2 tests
+test explicit_computation_contract_checks_exact_or_pcm_tolerance ... ok
+test public_intelligence_cancellation_timeout_and_invalid_result_leave_authority_intact ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+     Running tests/retention.rs (/private/tmp/tom-pme0-20261211/target/release/deps/retention-35430d87dd659e27)
+
+running 2 tests
+test ingress_cancellation_after_the_first_edit_restores_state_and_catalog ... ok
+test cancelled_import_and_missing_extension_have_no_partial_publication ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests examples/general_media.rs (/private/tmp/tom-pme0-20261211/target/release/examples/general_media-36e511de9824c533)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/native_closure.rs (/private/tmp/tom-pme0-20261211/target/release/examples/native_closure-c38ce1d968e07023)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/read_exchange.rs (/private/tmp/tom-pme0-20261211/target/release/examples/read_exchange-a143c74799d37211)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling tom-coreaudio v1.0.0-general.2 (/Users/yy/.codex/worktrees/tom-production-media/TOM-framework/crates/tom-coreaudio)
+   Compiling tom-exchange v1.0.0-general.2 (/Users/yy/.codex/worktrees/tom-production-media/TOM-framework/crates/tom-exchange)
+    Finished `release` profile [optimized] target(s) in 4.09s
+{
+  "stopped": true
+}
+{
+  "stopped": true
+}
+{
+  "stopped": true
+}
+{
+  "status": "pass",
+  "text": "0000000000000000000000000000000a:00000000000000000000000000000001@1",
+  "audio": "0000000000000000000000000000000a:00000000000000000000000000000002@1",
+  "visual": "bfe62b851895416e1cf0f7f17b4aba7b:3ec37a6ecd1ea759627ce5fb67b0bd72@1",
+  "composite": "bfe62b851895416e1cf0f7f17b4aba7b:00000000000000000000000000000021@1",
+  "text_exchange_sha256": "bc840551593efacb33dae83e92ab2d061a62dac3e9d482cd31a7721b686885ec"
+}
+{"bytes":1272,"rows":5,"sha256":"e538ea9f8ebab984bdf3c363083d2383d9f785bb482d86f34fb68775b44cd9d0"}
+   Compiling tom-sdk v1.0.0-general.2 (/Users/yy/.codex/worktrees/tom-production-media/TOM-framework/crates/tom-sdk)
+    Finished `release` profile [optimized] target(s) in 3.85s
+     Running `/private/tmp/tom-pme0-20261211/target/release/examples/read_exchange /tmp/tom-1-quickstart.J9Eh2n/ocpr/original/transcript.tom text /tmp/tom-1-quickstart.J9Eh2n/ocpr/outputs/composite.tomc`
+hello media
+2 computation definitions

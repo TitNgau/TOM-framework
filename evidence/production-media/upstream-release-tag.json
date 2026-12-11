@@ -1,0 +1,24 @@
+{
+  "node_id": "TA_kwDOWJQG3NoAKGViMzk2NDU2MDg4ZmMyN2NkN2Q4ZTEyNmMxMmViOTYxNjUzZDZjZDc",
+  "sha": "eb396456088fc27cd7d8e126c12eb961653d6cd7",
+  "url": "https://api.github.com/repos/TitNgau/TOM-framework/git/tags/eb396456088fc27cd7d8e126c12eb961653d6cd7",
+  "tagger": {
+    "name": "Profyang",
+    "email": "131380444+TitNgau@users.noreply.github.com",
+    "date": "2026-12-11T11:57:51Z"
+  },
+  "object": {
+    "sha": "7cf9fbedbe56d3f706841876074b0c18e38e96e1",
+    "type": "commit",
+    "url": "https://api.github.com/repos/TitNgau/TOM-framework/git/commits/7cf9fbedbe56d3f706841876074b0c18e38e96e1"
+  },
+  "tag": "v2.0.0",
+  "message": "TOM Framework v2.0.0\n\nNative media, verified Text exchange, portable Audio graphs and scoped editing.\n",
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}
