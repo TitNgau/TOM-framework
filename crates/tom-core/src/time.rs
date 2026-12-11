@@ -94,7 +94,7 @@ impl fmt::Display for Time {
 }
 
 /// Half-open logical interval. Empty intervals have equal boundaries.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize, Deserialize)]
 #[serde(try_from = "(Time, Time)")]
 pub struct Span(Time, Time);
 

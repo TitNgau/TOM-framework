@@ -21,6 +21,12 @@ pub fn reference_device_qualifications() -> Result<device::QualificationCatalog>
 }
 mod extension;
 pub mod general;
+#[cfg(unix)]
+pub mod production;
+#[cfg(unix)]
+pub mod production_preview;
+#[cfg(unix)]
+pub mod production_program;
 mod session;
 #[cfg(unix)]
 pub mod transport;
@@ -79,7 +85,9 @@ impl Error {
                 | tom_core::Error::ObjectKindMismatch
                 | tom_core::Error::VersionSequence,
             ))
-            | Self::Local(tom_local::Error::ResourceMismatch) => "identity",
+            | Self::Local(
+                tom_local::Error::ResourceMismatch | tom_local::Error::OriginalSourceChanged,
+            ) => "identity",
             Self::ResourceBudget { .. }
             | Self::Core(tom_core::Error::ResourceLimit)
             | Self::Media(tom_media::Error::Limit)

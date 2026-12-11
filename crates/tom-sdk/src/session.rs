@@ -64,10 +64,12 @@ pub struct MediaFrame {
 }
 
 pub struct Session {
+    #[cfg(unix)]
+    pub(crate) production: crate::production::Production,
     general: general_service::Tasks,
-    project: Project,
-    resources: PathBuf,
-    outputs: PathBuf,
+    pub(crate) project: Project,
+    pub(crate) resources: PathBuf,
+    pub(crate) outputs: PathBuf,
     extensions: PathBuf,
     ffmpeg: Ffmpeg,
     catalog: BTreeMap<(String, String), Extension>,
@@ -77,12 +79,12 @@ pub struct Session {
     pub(crate) device: crate::device_service::DeviceService,
 }
 
-fn val<T: DeserializeOwned>(v: &Value, k: &str) -> Result<T> {
+pub(crate) fn val<T: DeserializeOwned>(v: &Value, k: &str) -> Result<T> {
     Ok(serde_json::from_value(
         v.get(k).ok_or_else(|| Error::invalid(k))?.clone(),
     )?)
 }
-fn revision(v: &Value) -> Result<Revision> {
+pub(crate) fn revision(v: &Value) -> Result<Revision> {
     Ok(field(v, "expected")?.parse()?)
 }
 fn member(v: &Value) -> Result<Member> {
@@ -106,7 +108,7 @@ pub(crate) fn read_path(root: &Path, relative: &str) -> Result<PathBuf> {
     }
     Ok(path)
 }
-fn output_path(root: &Path, relative: &str) -> Result<PathBuf> {
+pub(crate) fn output_path(root: &Path, relative: &str) -> Result<PathBuf> {
     let path = root.join(path_component(relative)?);
     let dir = path.parent().ok_or(Error::Denied)?.canonicalize()?;
     if !dir.starts_with(root) {
@@ -159,6 +161,8 @@ impl Session {
             extensions: check(extensions)?,
             ffmpeg: Ffmpeg::default(),
             catalog: BTreeMap::new(),
+            #[cfg(unix)]
+            production: Default::default(),
             exchange_state: content_service::ExchangeState::default(),
             runs: computation_service::Runs::default(),
             general: general_service::Tasks::new(policy),
@@ -200,6 +204,10 @@ impl Session {
         cancel: &Cancel,
     ) -> Result<Value> {
         let op = field(req, "op")?;
+        #[cfg(unix)]
+        if op.starts_with("production_") {
+            return self.production_call(access, op, req, cancel);
+        }
         if matches!(
             op,
             "general_instance" | "general_action" | "general_undo" | "general_redo"
@@ -269,6 +277,7 @@ impl Session {
                                 ObjectVersion::Audio(_)
                                     | ObjectVersion::Visual(_)
                                     | ObjectVersion::Media(_)
+                                    | ObjectVersion::Original(_)
                             )
                     )
                 }) {

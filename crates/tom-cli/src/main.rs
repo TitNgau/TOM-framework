@@ -391,13 +391,47 @@ fn open_media_session(
     } else {
         tom_sdk::general::MediaPolicy::default()
     };
-    Ok(tom_sdk::Session::open_with_media_policy(
+    let session = tom_sdk::Session::open_with_media_policy(
         Project::open(project)?,
         resources,
         outputs,
         extensions,
         policy,
-    )?)
+    )?;
+    #[cfg(unix)]
+    let session = configure_production(session)?;
+    Ok(session)
+}
+
+#[cfg(unix)]
+fn configure_production(mut session: tom_sdk::Session) -> Result<tom_sdk::Session> {
+    let worker = std::env::var_os("TOM_PRODUCTION_READER").map(std::path::PathBuf::from);
+    let policy = if let Some(path) = std::env::var_os("TOM_PRODUCTION_POLICY_FILE") {
+        let mut json = Vec::new();
+        File::open(path)?.take(16_385).read_to_end(&mut json)?;
+        if json.len() > 16_384 {
+            return Err("production media host policy exceeds 16 KiB".into());
+        }
+        serde_json::from_slice(&json)?
+    } else {
+        tom_sdk::production::ProductionPolicy::default()
+    };
+    let ffprobe = std::env::var_os("TOM_PRODUCTION_FFPROBE")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| "ffprobe".into());
+    let ffmpeg = std::env::var_os("TOM_PRODUCTION_FFMPEG")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| "ffmpeg".into());
+    session.configure_production(
+        policy,
+        std::sync::Arc::new(tom_sdk::production::FfmpegOriginal::new(
+            ffprobe,
+            "ffprobe-cli-v1",
+        )),
+        ffmpeg,
+        worker,
+    )?;
+    Ok(session)
 }
 
 #[cfg(unix)]

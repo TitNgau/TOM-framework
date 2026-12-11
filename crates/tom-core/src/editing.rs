@@ -114,7 +114,7 @@ impl Model {
         let event = if let Some(label) = scope {
             let undo = draft.rollback.as_ref().unwrap();
             crate::scoped::verify_scoped_links(draft.state, undo)?;
-            draft.state.validate(draft.catalog, generation)?;
+            draft.state.validate_edit(draft.catalog, generation, undo)?;
             Some(crate::scoped::Event::applied(label, undo, draft.state))
         } else {
             None

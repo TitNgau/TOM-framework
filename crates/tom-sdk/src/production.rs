@@ -1,0 +1,840 @@
+//! Public control and data contracts for source-backed, streaming media.
+use crate::{Access, Cancel, Error, Result, Session, production_preview::Preview, protocol::field};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+use std::{
+    collections::BTreeMap,
+    fs::{File, OpenOptions},
+    io::Write,
+    path::PathBuf,
+    sync::{Arc, Mutex},
+    thread::{self, JoinHandle},
+    time::Duration,
+};
+use streaming::{Execution, Input, Program, Progress, ProgressSnapshot, StagedOutput};
+use tom_core::{
+    ObjectRef, Revision,
+    original::{OriginalMedia, OriginalSignal},
+};
+use tom_local::{FileStamp, OriginalBinding, hex_digest};
+pub use tom_media::production::pipeline as streaming;
+pub use tom_media::production::{
+    FfmpegOriginal, FrameIndex, FrameIndexEvidence, OriginalProvider, OriginalRequest, VideoFrame,
+};
+use tom_media::production::{FrameCacheStats, FrameReader, IndexedSource, source_digest};
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct ProductionPolicy {
+    pub max_source_bytes: u64,
+    pub max_index_bytes: u64,
+    pub max_frame_bytes: u64,
+    pub max_audio_read_bytes: u64,
+    pub frame_cache_bytes: u64,
+    pub max_readers: usize,
+    pub preview_frames: usize,
+    pub max_previews: usize,
+    pub max_tasks: usize,
+    pub max_receipts: usize,
+    pub max_deadline_ms: u64,
+    pub max_output_bytes: u64,
+    pub session_output_bytes: u64,
+    pub worker_memory_bytes: u64,
+    pub max_inputs_per_worker: usize,
+}
+
+impl Default for ProductionPolicy {
+    fn default() -> Self {
+        Self {
+            max_source_bytes: 256 * 1024 * 1024 * 1024,
+            max_index_bytes: 64 * 1024 * 1024,
+            max_frame_bytes: 128 * 1024 * 1024,
+            max_audio_read_bytes: 16 * 1024 * 1024,
+            frame_cache_bytes: 96 * 1024 * 1024,
+            max_readers: 4,
+            preview_frames: 6,
+            max_previews: 2,
+            max_tasks: 2,
+            max_receipts: 128,
+            max_deadline_ms: 24 * 60 * 60 * 1000,
+            max_output_bytes: 64 * 1024 * 1024 * 1024,
+            session_output_bytes: 96 * 1024 * 1024 * 1024,
+            worker_memory_bytes: 4 * 1024 * 1024 * 1024,
+            max_inputs_per_worker: 96,
+        }
+    }
+}
+
+impl ProductionPolicy {
+    fn validate(self) -> Result<()> {
+        if self.max_source_bytes == 0
+            || self.max_index_bytes < 1024
+            || self.max_frame_bytes == 0
+            || self.max_audio_read_bytes == 0
+            || self.max_readers == 0
+            || self.preview_frames == 0
+            || self.max_previews == 0
+            || self.max_tasks == 0
+            || self.max_receipts < self.max_tasks
+            || self.max_deadline_ms == 0
+            || self.max_output_bytes == 0
+            || self.session_output_bytes < self.max_output_bytes
+            || self.worker_memory_bytes == 0
+            || self.max_inputs_per_worker == 0
+        {
+            return Err(Error::invalid("invalid production media policy"));
+        }
+        Ok(())
+    }
+}
+
+#[derive(Serialize, Clone, Debug)]
+#[serde(tag = "state", rename_all = "snake_case")]
+pub enum JobStatus {
+    Running,
+    Ready,
+    Committed { object: Option<ObjectRef> },
+    Cancelled,
+    Failed { code: &'static str, detail: String },
+}
+
+pub(super) enum Artifact {
+    Original(IndexedSource, OriginalBinding),
+    Rebind(ObjectRef, [u8; 32], OriginalBinding),
+    Output(StagedOutput, Vec<OriginalBinding>, Revision),
+}
+
+enum State {
+    Running,
+    Ready(Box<Artifact>),
+    Committed(Option<ObjectRef>),
+    Cancelled,
+    Failed(&'static str, String),
+}
+
+impl State {
+    fn status(&self) -> JobStatus {
+        match self {
+            Self::Running => JobStatus::Running,
+            Self::Ready(_) => JobStatus::Ready,
+            Self::Committed(object) => JobStatus::Committed { object: *object },
+            Self::Cancelled => JobStatus::Cancelled,
+            Self::Failed(code, detail) => JobStatus::Failed {
+                code,
+                detail: detail.clone(),
+            },
+        }
+    }
+
+    fn pending(&self) -> bool {
+        matches!(self, Self::Running | Self::Ready(_))
+    }
+}
+
+struct Job {
+    hash: [u8; 32],
+    cancel: Cancel,
+    state: Arc<Mutex<State>>,
+    worker: JoinHandle<()>,
+    progress: Arc<Progress>,
+    reservation: u64,
+}
+
+pub(crate) struct Production {
+    pub(super) policy: ProductionPolicy,
+    provider: Arc<dyn OriginalProvider>,
+    pub(super) ffmpeg: PathBuf,
+    reader_worker: Option<PathBuf>,
+    jobs: BTreeMap<String, Job>,
+    readers: BTreeMap<ObjectRef, VerifiedReader>,
+    pub(super) previews: BTreeMap<String, Preview>,
+}
+
+impl Default for Production {
+    fn default() -> Self {
+        Self {
+            policy: ProductionPolicy::default(),
+            provider: Arc::new(FfmpegOriginal::new("ffprobe", "ffprobe-cli-v1")),
+            ffmpeg: "ffmpeg".into(),
+            reader_worker: None,
+            jobs: BTreeMap::new(),
+            readers: BTreeMap::new(),
+            previews: BTreeMap::new(),
+        }
+    }
+}
+
+impl Drop for Production {
+    fn drop(&mut self) {
+        let jobs = std::mem::take(&mut self.jobs);
+        for job in jobs.values() {
+            job.cancel.cancel();
+        }
+        for (_, job) in jobs {
+            let _ = job.worker.join();
+        }
+    }
+}
+
+/// A source stamp is checked across every read, including cache hits.
+pub struct VerifiedReader {
+    binding: OriginalBinding,
+    stamp_file: File,
+    reader: FrameReader,
+}
+
+impl VerifiedReader {
+    pub fn read(&mut self, frame: u64, cancel: &Cancel) -> Result<VideoFrame> {
+        self.binding.verify_open(&self.stamp_file)?;
+        let data = self.reader.read(frame, cancel)?;
+        self.binding.verify_open(&self.stamp_file)?;
+        Ok(data)
+    }
+
+    pub fn index(&self) -> &FrameIndex {
+        self.reader.index()
+    }
+
+    pub fn read_interval(
+        &mut self,
+        first: u64,
+        end: u64,
+        cancel: &Cancel,
+        mut consume: impl FnMut(u64, VideoFrame) -> Result<()>,
+    ) -> Result<()> {
+        if first >= end || end > self.index().points.len() as u64 {
+            return Err(Error::invalid("visual sequence range"));
+        }
+        for ordinal in first..end {
+            consume(ordinal, self.read(ordinal, cancel)?)?;
+        }
+        Ok(())
+    }
+    pub fn stats(&self) -> FrameCacheStats {
+        self.reader.stats()
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct BindOriginal {
+    pub file: String,
+    pub source: OriginalRequest,
+    pub deadline_ms: Option<u64>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StreamExport {
+    pub expected: Revision,
+    pub program: Program,
+    pub inputs: Vec<ObjectRef>,
+    pub file: String,
+    pub max_bytes: u64,
+    pub deadline_ms: Option<u64>,
+}
+
+impl Production {
+    fn add(
+        &mut self,
+        name: &str,
+        fingerprint: [u8; 32],
+        deadline: Option<u64>,
+        reservation: u64,
+        work: impl FnOnce(&Cancel, &Progress) -> Result<Artifact> + Send + 'static,
+    ) -> Result<JobStatus> {
+        tom_core::computation::identifier(name)?;
+        if let Some(job) = self.jobs.get(name) {
+            if job.hash != fingerprint {
+                return Err(Error::Conflict);
+            }
+            return Ok(lock(&job.state)?.status());
+        }
+        let mut active = 0;
+        let mut reserved = reservation;
+        for job in self.jobs.values() {
+            if lock(&job.state)?.pending() {
+                active += 1;
+                reserved = reserved
+                    .checked_add(job.reservation)
+                    .ok_or(tom_media::Error::Limit)?;
+            }
+        }
+        if active >= self.policy.max_tasks || reserved > self.policy.session_output_bytes {
+            return Err(tom_media::Error::Limit.into());
+        }
+        if self.jobs.len() >= self.policy.max_receipts {
+            let evict = self
+                .jobs
+                .iter()
+                .find(|(_, job)| {
+                    job.worker.is_finished() && job.state.lock().is_ok_and(|s| !s.pending())
+                })
+                .map(|(id, _)| id.clone());
+            if let Some(id) = evict {
+                if let Some(removed) = self.jobs.remove(&id) {
+                    let _ = removed.worker.join();
+                }
+            } else {
+                return Err(tom_media::Error::Limit.into());
+            }
+        }
+        let cancel = match deadline {
+            None => Cancel::default(),
+            Some(ms) if (1..=self.policy.max_deadline_ms).contains(&ms) => {
+                Cancel::with_timeout(Duration::from_millis(ms))?
+            }
+            Some(_) => return Err(tom_media::Error::Limit.into()),
+        };
+        let state = Arc::new(Mutex::new(State::Running));
+        let worker_state = state.clone();
+        let signal = cancel.clone();
+        let progress = Arc::new(Progress::default());
+        let worker_progress = progress.clone();
+        let worker = thread::Builder::new()
+            .name(format!("tom-media-{name}"))
+            .spawn(move || {
+                let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                    work(&signal, &worker_progress)
+                }))
+                .unwrap_or_else(|_| Err(Error::invalid("media adapter panicked")));
+                if let Ok(mut state) = worker_state.lock() {
+                    *state = match signal.check() {
+                        Err(tom_media::Error::Cancelled) => State::Cancelled,
+                        Err(error) => State::Failed("timeout", error.to_string()),
+                        Ok(()) => match result {
+                            Ok(value) => State::Ready(Box::new(value)),
+                            Err(error) if error.code() == "cancelled" => State::Cancelled,
+                            Err(error) => State::Failed(error.code(), error.to_string()),
+                        },
+                    };
+                }
+            })?;
+        self.jobs.insert(
+            name.into(),
+            Job {
+                hash: fingerprint,
+                cancel,
+                state,
+                worker,
+                progress,
+                reservation,
+            },
+        );
+        Ok(JobStatus::Running)
+    }
+
+    fn job(&self, name: &str) -> Result<&Job> {
+        self.jobs
+            .get(name)
+            .ok_or_else(|| Error::invalid("production task"))
+    }
+}
+
+fn lock(state: &Mutex<State>) -> Result<std::sync::MutexGuard<'_, State>> {
+    state
+        .lock()
+        .map_err(|_| Error::invalid("production task lock"))
+}
+
+impl Session {
+    pub fn configure_production(
+        &mut self,
+        policy: ProductionPolicy,
+        provider: Arc<dyn OriginalProvider>,
+        ffmpeg: PathBuf,
+        reader_worker: Option<PathBuf>,
+    ) -> Result<()> {
+        policy.validate()?;
+        if !self.production.jobs.is_empty() || !self.production.readers.is_empty() {
+            return Err(Error::invalid(
+                "configure before creating production jobs or readers",
+            ));
+        }
+        StagedOutput::recover(&self.outputs, &self.project.issuer().to_string())?;
+        self.production.policy = policy;
+        self.production.provider = provider;
+        self.production.ffmpeg = ffmpeg;
+        self.production.reader_worker = reader_worker;
+        Ok(())
+    }
+
+    pub fn start_original(
+        &mut self,
+        access: Access,
+        name: &str,
+        request: BindOriginal,
+    ) -> Result<JobStatus> {
+        access.require(Access::Full)?;
+        let fingerprint = Sha256::digest(serde_json::to_vec(&("bind-v1", &request))?).into();
+        let path = super::session::read_path(&self.resources, &request.file)?;
+        let key = self.project.new_object_ref()?;
+        let provider = self.production.provider.clone();
+        let policy = self.production.policy;
+        self.production.add(
+            name,
+            fingerprint,
+            request.deadline_ms,
+            0,
+            move |cancel, _| {
+                let file = File::open(&path)?;
+                let stamp = FileStamp::read(&file.metadata()?)?;
+                let binding = OriginalBinding { path, stamp };
+                let source = provider.inspect(
+                    &file,
+                    key,
+                    request.source,
+                    policy.max_index_bytes,
+                    policy.max_source_bytes,
+                    cancel,
+                )?;
+                binding.verify_open(&file)?;
+                if source.object.key != key
+                    || source.object.evidence.provider != provider.id()
+                    || source.object.source_bytes != stamp.bytes
+                    || source.index.len() as u64 > policy.max_index_bytes
+                {
+                    return Err(Error::ContractMismatch);
+                }
+                Ok(Artifact::Original(source, binding))
+            },
+        )
+    }
+
+    pub fn start_original_rebind(
+        &mut self,
+        access: Access,
+        request: &str,
+        key: ObjectRef,
+        relative: &str,
+        deadline_ms: Option<u64>,
+    ) -> Result<JobStatus> {
+        access.require(Access::Full)?;
+        let path = super::session::read_path(&self.resources, relative)?;
+        let (source, _) = self.project.original(&key)?;
+        let expected = source.evidence.container_sha256;
+        let budget = self.production.policy.max_source_bytes;
+        let fingerprint = Sha256::digest(serde_json::to_vec(&(
+            "rebind-v1",
+            key,
+            relative,
+            deadline_ms,
+        ))?)
+        .into();
+        self.production
+            .add(request, fingerprint, deadline_ms, 0, move |cancel, _| {
+                let file = File::open(&path)?;
+                let binding = OriginalBinding {
+                    path,
+                    stamp: FileStamp::read(&file.metadata()?)?,
+                };
+                let (sha, _) = source_digest(&file, budget, cancel)?;
+                binding.verify_open(&file)?;
+                if expected != sha {
+                    return Err(tom_media::Error::Replaced.into());
+                }
+                Ok(Artifact::Rebind(key, sha, binding))
+            })
+    }
+
+    pub fn production_progress(&self, access: Access, name: &str) -> Result<ProgressSnapshot> {
+        access.require(Access::Query)?;
+        Ok(self.production.job(name)?.progress.snapshot())
+    }
+
+    pub fn start_stream_export(
+        &mut self,
+        access: Access,
+        name: &str,
+        request: StreamExport,
+    ) -> Result<JobStatus> {
+        access.require(Access::Full)?;
+        if request.max_bytes == 0 || request.max_bytes > self.production.policy.max_output_bytes {
+            return Err(tom_media::Error::Limit.into());
+        }
+        let fingerprint = Sha256::digest(serde_json::to_vec(&("stream-v1", &request))?).into();
+        if let Some(job) = self.production.jobs.get(name) {
+            if job.hash != fingerprint {
+                return Err(Error::Conflict);
+            }
+            return Ok(lock(&job.state)?.status());
+        }
+        if request.expected != self.project.query().revision() {
+            return Err(Error::Conflict);
+        }
+        let target = super::session::output_path(&self.outputs, &request.file)?;
+        if target.exists() {
+            return Err(Error::invalid("output already exists"));
+        }
+        let outputs = self.outputs.clone();
+        let namespace = self.project.issuer().to_string();
+        let policy = self.production.policy;
+        let encoder = self.production.ffmpeg.clone();
+        let mut program = request.program;
+        let mut sources = Vec::new();
+        let mut pin = |slot: &mut usize| -> Result<()> {
+            let key = *request
+                .inputs
+                .get(*slot)
+                .ok_or_else(|| Error::invalid("stream input slot"))?;
+            let (media, binding) = self.project.original(&key)?;
+            Self::check_resource(&self.resources, binding)?;
+            *slot = sources.len();
+            sources.push((media.clone(), binding.clone()));
+            Ok(())
+        };
+        match &mut program {
+            Program::Audio(plan) => {
+                for clip in &mut plan.clips {
+                    pin(&mut clip.input)?;
+                }
+            }
+            Program::AudioFile(plan) => pin(&mut plan.input)?,
+            Program::Video(plan) => {
+                for layer in &mut plan.layers {
+                    pin(&mut layer.input)?;
+                }
+                if let Some(audio) = &mut plan.audio {
+                    pin(&mut audio.input)?;
+                }
+            }
+        }
+        if sources.len() > policy.max_inputs_per_worker {
+            return Err(tom_media::Error::Limit.into());
+        }
+        self.production.add(
+            name,
+            fingerprint,
+            request.deadline_ms,
+            request.max_bytes,
+            move |cancel, progress| {
+                let mut files = Vec::with_capacity(sources.len());
+                let mut bindings = Vec::with_capacity(sources.len());
+                let mut pinned = Vec::with_capacity(sources.len());
+                for (media, binding) in sources {
+                    cancel.check()?;
+                    let file = binding.open()?;
+                    pinned.push(file.try_clone()?);
+                    files.push(Input { media, file });
+                    bindings.push(binding);
+                }
+                let staged = StagedOutput::create(&outputs, &namespace, target)?;
+                Execution {
+                    encoder: &encoder,
+                    output_bytes: request.max_bytes,
+                    worker_bytes: policy.worker_memory_bytes,
+                    max_inputs: policy.max_inputs_per_worker,
+                    cancel,
+                    progress,
+                }
+                .encode(&program, files, &staged)?;
+                for (binding, file) in bindings.iter().zip(&pinned) {
+                    binding.verify_open(file)?;
+                }
+                Ok(Artifact::Output(staged, bindings, request.expected))
+            },
+        )
+    }
+
+    pub fn production_status(&self, access: Access, request: &str) -> Result<JobStatus> {
+        access.require(Access::Query)?;
+        Ok(lock(&self.production.job(request)?.state)?.status())
+    }
+
+    pub fn cancel_production(&self, access: Access, request: &str) -> Result<JobStatus> {
+        access.require(Access::Full)?;
+        let job = self.production.job(request)?;
+        let mut state = lock(&job.state)?;
+        if state.pending() {
+            job.cancel.cancel();
+        }
+        if matches!(*state, State::Ready(_)) {
+            *state = State::Cancelled;
+        }
+        Ok(state.status())
+    }
+
+    pub fn commit_production(
+        &mut self,
+        access: Access,
+        name: &str,
+        expected: Revision,
+    ) -> Result<JobStatus> {
+        access.require(Access::Full)?;
+        let job = self.production.job(name)?;
+        let mut state = lock(&job.state)?;
+        if matches!(*state, State::Committed(_)) {
+            return Ok(state.status());
+        }
+        if self.project.query().revision() != expected {
+            return Err(Error::Conflict);
+        }
+        let State::Ready(artifact) = &*state else {
+            return Err(Error::invalid("production task is not ready"));
+        };
+        let key = match artifact.as_ref() {
+            Artifact::Original(source, binding) => {
+                self.project.register_original(
+                    expected,
+                    source.object.clone(),
+                    binding.clone(),
+                    &source.index,
+                )?;
+                Some(source.object.key)
+            }
+            Artifact::Rebind(key, sha, binding) => {
+                self.project.rebind_original(key, *sha, binding.clone())?;
+                Some(*key)
+            }
+            Artifact::Output(staged, bindings, started) => {
+                if *started != expected {
+                    return Err(Error::Conflict);
+                }
+                for binding in bindings {
+                    binding.open()?;
+                }
+                staged.publish(&job.cancel)?;
+                None
+            }
+        };
+        *state = State::Committed(key);
+        drop(state);
+        if let Some(key) = key {
+            self.production.readers.remove(&key);
+        }
+        Ok(JobStatus::Committed { object: key })
+    }
+
+    pub fn original_media(&self, access: Access, key: ObjectRef) -> Result<&OriginalMedia> {
+        access.require(Access::Query)?;
+        Ok(self.project.original(&key)?.0)
+    }
+
+    pub fn read_original_audio(
+        &self,
+        access: Access,
+        key: ObjectRef,
+        start: u64,
+        end: u64,
+        cancel: &Cancel,
+    ) -> Result<Vec<u8>> {
+        access.require(Access::Read)?;
+        let (object, binding) = self.project.original(&key)?;
+        Self::check_resource(&self.resources, binding)?;
+        let file = binding.open()?;
+        let bytes = tom_media::production::read_audio_range(
+            &self.production.ffmpeg,
+            &file,
+            object,
+            start,
+            end,
+            self.production.policy.max_audio_read_bytes,
+            cancel,
+        )?;
+        binding.verify_open(&file)?;
+        Ok(bytes)
+    }
+
+    fn check_resource(root: &std::path::Path, binding: &OriginalBinding) -> Result<()> {
+        let path = binding.path.strip_prefix(root).map_err(|_| Error::Denied)?;
+        let authorized = super::session::read_path(root, path.to_str().ok_or(Error::Denied)?)?;
+        if authorized != binding.path {
+            return Err(Error::Denied);
+        }
+        Ok(())
+    }
+
+    pub fn open_original_video(&self, access: Access, key: ObjectRef) -> Result<VerifiedReader> {
+        access.require(Access::Read)?;
+        let (object, binding) = self.project.original(&key)?;
+        let OriginalSignal::Visual(visual) = &object.signal else {
+            return Err(Error::invalid("expected Visual source"));
+        };
+        let worker = self
+            .production
+            .reader_worker
+            .as_ref()
+            .ok_or_else(|| Error::invalid("no native frame reader is installed"))?;
+        Self::check_resource(&self.resources, binding)?;
+        let file = binding.open()?;
+        let index = self
+            .project
+            .read_original_index(visual.index_sha256, self.production.policy.max_index_bytes)?;
+        let index: FrameIndex = serde_json::from_slice(&index)?;
+        let reader = FrameReader::open(
+            worker,
+            file,
+            object.evidence.stream.stream,
+            visual,
+            index,
+            self.production.policy.max_frame_bytes,
+            self.production.policy.frame_cache_bytes,
+        )?;
+        Ok(VerifiedReader {
+            binding: binding.clone(),
+            stamp_file: binding.open()?,
+            reader,
+        })
+    }
+
+    pub fn read_original_frame(
+        &mut self,
+        access: Access,
+        key: ObjectRef,
+        frame: u64,
+        cancel: &Cancel,
+    ) -> Result<(VideoFrame, FrameCacheStats)> {
+        access.require(Access::Read)?;
+        if !self.production.readers.contains_key(&key) {
+            if self.production.readers.len() >= self.production.policy.max_readers {
+                let Some(eldest) = self.production.readers.keys().next().copied() else {
+                    return Err(tom_media::Error::Limit.into());
+                };
+                self.production.readers.remove(&eldest);
+            }
+            let reader = self.open_original_video(access, key)?;
+            self.production.readers.insert(key, reader);
+        }
+        let reader = self.production.readers.get_mut(&key).unwrap();
+        let result = reader
+            .read(frame, cancel)
+            .map(|output| (output, reader.stats()));
+        if result.is_err() {
+            self.production.readers.remove(&key);
+        }
+        result
+    }
+
+    pub(crate) fn production_call(
+        &mut self,
+        access: Access,
+        op: &str,
+        req: &Value,
+        cancel: &Cancel,
+    ) -> Result<Value> {
+        use super::session::{output_path, revision, val};
+        let task = || field(req, "request");
+        match op {
+            "production_discover" => Ok(
+                json!({"contract": "tom.production/1", "policy":self.production.policy,
+                "provider":self.production.provider.id(), "frame_reader": self.production.reader_worker.is_some()}),
+            ),
+            "production_bind" => Ok(json!(self.start_original(
+                access,
+                task()?,
+                val(req, "spec")?
+            )?)),
+            "production_rebind" => Ok(json!(self.start_original_rebind(
+                access,
+                task()?,
+                val(req, "key")?,
+                field(req, "file")?,
+                req.get("deadline_ms").and_then(Value::as_u64)
+            )?)),
+            "production_export" => Ok(json!(self.start_stream_export(
+                access,
+                task()?,
+                val(req, "spec")?
+            )?)),
+            "production_progress" => Ok(json!(self.production_progress(access, task()?)?)),
+            "production_task" => Ok(json!(self.production_status(access, task()?)?)),
+            "production_cancel" => Ok(json!(self.cancel_production(access, task()?)?)),
+            "production_commit" => Ok(json!(self.commit_production(
+                access,
+                task()?,
+                revision(req)?
+            )?)),
+            "production_register_text" => {
+                use std::io::Read;
+                access.require(Access::Full)?;
+                let expected = revision(req)?;
+                if expected != self.project.query().revision() {
+                    return Err(Error::Conflict);
+                }
+                let path = super::session::read_path(&self.resources, field(req, "file")?)?;
+                let file = File::open(path)?;
+                let mut bytes = Vec::new();
+                file.take(tom_core::MAX_TEXT_BYTES as u64 + 1)
+                    .read_to_end(&mut bytes)?;
+                if bytes.len() > tom_core::MAX_TEXT_BYTES {
+                    return Err(tom_core::Error::ResourceLimit.into());
+                }
+                let key = self.project.new_object_ref()?;
+                let content = String::from_utf8(bytes)
+                    .map_err(|_| Error::invalid("text requires valid UTF-8"))?;
+                let text = tom_core::TextVersion::new(key, content, val(req, "origin")?)?;
+                let scalars = text.scalar_count();
+                cancel.check()?;
+                let committed = self.project.commit(
+                    expected,
+                    [tom_core::Edit::RegisterObject(
+                        tom_core::ObjectVersion::Text(text),
+                    )],
+                )?;
+                Ok(json!({"revision":committed,"object":key,"scalars":scalars}))
+            }
+            "production_original" => Ok(json!(self.original_media(access, val(req, "key")?)?)),
+            "production_audio_range" => {
+                if req.get("file").is_some() {
+                    access.require(Access::Full)?;
+                }
+                let bytes = self.read_original_audio(
+                    access,
+                    val(req, "key")?,
+                    crate::protocol::u64str(&req["start"])?,
+                    crate::protocol::u64str(&req["end"])?,
+                    cancel,
+                )?;
+                if let Some(relative) = req.get("file").and_then(Value::as_str) {
+                    write_read_output(&output_path(&self.outputs, relative)?, &bytes)?;
+                }
+                Ok(json!({"bytes":bytes.len(),"sha256":hex_digest(&Sha256::digest(&bytes).into())}))
+            }
+            "production_time_frame" => {
+                let key = val(req, "key")?;
+                let index = self.open_original_video(access, key)?;
+                let ordinal = index.index().at(val(req, "at")?)?;
+                Ok(json!({"frame":ordinal}))
+            }
+            "production_frame" => {
+                if req.get("file").is_some() {
+                    access.require(Access::Full)?;
+                }
+                let (frame, stats) = self.read_original_frame(
+                    access,
+                    val(req, "key")?,
+                    crate::protocol::u64str(&req["frame"])?,
+                    cancel,
+                )?;
+                if let Some(relative) = req.get("file").and_then(Value::as_str) {
+                    write_read_output(&output_path(&self.outputs, relative)?, &frame.rgb24)?;
+                }
+                Ok(
+                    json!({"width":frame.width,"height":frame.height,"pts":frame.pts.to_string(),
+                    "interval":frame.interval.map(crate::protocol::range_json),
+                    "sha256":hex_digest(&Sha256::digest(&frame.rgb24).into()),"cache":stats}),
+                )
+            }
+            "production_close_reader" => {
+                access.require(Access::Read)?;
+                let key: ObjectRef = val(req, "key")?;
+                Ok(json!({"closed":self.production.readers.remove(&key).is_some()}))
+            }
+            _ if op.starts_with("production_preview_") => {
+                self.production_preview_call(access, op, req)
+            }
+            _ => self.production_program_call(access, op, req),
+        }
+    }
+}
+
+fn write_read_output(path: &std::path::Path, bytes: &[u8]) -> Result<()> {
+    let mut output = OpenOptions::new().write(true).create_new(true).open(path)?;
+    if let Err(error) = output.write_all(bytes) {
+        drop(output);
+        let _ = std::fs::remove_file(path);
+        return Err(error.into());
+    }
+    Ok(())
+}

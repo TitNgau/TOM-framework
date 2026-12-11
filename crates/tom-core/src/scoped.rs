@@ -252,7 +252,7 @@ impl Model {
         let state = &self.inner.state;
         if verify_scoped_links(state, &reverse).is_err()
             || state
-                .validate(&self.inner.catalog, self.inner.max_generation)
+                .validate_edit(&self.inner.catalog, self.inner.max_generation, &reverse)
                 .is_err()
         {
             reverse.swap(&mut self.inner.state);

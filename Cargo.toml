@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/tom-core", "crates/tom-local", "crates/tom-cli", "crates/tom-media", "crates/tom-sdk", "crates/tom-coreaudio", "crates/tom-exchange"]
+members = ["crates/tom-core", "crates/tom-local", "crates/tom-cli", "crates/tom-media", "crates/tom-media-process", "crates/tom-sdk", "crates/tom-coreaudio", "crates/tom-exchange"]
 exclude = [
     "experiments/e01-core-model",
     "experiments/e02-media-backend",

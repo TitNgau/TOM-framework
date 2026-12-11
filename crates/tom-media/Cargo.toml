@@ -10,3 +10,6 @@ serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
 getrandom.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+tom-media-process = { path = "../tom-media-process" }

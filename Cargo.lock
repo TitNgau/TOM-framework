@@ -218,6 +218,7 @@ dependencies = [
 name = "tom-local"
 version = "2.0.0"
 dependencies = [
+ "getrandom",
  "serde",
  "serde_json",
  "sha2",
@@ -233,6 +234,14 @@ dependencies = [
  "serde_json",
  "sha2",
  "tom-core",
+ "tom-media-process",
+]
+
+[[package]]
+name = "tom-media-process"
+version = "2.0.0"
+dependencies = [
+ "libc",
 ]
 
 [[package]]

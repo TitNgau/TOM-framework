@@ -3,6 +3,8 @@
 #![forbid(unsafe_code)]
 
 mod media;
+mod original;
+pub use original::{FileStamp, OriginalBinding};
 mod pcm;
 mod store;
 
@@ -26,6 +28,7 @@ pub enum Error {
     UnboundResource,
     InvalidBindingPath,
     ResourceMismatch,
+    OriginalSourceChanged,
 }
 
 impl fmt::Display for Error {
@@ -49,6 +52,9 @@ impl fmt::Display for Error {
             Self::Busy => f.write_str("project directory already has a writer"),
             Self::UnboundResource => f.write_str("Audio version has no local PCM binding"),
             Self::InvalidBindingPath => f.write_str("local PCM binding requires a UTF-8 path"),
+            Self::OriginalSourceChanged => {
+                f.write_str("original media binding changed or its evidence does not match")
+            }
             Self::ResourceMismatch => {
                 f.write_str("PCM content length or digest differs from the bound Audio version")
             }

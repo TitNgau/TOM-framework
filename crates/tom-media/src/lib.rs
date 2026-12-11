@@ -6,6 +6,8 @@ pub mod device;
 mod ffmpeg;
 pub mod general;
 mod process;
+#[cfg(unix)]
+pub mod production;
 mod render;
 
 pub use ffmpeg::{BoundFile, Ffmpeg};

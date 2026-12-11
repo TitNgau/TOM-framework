@@ -1,0 +1,4 @@
+{'state': 'running'}
+({'state': 'ready'}, 64.33429820899619)
+{'object': 'd9ee7bc572c4bbba891338685a919832:0b117a3b2cef9440f4267f442fc2b429@1', 'state': 'committed'}
+{'saved': 'd9ee7bc572c4bbba891338685a919832:d90bf8006ef15d10a4abb4f628bc27de:4'}

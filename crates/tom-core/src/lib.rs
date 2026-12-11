@@ -11,6 +11,7 @@ pub mod media;
 mod model;
 mod object;
 mod organization;
+pub mod original;
 mod query;
 mod relation;
 mod scoped;

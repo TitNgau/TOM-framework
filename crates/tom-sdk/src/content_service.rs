@@ -602,6 +602,8 @@ impl Session {
             | "relation_mappings"
             | "relation_sync_status"
             | "relation_project"
+            | "relation_project_page"
+            | "relation_edit_mapped_full"
             | "placement_timeline_at"
             | "composite_ungroup_plan" => Access::Query,
             _ => Access::Read,
@@ -841,9 +843,11 @@ impl Session {
                     .query()
                     .ungroup(field(req, "placement")?, field(req, "prefix")?)?
             )),
-            "relation_mappings" | "relation_project" | "relation_edit_mapped" => {
-                self.mapping_request(access, op, req)
-            }
+            "relation_mappings"
+            | "relation_project"
+            | "relation_edit_mapped"
+            | "relation_project_page"
+            | "relation_edit_mapped_full" => self.mapping_request(access, op, req),
             _ => Err(Error::invalid("R3 operation")),
         }
     }
@@ -932,11 +936,46 @@ impl Session {
         }
         let range: ContentRange = range.ok_or_else(|| Error::invalid("selection required"))?;
         let precision = val(req, "precision")?;
-        let rows = q.mappings(object, Some(&range), 1024, None)?;
-        if rows.next.is_some() {
+        if op == "relation_project_page" {
+            let cursor = req
+                .get("cursor")
+                .filter(|value| !value.is_null())
+                .map(|value| serde_json::from_value(value.clone()))
+                .transpose()?;
+            let rows = q.mappings(object, Some(&range), 512, cursor.as_ref())?;
+            let next = rows.next.clone();
+            let page = project_selection(rows.entries, &range, precision)?;
+            return Ok(json!({"revision": q.revision(), "segments": page.segments, "next": next}));
+        }
+        let mut rows = q.mappings(object, Some(&range), 1024, None)?;
+        let mut entries = rows.entries;
+        if op == "relation_edit_mapped_full" {
+            _access.require(Access::Full)?;
+            #[cfg(unix)]
+            let limit = self.production.policy.max_index_bytes;
+            #[cfg(not(unix))]
+            let limit = 64 * 1024 * 1024;
+            let mut bytes = 0u64;
+            for entry in &entries {
+                bytes = bytes
+                    .checked_add(serde_json::to_vec(entry)?.len() as u64)
+                    .filter(|bytes| *bytes <= limit)
+                    .ok_or(tom_core::Error::ResourceLimit)?;
+            }
+            while let Some(next) = rows.next {
+                rows = q.mappings(object, Some(&range), 1024, Some(&next))?;
+                for entry in &rows.entries {
+                    bytes = bytes
+                        .checked_add(serde_json::to_vec(entry)?.len() as u64)
+                        .filter(|bytes| *bytes <= limit)
+                        .ok_or(tom_core::Error::ResourceLimit)?;
+                }
+                entries.extend(rows.entries);
+            }
+        } else if rows.next.is_some() {
             return Err(Error::invalid("selection spans too many mappings"));
         }
-        let projection = project_selection(rows, &range, precision)?;
+        let projection = project_selection(entries, &range, precision)?;
         if op == "relation_project" {
             return Ok(json!(projection));
         }
@@ -1037,7 +1076,11 @@ impl Session {
                 })
             })
             .collect::<Result<Vec<_>>>()?;
-        Ok(json!({"revision":self.project.commit(expected,edits)?,"segments":projection.segments}))
+        let revision = self.project.commit(expected, edits)?;
+        if op == "relation_edit_mapped_full" {
+            return Ok(json!({"revision":revision,"segment_count":projection.segments.len()}));
+        }
+        Ok(json!({"revision":revision,"segments":projection.segments}))
     }
 }
 
@@ -1134,7 +1177,7 @@ impl CompositeTracks {
                     };
                     self.visual.push((usage(source), 0, 0));
                 }
-                ObjectVersion::Media(_) => {
+                ObjectVersion::Media(_) | ObjectVersion::Original(_) => {
                     return Err(Error::invalid(
                         "native media requires the general compositor",
                     ));
@@ -1177,14 +1220,14 @@ struct Projection {
 }
 
 fn project_selection(
-    rows: tom_core::MappingPage<'_>,
+    rows: Vec<(&str, bool, &tom_core::ContentMap)>,
     selection: &ContentRange,
     precision: tom_core::PrecisionKind,
 ) -> Result<Projection> {
     let mut segments: Vec<Segment> = Vec::new();
     let mut insufficient = false;
-    let mut conflict = false;
-    for (id, reverse, map) in rows.entries {
+    let mut seen = std::collections::BTreeSet::new();
+    for (id, reverse, map) in rows {
         let (src, dst) = if reverse {
             (&map.target, &map.source)
         } else {
@@ -1209,17 +1252,8 @@ fn project_selection(
             object: dst.object,
             range: projected,
         };
-        if segments
-            .iter()
-            .any(|p| p.source == intersection && p.target == target)
-        {
+        if !seen.insert((target.object, intersection.clone(), target.range.clone())) {
             continue;
-        }
-        if segments
-            .iter()
-            .any(|p| p.target.object == target.object && p.source.overlaps(&intersection))
-        {
-            conflict = true;
         }
         segments.push(Segment {
             id: id.into(),
@@ -1227,6 +1261,28 @@ fn project_selection(
             target,
         });
     }
+    let conflict = if matches!(selection, ContentRange::VisualPixels { .. }) {
+        segments.iter().enumerate().any(|(index, segment)| {
+            segments[..index].iter().any(|prior| {
+                prior.target.object == segment.target.object
+                    && prior.source.overlaps(&segment.source)
+            })
+        })
+    } else {
+        // Intersections share one source axis. Compare adjacent source intervals
+        // for each target after sorting so a long query remains proportional to its output.
+        let mut source_order = segments.iter().collect::<Vec<_>>();
+        source_order.sort_unstable_by(|a, b| {
+            a.target
+                .object
+                .cmp(&b.target.object)
+                .then_with(|| a.source.cmp(&b.source))
+        });
+        source_order.windows(2).any(|pair| {
+            pair[0].target.object == pair[1].target.object
+                && pair[0].source.overlaps(&pair[1].source)
+        })
+    };
     let gaps = if let Some((a, b)) = selection.ordinals() {
         let mut covered: Vec<_> = segments
             .iter()

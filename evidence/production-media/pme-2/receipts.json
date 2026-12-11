@@ -1,0 +1,987 @@
+{
+  "picture30.mp4": {
+    "asset": {
+      "evidence": {
+        "channel": null,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "container_sha256": [
+          137,
+          116,
+          34,
+          240,
+          173,
+          226,
+          164,
+          76,
+          79,
+          4,
+          230,
+          199,
+          157,
+          187,
+          114,
+          244,
+          20,
+          240,
+          178,
+          242,
+          52,
+          209,
+          99,
+          19,
+          116,
+          61,
+          63,
+          254,
+          215,
+          184,
+          111,
+          137
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source display timestamps",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": null,
+          "channel_layout": null,
+          "codec": "h264",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            90000
+          ]
+        }
+      },
+      "key": "d9ee7bc572c4bbba891338685a919832:0b117a3b2cef9440f4267f442fc2b429@1",
+      "signal": {
+        "visual": {
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "constant_rate": [
+            30,
+            1
+          ],
+          "duration": [
+            5460,
+            1
+          ],
+          "frames": 163800,
+          "height": 2160,
+          "index_sha256": [
+            184,
+            158,
+            172,
+            245,
+            236,
+            12,
+            95,
+            73,
+            194,
+            92,
+            17,
+            153,
+            73,
+            30,
+            142,
+            181,
+            28,
+            228,
+            76,
+            124,
+            48,
+            71,
+            230,
+            249,
+            69,
+            176,
+            99,
+            9,
+            100,
+            72,
+            6,
+            8
+          ],
+          "pixel_format": "yuv420p",
+          "rotation": 0,
+          "width": 3840
+        }
+      },
+      "source_bytes": 20748613984
+    },
+    "bind_s": 68.83399587497115,
+    "revision_p95_ms": 0.21833297796547413,
+    "frames": [
+      {
+        "frame": 0,
+        "response_ms": 224.0269579924643,
+        "cache": {
+          "decoded": 1,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 0
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "30"
+          ]
+        ],
+        "pts": "0",
+        "sha256": "e79b034af60301187bd8031ec521b0975603681e1dce2a9067463f110d11e7b5",
+        "width": 3840
+      },
+      {
+        "frame": 1,
+        "response_ms": 90.13808303279802,
+        "cache": {
+          "decoded": 2,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 49766400,
+          "seeks": 0
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1",
+            "30"
+          ],
+          [
+            "1",
+            "15"
+          ]
+        ],
+        "pts": "3000",
+        "sha256": "b2db9afb7726488e4a93f91e338143b4d981b085f39cc1f13745de494b4a75c8",
+        "width": 3840
+      },
+      {
+        "frame": 81903,
+        "response_ms": 128.27841698890552,
+        "cache": {
+          "decoded": 3,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 74649600,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "27301",
+            "10"
+          ],
+          [
+            "40952",
+            "15"
+          ]
+        ],
+        "pts": "245709000",
+        "sha256": "95f1665d8442cbd38b656e7ddb188d32ff6309a9817c631e482b1b7f1bdc9538",
+        "width": 3840
+      },
+      {
+        "frame": 163798,
+        "response_ms": 575.5325839854777,
+        "cache": {
+          "decoded": 4,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 2
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "81899",
+            "15"
+          ],
+          [
+            "163799",
+            "30"
+          ]
+        ],
+        "pts": "491394000",
+        "sha256": "892d6806818e10f85fb33324714b094e6eb9377954753b46dda2290fb91a4353",
+        "width": 3840
+      },
+      {
+        "frame": 1,
+        "response_ms": 72.33212498249486,
+        "cache": {
+          "decoded": 4,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 99532800,
+          "seeks": 2
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1",
+            "30"
+          ],
+          [
+            "1",
+            "15"
+          ]
+        ],
+        "pts": "3000",
+        "sha256": "b2db9afb7726488e4a93f91e338143b4d981b085f39cc1f13745de494b4a75c8",
+        "width": 3840
+      }
+    ]
+  },
+  "picture60.mp4": {
+    "asset": {
+      "evidence": {
+        "channel": null,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "container_sha256": [
+          90,
+          26,
+          179,
+          63,
+          162,
+          164,
+          233,
+          215,
+          165,
+          33,
+          243,
+          145,
+          161,
+          192,
+          245,
+          20,
+          171,
+          75,
+          40,
+          175,
+          141,
+          84,
+          37,
+          117,
+          248,
+          102,
+          202,
+          106,
+          59,
+          92,
+          113,
+          146
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source display timestamps",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": null,
+          "channel_layout": null,
+          "codec": "h264",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            90000
+          ]
+        }
+      },
+      "key": "d9ee7bc572c4bbba891338685a919832:956e0c69b8f8e508409fe14dac65bc86@1",
+      "signal": {
+        "visual": {
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "constant_rate": [
+            60,
+            1
+          ],
+          "duration": [
+            660,
+            1
+          ],
+          "frames": 39600,
+          "height": 2160,
+          "index_sha256": [
+            87,
+            228,
+            212,
+            103,
+            74,
+            128,
+            2,
+            112,
+            145,
+            36,
+            245,
+            192,
+            207,
+            234,
+            238,
+            146,
+            39,
+            82,
+            121,
+            40,
+            88,
+            23,
+            0,
+            157,
+            167,
+            217,
+            209,
+            73,
+            232,
+            80,
+            148,
+            112
+          ],
+          "pixel_format": "yuv420p",
+          "rotation": 0,
+          "width": 3840
+        }
+      },
+      "source_bytes": 3753942272
+    },
+    "bind_s": 13.092732625023928,
+    "revision_p95_ms": 0.6965000065974891,
+    "frames": [
+      {
+        "frame": 0,
+        "response_ms": 173.6988749471493,
+        "cache": {
+          "decoded": 1,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 0
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "60"
+          ]
+        ],
+        "pts": "0",
+        "sha256": "e79b034af60301187bd8031ec521b0975603681e1dce2a9067463f110d11e7b5",
+        "width": 3840
+      },
+      {
+        "frame": 1,
+        "response_ms": 91.04733396088704,
+        "cache": {
+          "decoded": 2,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 49766400,
+          "seeks": 0
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1",
+            "60"
+          ],
+          [
+            "1",
+            "30"
+          ]
+        ],
+        "pts": "1500",
+        "sha256": "f820eb314b474aac0663630844f594633966ee8c111790ea3334293d4320e4b1",
+        "width": 3840
+      },
+      {
+        "frame": 19803,
+        "response_ms": 123.28337505459785,
+        "cache": {
+          "decoded": 3,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 74649600,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "6601",
+            "20"
+          ],
+          [
+            "4951",
+            "15"
+          ]
+        ],
+        "pts": "29704500",
+        "sha256": "e3dc4b48b3c24ad89c9ce247428a5a62d83d9859a8b5d30acd161aeb3482f2d1",
+        "width": 3840
+      },
+      {
+        "frame": 39598,
+        "response_ms": 782.4002500274219,
+        "cache": {
+          "decoded": 4,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 2
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "19799",
+            "30"
+          ],
+          [
+            "39599",
+            "60"
+          ]
+        ],
+        "pts": "59397000",
+        "sha256": "9d21cbff4404484c0371ff6bf7033bdeb710cae31fec7847ff16ec569d82bd3b",
+        "width": 3840
+      },
+      {
+        "frame": 1,
+        "response_ms": 77.30920898029581,
+        "cache": {
+          "decoded": 4,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 99532800,
+          "seeks": 2
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1",
+            "60"
+          ],
+          [
+            "1",
+            "30"
+          ]
+        ],
+        "pts": "1500",
+        "sha256": "f820eb314b474aac0663630844f594633966ee8c111790ea3334293d4320e4b1",
+        "width": 3840
+      }
+    ]
+  },
+  "proxy.mp4": {
+    "asset": {
+      "evidence": {
+        "channel": null,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "container_sha256": [
+          254,
+          86,
+          42,
+          253,
+          86,
+          113,
+          21,
+          89,
+          107,
+          39,
+          246,
+          97,
+          223,
+          26,
+          193,
+          209,
+          22,
+          238,
+          61,
+          220,
+          80,
+          57,
+          130,
+          106,
+          102,
+          169,
+          150,
+          57,
+          45,
+          113,
+          107,
+          107
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source display timestamps",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": null,
+          "channel_layout": null,
+          "codec": "h264",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            90000
+          ]
+        }
+      },
+      "key": "d9ee7bc572c4bbba891338685a919832:ee074c32bea9f37de1a77e33de1bb255@1",
+      "signal": {
+        "visual": {
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "constant_rate": [
+            30,
+            1
+          ],
+          "duration": [
+            5460,
+            1
+          ],
+          "frames": 163800,
+          "height": 720,
+          "index_sha256": [
+            184,
+            158,
+            172,
+            245,
+            236,
+            12,
+            95,
+            73,
+            194,
+            92,
+            17,
+            153,
+            73,
+            30,
+            142,
+            181,
+            28,
+            228,
+            76,
+            124,
+            48,
+            71,
+            230,
+            249,
+            69,
+            176,
+            99,
+            9,
+            100,
+            72,
+            6,
+            8
+          ],
+          "pixel_format": "yuv420p",
+          "rotation": 0,
+          "width": 1280
+        }
+      },
+      "source_bytes": 3480017491
+    },
+    "bind_s": 16.52397762495093,
+    "revision_p95_ms": 3.735249978490174,
+    "frames": [
+      {
+        "frame": 0,
+        "response_ms": 112.53333295462653,
+        "cache": {
+          "decoded": 1,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 2764800,
+          "seeks": 0
+        },
+        "height": 720,
+        "interval": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "30"
+          ]
+        ],
+        "pts": "0",
+        "sha256": "be2597e43f3395cf2e0bafd078b1740e81b18c3cae528c757d4d1dc98b9a1061",
+        "width": 1280
+      },
+      {
+        "frame": 1,
+        "response_ms": 11.318334029056132,
+        "cache": {
+          "decoded": 2,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 5529600,
+          "seeks": 0
+        },
+        "height": 720,
+        "interval": [
+          [
+            "1",
+            "30"
+          ],
+          [
+            "1",
+            "15"
+          ]
+        ],
+        "pts": "3000",
+        "sha256": "cf33b53117a17518bed9bbad4be19a28f236dd1d8bf01b283c8fc45b502fc81c",
+        "width": 1280
+      },
+      {
+        "frame": 81903,
+        "response_ms": 22.07229199120775,
+        "cache": {
+          "decoded": 3,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 8294400,
+          "seeks": 1
+        },
+        "height": 720,
+        "interval": [
+          [
+            "27301",
+            "10"
+          ],
+          [
+            "40952",
+            "15"
+          ]
+        ],
+        "pts": "245709000",
+        "sha256": "be4217d374d852a559a2ff6786bdadd5ab6d41ba344eb11567aede72d7be7b34",
+        "width": 1280
+      },
+      {
+        "frame": 163798,
+        "response_ms": 90.7492499682121,
+        "cache": {
+          "decoded": 4,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 11059200,
+          "seeks": 2
+        },
+        "height": 720,
+        "interval": [
+          [
+            "81899",
+            "15"
+          ],
+          [
+            "163799",
+            "30"
+          ]
+        ],
+        "pts": "491394000",
+        "sha256": "41d240221efd6af3a884ac5a35de19febaaf4b417439db0f9027e626d4835caa",
+        "width": 1280
+      },
+      {
+        "frame": 1,
+        "response_ms": 9.528500027954578,
+        "cache": {
+          "decoded": 4,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 11059200,
+          "seeks": 2
+        },
+        "height": 720,
+        "interval": [
+          [
+            "1",
+            "30"
+          ],
+          [
+            "1",
+            "15"
+          ]
+        ],
+        "pts": "3000",
+        "sha256": "cf33b53117a17518bed9bbad4be19a28f236dd1d8bf01b283c8fc45b502fc81c",
+        "width": 1280
+      }
+    ]
+  },
+  "overlay.mp4": {
+    "asset": {
+      "evidence": {
+        "channel": null,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "container_sha256": [
+          78,
+          33,
+          71,
+          200,
+          21,
+          126,
+          242,
+          131,
+          167,
+          134,
+          230,
+          167,
+          55,
+          135,
+          230,
+          153,
+          41,
+          161,
+          182,
+          2,
+          188,
+          227,
+          138,
+          123,
+          8,
+          111,
+          196,
+          64,
+          165,
+          3,
+          190,
+          86
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source display timestamps",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": null,
+          "channel_layout": null,
+          "codec": "h264",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            90000
+          ]
+        }
+      },
+      "key": "d9ee7bc572c4bbba891338685a919832:7f83fb4a2bf8870a9a43ea30c6c92665@1",
+      "signal": {
+        "visual": {
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "constant_rate": [
+            60,
+            1
+          ],
+          "duration": [
+            660,
+            1
+          ],
+          "frames": 39600,
+          "height": 540,
+          "index_sha256": [
+            87,
+            228,
+            212,
+            103,
+            74,
+            128,
+            2,
+            112,
+            145,
+            36,
+            245,
+            192,
+            207,
+            234,
+            238,
+            146,
+            39,
+            82,
+            121,
+            40,
+            88,
+            23,
+            0,
+            157,
+            167,
+            217,
+            209,
+            73,
+            232,
+            80,
+            148,
+            112
+          ],
+          "pixel_format": "yuv420p",
+          "rotation": 0,
+          "width": 960
+        }
+      },
+      "source_bytes": 661598820
+    },
+    "bind_s": 2.954058540984988,
+    "revision_p95_ms": 2.472541993483901,
+    "frames": [
+      {
+        "frame": 0,
+        "response_ms": 53.37037501158193,
+        "cache": {
+          "decoded": 1,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 1555200,
+          "seeks": 0
+        },
+        "height": 540,
+        "interval": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "60"
+          ]
+        ],
+        "pts": "0",
+        "sha256": "98e2db32dfd78373d953873ecafb5b83c5f8f9dcbb7cbdaa9d7a3f57223f03a5",
+        "width": 960
+      },
+      {
+        "frame": 1,
+        "response_ms": 8.580125053413212,
+        "cache": {
+          "decoded": 2,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 3110400,
+          "seeks": 0
+        },
+        "height": 540,
+        "interval": [
+          [
+            "1",
+            "60"
+          ],
+          [
+            "1",
+            "30"
+          ]
+        ],
+        "pts": "1500",
+        "sha256": "f857293f7809c2404be7ad8e3ed7dd18900e760713a88aa7c34ac409f64d71d5",
+        "width": 960
+      },
+      {
+        "frame": 19803,
+        "response_ms": 15.47020801808685,
+        "cache": {
+          "decoded": 3,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 4665600,
+          "seeks": 1
+        },
+        "height": 540,
+        "interval": [
+          [
+            "6601",
+            "20"
+          ],
+          [
+            "4951",
+            "15"
+          ]
+        ],
+        "pts": "29704500",
+        "sha256": "b2b3ce7d655ea2aa6ebe2030372b1b1e22afa3d9dcbe91a39646e713df180e85",
+        "width": 960
+      },
+      {
+        "frame": 39598,
+        "response_ms": 194.8011249769479,
+        "cache": {
+          "decoded": 4,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 6220800,
+          "seeks": 2
+        },
+        "height": 540,
+        "interval": [
+          [
+            "19799",
+            "30"
+          ],
+          [
+            "39599",
+            "60"
+          ]
+        ],
+        "pts": "59397000",
+        "sha256": "f3422fdf7cf335773dd75d58d9de44d00883987ad73b43d492e5db8d6993779d",
+        "width": 960
+      },
+      {
+        "frame": 1,
+        "response_ms": 5.254708987195045,
+        "cache": {
+          "decoded": 4,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 6220800,
+          "seeks": 2
+        },
+        "height": 540,
+        "interval": [
+          [
+            "1",
+            "60"
+          ],
+          [
+            "1",
+            "30"
+          ]
+        ],
+        "pts": "1500",
+        "sha256": "f857293f7809c2404be7ad8e3ed7dd18900e760713a88aa7c34ac409f64d71d5",
+        "width": 960
+      }
+    ]
+  },
+  "reopened": true
+}

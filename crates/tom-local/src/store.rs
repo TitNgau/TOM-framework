@@ -1,4 +1,4 @@
-use crate::{Error, Result, hex_digest, pcm::verify_pcm};
+use crate::{Error, OriginalBinding, Result, hex_digest, pcm::verify_pcm};
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
 use sha2::{Digest, Sha256};
@@ -17,6 +17,7 @@ use tom_core::{
 const FORMAT: &str = "tom.project";
 const MAJOR: u32 = 1;
 const MINOR: u32 = 3;
+const ORIGINAL_MINOR: u32 = 4;
 const MAX_SNAPSHOT: u64 = 256 * 1024 * 1024;
 const MAX_TEXT_RESOURCES: usize = 256 * 1024 * 1024;
 const SNAPSHOT: &str = "state.json";
@@ -41,6 +42,8 @@ struct Saved {
     bindings: Vec<(ObjectRef, PathBuf)>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     media: Vec<(ObjectRef, MediaBinding)>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    originals: Vec<(ObjectRef, OriginalBinding)>,
 }
 
 /// Host-owned binding facts for a verified media member.
@@ -80,6 +83,7 @@ pub struct Project {
     pub(super) model: Model,
     bindings: BTreeMap<ObjectRef, PathBuf>,
     media: BTreeMap<ObjectRef, MediaBinding>,
+    pub(super) originals: BTreeMap<ObjectRef, OriginalBinding>,
     saved: Option<Revision>,
 }
 
@@ -112,6 +116,7 @@ impl Project {
             model: Model::new()?,
             bindings: BTreeMap::new(),
             media: BTreeMap::new(),
+            originals: BTreeMap::new(),
             saved: None,
         })
     }
@@ -135,6 +140,8 @@ impl Project {
         project.model = self.model.fork()?;
         project.bindings = self.bindings.clone();
         project.media = self.media.clone();
+        project.originals = self.originals.clone();
+        self.fork_original_indexes(&project)?;
         self.fork_media(&project)?;
         project.save()?;
         Ok(project)
@@ -194,7 +201,7 @@ impl Project {
         if envelope.major != MAJOR {
             return Err(Error::UnsupportedSchema(envelope.major));
         }
-        if !(1..=MINOR).contains(&envelope.minor) {
+        if !(1..=ORIGINAL_MINOR).contains(&envelope.minor) {
             return Err(Error::UnsupportedMinor(envelope.minor));
         }
         let start = Instant::now();
@@ -217,6 +224,10 @@ impl Project {
             Ok::<_, Error>(text)
         })?;
         let payload_parse = start.elapsed();
+        let envelope_minor = envelope.minor;
+        if envelope_minor < ORIGINAL_MINOR && payload.model.uses_production_media() {
+            return Err(Error::InvalidSnapshot);
+        }
         drop(bytes);
         let start = Instant::now();
         let mut bindings = BTreeMap::new();
@@ -238,6 +249,19 @@ impl Project {
                 return Err(Error::InvalidSnapshot);
             }
         }
+        let mut originals = BTreeMap::new();
+        for (key, binding) in payload.originals {
+            if envelope_minor < ORIGINAL_MINOR
+                || !binding.path.is_absolute()
+                || !payload
+                    .model
+                    .original_media(&key)
+                    .is_some_and(|media| media.source_bytes == binding.stamp.bytes)
+                || originals.insert(key, binding).is_some()
+            {
+                return Err(Error::InvalidSnapshot);
+            }
+        }
         let saved = payload.model.revision();
         let bindings_validation = start.elapsed();
         let (model, timing) =
@@ -248,6 +272,7 @@ impl Project {
         self.model = model;
         self.bindings = bindings;
         self.media = media;
+        self.originals = originals;
         self.saved = Some(saved);
         Ok(OpenTimings {
             read,
@@ -562,6 +587,7 @@ impl Project {
     pub fn save(&mut self) -> Result<Revision> {
         let revision = self.model.revision();
         let mut total = 0;
+        let production = self.model.uses_production_media();
         let model = self.model.checkpoint_for_save(|digest, text| {
             if text.len() > MAX_TEXT_RESOURCES - total {
                 return Err(Error::ResourceLimit);
@@ -577,6 +603,8 @@ impl Project {
             model: M,
             bindings: Vec<(&'a ObjectRef, &'a PathBuf)>,
             media: Vec<(&'a ObjectRef, &'a MediaBinding)>,
+            #[serde(skip_serializing_if = "Vec::is_empty")]
+            originals: Vec<(&'a ObjectRef, &'a OriginalBinding)>,
         }
         let payload = SavePayload {
             writer_root: &self.root,
@@ -584,6 +612,7 @@ impl Project {
             model,
             bindings: self.bindings.iter().collect(),
             media: self.media.iter().collect(),
+            originals: self.originals.iter().collect(),
         };
         let path = self.pending_path();
         let mut temp = OpenOptions::new()
@@ -591,7 +620,8 @@ impl Project {
             .create_new(true)
             .open(&path)?;
         let result = (|| {
-            write_snapshot(&mut temp, &payload)?;
+            let minor = if production { ORIGINAL_MINOR } else { MINOR };
+            write_snapshot(&mut temp, &payload, minor)?;
             temp.sync_all()?;
             drop(temp);
             fs::rename(&path, self.root.join(SNAPSHOT))?;
@@ -614,7 +644,7 @@ impl Project {
     }
 }
 
-fn write_snapshot(file: &mut File, payload: &impl Serialize) -> Result<()> {
+fn write_snapshot(file: &mut File, payload: &impl Serialize, minor: u32) -> Result<()> {
     struct HashOutput<W> {
         writer: W,
         hash: Sha256,
@@ -634,7 +664,7 @@ fn write_snapshot(file: &mut File, payload: &impl Serialize) -> Result<()> {
             self.writer.flush()
         }
     }
-    let header = format!(r#"{{"format":"{FORMAT}","major":{MAJOR},"minor":{MINOR},"sha256":""#);
+    let header = format!(r#"{{"format":"{FORMAT}","major":{MAJOR},"minor":{minor},"sha256":""#);
     let suffix = b"\",\"payload\":";
     file.write_all(header.as_bytes())?;
     file.write_all(&[b'0'; 64])?;

@@ -1,7 +1,7 @@
 use crate::{Error, ObjectRef, ObjectVersion, Result, Span, Time, types::check_id};
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize, Deserialize)]
 pub enum ContentRange {
     VisualTime(Span),
     AudioSamples {
@@ -31,9 +31,9 @@ impl ContentRange {
                 if !span.is_empty()
                     && span.start() >= Time::ZERO
                     && object
-                        .visual_shape()
-                        .and_then(|(_, _, grid)| grid.last())
-                        .is_some_and(|end| span.end() <= *end) =>
+                        .visual_extent()
+                        .and_then(|(_, _, _, end)| end)
+                        .is_some_and(|end| span.end() <= end) =>
             {
                 Ok(())
             }
@@ -55,7 +55,7 @@ impl ContentRange {
                 _,
             ) if *width > 0
                 && *height > 0
-                && object.visual_shape().is_some_and(|(w, h, _)| {
+                && object.visual_extent().is_some_and(|(w, h, _, _)| {
                     x.checked_add(*width).is_some_and(|end| end <= w)
                         && y.checked_add(*height).is_some_and(|end| end <= h)
                 }) =>
@@ -64,9 +64,9 @@ impl ContentRange {
             }
             (Self::VisualFrames { start, end }, _)
                 if start < end
-                    && object.visual_shape().is_some_and(|(_, _, grid)| {
-                        *end <= grid.len().saturating_sub(1) as u64
-                    }) =>
+                    && object
+                        .visual_extent()
+                        .is_some_and(|(_, _, frames, _)| *end <= frames) =>
             {
                 Ok(())
             }

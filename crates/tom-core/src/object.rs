@@ -159,6 +159,7 @@ pub enum ObjectVersion {
     Text(TextVersion),
     Composite(CompositeSpec),
     Media(Box<crate::media::MediaObject>),
+    Original(Box<crate::original::OriginalMedia>),
 }
 
 impl ObjectVersion {
@@ -169,6 +170,7 @@ impl ObjectVersion {
             Self::Text(value) => &value.key,
             Self::Composite(value) => &value.key,
             Self::Media(value) => &value.key,
+            Self::Original(value) => &value.key,
         }
     }
 
@@ -179,6 +181,7 @@ impl ObjectVersion {
             Self::Text(_) => Some(ObjectKind::Text),
             Self::Composite(_) => None,
             Self::Media(value) => Some(value.signal.kind()),
+            Self::Original(value) => Some(value.kind()),
         }
     }
 
@@ -189,6 +192,7 @@ impl ObjectVersion {
             Self::Visual(visual) => Ok(visual.boundaries.last().copied()),
             Self::Text(_) | Self::Composite(_) => Ok(None),
             Self::Media(value) => value.signal.duration(),
+            Self::Original(value) => value.duration(),
         }
     }
 
@@ -199,8 +203,30 @@ impl ObjectVersion {
                 crate::media::Signal::Audio(audio) => Some((audio.format.rate, audio.frames)),
                 _ => None,
             },
+            Self::Original(media) => match media.signal {
+                crate::original::OriginalSignal::Audio(audio) => {
+                    Some((audio.format.rate, audio.frames))
+                }
+                _ => None,
+            },
             _ => None,
         }
+    }
+
+    pub fn visual_extent(&self) -> Option<(u32, u32, u64, Option<Time>)> {
+        if let Self::Original(media) = self
+            && let crate::original::OriginalSignal::Visual(visual) = &media.signal
+        {
+            return Some((visual.width, visual.height, visual.frames, visual.duration));
+        }
+        self.visual_shape().map(|(w, h, grid)| {
+            (
+                w,
+                h,
+                grid.len().saturating_sub(1) as u64,
+                grid.last().copied(),
+            )
+        })
     }
 
     pub fn visual_shape(&self) -> Option<(u32, u32, &[Time])> {
@@ -227,6 +253,7 @@ impl ObjectVersion {
             Self::Text(text) => text.validate(),
             Self::Composite(spec) => spec.domain.validate(),
             Self::Media(value) => value.validate(),
+            Self::Original(value) => value.validate(),
         }
     }
 }

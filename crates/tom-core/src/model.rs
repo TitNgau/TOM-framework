@@ -246,6 +246,21 @@ impl Catalog {
                     &|| Ok(()),
                 )?;
             }
+            ComputationRecord::Streaming(program) => {
+                program.validate()?;
+                for input in &program.use_inputs {
+                    if let Some(state) = state {
+                        state.require_object(&input.object)?;
+                    }
+                    let object = self
+                        .objects
+                        .get(&input.object)
+                        .ok_or(Error::MissingReference)?;
+                    if let Some(range) = &input.range {
+                        range.validate(object)?;
+                    }
+                }
+            }
             ComputationRecord::Use(spec) => {
                 let config = active(spec.configuration)
                     .then(|| self.configuration(spec.configuration))
@@ -798,6 +813,41 @@ impl State {
         removed
     }
 
+    /// Position generations are allocated monotonically by editing. Restore
+    /// verifies uniqueness across the checkpoint before replaying deltas.
+    /// Relations remain structurally valid when the placements they pin become stale.
+    pub(crate) fn validate_edit(
+        &self,
+        catalog: &Catalog,
+        max_generation: u64,
+        delta: &Changes,
+    ) -> Result<()> {
+        if !delta.objects.is_empty()
+            || !delta.properties.is_empty()
+            || !delta.computations.is_empty()
+            || !delta.domains.is_empty()
+        {
+            return self.validate(catalog, max_generation);
+        }
+        for id in delta.placements.keys() {
+            if let Some(placement) = self.placements.get(id) {
+                check_id(id)?;
+                self.validate_placement(catalog, &placement.spec)?;
+                self.validate_placement_settings(catalog, &placement.settings)?;
+                if placement.generation == 0 || placement.generation > max_generation {
+                    return Err(Error::InvalidCheckpoint);
+                }
+            }
+        }
+        for id in delta.relations.keys() {
+            if let Some(relation) = self.relations.get(id) {
+                check_id(id)?;
+                self.validate_relation(catalog, relation)?;
+            }
+        }
+        Ok(())
+    }
+
     pub(crate) fn validate(&self, catalog: &Catalog, max_generation: u64) -> Result<()> {
         if self
             .objects
@@ -888,6 +938,26 @@ impl Checkpoint {
         }
     }
 
+    /// Identifies checkpoints that require readers supporting source-backed media.
+    pub fn uses_production_media(&self) -> bool {
+        self.catalog
+            .objects
+            .iter()
+            .any(|object| matches!(object, ObjectVersion::Original(_)))
+            || self
+                .catalog
+                .computations
+                .iter()
+                .any(|record| matches!(record, ComputationRecord::Streaming(_)))
+    }
+
+    pub fn original_media(&self, version: &ObjectRef) -> Option<&crate::original::OriginalMedia> {
+        match self.catalog.objects.get(version)? {
+            ObjectVersion::Original(value) => Some(value),
+            _ => None,
+        }
+    }
+
     pub fn knows_audio(&self, version: &ObjectRef) -> bool {
         self.catalog.audio(version).is_some()
     }
@@ -972,6 +1042,10 @@ pub struct RestoreTimings {
 }
 
 impl Model {
+    pub fn uses_production_media(&self) -> bool {
+        self.inner.uses_production_media()
+    }
+
     pub fn new() -> Result<Self> {
         let scope = identity()?;
         Ok(Self {
@@ -1081,7 +1155,7 @@ impl Model {
                             }
                         }
                     } else {
-                        state.validate(&saved.catalog, saved.max_generation)?;
+                        state.validate_edit(&saved.catalog, saved.max_generation, edit)?;
                     }
                 }
                 for edit in direction {

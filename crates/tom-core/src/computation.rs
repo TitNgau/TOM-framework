@@ -390,11 +390,51 @@ impl UseSpec {
     }
 }
 
+/// Versioned definition of an adapter's streaming computation.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StreamDefinition {
+    pub implementation: String,
+    pub version: u32,
+    pub configuration_schema: String,
+}
+
+/// A reusable configuration and its exact Object bindings. The adapter validates
+/// its configuration schema, while Model checks the immutable input references.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StreamingComputation {
+    pub key: ComputationRef,
+    pub definition: StreamDefinition,
+    pub configuration: String,
+    pub configuration_sha256: String,
+    pub use_inputs: Vec<ObjectInput>,
+}
+
+impl StreamingComputation {
+    pub(crate) fn validate(&self) -> Result<()> {
+        use sha2::{Digest, Sha256};
+        identifier(&self.definition.implementation)?;
+        identifier(&self.definition.configuration_schema)?;
+        digest(&self.configuration_sha256)?;
+        if self.definition.version == 0
+            || self.configuration.is_empty()
+            || self.use_inputs.is_empty()
+            || format!("{:x}", Sha256::digest(self.configuration.as_bytes()))
+                != self.configuration_sha256
+        {
+            return Err(invalid("invalid streaming computation record"));
+        }
+        Ok(())
+    }
+}
+
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub enum ComputationRecord {
     Definition(Definition),
     Configuration(Configuration),
     Use(UseSpec),
+    Streaming(Box<StreamingComputation>),
 }
 impl ComputationRecord {
     pub fn key(&self) -> &ComputationRef {
@@ -402,6 +442,7 @@ impl ComputationRecord {
             Self::Definition(d) => &d.key,
             Self::Configuration(c) => &c.key,
             Self::Use(u) => &u.key,
+            Self::Streaming(record) => &record.key,
         }
     }
 }
