@@ -16,7 +16,7 @@ use tom_core::{
 
 const FORMAT: &str = "tom.project";
 const MAJOR: u32 = 1;
-const MINOR: u32 = 1;
+const MINOR: u32 = 3;
 const MAX_SNAPSHOT: u64 = 256 * 1024 * 1024;
 const MAX_TEXT_RESOURCES: usize = 256 * 1024 * 1024;
 const SNAPSHOT: &str = "state.json";
@@ -75,9 +75,9 @@ impl MediaBinding {
 /// A single writer of a local authority directory. Dropping it releases ownership.
 /// Model edits and explicit saves are separate, and never write the PCM resource.
 pub struct Project {
-    root: PathBuf,
+    pub(super) root: PathBuf,
     _lock: File,
-    model: Model,
+    pub(super) model: Model,
     bindings: BTreeMap<ObjectRef, PathBuf>,
     media: BTreeMap<ObjectRef, MediaBinding>,
     saved: Option<Revision>,
@@ -135,6 +135,7 @@ impl Project {
         project.model = self.model.fork()?;
         project.bindings = self.bindings.clone();
         project.media = self.media.clone();
+        self.fork_media(&project)?;
         project.save()?;
         Ok(project)
     }
@@ -162,6 +163,7 @@ impl Project {
         }
         let mut project = Self::empty(root, false)?;
         let timings = project.load_snapshot(&project.root.join(SNAPSHOT))?;
+        project.recover_media_staging()?;
         Ok((project, timings))
     }
 
@@ -192,7 +194,7 @@ impl Project {
         if envelope.major != MAJOR {
             return Err(Error::UnsupportedSchema(envelope.major));
         }
-        if envelope.minor != MINOR {
+        if !(1..=MINOR).contains(&envelope.minor) {
             return Err(Error::UnsupportedMinor(envelope.minor));
         }
         let start = Instant::now();
@@ -298,6 +300,31 @@ impl Project {
         Ok(self.model.redo(expected)?)
     }
 
+    pub fn commit_scoped(
+        &mut self,
+        expected: Revision,
+        label: tom_core::ActionLabel,
+        edits: Vec<Edit>,
+    ) -> Result<Revision> {
+        Ok(self.model.commit_scoped(expected, label, edits)?)
+    }
+
+    pub fn undo_in_scope(
+        &mut self,
+        expected: Revision,
+        scope: &str,
+    ) -> Result<(Revision, tom_core::ActionLabel)> {
+        Ok(self.model.undo_in_scope(expected, scope)?)
+    }
+
+    pub fn redo_in_scope(
+        &mut self,
+        expected: Revision,
+        scope: &str,
+    ) -> Result<(Revision, tom_core::ActionLabel)> {
+        Ok(self.model.redo_in_scope(expected, scope)?)
+    }
+
     /// Set or replace the physical binding only if the original bytes match.
     pub fn bind_pcm(&mut self, key: &ObjectRef, path: impl AsRef<Path>) -> Result<()> {
         let input = path.as_ref();
@@ -362,7 +389,7 @@ impl Project {
         let resource = match &object {
             ObjectVersion::Audio(audio) => &audio.resource,
             ObjectVersion::Visual(visual) => &visual.resource,
-            ObjectVersion::Text(_) | ObjectVersion::Composite(_) => {
+            _ => {
                 return Err(Error::Core(tom_core::Error::InvalidFormat));
             }
         };
@@ -385,6 +412,21 @@ impl Project {
         bindings: Vec<(ObjectRef, MediaBinding)>,
         check: impl FnMut() -> tom_core::Result<()>,
     ) -> Result<Revision> {
+        self.import_verified_canonical(expected, edits, bindings, &[], check)
+    }
+
+    /// Atomically admit verified legacy bindings, staged native content and their logical references.
+    pub fn import_verified_canonical(
+        &mut self,
+        expected: Revision,
+        edits: Vec<Edit>,
+        bindings: Vec<(ObjectRef, MediaBinding)>,
+        native: &[(&tom_core::media::MediaObject, &Path)],
+        check: impl FnMut() -> tom_core::Result<()>,
+    ) -> Result<Revision> {
+        if self.query().revision() != expected {
+            return Err(tom_core::Error::Conflict.into());
+        }
         let mut bytes = 0;
         let mut resources = BTreeSet::new();
         let incoming_texts = edits.iter().filter_map(|edit| match edit {
@@ -422,7 +464,26 @@ impl Project {
         if !proposed.is_empty() {
             return Err(Error::ResourceMismatch);
         }
+        let mut native_edits = BTreeMap::new();
+        for edit in &edits {
+            if let Edit::AdmitObject(ObjectVersion::Media(media))
+            | Edit::RegisterObject(ObjectVersion::Media(media)) = edit
+                && native_edits.insert(media.key, media.as_ref()).is_some()
+            {
+                return Err(Error::ResourceMismatch);
+            }
+        }
+        for (media, _) in native {
+            if native_edits.remove(&media.key) != Some(*media) {
+                return Err(Error::ResourceMismatch);
+            }
+        }
+        if !native_edits.is_empty() {
+            return Err(Error::ResourceMismatch);
+        }
+        let files = self.publish_canonical_batch(native)?;
         let revision = self.model.commit_ingress_checked(expected, edits, check)?;
+        files.keep();
         for (key, binding) in bindings {
             if self.query().object(&key).is_some() {
                 self.media.insert(key, binding);

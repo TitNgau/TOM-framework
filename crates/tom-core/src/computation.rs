@@ -27,6 +27,7 @@ impl std::fmt::Display for ComputationRef {
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub enum Port {
     AudioMonoF32 { rate: u32 },
+    NativeAudio { format: crate::media::AudioFormat },
     LinearRgba25 { width: u16, height: u16 },
     UnicodeScalars,
 }
@@ -42,6 +43,7 @@ impl Port {
             {
                 Ok(())
             }
+            Self::NativeAudio { format } => format.validate(),
             Self::UnicodeScalars => Ok(()),
             _ => Err(invalid("invalid port format")),
         }
@@ -55,7 +57,15 @@ impl Port {
         if let Some(r) = range {
             r.validate(version)?;
         }
+        use crate::media::Signal;
         match (self, version, range) {
+            (
+                Self::NativeAudio { format },
+                crate::ObjectVersion::Media(media),
+                None | Some(ContentRange::AudioSamples { .. }),
+            ) if matches!(media.signal, Signal::Audio(actual) if *format == actual.format) => {
+                Ok(())
+            }
             (
                 Self::AudioMonoF32 { rate },
                 crate::ObjectVersion::Audio(a),

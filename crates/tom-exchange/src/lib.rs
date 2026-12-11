@@ -1,6 +1,8 @@
 //! Independent, bounded .tom reader and writer. No Project or media runtime.
 #![forbid(unsafe_code)]
+mod native;
 mod wire;
+pub use native::*;
 pub use wire::*;
 
 use serde::de::{MapAccess, SeqAccess, Visitor};
@@ -416,12 +418,12 @@ impl Document {
                     shape, identity, ..
                 } => {
                     identity.validate()?;
-                    if !matches!(
-                        (shape.as_str(), &identity.format),
-                        ("audio", MediaFormat::S16leMono { .. })
-                            | ("visual", MediaFormat::Rgb24 { .. })
-                    ) {
+                    if shape != identity.format.shape() {
                         return Err(bad("media shape differs from layout"));
+                    }
+                    if matches!(identity.format, MediaFormat::Native { .. }) && header.minor != "1"
+                    {
+                        return Err(bad("native media requires .tom 1.1"));
                     }
                     Some(Decl::Media(Box::new(identity.clone())))
                 }

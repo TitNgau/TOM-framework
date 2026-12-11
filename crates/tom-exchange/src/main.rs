@@ -9,6 +9,9 @@ use tom_exchange::{Document, Header, Row};
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let arguments: Vec<String> = env::args().skip(1).collect();
     match arguments.as_slice() {
+        [op] if op == "--version" => {
+            println!("{}", serde_json::json!({"version": env!("CARGO_PKG_VERSION")}));
+        }
         [op, input] if op == "validate" => {
             let doc = Document::open(File::open(input)?)?;
             println!("{}", serde_json::json!({"sha256":doc.digest,"rows":doc.len(),"bytes":doc.byte_len()}));
@@ -42,7 +45,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 result
             })?;
         }
-        _ => return Err("usage: tom-exchange validate FILE | text FILE ID | roundtrip FILE OUTPUT | select FILE OUTPUT ID... | write HEADER-AND-BODY OUTPUT".into()),
+        _ => return Err("usage: tom-exchange --version | validate FILE | text FILE ID | roundtrip FILE OUTPUT | select FILE OUTPUT ID... | write HEADER-AND-BODY OUTPUT".into()),
     }
     Ok(())
 }

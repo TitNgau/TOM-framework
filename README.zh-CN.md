@@ -2,7 +2,7 @@
 
 ### Theory of Media · 媒体理论
 
-[English](README.md) · [快速开始](#快速开始) · [技术文档](#技术文档) · [v1.0.0 发布页](https://github.com/TitNgau/TOM-framework/releases/tag/v1.0.0)
+[English](README.md) · [快速开始](#快速开始) · [技术文档](#技术文档) · [v2.0.0 发布页](https://github.com/TitNgau/TOM-framework/releases/tag/v2.0.0)
 
 **一个 AI 原生、统一、可组合的开源多媒体开发框架。**
 
@@ -17,7 +17,7 @@ TOM Framework 是这套理论的开放工程实现。它不是另一款视频剪
 
 **Build media products, not media infrastructure.**
 
-当前正式版本：**v1.0.0** · [Apache-2.0](LICENSE) · 首发验证平台：Apple Silicon macOS。
+当前正式版本 **v2.0.0** · [Apache-2.0](LICENSE) · 验证平台为 Apple Silicon macOS。
 
 ## 为什么需要 TOM？
 
@@ -66,7 +66,7 @@ Computation 是在明确输入、参数、状态和执行条件下，按照既�
 
 多个 C 可以通过明确的输入输出关系形成新的复合 C，并对外提供统一端口和选定的可调参数。复合计算还可以再次参与组合。
 
-例如，1.0 的快速入门将两个独立 Gain 计算组合成一个可复用的计算资源：两次将声音幅度减半，最终得到原幅度的四分之一。同一个计算资源可以在另一个工程中运行，无需复制具体素材或重新定义算法。
+例如，快速入门将两个独立 Gain 计算组合成一个可复用的计算资源：两次将声音幅度减半，最终得到原幅度的四分之一。同一个计算资源可以在另一个工程中运行，无需复制具体素材或重新定义算法。
 
 ### P · Property：描述积木
 
@@ -114,8 +114,6 @@ TOM 采用同样的思想：
 
 **开发者可以创造新的积木，也可以创造全新的拼装空间与工具。**
 
-这是一种应用设计方向，而非声称 1.0 已经提供所有空间、工具或界面组件。
-
 ## 为人类与 AI 提供共同的创作基础
 
 AI 原生并不意味着框架必须依赖 AI 模型，也不意味着每次编辑都需要自然语言推理。TOM 将开放式理解、创作和决策（Intelligence）与按照明确规则执行的 Computation 区分开来。
@@ -130,8 +128,8 @@ AI 可以使用公共 API 直接操作内容和计算，而不必依赖识别屏
 
 | 格式 | 职责 |
 | --- | --- |
-| **[TOM Text Exchange（.tom）](docs/1.0/text-exchange.md)** | 保存 Text 及其与 Audio、Visual 或其他 Text 的映射、关联、属性与来源证据。 |
-| **[Computation Resource（.tomc）](docs/1.0/computation.md)** | 保存独立或复合 Computation 的定义、配置、依赖及实现资源声明。 |
+| **[TOM Text Exchange（.tom）](docs/2.0/text-exchange.md)** | 保存 Text 及其与 Audio、Visual 或其他 Text 的映射、关联、属性与来源证据。 |
+| **[Computation Resource（.tomc）](docs/2.0/computation.md)** | 保存独立或复合 Computation 的定义、配置、依赖及实现资源声明。 |
 
 `.tom` 可以由独立 Rust 或 Python 工具读取，即使没有原始媒体、工程或 AI 模型。需要使用映射进行媒体操作时，再通过明确授权核验目标媒体及其解释条件。`.tomc` 可以在没有具体媒体和工程的情况下读取和分发；执行依赖的实现与资源须另行核验和授权。
 
@@ -139,7 +137,7 @@ TOM 不要求将所有内容转换成自己的文件格式。音频、图像、�
 
 ## 可以用 TOM 构建什么？
 
-以下是同一基础体系可以服务的应用方向，而不是已经随 1.0 发布的成品软件。
+下列场景展示了不同产品如何使用同一套媒体契约。
 
 | 应用方向 | 如何利用 OCPR |
 | --- | --- |
@@ -150,7 +148,7 @@ TOM 不要求将所有内容转换成自己的文件格式。音频、图像、�
 | 节点工作流及自动化工具 | 使用显式计算端口和依赖组织处理流程，不依赖传统时间线。 |
 | AI 创作与分析应用 | 通过公共接口接入外部智能，登记分析证据、生成成果并执行明确操作。 |
 
-框架不预设哪一种产品形态是标准答案。开发者应依据 [支持范围](docs/1.0/support.md) 选择已实现能力，并通过明确的扩展契约引入自己的计算与适配器。
+框架不预设哪一种产品形态是标准答案。开发者应依据 [支持范围](docs/2.0/support.md) 选择已实现能力，并通过明确的扩展契约引入自己的计算与适配器。
 
 ### TOM Studio：官方的一种参考玩法
 
@@ -158,24 +156,27 @@ TOM Studio 是规划中的官方开源参考应用，具有独立的产品生命
 
 它就像乐高官方提供的一套拼装示例：完整地展示一种玩法，而不是规定所有玩家必须如何拼装。第三方不需要以 Studio 为基础，也不需要使用任何官方界面组件，可以直接使用 TOM Framework 创造自己的应用。
 
-TOM Framework 1.0 已发布；TOM Studio 不包含在本次发布中。
-
-## 工程基础与 1.0 支持范围
+## 2.0 已验证能力
 
 TOM Framework 采用 Rust 实现，提供 Rust SDK、CLI 和本机 Unix IPC。框架把内容及计算的权威状态、编辑事务、组织视图与 Runtime 执行分开。身份与不可变版本、精确有理数时间、半开范围、原子提交、撤销重做、资源核验及有界执行构成其工程基础。
 
 设计遵循七项中立性：来源、去向、存储、执行、组织、算法与应用。它们是长期设计原则，而不是对所有格式、算法或平台的无条件支持承诺。
 
-v1.0.0 确立第一代正式基础架构。已验证能力包括三种基础 Object、复合 O、细粒度有据映射、独立与复合 C、限定格式的音画处理、双向 `.tom` 读写、跨工程计算复用及公共接口互操作。完整两小时媒体、百万 Unicode scalar、十万映射的容量专项已通过既定门槛。
+- **原生媒体。** 通过公共提供者登记 S16、S24、S32 和 F32 Audio，保存流与声道来源，显式选择舍入和裁剪。可用读取租约核验固定版本的采样或帧范围。
+- **编辑。** 实例可持有局部参数。编辑可组成原子作用域动作，保存重开后可连续撤销重做。仍然有效的共享引用触发冲突保护。
+- **交换与计算。** 离线读取 Text，在另一工程核验并绑定原始 Audio 或 Visual。通过 `.tomc` 复用原生 Audio 图，明确绑定当前工程的输入。
+- **视觉与资源。** 使用内置或受信任的公开后端执行有限二维合成并复用固化结果。宿主可配置工作内存、任务及会话暂存、工程规范存储和导出额度。
 
-正式验收保留 13 项通过、2 项部分通过。首发验证平台为 Apple Silicon macOS；Windows 和 Linux 尚待实测。真实 ASR 已验证段级映射，真实模型细粒度链路仍待验收。任意复杂实时计算图、32 路音频相对吞吐稳定性及新的物理设备资格不属于已完成的 1.0 验证范围。具体端口、像素/采样表示、安全及实时限制见 [正式支持矩阵](docs/1.0/support.md) 与 [发布说明](docs/1.0/release-notes.md)。
+获验收基线已在 Apple Silicon 验证两小时 F32 单声道及 720p 900 帧合成。原生 Audio 复合图支持内置节点、有限离线运行和单一固化输出。`.tom` 的原生媒体绑定覆盖可从源文件重建的内容。完整二维 Computation 配置是后续架构落点。正式包提供 macOS arm64 二进制，本轮 Core Audio 验证覆盖编译。[支持矩阵](docs/2.0/support.md)
+
+[下载 macOS arm64 包](https://github.com/TitNgau/TOM-framework/releases/download/v2.0.0/tom-framework-2.0.0-macos-arm64.tar.gz) · [下载源码包](https://github.com/TitNgau/TOM-framework/releases/download/v2.0.0/tom-framework-2.0.0-source.tar.gz)
 
 ## 快速开始
 
 准备 Rust 1.89.0 或更高版本、Python 3.11、FFmpeg 和 FFprobe。示例使用本机临时目录并自行生成输入，不需要 AI 模型或 TOM Studio。
 
 ```sh
-git clone https://github.com/TitNgau/TOM-framework.git
+git clone --branch v2.0.0 https://github.com/TitNgau/TOM-framework.git
 cd TOM-framework
 cargo build --locked --release --workspace
 OUT="$(mktemp -d)/ocpr"
@@ -185,20 +186,20 @@ python3 examples/ocpr-quickstart/run.py --tom target/release/tom \
 
 这个可运行的最小示例会登记 Text、Visual、Audio，查询文字与真实声音采样的映射，构建复合内容，使用独立读写器读取 `.tom`，在两个工程中复用 `.tomc`，并通过公共注册接口执行一个外部 S16LE 计算工作者。
 
-[查看完整快速入门与示例产物](docs/1.0/quickstart.md)。
+[查看完整快速入门、原生媒体示例和输出](docs/2.0/quickstart.md)。
 
 ## 技术文档
 
 | 文档 | 内容 |
 | --- | --- |
 | [TOM 基础理论与 OCPR](docs/1.0/foundation.md) | 理论定义、中立性、内容与计算、空间和工具 |
-| [技术架构](docs/1.0/architecture.md) | 权威模型、事务、版本、存储与 Runtime |
-| [Rust SDK、CLI 与 IPC](docs/1.0/api.md) | 正式公共接口及权限 |
-| [TOM Text Exchange](docs/1.0/text-exchange.md) | `.tom` 1.0 开放交换规范 |
-| [计算资源与扩展](docs/1.0/computation.md) | `.tomc`、计算端口、复合计算与执行 |
-| [支持范围与限制](docs/1.0/support.md) | 实际支持及验证边界 |
-| [资源信任与授权](docs/1.0/trust.md) | 外部资源、扩展、权限与预算 |
-| [1.0 发布说明](docs/1.0/release-notes.md) | 正式版本、兼容及验收范围 |
+| [技术架构](docs/2.0/architecture.md) | 权威模型、事务、版本、存储与 Runtime |
+| [Rust SDK、CLI 与 IPC](docs/2.0/api.md) | 正式公共接口及权限 |
+| [TOM Text Exchange](docs/2.0/text-exchange.md) | `.tom` 1.1 开放交换规范 |
+| [计算资源与扩展](docs/2.0/computation.md) | `.tomc`、计算端口、复合计算与执行 |
+| [支持范围与限制](docs/2.0/support.md) | 实际支持及验证边界 |
+| [宿主资源政策](docs/2.0/resources.md) | 工作缓冲、暂存、工程规范资源、导出与授权 |
+| [2.0 发布说明](docs/2.0/release-notes.md) | 正式版本、兼容及验收范围 |
 
 ## 参与 TOM
 

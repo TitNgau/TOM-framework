@@ -7,11 +7,14 @@ pub mod computation;
 mod editing;
 mod expression;
 mod history;
+pub mod media;
 mod model;
 mod object;
 mod organization;
 mod query;
 mod relation;
+mod scoped;
+pub use scoped::ActionLabel;
 mod time;
 mod types;
 mod versions;
@@ -24,7 +27,8 @@ pub use expression::{
 pub use model::{Checkpoint, Model, RestoreTimings, Revision};
 pub use object::{IssuerId, ObjectId, ObjectKind, ObjectRef, ObjectVersion};
 pub use organization::{
-    CompositeSpec, ContentRange, Domain, MemberSpec, Placement, PlacementSpec, Position,
+    CompositeSpec, ContentRange, Domain, MemberSpec, Placement, PlacementSettings, PlacementSpec,
+    Position,
 };
 pub use query::{PlacementCursor, PlacementPage, Projection, Query};
 pub use relation::{
@@ -55,6 +59,7 @@ pub enum Error {
     Conflict,
     NoChange,
     NoHistory,
+    HistoryConflict,
     InvalidCheckpoint,
     ForeignIssuer,
     IssuerBusy,
@@ -83,6 +88,9 @@ impl std::fmt::Display for Error {
             Self::Conflict => "expected revision is stale or belongs to another authority",
             Self::NoChange => "editing request produces no state change",
             Self::NoHistory => "requested history direction is empty",
+            Self::HistoryConflict => {
+                "scope history or a later dependency prevents automatic restoration"
+            }
             Self::IssuerBusy => "issuer already has a writer in this process",
             Self::ForeignIssuer => "object belongs to another issuer",
             Self::ObjectKindMismatch => "object kind is fixed across versions",

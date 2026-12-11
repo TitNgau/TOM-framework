@@ -278,9 +278,15 @@ impl Session {
             &mut BTreeSet::new(),
             &mut definitions,
         )?;
+        let native = definitions.iter().any(|def| {
+            def.inputs
+                .values()
+                .chain(def.outputs.values())
+                .any(|port| matches!(port, c::Port::NativeAudio { .. }))
+        });
         Ok(c::Package {
             format: "tom.computation".into(),
-            version: 1,
+            version: if native { 2 } else { 1 },
             definitions,
             configurations: vec![config.clone()],
         })

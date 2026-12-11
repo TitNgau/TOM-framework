@@ -30,6 +30,9 @@ tom show DIR REF DESCRIPTION USE
 tom verify DIR REF
 tom undo DIR
 tom redo DIR
+tom general-export-mkv DIR OUTPUTS REQUEST_JSON
+tom general-export-wav DIR OUTPUTS REQUEST_JSON
+  Native media host policy for exports and sdk-serve: TOM_MEDIA_POLICY_FILE=POLICY.json
 tom sdk-serve SOCKET DIR RESOURCES OUTPUTS EXTENSIONS
 tom sdk-serve SOCKET DIR RESOURCES OUTPUTS EXTENSIONS --device-output UID [--output-peak MAX]
 tom sdk-call SOCKET
@@ -57,6 +60,24 @@ fn run(arguments: &[String]) -> Result<Value> {
     match args.as_slice() {
         ["--help"] => Ok(json!({ "usage": USAGE })),
         ["--version"] => Ok(json!({"version": env!("CARGO_PKG_VERSION")})),
+        ["general-export-mkv", directory, outputs, request] => {
+            let out = Path::new(outputs);
+            let session = open_media_session(directory, out, out, out)?;
+            let command = serde_json::from_reader(File::open(request)?)?;
+            let bytes =
+                session.export_mkv(tom_sdk::Access::Full, command, &tom_sdk::Cancel::default())?;
+            Ok(json!({"bytes": bytes.to_string()}))
+        }
+
+        ["general-export-wav", directory, outputs, request] => {
+            let out = Path::new(outputs);
+            let session = open_media_session(directory, out, out, out)?;
+            let command = serde_json::from_reader(File::open(request)?)?;
+            let bytes =
+                session.export_wav(tom_sdk::Access::Full, command, &tom_sdk::Cancel::default())?;
+            Ok(json!({"bytes": bytes.to_string()}))
+        }
+
         ["computation-builtin", kind, key, format] => {
             let kind: tom_sdk::computation::Native = serde_json::from_value(json!(kind))?;
             Ok(json!(
@@ -351,6 +372,34 @@ fn run(arguments: &[String]) -> Result<Value> {
     }
 }
 
+fn open_media_session(
+    project: &str,
+    resources: &Path,
+    outputs: &Path,
+    extensions: &Path,
+) -> Result<tom_sdk::Session> {
+    const MAX_POLICY_BYTES: u64 = 16 * 1024;
+    let policy = if let Some(path) = std::env::var_os("TOM_MEDIA_POLICY_FILE") {
+        let mut json = Vec::new();
+        File::open(path)?
+            .take(MAX_POLICY_BYTES + 1)
+            .read_to_end(&mut json)?;
+        if json.len() as u64 > MAX_POLICY_BYTES {
+            return Err("native media host policy exceeds 16 KiB".into());
+        }
+        serde_json::from_slice(&json)?
+    } else {
+        tom_sdk::general::MediaPolicy::default()
+    };
+    Ok(tom_sdk::Session::open_with_media_policy(
+        Project::open(project)?,
+        resources,
+        outputs,
+        extensions,
+        policy,
+    )?)
+}
+
 #[cfg(unix)]
 fn serve(
     socket: &str,
@@ -365,8 +414,8 @@ fn serve(
         reader: std::env::var("TOM_SDK_READER")?,
         observer: std::env::var("TOM_SDK_OBSERVER")?,
     };
-    let session = tom_sdk::Session::open(
-        Project::open(project)?,
+    let session = open_media_session(
+        project,
         Path::new(resources),
         Path::new(outputs),
         Path::new(extensions),

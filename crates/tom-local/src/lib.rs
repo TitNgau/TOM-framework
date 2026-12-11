@@ -2,6 +2,7 @@
 
 #![forbid(unsafe_code)]
 
+mod media;
 mod pcm;
 mod store;
 

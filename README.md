@@ -2,7 +2,7 @@
 
 ### Theory of Media
 
-[简体中文](README.zh-CN.md) · [Quickstart](#quickstart) · [Documentation](#documentation) · [v1.0.0 Release](https://github.com/TitNgau/TOM-framework/releases/tag/v1.0.0)
+[简体中文](README.zh-CN.md) · [Quickstart](#quickstart) · [Documentation](#documentation) · [v2.0.0 Release](https://github.com/TitNgau/TOM-framework/releases/tag/v2.0.0)
 
 **An AI-native, unified, and composable open-source framework for building multimedia applications.**
 
@@ -16,7 +16,7 @@ TOM Framework is the open engineering implementation of that theory. It is not a
 
 **Build media products, not media infrastructure.**
 
-Current release: **v1.0.0** · [Apache-2.0](LICENSE) · Verified release platform: Apple Silicon macOS.
+Current release: **v2.0.0** · [Apache-2.0](LICENSE) · Verified release platform: Apple Silicon macOS.
 
 ## Why TOM?
 
@@ -65,7 +65,7 @@ A C can be defined, configured, stored, and distributed before it is associated 
 
 Multiple computations can be connected into a new composite C with explicit inputs, outputs, and selected exposed parameters. A composite can in turn participate in another composition.
 
-For example, the 1.0 quickstart composes two independent Gain computations into a reusable resource. Each halves the signal amplitude, so the composite produces one-quarter of the original amplitude. The same computational resource can run in another project without copying a specific asset or redefining the algorithm.
+For example, the quickstart composes two independent Gain computations into a reusable resource. Each halves the signal amplitude, so the composite produces one-quarter of the original amplitude. The same computational resource can run in another project without copying a specific asset or redefining the algorithm.
 
 ### P · Property: Describing the Building Blocks
 
@@ -113,8 +113,6 @@ Track headers, playheads, time rulers, split buttons, and parameter knobs are ta
 
 **Developers can create new bricks, or invent entirely new environments and tools for assembling them.**
 
-This is an application design direction, not a claim that 1.0 ships every possible space, tool, or UI component.
-
 ## A Common Foundation for Human and AI Creators
 
 AI-native does not mean that the framework depends on an AI model, or that every edit requires natural-language reasoning. TOM distinguishes open-ended understanding, creation, and decision-making (Intelligence) from Computation, which executes explicit rules.
@@ -129,8 +127,8 @@ AI can operate on content and computations directly through public APIs, rather 
 
 | Format | Purpose |
 | --- | --- |
-| **[TOM Text Exchange (.tom)](docs/1.0/text-exchange.md)** | Stores Text and its mappings, associations, properties, and provenance relating it to Audio, Visual, or other Text. |
-| **[Computation Resource (.tomc)](docs/1.0/computation.md)** | Stores independent or composite Computation definitions, configurations, dependencies, and implementation-resource declarations. |
+| **[TOM Text Exchange (.tom)](docs/2.0/text-exchange.md)** | Stores Text and its mappings, associations, properties, and provenance relating it to Audio, Visual, or other Text. |
+| **[Computation Resource (.tomc)](docs/2.0/computation.md)** | Stores independent or composite Computation definitions, configurations, dependencies, and implementation-resource declarations. |
 
 Standalone Rust and Python tools can read `.tom` without the original media, a project, or an AI model. When a mapping is needed for media operations, the target media and its interpretation must first be verified under explicit authorization. A `.tomc` resource can be read and distributed without a specific project or media asset; implementations and resources needed for execution must be separately verified and authorized.
 
@@ -138,7 +136,7 @@ TOM does not require all content to be converted into its own formats. Audio, im
 
 ## What Can You Build with TOM?
 
-These are application directions that a common foundation can serve, not finished products included in the 1.0 release.
+These examples show how different products can use the framework's shared media contracts.
 
 | Application direction | How OCPR can be used |
 | --- | --- |
@@ -149,7 +147,7 @@ These are application directions that a common foundation can serve, not finishe
 | Node-based workflows and automation | Use explicit computation ports and dependencies without requiring a conventional timeline. |
 | AI creation and analysis applications | Integrate external intelligence through public contracts, preserve analysis evidence and generated results, and execute explicit operations. |
 
-The framework does not prescribe a preferred product shape. Developers can select implemented capabilities from the [support matrix](docs/1.0/support.md) and introduce their own computations and adapters through explicit extension contracts.
+The framework does not prescribe a preferred product shape. Developers can select implemented capabilities from the [support matrix](docs/2.0/support.md) and introduce their own computations and adapters through explicit extension contracts.
 
 ### TOM Studio: One Official Way to Play
 
@@ -157,24 +155,27 @@ TOM Studio is the planned official open-source reference application, with its o
 
 Think of it as an official LEGO building example: a complete demonstration of one way to play, not a rule that every creator must follow. Third-party developers do not need to build on Studio or use its interface components. They can use TOM Framework directly to create their own applications.
 
-TOM Framework 1.0 is released; TOM Studio is not included in this release.
-
-## Engineering Foundation and 1.0 Scope
+## What is verified in 2.0
 
 TOM Framework is implemented in Rust and provides a Rust SDK, CLI, and local Unix IPC. It separates the authoritative state of content and computations, editing transactions, organizational views, and runtime execution. Immutable version references, exact rational time, half-open ranges, atomic commits, undo/redo, resource verification, and bounded execution form its engineering foundation.
 
 The design follows seven neutrality principles: source, destination, storage, execution, organization, algorithm, and application. These guide long-term design; they are not unconditional promises of support for every format, algorithm, or platform.
 
-Version 1.0.0 establishes the first stable architecture. Verified capabilities include the three fundamental Object forms, composite Objects, evidence-backed fine-grained mappings, independent and composite computations, media processing within specified formats, bidirectional `.tom` exchange, cross-project computation reuse, and public-interface interoperability. A capacity test with two hours of actual media, one million Unicode scalars, and 100,000 mappings met its defined thresholds.
+- **Native media.** Register S16, S24, S32 and F32 Audio through public providers, with stream and channel evidence, explicit rounding and clipping, and verified range reads. A read lease pins an immutable canonical resource.
+- **Editing.** Apply instance parameters and group edits into atomic scoped actions. Continuous undo/redo works after reopening, with conflicts for live shared dependencies.
+- **Exchange and computation.** Read Text offline and reconstruct its source-media bindings in another project. Reuse a versioned native Audio graph by exchanging its definition and configuration and binding new inputs.
+- **Visual and resources.** Compose a finite canvas with the reference renderer or a trusted external backend. Reuse the committed output. Configure scratch, working and persistent resources, export sizes and cancellation through the public host contract.
 
-Final acceptance records 13 passed and two partially passed items. The verified release platform is Apple Silicon macOS; Windows and Linux remain unverified. Real ASR integration has been verified at segment level, while the end-to-end fine-grained ASR chain remains unverified. Arbitrary complex real-time computation graphs, stable relative throughput for 32-stream audio, and new physical-device qualification are outside the fully verified 1.0 scope. See the [support matrix](docs/1.0/support.md) and [release notes](docs/1.0/release-notes.md) for actual port, pixel and sample representation, security, and real-time limitations.
+The approved base verified two-hour F32 mono processing and 720p composition with 900 frames on Apple Silicon. The reference Audio graph executes built-in finite offline nodes and one selected output. Native `.tom` media binding uses verifiable source files. Complete versioned 2D Computation configuration is a future architecture step. The release provides Core Audio compilation coverage and a verified macOS arm64 binary package. The [support matrix](docs/2.0/support.md) details limits and tested behavior.
+
+[macOS arm64 binaries](https://github.com/TitNgau/TOM-framework/releases/download/v2.0.0/tom-framework-2.0.0-macos-arm64.tar.gz) · [Source archive](https://github.com/TitNgau/TOM-framework/releases/download/v2.0.0/tom-framework-2.0.0-source.tar.gz)
 
 ## Quickstart
 
 Use Rust 1.89.0 or later, Python 3.11, and FFmpeg with FFprobe on the path. The example generates its own inputs in a local temporary directory and requires neither an AI model nor TOM Studio.
 
 ```sh
-git clone https://github.com/TitNgau/TOM-framework.git
+git clone --branch v2.0.0 https://github.com/TitNgau/TOM-framework.git
 cd TOM-framework
 cargo build --locked --release --workspace
 OUT="$(mktemp -d)/ocpr"
@@ -184,20 +185,20 @@ python3 examples/ocpr-quickstart/run.py --tom target/release/tom \
 
 This runnable minimal example registers Text, Visual, and Audio; queries a mapping from text to actual audio samples; builds composite content; reads `.tom` with standalone tools; reuses `.tomc` in two projects; and runs an external S16LE computation worker through the public registration interface.
 
-[Read the full quickstart and inspect its example outputs](docs/1.0/quickstart.md).
+[Quickstart, native media examples and their outputs](docs/2.0/quickstart.md).
 
 ## Documentation
 
 | Document | Contents |
 | --- | --- |
 | [TOM theory and OCPR](docs/1.0/foundation.md) | Theory, neutrality, content and computation, spaces and tools |
-| [Technical architecture](docs/1.0/architecture.md) | Authoritative model, transactions, versions, persistence, and runtime |
-| [Rust SDK, CLI, and IPC](docs/1.0/api.md) | Public contracts and permissions |
-| [TOM Text Exchange](docs/1.0/text-exchange.md) | `.tom` 1.0 open exchange specification |
-| [Computation packages and extensions](docs/1.0/computation.md) | `.tomc`, computation ports, composition, and execution |
-| [Support and limitations](docs/1.0/support.md) | Implemented and verified capabilities |
-| [Resource trust and authorization](docs/1.0/trust.md) | External resources, extensions, permissions, and budgets |
-| [1.0 release notes](docs/1.0/release-notes.md) | Release scope, compatibility, and acceptance |
+| [Technical architecture](docs/2.0/architecture.md) | Authoritative model, transactions, versions, persistence, and runtime |
+| [Rust SDK, CLI, and IPC](docs/2.0/api.md) | Public contracts and permissions |
+| [TOM Text Exchange](docs/2.0/text-exchange.md) | `.tom` 1.1 open exchange specification |
+| [Computation packages and extensions](docs/2.0/computation.md) | `.tomc`, computation ports, composition, and execution |
+| [Support and limitations](docs/2.0/support.md) | Implemented and verified capabilities |
+| [Host resource policy](docs/2.0/resources.md) | Work buffers, scratch, canonical storage, export and permissions |
+| [2.0 release notes](docs/2.0/release-notes.md) | Release scope, compatibility, and acceptance |
 
 ## Contributing to TOM
 

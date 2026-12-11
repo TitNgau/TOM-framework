@@ -24,5 +24,5 @@ jobs:
             brew install ffmpeg
           fi
           python3 --version
-      - name: Check the default source package
-        run: bash tools/check-1.0.sh
+      - name: Check the 2.0 source and public examples
+        run: bash tools/check-2.0.sh

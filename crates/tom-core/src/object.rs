@@ -158,6 +158,7 @@ pub enum ObjectVersion {
     Visual(VisualVersion),
     Text(TextVersion),
     Composite(CompositeSpec),
+    Media(Box<crate::media::MediaObject>),
 }
 
 impl ObjectVersion {
@@ -167,6 +168,7 @@ impl ObjectVersion {
             Self::Visual(value) => &value.key,
             Self::Text(value) => &value.key,
             Self::Composite(value) => &value.key,
+            Self::Media(value) => &value.key,
         }
     }
 
@@ -176,6 +178,7 @@ impl ObjectVersion {
             Self::Visual(_) => Some(ObjectKind::Visual),
             Self::Text(_) => Some(ObjectKind::Text),
             Self::Composite(_) => None,
+            Self::Media(value) => Some(value.signal.kind()),
         }
     }
 
@@ -185,6 +188,31 @@ impl ObjectVersion {
             Self::Audio(audio) => audio.pcm.duration().map(Some),
             Self::Visual(visual) => Ok(visual.boundaries.last().copied()),
             Self::Text(_) | Self::Composite(_) => Ok(None),
+            Self::Media(value) => value.signal.duration(),
+        }
+    }
+
+    pub fn audio_shape(&self) -> Option<(u32, u64)> {
+        match self {
+            Self::Audio(audio) => Some((audio.pcm.sample_rate, audio.pcm.frames)),
+            Self::Media(media) => match media.signal {
+                crate::media::Signal::Audio(audio) => Some((audio.format.rate, audio.frames)),
+                _ => None,
+            },
+            _ => None,
+        }
+    }
+
+    pub fn visual_shape(&self) -> Option<(u32, u32, &[Time])> {
+        match self {
+            Self::Visual(visual) => Some((visual.width, visual.height, &visual.boundaries)),
+            Self::Media(media) => match &media.signal {
+                crate::media::Signal::Visual(visual) => {
+                    Some((visual.width, visual.height, &visual.boundaries))
+                }
+                _ => None,
+            },
+            _ => None,
         }
     }
 
@@ -198,6 +226,7 @@ impl ObjectVersion {
             Self::Visual(visual) => visual.validate(),
             Self::Text(text) => text.validate(),
             Self::Composite(spec) => spec.domain.validate(),
+            Self::Media(value) => value.validate(),
         }
     }
 }

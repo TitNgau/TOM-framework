@@ -15,6 +15,7 @@ pub struct BindingProof {
     host: tom_core::IssuerId,
     file: String,
     issued: Instant,
+    assume_sdr: bool,
 }
 
 struct Handle {
@@ -53,15 +54,93 @@ impl Session {
         file: &str,
         cancel: &Cancel,
     ) -> Result<BindingProof> {
+        self.verify_text_exchange_binding_with_sdr(access, doc, record, file, false, cancel)
+    }
+
+    pub fn verify_text_exchange_binding_with_sdr(
+        &self,
+        access: Access,
+        doc: &Document,
+        record: &str,
+        file: &str,
+        assume_sdr: bool,
+        cancel: &Cancel,
+    ) -> Result<BindingProof> {
         access.require(Access::Full)?;
-        self.checked_tom_media(doc, record, file, cancel)?;
+        let Row::Media {
+            reference,
+            identity,
+            ..
+        } = doc.record(record)?
+        else {
+            return Err(Error::invalid("not a media declaration"));
+        };
+        if matches!(identity.format, MediaFormat::Native { .. }) {
+            self.checked_native_media(
+                reference,
+                &identity,
+                file,
+                assume_sdr,
+                self.native_binding_byte_limit()?,
+                cancel,
+            )?;
+        } else {
+            self.checked_tom_media(doc, record, file, cancel)?;
+        }
         Ok(BindingProof {
             document: doc.digest.clone(),
             record: record.into(),
             host: self.project.issuer(),
             file: file.into(),
             issued: Instant::now(),
+            assume_sdr,
         })
+    }
+
+    fn checked_native_media(
+        &self,
+        reference: ObjectRef,
+        identity: &MediaIdentity,
+        file: &str,
+        assume_sdr: bool,
+        limit: u64,
+        cancel: &Cancel,
+    ) -> Result<super::general_service::NativeBinding> {
+        use crate::general::{Budget, DecodeRequest, ImportRequest};
+        let MediaFormat::Native { interpretation } = &identity.format else {
+            return Err(Error::invalid("native media interpretation required"));
+        };
+        let prepared = self.prepare_native_binding(
+            reference,
+            tom_exchange::decode_sha(&interpretation.request_sha256)?,
+            ImportRequest {
+                file: file.into(),
+                provider: interpretation.provider.clone(),
+                decode: DecodeRequest {
+                    assume_sdr,
+                    member: Member {
+                        stream: tom_exchange::number32(&identity.stream)?,
+                        channel: identity
+                            .channel
+                            .as_deref()
+                            .map(tom_exchange::number32)
+                            .transpose()?,
+                    },
+                },
+                budget: Budget {
+                    temporary_bytes: limit,
+                    working_bytes: Budget::default()
+                        .working_bytes
+                        .min(self.media_policy().max_task_working_bytes),
+                    ..Budget::default()
+                },
+            },
+            cancel,
+        )?;
+        if &MediaIdentity::from_native(&prepared.object)? != identity {
+            return Err(tom_media::Error::Replaced.into());
+        }
+        Ok(prepared)
     }
 
     fn checked_tom_media(
@@ -180,6 +259,8 @@ impl Session {
         let mut objects = BTreeMap::new();
         let mut evidence = BTreeMap::new();
         let mut placed = Vec::new();
+        let mut canonical = Vec::new();
+        let mut remaining = self.native_binding_byte_limit()?;
         let mut edits = Vec::with_capacity(doc.len() + 1);
         for row in doc.rows() {
             cancel.check()?;
@@ -198,12 +279,37 @@ impl Session {
                     )?;
                     edits.push(Edit::AdmitObject(ObjectVersion::Text(value)));
                 }
-                Row::Media { id, reference, .. } => {
+                Row::Media {
+                    id,
+                    reference,
+                    identity,
+                    ..
+                } => {
                     let proof = indexed.remove(id.as_str()).ok_or(Error::Denied)?;
-                    let (value, binding) = self.checked_tom_media(doc, &id, &proof.file, cancel)?;
-                    objects.insert(id, reference);
-                    edits.push(Edit::AdmitObject(value));
-                    placed.push((reference, binding));
+                    objects.insert(id.clone(), reference);
+                    if matches!(identity.format, MediaFormat::Native { .. }) {
+                        let binding = self.checked_native_media(
+                            reference,
+                            &identity,
+                            &proof.file,
+                            proof.assume_sdr,
+                            remaining,
+                            cancel,
+                        )?;
+                        remaining = remaining
+                            .checked_sub(binding.object.signal.byte_len()?)
+                            .ok_or(tom_media::Error::Limit)?;
+                        edits.push(Edit::AdmitObject(ObjectVersion::Media(Box::new(
+                            binding.object.clone(),
+                        ))));
+                        let path = binding.path();
+                        canonical.push((binding, path));
+                    } else {
+                        let (value, binding) =
+                            self.checked_tom_media(doc, &id, &proof.file, cancel)?;
+                        edits.push(Edit::AdmitObject(value));
+                        placed.push((reference, binding));
+                    }
                 }
                 Row::Evidence {
                     id,
@@ -352,10 +458,17 @@ impl Session {
             }),
         });
         cancel.check()?;
+        self.check_canonical_budget(canonical.iter().map(|(binding, _)| &binding.object))?;
         let new_archive = self.archive_tom(doc)?;
-        let outcome = self.project.import_verified(expected, edits, placed, || {
-            cancel.check().map_err(|_| tom_core::Error::Cancelled)
-        });
+        let paths = canonical
+            .iter()
+            .map(|(binding, path)| (&binding.object, path.as_path()))
+            .collect::<Vec<_>>();
+        let outcome =
+            self.project
+                .import_verified_canonical(expected, edits, placed, &paths, || {
+                    cancel.check().map_err(|_| tom_core::Error::Cancelled)
+                });
         if outcome.is_err()
             && let Some(path) = new_archive
         {
@@ -482,6 +595,7 @@ impl Session {
             "text_exchange_verify_binding"
             | "text_exchange_import"
             | "text_exchange_export"
+            | "text_exchange_create"
             | "relation_edit_mapped"
             | "composite_render" => Access::Full,
             "relation_get"
@@ -539,11 +653,15 @@ impl Session {
             }
             "text_exchange_verify_binding" => {
                 let doc = self.handle(access, req)?;
-                let proof = self.verify_text_exchange_binding(
+                let proof = self.verify_text_exchange_binding_with_sdr(
                     access,
                     &doc,
                     field(req, "record")?,
                     field(req, "file")?,
+                    req.get("assume_sdr")
+                        .map(|value| value.as_bool().ok_or_else(|| Error::invalid("assume_sdr")))
+                        .transpose()?
+                        .unwrap_or(false),
                     cancel,
                 )?;
                 self.exchange_state
@@ -575,6 +693,27 @@ impl Session {
                 Ok(
                     json!({"revision":self.import_text_exchange(access,revision(req)?,&doc,&proofs,cancel)?}),
                 )
+            }
+            "text_exchange_create" => {
+                let path = output_path(&self.outputs, field(req, "file")?)?;
+                let (tmp, mut file) = temporary(&path)?;
+                let result = (|| {
+                    self.write_text_exchange_selection(
+                        access,
+                        field(req, "document")?,
+                        &val::<Vec<String>>(req, "maps")?,
+                        &val::<Vec<ObjectRef>>(req, "texts")?,
+                        &mut file,
+                        cancel,
+                    )?;
+                    file.sync_all()?;
+                    let doc = Document::open(File::open(&tmp)?)?;
+                    cancel.check()?;
+                    fs::hard_link(&tmp, &path)?;
+                    Ok::<_, Error>(json!({"written":true,"digest":doc.digest,"rows":doc.len()}))
+                })();
+                let _ = fs::remove_file(tmp);
+                result
             }
             "text_exchange_export" => {
                 let path = output_path(&self.outputs, field(req, "file")?)?;
@@ -846,10 +985,11 @@ impl Session {
                         Some(tom_core::Domain::Timeline),
                         ContentRange::AudioSamples { start, end },
                     ) => {
-                        let audio = q
-                            .audio(&s.target.object)
+                        let (rate, _) = q
+                            .object(&s.target.object)
+                            .and_then(ObjectVersion::audio_shape)
                             .ok_or_else(|| Error::invalid("audio target"))?;
-                        let rate = i64::from(audio.pcm.sample_rate);
+                        let rate = i64::from(rate);
                         tom_core::Position::Time(Span::new(
                             Time::new(
                                 i64::try_from(*start).map_err(|_| Error::invalid("extent"))?,
@@ -865,10 +1005,10 @@ impl Session {
                         Some(tom_core::Domain::Timeline),
                         ContentRange::VisualFrames { start, end },
                     ) => {
-                        let grid = &q
-                            .visual(&s.target.object)
-                            .ok_or_else(|| Error::invalid("Visual target"))?
-                            .boundaries;
+                        let (_, _, grid) = q
+                            .object(&s.target.object)
+                            .and_then(ObjectVersion::visual_shape)
+                            .ok_or_else(|| Error::invalid("Visual target"))?;
                         let a = *grid
                             .get(*start as usize)
                             .ok_or_else(|| Error::invalid("Visual frame"))?;
@@ -993,6 +1133,11 @@ impl CompositeTracks {
                         }
                     };
                     self.visual.push((usage(source), 0, 0));
+                }
+                ObjectVersion::Media(_) => {
+                    return Err(Error::invalid(
+                        "native media requires the general compositor",
+                    ));
                 }
                 ObjectVersion::Text(text) => {
                     if member.role != "subtitle" {

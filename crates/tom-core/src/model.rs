@@ -307,10 +307,12 @@ impl Catalog {
                     .get(&member.object)
                     .ok_or(Error::MissingReference)?;
                 match member.role.as_str() {
-                    "audio" | "left" | "right" if !matches!(object, ObjectVersion::Audio(_)) => {
+                    "audio" | "left" | "right"
+                        if object.kind() != Some(crate::ObjectKind::Audio) =>
+                    {
                         return Err(Error::ObjectKindMismatch);
                     }
-                    "picture" if !matches!(object, ObjectVersion::Visual(_)) => {
+                    "picture" if object.kind() != Some(crate::ObjectKind::Visual) => {
                         return Err(Error::ObjectKindMismatch);
                     }
                     "subtitle" if !matches!(object, ObjectVersion::Text(_)) => {
@@ -353,12 +355,52 @@ impl Catalog {
         Ok(())
     }
 
+    pub(crate) fn validate_media_dependencies(
+        &self,
+        value: &crate::media::MediaObject,
+    ) -> Result<()> {
+        let crate::media::MediaOrigin::Computed {
+            inputs,
+            input_ranges,
+            usage,
+            configuration,
+            ..
+        } = &value.origin
+        else {
+            return Ok(());
+        };
+        for (index, key) in inputs.iter().enumerate() {
+            let object = self.objects.get(key).ok_or(Error::MissingReference)?;
+            if let Some(Some(range)) = input_ranges.get(index) {
+                range.validate(object)?;
+            }
+        }
+        if let Some(usage) = usage {
+            let Some(ComputationRecord::Use(spec)) = self.computations.get(usage) else {
+                return Err(Error::MissingReference);
+            };
+            if Some(spec.configuration) != *configuration
+                || !spec
+                    .inputs
+                    .values()
+                    .map(|value| value.object)
+                    .eq(inputs.iter().copied())
+            {
+                return Err(Error::IncompatibleRange);
+            }
+        }
+        Ok(())
+    }
+
     fn validate(&self) -> Result<()> {
         let mut objects = BTreeMap::new();
         for version in self.objects.iter() {
             version.validate()?;
             if let ObjectVersion::Composite(spec) = version {
                 self.validate_composite(spec)?;
+            }
+            if let ObjectVersion::Media(value) = version {
+                self.validate_media_dependencies(value)?;
             }
             let previous = objects.insert(
                 version.key().identity(),
@@ -702,6 +744,36 @@ impl State {
         Ok(())
     }
 
+    pub fn validate_placement_settings(
+        &self,
+        catalog: &Catalog,
+        value: &crate::PlacementSettings,
+    ) -> Result<()> {
+        use crate::computation::ComputationRecord;
+        if value.parameters.len() > 64 {
+            return Err(Error::ResourceLimit);
+        }
+        for id in value.parameters.keys() {
+            crate::computation::identifier(id)?;
+        }
+        if let Some(key) = value.computation {
+            if !self.computations.contains(&key) {
+                return Err(Error::MissingReference);
+            }
+            let Some(ComputationRecord::Configuration(config)) = catalog.computations.get(&key)
+            else {
+                return Err(Error::MissingReference);
+            };
+            let Some(ComputationRecord::Definition(definition)) =
+                catalog.computations.get(&config.definition)
+            else {
+                return Err(Error::MissingReference);
+            };
+            definition.resolve(&value.parameters)?;
+        }
+        Ok(())
+    }
+
     pub fn replace_placement(
         &mut self,
         id: &str,
@@ -726,7 +798,7 @@ impl State {
         removed
     }
 
-    fn validate(&self, catalog: &Catalog, max_generation: u64) -> Result<()> {
+    pub(crate) fn validate(&self, catalog: &Catalog, max_generation: u64) -> Result<()> {
         if self
             .objects
             .iter()
@@ -774,6 +846,7 @@ impl State {
         for (id, placement) in &self.placements {
             check_id(id)?;
             self.validate_placement(catalog, &placement.spec)?;
+            self.validate_placement_settings(catalog, &placement.settings)?;
             if placement.generation == 0
                 || placement.generation > max_generation
                 || !generations.insert(placement.generation)
@@ -811,7 +884,7 @@ impl Checkpoint {
         match self.catalog.objects.get(version)? {
             ObjectVersion::Audio(audio) => Some(&audio.resource),
             ObjectVersion::Visual(visual) => Some(&visual.resource),
-            ObjectVersion::Text(_) | ObjectVersion::Composite(_) => None,
+            _ => None,
         }
     }
 
@@ -979,6 +1052,11 @@ impl Model {
             // Walk the checkpoint's own deltas, then reverse them to restore the
             // original state. A failed walk discards this unopened checkpoint.
             for direction in [&mut saved.undo, &mut saved.redo] {
+                for edit in direction.iter() {
+                    if let Some(event) = &edit.scope {
+                        event.validate(edit)?;
+                    }
+                }
                 if direction.is_empty() {
                     continue;
                 }

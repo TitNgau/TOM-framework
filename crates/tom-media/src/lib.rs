@@ -4,6 +4,7 @@
 pub mod continuous;
 pub mod device;
 mod ffmpeg;
+pub mod general;
 mod process;
 mod render;
 
@@ -35,6 +36,7 @@ pub enum Error {
     Replaced,
     Limit,
     Cancelled,
+    Timeout,
     Backend,
 }
 impl fmt::Display for Error {
@@ -47,6 +49,7 @@ impl fmt::Display for Error {
             Self::Replaced => f.write_str("resource content changed"),
             Self::Limit => f.write_str("media resource limit exceeded"),
             Self::Cancelled => f.write_str("media operation cancelled"),
+            Self::Timeout => f.write_str("media operation deadline exceeded"),
             Self::Backend => f.write_str("media backend failed or returned incomplete data"),
         }
     }
@@ -65,14 +68,32 @@ impl From<tom_core::Error> for Error {
 pub type Result<T> = std::result::Result<T, Error>;
 
 #[derive(Clone, Default)]
-pub struct Cancel(Arc<AtomicBool>);
+pub struct Cancel {
+    flag: Arc<AtomicBool>,
+    deadline: Option<std::time::Instant>,
+}
 impl Cancel {
     pub fn cancel(&self) {
-        self.0.store(true, Ordering::Relaxed);
+        self.flag.store(true, Ordering::Relaxed);
+    }
+    pub fn with_timeout(timeout: std::time::Duration) -> Result<Self> {
+        Ok(Self {
+            deadline: Some(
+                std::time::Instant::now()
+                    .checked_add(timeout)
+                    .ok_or(Error::Limit)?,
+            ),
+            ..Self::default()
+        })
     }
     pub fn check(&self) -> Result<()> {
-        if self.0.load(Ordering::Relaxed) {
+        if self.flag.load(Ordering::Relaxed) {
             Err(Error::Cancelled)
+        } else if self
+            .deadline
+            .is_some_and(|instant| std::time::Instant::now() >= instant)
+        {
+            Err(Error::Timeout)
         } else {
             Ok(())
         }

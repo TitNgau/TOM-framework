@@ -2,6 +2,12 @@
 mod computation_service;
 #[path = "content_service.rs"]
 mod content_service;
+#[path = "general/service.rs"]
+mod general_service;
+#[path = "general/instances.rs"]
+mod instances;
+#[path = "general/native_exchange.rs"]
+mod native_exchange;
 use crate::{
     ComputationContract, Error, Result,
     capability::{COVERAGE, Coverage, IntelligenceResult},
@@ -58,6 +64,7 @@ pub struct MediaFrame {
 }
 
 pub struct Session {
+    general: general_service::Tasks,
     project: Project,
     resources: PathBuf,
     outputs: PathBuf,
@@ -126,6 +133,18 @@ impl Session {
         outputs: &Path,
         extensions: &Path,
     ) -> Result<Self> {
+        Self::open_with_media_policy(project, resources, outputs, extensions, Default::default())
+    }
+
+    /// Open a session with the native finite-media policy set by its host.
+    pub fn open_with_media_policy(
+        project: Project,
+        resources: &Path,
+        outputs: &Path,
+        extensions: &Path,
+        policy: crate::general::MediaPolicy,
+    ) -> Result<Self> {
+        policy.validate()?;
         let check = |path: &Path| -> Result<PathBuf> {
             let path = path.canonicalize()?;
             if !path.is_dir() {
@@ -142,6 +161,7 @@ impl Session {
             catalog: BTreeMap::new(),
             exchange_state: content_service::ExchangeState::default(),
             runs: computation_service::Runs::default(),
+            general: general_service::Tasks::new(policy),
             #[cfg(all(feature = "coreaudio", target_os = "macos", target_arch = "aarch64"))]
             device: Default::default(),
         })
@@ -180,6 +200,17 @@ impl Session {
         cancel: &Cancel,
     ) -> Result<Value> {
         let op = field(req, "op")?;
+        if matches!(
+            op,
+            "general_instance" | "general_action" | "general_undo" | "general_redo"
+        ) {
+            cancel.check()?;
+            return self.instance_call(access, op, req);
+        }
+        if op.starts_with("general_") {
+            cancel.check()?;
+            return self.general_call(access, op, req);
+        }
         if op.starts_with("computation_") || op == "intelligence_record_analysis" {
             return self.computation_call(access, op, req, cancel);
         }
@@ -235,7 +266,9 @@ impl Session {
                         e,
                         Edit::RegisterOpenProperty(_)
                             | Edit::RegisterObject(
-                                ObjectVersion::Audio(_) | ObjectVersion::Visual(_)
+                                ObjectVersion::Audio(_)
+                                    | ObjectVersion::Visual(_)
+                                    | ObjectVersion::Media(_)
                             )
                     )
                 }) {

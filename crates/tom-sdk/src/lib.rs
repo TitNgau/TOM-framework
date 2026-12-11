@@ -20,6 +20,7 @@ pub fn reference_device_qualifications() -> Result<device::QualificationCatalog>
     ))?)
 }
 mod extension;
+pub mod general;
 mod session;
 #[cfg(unix)]
 pub mod transport;
@@ -36,6 +37,11 @@ pub enum Error {
     Conflict,
     Timeout,
     ContractMismatch,
+    ResourceBudget {
+        resource: &'static str,
+        requested: u64,
+        limit: u64,
+    },
     Io(io::Error),
     Json(serde_json::Error),
     Core(tom_core::Error),
@@ -50,9 +56,15 @@ impl Error {
     pub fn code(&self) -> &'static str {
         match self {
             Self::Denied => "denied",
-            Self::Timeout => "timeout",
+            Self::Timeout | Self::Media(tom_media::Error::Timeout) => "timeout",
             Self::ContractMismatch => "contract_mismatch",
             Self::Media(tom_media::Error::Cancelled) => "cancelled",
+            Self::Core(tom_core::Error::HistoryConflict)
+            | Self::Local(tom_local::Error::Core(tom_core::Error::HistoryConflict)) => {
+                "history_conflict"
+            }
+            Self::Core(tom_core::Error::NoHistory)
+            | Self::Local(tom_local::Error::Core(tom_core::Error::NoHistory)) => "no_history",
             Self::Conflict
             | Self::Core(tom_core::Error::Conflict)
             | Self::Local(tom_local::Error::Core(tom_core::Error::Conflict)) => "conflict",
@@ -68,7 +80,8 @@ impl Error {
                 | tom_core::Error::VersionSequence,
             ))
             | Self::Local(tom_local::Error::ResourceMismatch) => "identity",
-            Self::Core(tom_core::Error::ResourceLimit)
+            Self::ResourceBudget { .. }
+            | Self::Core(tom_core::Error::ResourceLimit)
             | Self::Media(tom_media::Error::Limit)
             | Self::Local(tom_local::Error::ResourceLimit) => "limit",
             Self::Core(tom_core::Error::ForeignIssuer)
@@ -97,6 +110,16 @@ impl fmt::Display for Error {
             Self::Timeout => f.write_str("capability deadline exceeded"),
             Self::ContractMismatch => {
                 f.write_str("actual result violates its declared comparison contract")
+            }
+            Self::ResourceBudget {
+                resource,
+                requested,
+                limit,
+            } => {
+                write!(
+                    f,
+                    "{resource} requires {requested} bytes, limit is {limit} bytes"
+                )
             }
             Self::Io(e) => e.fmt(f),
             Self::Json(e) => e.fmt(f),

@@ -27,18 +27,21 @@ pub enum ContentRange {
 impl ContentRange {
     pub fn validate(&self, object: &ObjectVersion) -> Result<()> {
         match (self, object) {
-            (Self::VisualTime(span), ObjectVersion::Visual(visual))
+            (Self::VisualTime(span), _)
                 if !span.is_empty()
                     && span.start() >= Time::ZERO
-                    && visual
-                        .boundaries
-                        .last()
+                    && object
+                        .visual_shape()
+                        .and_then(|(_, _, grid)| grid.last())
                         .is_some_and(|end| span.end() <= *end) =>
             {
                 Ok(())
             }
-            (Self::AudioSamples { start, end }, ObjectVersion::Audio(audio))
-                if start < end && *end <= audio.pcm.frames =>
+            (Self::AudioSamples { start, end }, _)
+                if start < end
+                    && object
+                        .audio_shape()
+                        .is_some_and(|(_, frames)| *end <= frames) =>
             {
                 Ok(())
             }
@@ -49,17 +52,21 @@ impl ContentRange {
                     width,
                     height,
                 },
-                ObjectVersion::Visual(visual),
+                _,
             ) if *width > 0
                 && *height > 0
-                && x.checked_add(*width).is_some_and(|end| end <= visual.width)
-                && y.checked_add(*height)
-                    .is_some_and(|end| end <= visual.height) =>
+                && object.visual_shape().is_some_and(|(w, h, _)| {
+                    x.checked_add(*width).is_some_and(|end| end <= w)
+                        && y.checked_add(*height).is_some_and(|end| end <= h)
+                }) =>
             {
                 Ok(())
             }
-            (Self::VisualFrames { start, end }, ObjectVersion::Visual(visual))
-                if start < end && *end <= visual.boundaries.len().saturating_sub(1) as u64 =>
+            (Self::VisualFrames { start, end }, _)
+                if start < end
+                    && object.visual_shape().is_some_and(|(_, _, grid)| {
+                        *end <= grid.len().saturating_sub(1) as u64
+                    }) =>
             {
                 Ok(())
             }
@@ -184,6 +191,21 @@ pub struct PlacementSpec {
 pub struct Placement {
     pub generation: u64,
     pub spec: PlacementSpec,
+    #[serde(default, skip_serializing_if = "PlacementSettings::is_empty")]
+    pub settings: PlacementSettings,
+}
+
+/// Local configuration belongs to a placement and does not mutate its referenced Object.
+#[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PlacementSettings {
+    pub computation: Option<crate::computation::ComputationRef>,
+    pub parameters: crate::computation::Parameters,
+}
+impl PlacementSettings {
+    pub(crate) fn is_empty(&self) -> bool {
+        self.computation.is_none() && self.parameters.is_empty()
+    }
 }
 
 /// The ordered member list is the authority for composite membership.

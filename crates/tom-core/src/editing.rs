@@ -36,6 +36,10 @@ pub enum Edit {
     RemovePlacement {
         id: String,
     },
+    SetPlacementSettings {
+        id: String,
+        settings: crate::PlacementSettings,
+    },
     TrimUse {
         id: String,
         source: Span,
@@ -71,7 +75,7 @@ impl Model {
         expected: Revision,
         edits: impl IntoIterator<Item = Edit>,
     ) -> Result<Revision> {
-        self.commit_mode(expected, edits, false, || Ok(()))
+        self.commit_mode(expected, edits, false, None, || Ok(()))
     }
 
     /// Trusted host ingress for exactly verified public versions, never local issuance.
@@ -80,7 +84,7 @@ impl Model {
         expected: Revision,
         edits: impl IntoIterator<Item = Edit>,
     ) -> Result<Revision> {
-        self.commit_mode(expected, edits, true, || Ok(()))
+        self.commit_mode(expected, edits, true, None, || Ok(()))
     }
 
     pub fn commit_ingress_checked(
@@ -89,23 +93,34 @@ impl Model {
         edits: impl IntoIterator<Item = Edit>,
         check: impl FnMut() -> Result<()>,
     ) -> Result<Revision> {
-        self.commit_mode(expected, edits, true, check)
+        self.commit_mode(expected, edits, true, None, check)
     }
 
-    fn commit_mode(
+    pub(crate) fn commit_mode(
         &mut self,
         expected: Revision,
         edits: impl IntoIterator<Item = Edit>,
         ingress: bool,
+        scope: Option<crate::ActionLabel>,
         mut check: impl FnMut() -> Result<()>,
     ) -> Result<Revision> {
-        let (mut draft, generation, changed) = self.stage(expected, edits, ingress, &mut check)?;
+        let (mut draft, generation, changed) =
+            self.stage(expected, edits, ingress, scope.is_some(), &mut check)?;
         check()?;
         if !changed {
             return Ok(expected);
         }
         let revision = expected.next()?;
-        let undo = draft.rollback.take().unwrap();
+        let event = if let Some(label) = scope {
+            let undo = draft.rollback.as_ref().unwrap();
+            crate::scoped::verify_scoped_links(draft.state, undo)?;
+            draft.state.validate(draft.catalog, generation)?;
+            Some(crate::scoped::Event::applied(label, undo, draft.state))
+        } else {
+            None
+        };
+        let mut undo = draft.rollback.take().unwrap();
+        undo.scope = event;
         drop(draft);
         self.inner.max_generation = generation;
         self.inner.undo.push(undo);
@@ -120,7 +135,7 @@ impl Model {
         expected: Revision,
         edits: impl IntoIterator<Item = Edit>,
     ) -> Result<()> {
-        let (_draft, _, changed) = self.stage(expected, edits, false, &mut || Ok(()))?;
+        let (_draft, _, changed) = self.stage(expected, edits, false, false, &mut || Ok(()))?;
         if changed {
             expected.next()?;
         }
@@ -132,6 +147,7 @@ impl Model {
         expected: Revision,
         edits: impl IntoIterator<Item = Edit>,
         ingress: bool,
+        scoped: bool,
         check: &mut impl FnMut() -> Result<()>,
     ) -> Result<(Draft<'_>, u64, bool)> {
         self.require(expected)?;
@@ -147,6 +163,9 @@ impl Model {
         let mut saw_edit = false;
         for edit in edits {
             check()?;
+            if scoped {
+                crate::scoped::allow_edit(draft.state, draft.catalog, &edit)?;
+            }
             saw_edit = true;
             only_registrations &= matches!(
                 &edit,
@@ -257,6 +276,9 @@ impl State {
                     return Err(Error::VersionSequence);
                 }
                 version.validate()?;
+                if let ObjectVersion::Media(value) = &version {
+                    catalog.validate_media_dependencies(value)?;
+                }
                 if let ObjectVersion::Composite(spec) = &version {
                     for member in &spec.members {
                         self.require_object(&member.object)?;
@@ -374,6 +396,13 @@ impl State {
                     self.set_placement(catalog, generation, &id, spec)?;
                 }
             }
+            Edit::SetPlacementSettings { id, settings } => {
+                self.validate_placement_settings(catalog, &settings)?;
+                self.placements
+                    .get_mut(&id)
+                    .ok_or(Error::MissingReference)?
+                    .settings = settings;
+            }
             Edit::RemovePlacement { id } => {
                 self.replace_placement(&id, None)
                     .ok_or(Error::MissingReference)?;
@@ -481,12 +510,18 @@ impl State {
     ) -> Result<()> {
         check_id(id)?;
         self.validate_placement(catalog, &spec)?;
+        let settings = self
+            .placements
+            .get(id)
+            .map(|p| p.settings.clone())
+            .unwrap_or_default();
         *generation = generation.checked_add(1).ok_or(Error::Overflow)?;
         self.replace_placement(
             id,
             Some(Placement {
                 generation: *generation,
                 spec,
+                settings,
             }),
         );
         Ok(())

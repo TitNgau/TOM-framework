@@ -54,7 +54,7 @@ impl Package {
     }
 
     pub fn validate(&self) -> Result<()> {
-        if self.format != "tom.computation" || self.version != 1 {
+        if self.format != "tom.computation" || !matches!(self.version, 1 | 2) {
             return Err(Error::invalid("unsupported computation package"));
         }
         if self.definitions.is_empty()
@@ -67,6 +67,17 @@ impl Package {
         let mut keys = BTreeSet::new();
         let mut types = BTreeMap::new();
         for def in &self.definitions {
+            if self.version == 1
+                && def
+                    .inputs
+                    .values()
+                    .chain(def.outputs.values())
+                    .any(|port| matches!(port, Port::NativeAudio { .. }))
+            {
+                return Err(Error::invalid(
+                    "native audio ports are outside .tomc version 1",
+                ));
+            }
             if !keys.insert(def.key) || types.insert(def.key.0.identity(), false) == Some(true) {
                 return Err(Error::invalid(
                     "duplicate or inconsistent computation identity",

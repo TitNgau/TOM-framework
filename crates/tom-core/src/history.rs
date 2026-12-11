@@ -9,6 +9,8 @@ use std::collections::{BTreeMap, BTreeSet};
 #[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Changes {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scope: Option<crate::scoped::Event>,
     #[serde(with = "pairs", default, skip_serializing_if = "BTreeMap::is_empty")]
     pub objects: BTreeMap<ObjectRef, bool>,
     #[serde(with = "pairs", default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -45,6 +47,7 @@ impl Changes {
             }
             Edit::CreatePlacement { id, .. }
             | Edit::ChangePlacement { id, .. }
+            | Edit::SetPlacementSettings { id, .. }
             | Edit::RemovePlacement { id } => {
                 self.placements
                     .entry(id.clone())
@@ -88,6 +91,60 @@ impl Changes {
             && self.domains.is_empty()
             && self.placements.is_empty()
             && self.relations.is_empty())
+    }
+
+    pub fn capture(&self, state: &State) -> Self {
+        Self {
+            scope: None,
+            objects: self
+                .objects
+                .keys()
+                .map(|key| (*key, state.objects.contains(key)))
+                .collect(),
+            computations: self
+                .computations
+                .keys()
+                .map(|key| (*key, state.computations.contains(key)))
+                .collect(),
+            properties: self
+                .properties
+                .keys()
+                .map(|key| (key.clone(), state.properties.contains(key)))
+                .collect(),
+            domains: self
+                .domains
+                .keys()
+                .map(|key| (key.clone(), state.domains.get(key).cloned()))
+                .collect(),
+            placements: self
+                .placements
+                .keys()
+                .map(|key| (key.clone(), state.placements.get(key).cloned()))
+                .collect(),
+            relations: self
+                .relations
+                .keys()
+                .map(|key| (key.clone(), state.relations.get(key).cloned()))
+                .collect(),
+        }
+    }
+
+    pub fn same_values(&self, other: &Self) -> bool {
+        self.objects == other.objects
+            && self.computations == other.computations
+            && self.properties == other.properties
+            && self.domains == other.domains
+            && self.placements == other.placements
+            && self.relations == other.relations
+    }
+
+    pub fn has_same_keys(&self, other: &Self) -> bool {
+        self.objects.keys().eq(other.objects.keys())
+            && self.computations.keys().eq(other.computations.keys())
+            && self.properties.keys().eq(other.properties.keys())
+            && self.domains.keys().eq(other.domains.keys())
+            && self.placements.keys().eq(other.placements.keys())
+            && self.relations.keys().eq(other.relations.keys())
     }
 
     /// Apply these values and turn this entry into its inverse.

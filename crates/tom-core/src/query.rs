@@ -132,6 +132,17 @@ impl<'a> Query<'a> {
             .flatten()
     }
 
+    pub fn retained_media(&self) -> impl Iterator<Item = &'a crate::media::MediaObject> {
+        self.inner
+            .catalog
+            .objects
+            .iter()
+            .filter_map(|object| match object {
+                ObjectVersion::Media(value) => Some(value.as_ref()),
+                _ => None,
+            })
+    }
+
     pub fn retained_texts(&self) -> impl Iterator<Item = &'a TextVersion> {
         self.inner
             .catalog

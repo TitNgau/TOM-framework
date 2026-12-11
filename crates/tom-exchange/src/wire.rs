@@ -26,12 +26,20 @@ impl Header {
             requires: vec![],
         }
     }
+    pub fn with_native_media(document: String) -> Self {
+        Self {
+            minor: "1".into(),
+            requires: vec![crate::NATIVE_MEDIA.into()],
+            ..Self::new(document)
+        }
+    }
+
     pub(crate) fn validate(&self) -> Result<()> {
         if self.kind != "header"
             || self.format != FORMAT
             || self.major != "1"
-            || self.minor != "0"
-            || !self.requires.is_empty()
+            || !(self.minor == "0" && self.requires.is_empty()
+                || self.minor == "1" && self.requires == [crate::NATIVE_MEDIA])
         {
             return Err(bad("unsupported format or required feature"));
         }
@@ -119,6 +127,9 @@ pub struct MediaIdentity {
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(tag = "layout", rename_all = "kebab-case", deny_unknown_fields)]
 pub enum MediaFormat {
+    Native {
+        interpretation: Box<crate::NativeInterpretation>,
+    },
     S16leMono {
         rate: String,
         samples: String,
@@ -132,12 +143,25 @@ pub enum MediaFormat {
     },
 }
 
+impl MediaFormat {
+    pub fn shape(&self) -> &'static str {
+        match self {
+            Self::S16leMono { .. } => "audio",
+            Self::Rgb24 { .. } => "visual",
+            Self::Native { interpretation } => interpretation.signal.shape(),
+        }
+    }
+}
+
 impl MediaIdentity {
     pub fn validate(&self) -> Result<()> {
         sha(&self.container_sha256)?;
         sha(&self.decoded_sha256)?;
         number32(&self.stream)?;
         match &self.format {
+            MediaFormat::Native { interpretation } => {
+                interpretation.validate(self.channel.as_deref())?
+            }
             MediaFormat::S16leMono { rate, samples } => {
                 number32(
                     self.channel
@@ -174,6 +198,9 @@ impl MediaIdentity {
 
     pub(crate) fn contains(&self, coordinate: &ContentRange) -> Result<()> {
         match (&self.format, coordinate) {
+            (MediaFormat::Native { interpretation }, coordinate) => {
+                interpretation.signal.contains(coordinate)
+            }
             (MediaFormat::S16leMono { samples, .. }, ContentRange::AudioSamples { end, .. })
                 if *end <= number(samples)? =>
             {

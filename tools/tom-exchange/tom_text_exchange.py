@@ -127,7 +127,62 @@ def origin(value):
                 for v in body.values()), "invalid Text origin")
 
 
-def media(row):
+def native_media(row, interpretation, channel):
+    fields(interpretation, "provider implementation container codec source_start time_base channels channel_layout role rule request_sha256 signal")
+    labels = ("provider", "implementation", "container", "codec", "channel_layout", "role", "rule")
+    for name in labels:
+        text = interpretation[name]
+        require((text is None and name in ("role","channel_layout")) or
+                (isinstance(text, str) and text.strip() and len(text.encode()) <= 512),
+                "invalid native evidence")
+    sha(interpretation["request_sha256"])
+    if interpretation["source_start"] is not None:
+        ratio(interpretation["source_start"])
+    if interpretation["time_base"] is not None:
+        require(ratio(interpretation["time_base"])[0] > 0, "native time base")
+    signal = interpretation["signal"]
+    shape = row["shape"]
+    require(signal.get("kind") == shape, "native media shape")
+    if shape == "audio":
+        fields(signal, "kind sample valid_bits rate samples")
+        widths = {"s16_le":16, "s24_le":24, "s32_le":32, "f32_le":32, "f64_le":64}
+        width = widths.get(signal["sample"])
+        require(width, "unknown native sample representation")
+        valid = number(signal["valid_bits"], 32)
+        count = number(signal["samples"])
+        require(0 < valid <= width and (signal["sample"][0] != "f" or valid == width)
+                and number(signal["rate"],32) and 0 < count <= 2**63 - 1
+                and count * (width // 8) <= 2**64-1, "native Audio extent")
+        require(number(channel,32) < number(interpretation["channels"],32), "native channel selection")
+        return {"sample":count}
+    require(shape == "visual" and channel is None and interpretation["channels"] is None
+            and interpretation["role"] is None and interpretation["channel_layout"] is None,
+            "native Visual member")
+    fields(signal, "kind pixels width height rotation color frames duration grid_sha256")
+    width, height = number(signal["width"],32), number(signal["height"],32)
+    pixels = {"rgb8":3, "rgba8":4, "rgba16_le":8}.get(signal["pixels"])
+    count = number(signal["frames"])
+    require(width and height and pixels and width * height * pixels * max(count,1) <= 2**64-1
+            and number(signal["rotation"],32) in (0,90,180,270), "native Visual extent")
+    sha(signal["grid_sha256"])
+    color = signal["color"]
+    fields(color,"primaries transfer matrix range alpha interpretation")
+    require(color["alpha"] in ("opaque","straight","premultiplied","unknown"), "native Alpha")
+    for key, label in color.items():
+        if key != "alpha":
+            require(label is None or (isinstance(label,str) and label.strip() and len(label.encode()) <= 512),
+                    "native color description")
+    result = {"pixel":(width,height),"frame":count}
+    if signal["duration"] is not None:
+        end = ratio(signal["duration"])
+        require(count and end[0] > 0, "native Visual duration")
+        result["time"] = end
+    else:
+        require(not count,"native static Visual timing")
+    return result
+
+
+def media(row, minor):
     value = row["identity"]
     fields(value, "container_sha256 decoded_sha256 stream format", "channel")
     sha(value["container_sha256"])
@@ -135,6 +190,11 @@ def media(row):
     number(value["stream"], 32)
     part = value["format"]
     channel = value.get("channel")
+    if part.get("layout") == "native":
+        require(minor == "1", "native media requires .tom 1.1")
+        fields(part,"layout interpretation")
+        return native_media(row, part["interpretation"], channel)
+
     if row["shape"] == "audio":
         fields(part, "layout rate samples")
         require(part["layout"] == "s16le-mono" and number(part["rate"], 32),
@@ -225,8 +285,8 @@ def validate_mapping(row, table):
 
 def check_header(header):
     fields(header, "kind format major minor document requires")
-    require((header["kind"], header["format"], header["major"], header["minor"],
-             header["requires"]) == ("header", "tom.text-exchange", "1", "0", []),
+    require((header["kind"], header["format"], header["major"]) == ("header", "tom.text-exchange", "1")
+            and (header["minor"], header["requires"]) in (("0", []),("1", ["native-media-1"])),
             "unsupported format or required feature")
     identity(header["document"])
 
@@ -300,7 +360,7 @@ def read(path, *, text_id=None, page=None):
                 if name == text_id:
                     chosen.append(value)
             elif kind == "media":
-                extra = media(row)
+                extra = media(row, header["minor"])
             elif kind == "evidence":
                 detail = row.get("detail")
                 values = [row["actor"], row["method"], detail if detail is not None else "declared evidence"]
@@ -369,9 +429,11 @@ def encode(row):
     return (json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
 
 
-def header(document):
-    return dict(kind="header", format="tom.text-exchange", major="1", minor="0",
-                document=document, requires=[])
+def header(document, minor="0"):
+    value = dict(kind="header", format="tom.text-exchange", major="1", minor=minor,
+                 document=document, requires=["native-media-1"] if minor == "1" else [])
+    check_header(value)
+    return value
 
 
 def publish(target, writer):
@@ -384,11 +446,11 @@ def publish(target, writer):
         os.link(temp.name, target)
 
 
-def write(target, document, rows):
+def write(target, document, rows, *, minor="0"):
     """Construct a valid document from an iterator of body records."""
     def create(output):
         count, size = 0, 0
-        for row in stream(document, rows):
+        for row in stream(document, rows, minor=minor):
             # stream yields the independently checksummed footer last.
             data = encode(row)
             size += len(data)
@@ -399,9 +461,9 @@ def write(target, document, rows):
     publish(target, create)
 
 
-def stream(document, rows):
+def stream(document, rows, *, minor="0"):
     h = hashlib.sha256()
-    first = header(document)
+    first = header(document, minor)
     h.update(encode(first))
     yield first
     count = 0
@@ -452,7 +514,7 @@ def main():
                 def rows():
                     while source.peek(1):
                         yield read_line(source)[1]
-                write(args.argument, metadata["document"], rows())
+                write(args.argument, metadata["document"], rows(), minor=metadata["minor"])
     except (ValueError, OSError, TypeError, KeyError, AttributeError, RecursionError) as error:
         parser.exit(1, f"invalid .tom: {error}\n")
 
