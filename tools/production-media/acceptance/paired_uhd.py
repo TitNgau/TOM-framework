@@ -50,7 +50,7 @@ def run_tom(sdk, directory, spec, name):
             if before>=next_sample or status["state"]!="running":
                 progress=sdk.call("production_progress",request=name,role="observer")
                 sample=dict(at_seconds=before-started,progress=progress,status=status,
-                            tree=ps_tree(sdk.process.pid),output_paths=output_storage(directory))
+                            tree=ps_tree(sdk.process.pid),output_paths=output_storage(directory,sdk.socket.parent))
                 if before>=next_gpu:
                     sample["system_gpu"]=profile_gpu()
                     next_gpu=before+5

@@ -83,15 +83,16 @@ def independent_rgb(path, frame, height, width, rate):
     return hashlib.sha256(data).hexdigest()
 
 
-def output_storage(directory):
-    locations = [*directory.glob("*.mp4"),*directory.glob(".tom-stream-*/output")]
+def output_storage(directory, stage_root=None):
+    stage_root = stage_root or directory
+    locations = [*directory.glob("*.mp4"),*stage_root.glob(".tom-stream-*/output")]
     samples = []
     for path in locations:
         try:
             info = path.stat()
         except FileNotFoundError:
             continue
-        samples.append(dict(name=path.relative_to(directory).as_posix(),
+        samples.append(dict(name=path.as_posix(),
                             logical=info.st_size,allocated=info.st_blocks*512))
     return dict(files=samples,logical=sum(item["logical"] for item in samples),
                 allocated=sum(item["allocated"] for item in samples))

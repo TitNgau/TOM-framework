@@ -1,0 +1,31 @@
+{
+  "configuration": "{\"program\":{\"video\":{\"width\":3840,\"height\":2160,\"rate\":[30,1],\"frames\":163440,\"layers\":[{\"input\":0,\"source\":[6,1],\"start_frame\":0,\"end_frame\":163440,\"target\":{\"x\":0,\"y\":0,\"width\":3840,\"height\":2160},\"crop\":null,\"flip_x\":true,\"rotation_degrees\":0.0,\"opacity\":1.0,\"fade_in_frames\":0,\"fade_out_frames\":0,\"sampling\":\"lanczos\",\"paint\":{\"rect\":{\"x\":96,\"y\":72,\"width\":320,\"height\":180},\"rgba\":[0,0,255,153]}}],\"audio\":{\"input\":1,\"source\":[6,1],\"gain\":0.8},\"codec\":\"h264_videotoolbox\",\"container\":\"mp4\",\"bitrate\":30000000,\"hardware_decode\":true,\"tuning\":null}},\"inputs\":[\"64cf755b16185697befcd7255a1072f9:b544a38ecaa1f7fd1fd1ce56af157696@1\",\"64cf755b16185697befcd7255a1072f9:83c30c578ad44c702696305035334953@1\"],\"previous\":null}",
+  "configuration_sha256": "22a5249123585e93bb0e98fc6ea79202548f4df99d2c4918c4edb9d22197ed54",
+  "definition": {
+    "configuration_schema": "tom.production.program.1",
+    "implementation": "tom.ffmpeg.streaming",
+    "version": 1
+  },
+  "key": "64cf755b16185697befcd7255a1072f9:c4828a97d66b8b28a1b8650baeb30eaf@1",
+  "use_inputs": [
+    {
+      "object": "64cf755b16185697befcd7255a1072f9:b544a38ecaa1f7fd1fd1ce56af157696@1",
+      "range": {
+        "VisualTime": [
+          [
+            6,
+            1
+          ],
+          [
+            5454,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "object": "64cf755b16185697befcd7255a1072f9:83c30c578ad44c702696305035334953@1",
+      "range": null
+    }
+  ]
+}
