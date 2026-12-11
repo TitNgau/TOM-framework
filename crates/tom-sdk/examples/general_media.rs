@@ -107,7 +107,7 @@ impl FiniteSource for SignalBytes {
         let channel = (!self.visual).then_some(0);
         if request.member != (Member { stream: 0, channel })
             || (self.visual && self.data.len() != 16 * 16 * 4)
-            || self.data.len() % 2 != 0
+            || !self.data.len().is_multiple_of(2)
         {
             return Err(tom_media::Error::Unsupported("example stream or extent"));
         }
@@ -187,8 +187,9 @@ impl AudioBackend for Negate {
             job.cancel.check()?;
             let count = (frames - done).min(block as u64) as usize;
             input.data.read_exact(&mut raw[..count * 2])?;
-            for bytes in raw[..count * 2].chunks_exact_mut(2) {
-                let n = i16::from_le_bytes(bytes.try_into().unwrap())
+            let (samples, _) = raw[..count * 2].as_chunks_mut::<2>();
+            for bytes in samples {
+                let n = i16::from_le_bytes(*bytes)
                     .checked_neg()
                     .ok_or_else(|| tom_media::Error::Invalid("negate would clip".into()))?;
                 bytes.copy_from_slice(&n.to_le_bytes());

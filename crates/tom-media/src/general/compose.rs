@@ -390,7 +390,8 @@ impl CompositionExecution<'_> {
             for input in &mut layers {
                 input.paint(&mut ctx, *time)?;
             }
-            for (data, pixel) in linear.iter().zip(output.chunks_exact_mut(4)) {
+            let (pixels, _) = output.as_chunks_mut::<4>();
+            for (data, pixel) in linear.iter().zip(pixels) {
                 if data[3] > 0.0 {
                     for c in 0..3 {
                         pixel[c] = encode_srgb(data[c] / data[3]);

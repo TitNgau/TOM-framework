@@ -110,8 +110,9 @@ impl VisualBackend for Checker {
         let mut raw = [0; 16];
         input.data.seek(SeekFrom::Start(0))?;
         input.data.read_exact(&mut raw)?;
-        if raw
-            .chunks_exact(4)
+        let (pixels, _) = raw.as_chunks::<4>();
+        if pixels
+            .iter()
             .any(|p| p[3] != 255 || p[..3].iter().any(|&c| c != 0 && c != 255))
         {
             return Err(tom_media::Error::Unsupported(
