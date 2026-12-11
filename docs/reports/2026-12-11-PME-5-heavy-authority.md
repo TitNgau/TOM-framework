@@ -36,3 +36,5 @@
 - 实际编码子进程被终止后 25.49 ms 进入失败终态。最初源文件替换只在任务结束前识别，约需 12.61 秒。增加运行中核验后，在已经编码三帧时替换源文件，59.95 ms 内拒绝继续执行，清理暂存并无输出。公共取消复测 72.45 ms。单独的滚动混合适配器亦在实际视频窗口工作时完成了取消和清理。[运行中源失效](../../evidence/production-media/pme-5/lifecycle/live-source-check/) [滚动合成取消](../../evidence/production-media/pme-5/lifecycle/timeline-cancel/)
 
 减少帧管道的缓冲复制并调度专用交互解码后，以稳定持续的原始 UHD 编码为后台负载复测十分钟。独立宿主消费 18,000 帧，30.001 fps，零丢帧，1 帧迟到（0.006%），六个分段的实际呈现样本均独立解码匹配。此次首批预读 553 ms，首帧准备时间继续与已准备代理的随机定位分开报告。[最终独立预览实测](../../evidence/production-media/pme-5/preview-final-clock/)
+
+AAC 解码可在定位时因预读或编码延迟出现样本偏移。预览从切点前解码并保持原始 PTS，再按精确样本时格裁切。分别以 AAC 和 PCM 作为附带音轨保存、重开，实际四处跳转的画面与样本均与独立解码相等。完整混合任务期间取到一段实际压缩窗口，核对三处原图层画面，YUV 均方误差低于 0.96。对已写出的完整 AAC 音轨连续解码，六段音频的左声道 RMS 误差峰值低于 0.00024，验证了实际 32 路信号、时变增益和声道映射。[AAC](../../evidence/production-media/pme-5/preview-aac-seek/) [PCM](../../evidence/production-media/pme-5/preview-pcm-seek/) [实跑中间工件](../../evidence/production-media/pme-5/mixed-live-witness/)

@@ -21,7 +21,7 @@ def mean_error(actual, expected):
     return sum((a-b)**2 for a,b in zip(actual,expected))/len(actual)
 
 
-def picture(sdk, root, files, effects, settings, sec):
+def picture(sdk, root, files, effects, settings, sec, *, artifact=None, origin=0):
     width,height=settings["width"],settings["height"]
     argv=["ffmpeg","-v","error","-nostdin","-filter_complex_threads","2"]
     stages=[]
@@ -63,7 +63,8 @@ def picture(sdk, root, files, effects, settings, sec):
     argv+=["-filter_complex",";".join(stages),"-map",output,"-frames:v","1","-an",
            "-pix_fmt","yuv420p","-c:v","rawvideo","-threads:v","1","-f","rawvideo","-"]
     expected=subprocess.check_output(argv)
-    compare=["ffmpeg","-v","error","-nostdin","-ss",str(sec),"-i",str(root/"mixed.mp4"),"-map","0:v:0",
+    artifact = artifact or root/"mixed.mp4"
+    compare=["ffmpeg","-v","error","-nostdin","-ss",str(sec-origin),"-i",str(artifact),"-map","0:v:0",
              "-frames:v","1","-an","-pix_fmt","yuv420p","-c:v","rawvideo","-threads:v","1","-f","rawvideo","-"]
     actual=subprocess.check_output(compare)
     assert len(actual)==width*height*3//2
@@ -81,7 +82,7 @@ def placement_spec(entry):
     return entry["id"],entry
 
 
-def audio(sdk, root, files, tracks, sec):
+def audio(sdk, root, files, tracks, sec, raw, decoder):
     frames=9600
     left=[0.0]*frames
     used=[]
@@ -105,20 +106,38 @@ def audio(sdk, root, files, tracks, sec):
         for index,value in enumerate(values):
             left[index]+=value*gain/32768
         used.append(dict(track=track,instance=id,offset=sample,gain=gain))
-    extract=["ffmpeg","-v","error","-nostdin","-ss",str(sec),"-i",str(root/"mixed.mp4"),"-map","0:a:0",
-            "-t","0.2","-c:a","pcm_f32le","-f","f32le","-"]
-    raw=subprocess.check_output(extract)
     actual=array("f")
     actual.frombytes(raw)
     assert len(actual)==2*frames
-    # AAC preroll at the seek is separate from the exact effective sample count.
-    start=2048
-    expected=left[start:]
-    rms_left=math.sqrt(mean_error(actual[2*start::2],expected))
-    rms_right=math.sqrt(mean_error(actual[2*start+1::2],[v*.75 for v in expected]))
+    rms_left=math.sqrt(mean_error(actual[0::2],left))
+    rms_right=math.sqrt(mean_error(actual[1::2],[v*.75 for v in left]))
     assert max(rms_left,rms_right)<.012,(sec,rms_left,rms_right)
-    return dict(seconds=sec,contributing_inputs=used,comparison_samples_per_channel=frames-start,
-                output_argv=extract,preroll_samples=start,rms_error_left=rms_left,rms_error_right=rms_right)
+    return dict(seconds=sec,contributing_inputs=used,comparison_samples_per_channel=frames,
+                output_argv=decoder,rms_error_left=rms_left,rms_error_right=rms_right)
+
+
+def read_audio_windows(artifact, positions):
+    # Decode continuously so the reference cursor includes the same AAC priming
+    # and presentation crop as playback, independent of demux seek preroll.
+    decoder=["ffmpeg","-v","error","-nostdin","-i",str(artifact),"-map","0:a:0",
+             "-c:a","pcm_f32le","-f","f32le","-"]
+    cursor=0
+    packet_bytes=9600*8
+    with subprocess.Popen(decoder,stdout=subprocess.PIPE) as process:
+        for sec in positions:
+            target=sec*48000*8
+            assert target>=cursor
+            while cursor<target:
+                block=process.stdout.read(min(target-cursor,1<<20))
+                assert block,"decoded audio ended before the selected window"
+                cursor+=len(block)
+            raw=process.stdout.read(packet_bytes)
+            assert len(raw)==packet_bytes
+            cursor+=len(raw)
+            yield sec,raw,decoder
+        while process.stdout.read(1<<20):
+            pass
+        assert process.wait()==0
 
 
 def run(tom, root):
@@ -129,7 +148,8 @@ def run(tom, root):
     try:
         pictures=[picture(sdk,root,files,plan["visual_tracks"],plan["settings"],sec)
                   for sec in (0,22,45,1204,2726,5438)]
-        sound=[audio(sdk,root,files,plan["audio_tracks"],sec) for sec in (1,23,45,1800,3598,5446)]
+        sound=[audio(sdk,root,files,plan["audio_tracks"],sec,raw,decoder)
+               for sec,raw,decoder in read_audio_windows(root/"mixed.mp4",(1,23,45,1800,3598,5446))]
     finally:
         sdk.close()
     record(root/"mixed-content-comparison.json",

@@ -675,8 +675,21 @@ impl Session {
                     } else if let Some(track) = soundtrack {
                         let (media, binding) =
                             sources.get(track.input).ok_or(Error::ContractMismatch)?;
-                        let start = track.source.checked_add(frames_to_time(ordinal, rate)?)?;
-                        let span = frames_to_time(spec.end_frame - ordinal, rate)?;
+                        let OriginalSignal::Audio(signal) = media.signal else {
+                            return Err(Error::ContractMismatch);
+                        };
+                        let sample_rate = signal.format.rate;
+                        let first = frames_to_time(ordinal, rate)?.ceil_sample(sample_rate)?;
+                        let end = frames_to_time(spec.end_frame, rate)?.ceil_sample(sample_rate)?;
+                        let sample_time = |n| {
+                            Time::new(
+                                i64::try_from(n).map_err(|_| tom_media::Error::Limit)?,
+                                i64::from(sample_rate),
+                            )
+                            .map_err(Error::from)
+                        };
+                        let start = track.source.checked_add(sample_time(first)?)?;
+                        let span = sample_time(end - first)?;
                         let file = binding.open()?;
                         let stream = AudioPreviewStream::open(
                             &backend,

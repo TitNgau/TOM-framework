@@ -8,6 +8,9 @@ references="${3:?PME-1 media fixture root}"
 wordcut_fixtures="${4:?WordCut fixture root}"
 results="${5:?new results directory}"
 mkdir -m700 "$results" || exit 1
+if [[ "$(uname -s)" == Darwin ]] && [[ -x /usr/bin/caffeinate ]]; then
+    /usr/bin/caffeinate -i -w "$$" >/dev/null 2>&1 &
+fi
 export PYTHONDONTWRITEBYTECODE=1
 export TOM_ACCEPT_SAVED_PROGRAM=1
 failures=0

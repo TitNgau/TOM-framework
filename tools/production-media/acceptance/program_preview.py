@@ -51,17 +51,18 @@ def export(sdk, name, plan, file):
     commit(sdk,name)
 
 
-def run(binary, root, multi):
+def run(binary, root, multi, compressed):
     fixtures = root.with_name(root.name + "-fixtures")
     fixtures.mkdir()
     source = fixtures/"picture.mp4"
     graphic = fixtures/"mark.png"
-    wave = fixtures/"sound.wav"
+    wave = fixtures/("sound.m4a" if compressed else "sound.wav")
     picture_argv = ["ffmpeg","-v","error","-nostdin","-f","lavfi","-i",
                     "testsrc2=size=640x360:rate=30:duration=5","-c:v","libx264","-threads","2","-g","60",
                     "-pix_fmt","yuv420p","-colorspace","bt709",str(source)]
+    codec=["-c:a","aac","-b:a","256k"] if compressed else ["-c:a","pcm_s16le"]
     audio_argv = ["ffmpeg","-v","error","-nostdin","-f","lavfi","-i",
-                  "aevalsrc=0.2*sin(2*PI*341*t)|0.1*sin(2*PI*571*t):s=48000:d=5","-c:a","pcm_s16le",str(wave)]
+                  "aevalsrc=0.2*sin(2*PI*341*t)|0.1*sin(2*PI*571*t):s=48000:d=5",*codec,str(wave)]
     subprocess.run(picture_argv,check=True)
     subprocess.run(audio_argv,check=True)
     png(graphic,130,70,bytes([17,181,201,160]))
@@ -141,5 +142,6 @@ if __name__=="__main__":
     cli.add_argument("tom",type=Path)
     cli.add_argument("root",type=Path)
     cli.add_argument("--mix",action="store_true")
+    cli.add_argument("--compressed",action="store_true")
     args=cli.parse_args()
-    run(args.tom.resolve(),args.root.resolve(),args.mix)
+    run(args.tom.resolve(),args.root.resolve(),args.mix,args.compressed)

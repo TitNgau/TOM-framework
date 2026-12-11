@@ -1,7 +1,7 @@
 //! Rolling audio tap for frame-clocked previews.
 use super::{
     pcm_mix,
-    pipeline::{AudioMix, Input, Program, check_program, open_input, seconds},
+    pipeline::{AudioMix, Input, Program, check_program, open_input},
     process::{ChildGuard, POLL},
 };
 use crate::{Cancel, Error, Result};
@@ -59,20 +59,41 @@ impl AudioPreviewStream {
         {
             return Err(Error::Invalid("audio preview interval".into()));
         }
+        let timestamp = media
+            .evidence
+            .stream
+            .source_start
+            .unwrap_or(Time::ZERO)
+            .checked_add(from)?;
+        let end = timestamp.checked_add(span)?;
+        let seek = timestamp.checked_add(Time::new(-2, 1)?)?.max(Time::ZERO);
+        let start_pts = sample_timestamp(timestamp, rate)?;
+        let end_pts = sample_timestamp(end, rate)?;
+        let filter = format!(
+            "asettb=1/{rate},atrim=start_pts={start_pts}:end_pts={end_pts},asetpts=PTS-STARTPTS,volume={gain}"
+        );
         let mut command = Command::new(encoder);
         let grant = tom_media_process::grant(&mut command, &[file], None)?;
         let fd = grant.descriptors[0];
-        command.args(["-hide_banner", "-v", "error", "-nostdin"]);
-        open_input(&mut command, fd, from, false, false)?;
+        // Decode from before the requested window, keeping the file's timestamps
+        // so demuxer seek and codec priming cannot change the returned samples.
+        command.args([
+            "-hide_banner",
+            "-v",
+            "error",
+            "-nostdin",
+            "-copyts",
+            "-seek_timestamp",
+            "1",
+        ]);
+        open_input(&mut command, fd, seek, false, false)?;
         let child = command
             .args([
                 "-map",
                 &format!("0:{}", media.evidence.stream.stream),
                 "-vn",
-                "-t",
-                &seconds(span)?,
                 "-af",
-                &format!("volume={gain}"),
+                &filter,
                 "-c:a",
                 "pcm_f32le",
                 "-f",
@@ -168,6 +189,12 @@ impl Drop for AudioPreviewStream {
             }
         }
     }
+}
+
+fn sample_timestamp(time: Time, rate: u32) -> Result<i64> {
+    let (numerator, denominator) = time.parts();
+    let product = i128::from(numerator) * i128::from(rate);
+    i64::try_from(-(-product).div_euclid(i128::from(denominator))).map_err(|_| Error::Limit)
 }
 
 fn read_samples(
