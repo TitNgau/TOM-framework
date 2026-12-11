@@ -1,0 +1,5 @@
+    Checking tom-media v2.0.0 (/private/tmp/tom-pme-dev-20261211/TOM-framework/crates/tom-media)
+    Checking tom-coreaudio v2.0.0 (/private/tmp/tom-pme-dev-20261211/TOM-framework/crates/tom-coreaudio)
+    Checking tom-sdk v2.0.0 (/private/tmp/tom-pme-dev-20261211/TOM-framework/crates/tom-sdk)
+    Checking tom-cli v2.0.0 (/private/tmp/tom-pme-dev-20261211/TOM-framework/crates/tom-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.22s
