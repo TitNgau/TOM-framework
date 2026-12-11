@@ -28,7 +28,7 @@ tracked = subprocess.check_output(
     ["git","-C",str(root),"ls-tree","-r","--name-only","-z",commit]).decode().split("\0")
 folders = ("docs/production-media/", "evidence/production-media/",
            "docs/reports/2026-12-11-PME-", "docs/reports/2026-12-12-PME-",
-           "tools/production-media/")
+           "tools/production-media/", "adapters/ffmpeg/")
 entries = []
 for name in tracked:
     if not name.startswith(folders):
