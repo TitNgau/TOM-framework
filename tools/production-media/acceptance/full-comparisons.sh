@@ -24,6 +24,7 @@ run_trial() {
     if (( status != 0 )); then
         failures=1
     fi
+    python3 "$test_dir/performance_summary.py" "$project_runs" "$results" "$results/performance-summary.json"
 }
 
 run_trial uhd30-corrected python3 "$test_dir/paired_uhd.py" "$tom" "$project_runs/encode30-full" "$references/reference-4k30" 30 --trials 1
