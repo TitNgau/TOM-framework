@@ -77,3 +77,5 @@ bash "$cli/full-comparisons.sh" "$tom" "$jobs" "$run" "$wordcut_fixture" "$jobs/
 ```
 
 WordCut 标定脚本会打印生成目录。把该目录赋给 wordcut_fixture。完整重复对照串行执行，长时 UHD30 单侧约需 50 分钟。测量过程中保持 VideoToolbox 会话连续运行。Chromium 选配回归可使用隔离环境中的 puppeteer-core 24.31.0 和 pngjs 7.0.0。磁盘耗尽测试只挂载它创建的临时卷，结果随实际命令一并保留。
+
+审阅包从已提交的工作树用 tools/production-media/acceptance/seal-review.sh 生成。包内包含源码、阶段报告、原始证据和复现脚本，外部索引记录每份证据的 SHA-256 及字节数。实际测试媒体由公开复现脚本重建，已输出文件的摘要和路径连同核验记录保留。

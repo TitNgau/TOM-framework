@@ -9,7 +9,7 @@
 | UHD30 剪辑导出 | 91 分钟源已验证，目标工件 90 分 48 秒。完整编辑导出及独立核验进行中 | [PME-4](../reports/2026-12-11-PME-4-streaming-visual.md) |
 | UHD60 双层合成 | 分辨率 3,840×2,160、60 fps，完整十一分钟。独立解码 39,600 帧和 31,680,000 个有效 AAC 样本／声道。首次完整执行 55.60 fps | [编码和独立解码](../../evidence/production-media/pme-4/uhd60-decode/) |
 | 混合工程 | 90 分 48 秒、500 素材、10,001 使用实例、32 音轨及 8 视觉轨，100,000 映射及 1,000,000 Unicode scalar。完成相应编辑、历史、改版重开和局部实跑，完整混合输出进行中 | [PME-5](../reports/2026-12-11-PME-5-heavy-authority.md) |
-| 交互与代理 | 编辑 P95 0.46 ms，重型项目保存／重开约 0.832／0.735 秒，1000 次代理定位 P95 62.88 ms。独立消费 18,000 帧、零丢帧、10 帧迟到 | [控制面](../../evidence/production-media/pme-5/authority/) · [实播](../../evidence/production-media/pme-5/preview-native-clock/) |
+| 交互与代理 | 编辑 P95 0.46 ms，重型项目保存／重开约 0.832／0.735 秒，1000 次代理定位 P95 62.88 ms。最终复测独立消费 18,000 帧，零丢帧、1 帧迟到 | [控制面](../../evidence/production-media/pme-5/authority/) · [实播](../../evidence/production-media/pme-5/preview-final-clock/) |
 | 任务故障与资源 | 实测额度、控制面响应、取消、超时、硬终止、工程重开、幂等发布和独立卷空间耗尽 | [任务原始证据](../../evidence/production-media/pme-5/lifecycle/) |
 | 性能不倒退 | 五分钟 1080p30 三轮及两条五分钟 MP3 五轮已有原始配对。最新记录包含首轮倒退、优化前后及同一后台负载。隔离复测及 UHD 完整配对继续登记 | [WordCut 2.0.12 对照](wordcut-baseline.md) |
 | 既有回归 | 38 项常规、使用真 Chromium 的选配取消及持续执行选配通过。记录两次临时依赖不完整和修复 | [回归日志](../../evidence/production-media/pme-5/regression/) |

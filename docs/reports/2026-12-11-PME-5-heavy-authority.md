@@ -34,3 +34,5 @@
 
 - 合成预览通过公共刷新操作从已保存的第一版配置切到第二版，保留了第 89 帧的暂停位置。旋转修改后的画面、时变多轨 Audio 样本均与各自完整导出独立核对。[改版刷新证据](../../evidence/production-media/pme-5/preview-refresh/)
 - 实际编码子进程被终止后 25.49 ms 进入失败终态。最初源文件替换只在任务结束前识别，约需 12.61 秒。增加运行中核验后，在已经编码三帧时替换源文件，59.95 ms 内拒绝继续执行，清理暂存并无输出。公共取消复测 72.45 ms。单独的滚动混合适配器亦在实际视频窗口工作时完成了取消和清理。[运行中源失效](../../evidence/production-media/pme-5/lifecycle/live-source-check/) [滚动合成取消](../../evidence/production-media/pme-5/lifecycle/timeline-cancel/)
+
+减少帧管道的缓冲复制并调度专用交互解码后，以稳定持续的原始 UHD 编码为后台负载复测十分钟。独立宿主消费 18,000 帧，30.001 fps，零丢帧，1 帧迟到（0.006%），六个分段的实际呈现样本均独立解码匹配。此次首批预读 553 ms，首帧准备时间继续与已准备代理的随机定位分开报告。[最终独立预览实测](../../evidence/production-media/pme-5/preview-final-clock/)
