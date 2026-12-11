@@ -1,0 +1,10 @@
+{
+  "Device Utilization %": 99,
+  "Renderer Utilization %": 98,
+  "Tiler Utilization %": 99,
+  "Alloc system memory": 8410021888,
+  "In use system memory": 1888436224,
+  "device_scope": "whole Apple M2 GPU, not a per-process media-engine counter",
+  "sample_count": 631,
+  "maximum_output_plus_staging_bytes": 20660535423
+}

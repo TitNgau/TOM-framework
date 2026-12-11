@@ -1,0 +1,1757 @@
+{
+  "picture_reference": [
+    {
+      "seconds": 0,
+      "active_visual": [
+        {
+          "instance": "track-32-0000",
+          "track": "track-32",
+          "object": "08821608f660d209f3110466bdefea7d:fd1940afc787c24aaad3625ad027046f@1"
+        },
+        {
+          "instance": "track-33-0000",
+          "track": "track-33",
+          "object": "08821608f660d209f3110466bdefea7d:e00fcbf86b0ad952dd0e87181a6f57bd@1"
+        }
+      ],
+      "reference_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-filter_complex_threads",
+        "2",
+        "-ss",
+        "6.0",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/bed.mp4",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/graphic-000.png",
+        "-filter_complex",
+        "[0:v]hflip[l0];[1:v]scale=384:216:flags=lanczos[l1];[l0][l1]overlay=x=96:y=72:eof_action=repeat[u1]",
+        "-map",
+        "[u1]",
+        "-frames:v",
+        "1",
+        "-an",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "-"
+      ],
+      "decoded_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-ss",
+        "0",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/mixed.mp4",
+        "-map",
+        "0:v:0",
+        "-frames:v",
+        "1",
+        "-an",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "-"
+      ],
+      "mse": 0.8017537133487654,
+      "psnr_db": 49.09039380813559,
+      "output_sha256": "b50580ccd934e0803abcfeffa84fc4cde2cdd5a1138ecbd6e7ee486a43119dc3"
+    },
+    {
+      "seconds": 22,
+      "active_visual": [
+        {
+          "instance": "track-32-0001",
+          "track": "track-32",
+          "object": "08821608f660d209f3110466bdefea7d:fd1940afc787c24aaad3625ad027046f@1"
+        },
+        {
+          "instance": "track-33-0001",
+          "track": "track-33",
+          "object": "08821608f660d209f3110466bdefea7d:40f755cc930fdd863387ff1726c809fe@1"
+        }
+      ],
+      "reference_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-filter_complex_threads",
+        "2",
+        "-ss",
+        "28.0",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/bed.mp4",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/graphic-001.png",
+        "-filter_complex",
+        "[0:v]hflip[l0];[1:v]scale=384:216:flags=lanczos[l1];[l0][l1]overlay=x=96:y=72:eof_action=repeat[u1]",
+        "-map",
+        "[u1]",
+        "-frames:v",
+        "1",
+        "-an",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "-"
+      ],
+      "decoded_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-ss",
+        "22",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/mixed.mp4",
+        "-map",
+        "0:v:0",
+        "-frames:v",
+        "1",
+        "-an",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "-"
+      ],
+      "mse": 0.56010842656893,
+      "psnr_db": 50.64808254392958,
+      "output_sha256": "47a311d443f8d64ec8fa5c54fb5e012ea29fe33aabbc11234bb3130927d4dfea"
+    },
+    {
+      "seconds": 45,
+      "active_visual": [
+        {
+          "instance": "track-32-0002",
+          "track": "track-32",
+          "object": "08821608f660d209f3110466bdefea7d:fd1940afc787c24aaad3625ad027046f@1"
+        },
+        {
+          "instance": "relocated-graphic",
+          "track": "track-34",
+          "object": "08821608f660d209f3110466bdefea7d:03ea9e3815f8d79e6cbd02a06a55cdbf@1"
+        },
+        {
+          "instance": "track-34-0002",
+          "track": "track-34",
+          "object": "08821608f660d209f3110466bdefea7d:d80f0d93883f8c8b9f08bf4bfa8ca14c@1"
+        }
+      ],
+      "reference_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-filter_complex_threads",
+        "2",
+        "-ss",
+        "51.0",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/bed.mp4",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/graphic-002.png",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/graphic-252.png",
+        "-filter_complex",
+        "[0:v]hflip[l0];[1:v]scale=384:216:flags=lanczos[l1];[l0][l1]overlay=x=276:y=97:eof_action=repeat[u1];[2:v]scale=384:216:flags=lanczos[l2];[u1][l2]overlay=x=276:y=97:eof_action=repeat[u2]",
+        "-map",
+        "[u2]",
+        "-frames:v",
+        "1",
+        "-an",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "-"
+      ],
+      "decoded_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-ss",
+        "45",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/mixed.mp4",
+        "-map",
+        "0:v:0",
+        "-frames:v",
+        "1",
+        "-an",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "-"
+      ],
+      "mse": 0.8756563464506173,
+      "psnr_db": 48.70746661232367,
+      "output_sha256": "c44362751374c3bd9c8b78b0cfe813f2006e41df8d7dbf5eb07a3431b3875252"
+    },
+    {
+      "seconds": 1204,
+      "active_visual": [
+        {
+          "instance": "track-32-0055",
+          "track": "track-32",
+          "object": "08821608f660d209f3110466bdefea7d:fd1940afc787c24aaad3625ad027046f@1"
+        },
+        {
+          "instance": "track-35-0055",
+          "track": "track-35",
+          "object": "08821608f660d209f3110466bdefea7d:c0062b3097692437243676b02888738a@1"
+        },
+        {
+          "instance": "track-36-0055",
+          "track": "track-36",
+          "object": "08821608f660d209f3110466bdefea7d:9946cadb0d348266fec7b477e464d844@1"
+        }
+      ],
+      "reference_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-filter_complex_threads",
+        "2",
+        "-ss",
+        "1210.0",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/bed.mp4",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/graphic-088.png",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/graphic-338.png",
+        "-filter_complex",
+        "[0:v]hflip[l0];[1:v]scale=384:216:flags=lanczos[l1];[l0][l1]overlay=x=456:y=122:eof_action=repeat[u1];[2:v]scale=384:216:flags=lanczos[l2];[u1][l2]overlay=x=636:y=147:eof_action=repeat[u2]",
+        "-map",
+        "[u2]",
+        "-frames:v",
+        "1",
+        "-an",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "-"
+      ],
+      "decoded_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-ss",
+        "1204",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/mixed.mp4",
+        "-map",
+        "0:v:0",
+        "-frames:v",
+        "1",
+        "-an",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "-"
+      ],
+      "mse": 0.5199249292695474,
+      "psnr_db": 50.97139719459257,
+      "output_sha256": "5f9e0ad431f6c4c21d0189cab25c3c643962dd223160e34a1cacbafc5d114137"
+    },
+    {
+      "seconds": 2726,
+      "active_visual": [
+        {
+          "instance": "track-32-0125",
+          "track": "track-32",
+          "object": "08821608f660d209f3110466bdefea7d:fd1940afc787c24aaad3625ad027046f@1"
+        },
+        {
+          "instance": "track-33-0125",
+          "track": "track-33",
+          "object": "08821608f660d209f3110466bdefea7d:f1fdb44c0231ab434e99499fd0851ac3@1"
+        },
+        {
+          "instance": "track-34-0125",
+          "track": "track-34",
+          "object": "08821608f660d209f3110466bdefea7d:ab1b1e4ee9e32ff5e72068ec2d84ffff@1"
+        }
+      ],
+      "reference_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-filter_complex_threads",
+        "2",
+        "-ss",
+        "2732.0",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/bed.mp4",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/graphic-125.png",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/graphic-375.png",
+        "-filter_complex",
+        "[0:v]hflip[l0];[1:v]scale=384:216:flags=lanczos[l1];[l0][l1]overlay=x=96:y=72:eof_action=repeat[u1];[2:v]scale=384:216:flags=lanczos[l2];[u1][l2]overlay=x=276:y=97:eof_action=repeat[u2]",
+        "-map",
+        "[u2]",
+        "-frames:v",
+        "1",
+        "-an",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "-"
+      ],
+      "decoded_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-ss",
+        "2726",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/mixed.mp4",
+        "-map",
+        "0:v:0",
+        "-frames:v",
+        "1",
+        "-an",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "-"
+      ],
+      "mse": 0.5589275495113168,
+      "psnr_db": 50.65724844370861,
+      "output_sha256": "a30ac9badd05d8aa02093138fafc973931845d660c7dcff2a705ac927e91ec7f"
+    },
+    {
+      "seconds": 5438,
+      "active_visual": [
+        {
+          "instance": "track-32-0249",
+          "track": "track-32",
+          "object": "08821608f660d209f3110466bdefea7d:fd1940afc787c24aaad3625ad027046f@1"
+        },
+        {
+          "instance": "track-38-0249",
+          "track": "track-38",
+          "object": "08821608f660d209f3110466bdefea7d:f57be1715cef3d8486247ab45b7dd5c7@1"
+        },
+        {
+          "instance": "track-39-0249",
+          "track": "track-39",
+          "object": "08821608f660d209f3110466bdefea7d:adc194876a00e21a9f9ec05b824a05ba@1"
+        }
+      ],
+      "reference_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-filter_complex_threads",
+        "2",
+        "-ss",
+        "5444.0",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/bed.mp4",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/graphic-098.png",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/resources/graphic-348.png",
+        "-filter_complex",
+        "[0:v]hflip[l0];[1:v]scale=384:216:flags=lanczos[l1];[l0][l1]overlay=x=996:y=197:eof_action=repeat[u1];[2:v]scale=384:216:flags=lanczos[l2];[u1][l2]overlay=x=1176:y=222:eof_action=repeat[u2]",
+        "-map",
+        "[u2]",
+        "-frames:v",
+        "1",
+        "-an",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "-"
+      ],
+      "decoded_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-ss",
+        "5438",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/mixed.mp4",
+        "-map",
+        "0:v:0",
+        "-frames:v",
+        "1",
+        "-an",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "-"
+      ],
+      "mse": 0.5645160590277778,
+      "psnr_db": 50.614040598718546,
+      "output_sha256": "8263075eead05de3efe50522064e7283b7cef87a605844590dfba7866bf1f73e"
+    }
+  ],
+  "audio_reference": [
+    {
+      "seconds": 1,
+      "contributing_inputs": [
+        {
+          "track": "track-00",
+          "instance": "track-00-0000",
+          "offset": 48000,
+          "gain": 0.1
+        },
+        {
+          "track": "track-01",
+          "instance": "track-01-0000",
+          "offset": 48000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-02",
+          "instance": "track-02-0000",
+          "offset": 48000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-03",
+          "instance": "track-03-0000",
+          "offset": 48000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-04",
+          "instance": "track-04-0000",
+          "offset": 48000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-05",
+          "instance": "track-05-0000",
+          "offset": 48000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-06",
+          "instance": "track-06-0000",
+          "offset": 48000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-07",
+          "instance": "track-07-0000",
+          "offset": 48000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-08",
+          "instance": "track-08-0000",
+          "offset": 48000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-09",
+          "instance": "track-09-0000",
+          "offset": 48000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-10",
+          "instance": "track-10-0000",
+          "offset": 48000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-11",
+          "instance": "track-11-0000",
+          "offset": 48000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-12",
+          "instance": "track-12-0000",
+          "offset": 48000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-13",
+          "instance": "track-13-0000",
+          "offset": 48000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-14",
+          "instance": "track-14-0000",
+          "offset": 48000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-15",
+          "instance": "track-15-0000",
+          "offset": 48000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-16",
+          "instance": "track-16-0000",
+          "offset": 48000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-17",
+          "instance": "track-17-0000",
+          "offset": 48000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-18",
+          "instance": "track-18-0000",
+          "offset": 48000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-19",
+          "instance": "track-19-0000",
+          "offset": 48000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-20",
+          "instance": "track-20-0000",
+          "offset": 48000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-21",
+          "instance": "track-21-0000",
+          "offset": 48000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-22",
+          "instance": "track-22-0000",
+          "offset": 48000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-23",
+          "instance": "track-23-0000",
+          "offset": 48000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-24",
+          "instance": "track-24-0000",
+          "offset": 48000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-25",
+          "instance": "track-25-0000",
+          "offset": 48000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-26",
+          "instance": "track-26-0000",
+          "offset": 48000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-27",
+          "instance": "track-27-0000",
+          "offset": 48000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-28",
+          "instance": "track-28-0000",
+          "offset": 48000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-29",
+          "instance": "track-29-0000",
+          "offset": 48000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-30",
+          "instance": "track-30-0000",
+          "offset": 48000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-31",
+          "instance": "track-31-0000",
+          "offset": 48000,
+          "gain": 0.18
+        }
+      ],
+      "comparison_samples_per_channel": 9600,
+      "output_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/mixed.mp4",
+        "-map",
+        "0:a:0",
+        "-c:a",
+        "pcm_f32le",
+        "-f",
+        "f32le",
+        "-"
+      ],
+      "rms_error_left": 0.00022149570620245642,
+      "rms_error_right": 0.0001832907570219922
+    },
+    {
+      "seconds": 23,
+      "contributing_inputs": [
+        {
+          "track": "track-00",
+          "instance": "track-00-0001",
+          "offset": 1104000,
+          "gain": 0.11
+        },
+        {
+          "track": "track-01",
+          "instance": "track-01-0001",
+          "offset": 1104000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-02",
+          "instance": "track-02-0001",
+          "offset": 1104000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-03",
+          "instance": "track-03-0001",
+          "offset": 1104000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-04",
+          "instance": "track-04-0001",
+          "offset": 1104000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-05",
+          "instance": "track-05-0001",
+          "offset": 1104000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-06",
+          "instance": "track-06-0001",
+          "offset": 1104000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-07",
+          "instance": "track-07-0001",
+          "offset": 1104000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-08",
+          "instance": "track-08-0001",
+          "offset": 1104000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-09",
+          "instance": "track-09-0001",
+          "offset": 1104000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-10",
+          "instance": "track-10-0001",
+          "offset": 1104000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-11",
+          "instance": "track-11-0001",
+          "offset": 1104000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-12",
+          "instance": "track-12-0001",
+          "offset": 1104000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-13",
+          "instance": "track-13-0001",
+          "offset": 1104000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-14",
+          "instance": "track-14-0001",
+          "offset": 1104000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-15",
+          "instance": "track-15-0001",
+          "offset": 1104000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-16",
+          "instance": "track-16-0001",
+          "offset": 1104000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-17",
+          "instance": "track-17-0001",
+          "offset": 1104000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-18",
+          "instance": "track-18-0001",
+          "offset": 1104000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-19",
+          "instance": "track-19-0001",
+          "offset": 1104000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-20",
+          "instance": "track-20-0001",
+          "offset": 1104000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-21",
+          "instance": "track-21-0001",
+          "offset": 1104000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-22",
+          "instance": "track-22-0001",
+          "offset": 1104000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-23",
+          "instance": "track-23-0001",
+          "offset": 1104000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-24",
+          "instance": "track-24-0001",
+          "offset": 1104000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-25",
+          "instance": "track-25-0001",
+          "offset": 1104000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-26",
+          "instance": "track-26-0001",
+          "offset": 1104000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-27",
+          "instance": "track-27-0001",
+          "offset": 1104000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-28",
+          "instance": "track-28-0001",
+          "offset": 1104000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-29",
+          "instance": "track-29-0001",
+          "offset": 1104000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-30",
+          "instance": "track-30-0001",
+          "offset": 1104000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-31",
+          "instance": "track-31-0001",
+          "offset": 1104000,
+          "gain": 0.18
+        }
+      ],
+      "comparison_samples_per_channel": 9600,
+      "output_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/mixed.mp4",
+        "-map",
+        "0:a:0",
+        "-c:a",
+        "pcm_f32le",
+        "-f",
+        "f32le",
+        "-"
+      ],
+      "rms_error_left": 0.00012257005009371183,
+      "rms_error_right": 0.0001516658317128554
+    },
+    {
+      "seconds": 45,
+      "contributing_inputs": [
+        {
+          "track": "track-00",
+          "instance": "track-00-0002",
+          "offset": 2160000,
+          "gain": 0.12
+        },
+        {
+          "track": "track-01",
+          "instance": "track-01-0002",
+          "offset": 2160000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-02",
+          "instance": "track-02-0002",
+          "offset": 2160000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-03",
+          "instance": "track-03-0002",
+          "offset": 2160000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-04",
+          "instance": "track-04-0002",
+          "offset": 2160000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-05",
+          "instance": "track-05-0002",
+          "offset": 2160000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-06",
+          "instance": "track-06-0002",
+          "offset": 2160000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-07",
+          "instance": "track-07-0002",
+          "offset": 2160000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-08",
+          "instance": "track-08-0002",
+          "offset": 2160000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-09",
+          "instance": "track-09-0002",
+          "offset": 2160000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-10",
+          "instance": "track-10-0002",
+          "offset": 2160000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-11",
+          "instance": "track-11-0002",
+          "offset": 2160000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-12",
+          "instance": "track-12-0002",
+          "offset": 2160000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-13",
+          "instance": "track-13-0002",
+          "offset": 2160000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-14",
+          "instance": "track-14-0002",
+          "offset": 2160000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-15",
+          "instance": "track-15-0002",
+          "offset": 2160000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-16",
+          "instance": "track-16-0002",
+          "offset": 2160000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-17",
+          "instance": "track-17-0002",
+          "offset": 2160000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-18",
+          "instance": "track-18-0002",
+          "offset": 2160000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-19",
+          "instance": "track-19-0002",
+          "offset": 2160000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-20",
+          "instance": "track-20-0002",
+          "offset": 2160000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-21",
+          "instance": "track-21-0002",
+          "offset": 2160000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-22",
+          "instance": "track-22-0002",
+          "offset": 2160000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-23",
+          "instance": "track-23-0002",
+          "offset": 2160000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-24",
+          "instance": "track-24-0002",
+          "offset": 2160000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-25",
+          "instance": "track-25-0002",
+          "offset": 2160000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-26",
+          "instance": "track-26-0002",
+          "offset": 2160000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-27",
+          "instance": "track-27-0002",
+          "offset": 2160000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-28",
+          "instance": "track-28-0002",
+          "offset": 2160000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-29",
+          "instance": "track-29-0002",
+          "offset": 2160000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-30",
+          "instance": "track-30-0002",
+          "offset": 2160000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-31",
+          "instance": "track-31-0002",
+          "offset": 2160000,
+          "gain": 0.18
+        }
+      ],
+      "comparison_samples_per_channel": 9600,
+      "output_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/mixed.mp4",
+        "-map",
+        "0:a:0",
+        "-c:a",
+        "pcm_f32le",
+        "-f",
+        "f32le",
+        "-"
+      ],
+      "rms_error_left": 0.00018551591481837936,
+      "rms_error_right": 0.00019140867542230452
+    },
+    {
+      "seconds": 1800,
+      "contributing_inputs": [
+        {
+          "track": "track-00",
+          "instance": "track-00-0082",
+          "offset": 86400000,
+          "gain": 0.11
+        },
+        {
+          "track": "track-01",
+          "instance": "track-01-0082",
+          "offset": 86400000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-02",
+          "instance": "track-02-0082",
+          "offset": 86400000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-03",
+          "instance": "track-03-0082",
+          "offset": 86400000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-04",
+          "instance": "track-04-0082",
+          "offset": 86400000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-05",
+          "instance": "track-05-0082",
+          "offset": 86400000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-06",
+          "instance": "track-06-0082",
+          "offset": 86400000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-07",
+          "instance": "track-07-0082",
+          "offset": 86400000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-08",
+          "instance": "track-08-0082",
+          "offset": 86400000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-09",
+          "instance": "track-09-0082",
+          "offset": 86400000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-10",
+          "instance": "track-10-0082",
+          "offset": 86400000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-11",
+          "instance": "track-11-0082",
+          "offset": 86400000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-12",
+          "instance": "track-12-0082",
+          "offset": 86400000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-13",
+          "instance": "track-13-0082",
+          "offset": 86400000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-14",
+          "instance": "track-14-0082",
+          "offset": 86400000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-15",
+          "instance": "track-15-0082",
+          "offset": 86400000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-16",
+          "instance": "track-16-0082",
+          "offset": 86400000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-17",
+          "instance": "track-17-0082",
+          "offset": 86400000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-18",
+          "instance": "track-18-0082",
+          "offset": 86400000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-19",
+          "instance": "track-19-0082",
+          "offset": 86400000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-20",
+          "instance": "track-20-0082",
+          "offset": 86400000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-21",
+          "instance": "track-21-0082",
+          "offset": 86400000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-22",
+          "instance": "track-22-0082",
+          "offset": 86400000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-23",
+          "instance": "track-23-0082",
+          "offset": 86400000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-24",
+          "instance": "track-24-0082",
+          "offset": 86400000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-25",
+          "instance": "track-25-0082",
+          "offset": 86400000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-26",
+          "instance": "track-26-0082",
+          "offset": 86400000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-27",
+          "instance": "track-27-0082",
+          "offset": 86400000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-28",
+          "instance": "track-28-0082",
+          "offset": 86400000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-29",
+          "instance": "track-29-0082",
+          "offset": 86400000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-30",
+          "instance": "track-30-0082",
+          "offset": 86400000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-31",
+          "instance": "track-31-0082",
+          "offset": 86400000,
+          "gain": 0.18
+        }
+      ],
+      "comparison_samples_per_channel": 9600,
+      "output_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/mixed.mp4",
+        "-map",
+        "0:a:0",
+        "-c:a",
+        "pcm_f32le",
+        "-f",
+        "f32le",
+        "-"
+      ],
+      "rms_error_left": 0.00021200686475048337,
+      "rms_error_right": 0.0001654046546053878
+    },
+    {
+      "seconds": 3598,
+      "contributing_inputs": [
+        {
+          "track": "track-00",
+          "instance": "track-00-0165",
+          "offset": 172704000,
+          "gain": 0.12
+        },
+        {
+          "track": "track-01",
+          "instance": "track-01-0165",
+          "offset": 172704000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-02",
+          "instance": "track-02-0165",
+          "offset": 172704000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-03",
+          "instance": "track-03-0165",
+          "offset": 172704000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-04",
+          "instance": "track-04-0165",
+          "offset": 172704000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-05",
+          "instance": "track-05-0165",
+          "offset": 172704000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-06",
+          "instance": "track-06-0165",
+          "offset": 172704000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-07",
+          "instance": "track-07-0165",
+          "offset": 172704000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-08",
+          "instance": "track-08-0165",
+          "offset": 172704000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-09",
+          "instance": "track-09-0165",
+          "offset": 172704000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-10",
+          "instance": "track-10-0165",
+          "offset": 172704000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-11",
+          "instance": "track-11-0165",
+          "offset": 172704000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-12",
+          "instance": "track-12-0165",
+          "offset": 172704000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-13",
+          "instance": "track-13-0165",
+          "offset": 172704000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-14",
+          "instance": "track-14-0165",
+          "offset": 172704000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-15",
+          "instance": "track-15-0165",
+          "offset": 172704000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-16",
+          "instance": "track-16-0165",
+          "offset": 172704000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-17",
+          "instance": "track-17-0165",
+          "offset": 172704000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-18",
+          "instance": "track-18-0165",
+          "offset": 172704000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-19",
+          "instance": "track-19-0165",
+          "offset": 172704000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-20",
+          "instance": "track-20-0165",
+          "offset": 172704000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-21",
+          "instance": "track-21-0165",
+          "offset": 172704000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-22",
+          "instance": "track-22-0165",
+          "offset": 172704000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-23",
+          "instance": "track-23-0165",
+          "offset": 172704000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-24",
+          "instance": "track-24-0165",
+          "offset": 172704000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-25",
+          "instance": "track-25-0165",
+          "offset": 172704000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-26",
+          "instance": "track-26-0165",
+          "offset": 172704000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-27",
+          "instance": "track-27-0165",
+          "offset": 172704000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-28",
+          "instance": "track-28-0165",
+          "offset": 172704000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-29",
+          "instance": "track-29-0165",
+          "offset": 172704000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-30",
+          "instance": "track-30-0165",
+          "offset": 172704000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-31",
+          "instance": "track-31-0165",
+          "offset": 172704000,
+          "gain": 0.18
+        }
+      ],
+      "comparison_samples_per_channel": 9600,
+      "output_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/mixed.mp4",
+        "-map",
+        "0:a:0",
+        "-c:a",
+        "pcm_f32le",
+        "-f",
+        "f32le",
+        "-"
+      ],
+      "rms_error_left": 0.00023561800750813863,
+      "rms_error_right": 0.00017938206059908967
+    },
+    {
+      "seconds": 5446,
+      "contributing_inputs": [
+        {
+          "track": "track-00",
+          "instance": "track-00-0249",
+          "offset": 261408000,
+          "gain": 0.12
+        },
+        {
+          "track": "track-01",
+          "instance": "track-01-0249",
+          "offset": 261408000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-02",
+          "instance": "track-02-0249",
+          "offset": 261408000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-03",
+          "instance": "track-03-0249",
+          "offset": 261408000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-04",
+          "instance": "track-04-0249",
+          "offset": 261408000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-05",
+          "instance": "track-05-0249",
+          "offset": 261408000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-06",
+          "instance": "track-06-0249",
+          "offset": 261408000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-07",
+          "instance": "track-07-0249",
+          "offset": 261408000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-08",
+          "instance": "track-08-0249",
+          "offset": 261408000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-09",
+          "instance": "track-09-0249",
+          "offset": 261408000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-10",
+          "instance": "track-10-0249",
+          "offset": 261408000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-11",
+          "instance": "track-11-0249",
+          "offset": 261408000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-12",
+          "instance": "track-12-0249",
+          "offset": 261408000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-13",
+          "instance": "track-13-0249",
+          "offset": 261408000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-14",
+          "instance": "track-14-0249",
+          "offset": 261408000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-15",
+          "instance": "track-15-0249",
+          "offset": 261408000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-16",
+          "instance": "track-16-0249",
+          "offset": 261408000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-17",
+          "instance": "track-17-0249",
+          "offset": 261408000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-18",
+          "instance": "track-18-0249",
+          "offset": 261408000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-19",
+          "instance": "track-19-0249",
+          "offset": 261408000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-20",
+          "instance": "track-20-0249",
+          "offset": 261408000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-21",
+          "instance": "track-21-0249",
+          "offset": 261408000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-22",
+          "instance": "track-22-0249",
+          "offset": 261408000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-23",
+          "instance": "track-23-0249",
+          "offset": 261408000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-24",
+          "instance": "track-24-0249",
+          "offset": 261408000,
+          "gain": 0.18
+        },
+        {
+          "track": "track-25",
+          "instance": "track-25-0249",
+          "offset": 261408000,
+          "gain": 0.19
+        },
+        {
+          "track": "track-26",
+          "instance": "track-26-0249",
+          "offset": 261408000,
+          "gain": 0.2
+        },
+        {
+          "track": "track-27",
+          "instance": "track-27-0249",
+          "offset": 261408000,
+          "gain": 0.21
+        },
+        {
+          "track": "track-28",
+          "instance": "track-28-0249",
+          "offset": 261408000,
+          "gain": 0.15
+        },
+        {
+          "track": "track-29",
+          "instance": "track-29-0249",
+          "offset": 261408000,
+          "gain": 0.16
+        },
+        {
+          "track": "track-30",
+          "instance": "track-30-0249",
+          "offset": 261408000,
+          "gain": 0.17
+        },
+        {
+          "track": "track-31",
+          "instance": "track-31-0249",
+          "offset": 261408000,
+          "gain": 0.18
+        }
+      ],
+      "comparison_samples_per_channel": 9600,
+      "output_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/heavy-authority-retry/mixed.mp4",
+        "-map",
+        "0:a:0",
+        "-c:a",
+        "pcm_f32le",
+        "-f",
+        "f32le",
+        "-"
+      ],
+      "rms_error_left": 0.0002356173937284784,
+      "rms_error_right": 0.00017938211624832917
+    }
+  ],
+  "computation": "08821608f660d209f3110466bdefea7d:29a5569ca64856ffed08c4351562fde0@1"
+}
