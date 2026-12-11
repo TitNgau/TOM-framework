@@ -348,6 +348,7 @@ impl OriginalProvider for FfmpegOriginal {
                     "pcm_s24le" => SampleFormat::S24Le,
                     "pcm_s32le" => SampleFormat::S32Le,
                     "pcm_f32le" => SampleFormat::F32Le,
+                    "pcm_f64le" => SampleFormat::F64Le,
                     "flac" => match stream.bits_per_raw_sample.as_deref() {
                         Some("16") => SampleFormat::S16Le,
                         Some("24") => SampleFormat::S24Le,

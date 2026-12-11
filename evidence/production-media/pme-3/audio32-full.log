@@ -1,0 +1,42 @@
+stem-00.wav 2.13964083296014
+stem-01.wav 2.121167749981396
+stem-02.wav 2.332289208949078
+stem-03.wav 2.1712945829494856
+stem-04.wav 2.1615947920363396
+stem-05.wav 2.339138915995136
+stem-06.wav 2.442325583018828
+stem-07.wav 2.174414166016504
+stem-08.wav 2.7478938329732046
+stem-09.wav 2.722588792035822
+stem-10.wav 2.4741210829815827
+stem-11.wav 2.470616250007879
+stem-12.wav 2.816976332978811
+stem-13.wav 2.8409124999889173
+stem-14.wav 2.1861549160094
+stem-15.wav 2.3650019170017913
+stem-16.wav 2.421390458010137
+stem-17.wav 2.491664250032045
+stem-18.wav 2.4223746670177206
+stem-19.wav 2.1619162909919396
+stem-20.wav 2.2244782500201836
+stem-21.wav 2.297923208971042
+stem-22.wav 2.640701166994404
+stem-23.wav 2.8003159999498166
+stem-24.wav 3.1985325409914367
+stem-25.wav 2.8892423750367016
+stem-26.wav 2.5420914579881355
+stem-27.wav 2.456997917033732
+stem-28.wav 2.6147322499891743
+stem-29.wav 2.4549680409836583
+stem-30.wav 2.1774154999875464
+stem-31.wav 2.2576054999954067
+audio32-encode 0.06726458302000538 {'bytes': 0, 'frames': 0, 'micros': 0} {'state': 'running'}
+audio32-encode 1.134635458001867 {'bytes': 11796480, 'frames': 0, 'micros': 30805333} {'state': 'running'}
+audio32-encode 20.119958500028588 {'bytes': 915144704, 'frames': 0, 'micros': 2383616000} {'state': 'running'}
+audio32-encode 21.18586366600357 {'bytes': 960495616, 'frames': 0, 'micros': 2502656000} {'state': 'running'}
+audio32-encode 38.128139375010505 {'bytes': 1661468672, 'frames': 0, 'micros': 4327424000} {'state': 'running'}
+audio32-encode 39.1934331250377 {'bytes': 1712062464, 'frames': 0, 'micros': 4458666667} {'state': 'running'}
+audio32-encode 58.11845208302839 {'bytes': 2611740672, 'frames': 0, 'micros': 6801578667} {'state': 'running'}
+audio32-encode 59.18643979099579 {'bytes': 2657091584, 'frames': 0, 'micros': 6919680000} {'state': 'running'}
+audio32-encode 61.44205841602525 {'bytes': 2764800128, 'frames': 0, 'micros': 7200000000} {'state': 'ready'}
+audio32-encode {'seconds': 61.44954483304173, 'control_p95_ms': 0.39308296982198954, 'samples': 1100, 'peak_observed_rss_bytes': 94306304, 'progress': {'bytes': 2764800128, 'frames': 0, 'micros': 7200000000}, 'result': {'object': None, 'state': 'committed'}, 'output_bytes': 2764800128}

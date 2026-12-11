@@ -1,0 +1,2370 @@
+{
+  "stem-00.wav": {
+    "seconds": 2.13964083296014,
+    "control_p95_ms": 0.16712496289983392,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          88,
+          211,
+          237,
+          70,
+          168,
+          20,
+          27,
+          124,
+          243,
+          201,
+          40,
+          199,
+          224,
+          173,
+          43,
+          102,
+          108,
+          245,
+          193,
+          181,
+          244,
+          98,
+          8,
+          192,
+          67,
+          155,
+          30,
+          74,
+          13,
+          222,
+          255,
+          133
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:a695adaaff6c74a4fbd99d5501009d50@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-01.wav": {
+    "seconds": 2.121167749981396,
+    "control_p95_ms": 0.1466670073568821,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          247,
+          156,
+          44,
+          54,
+          64,
+          206,
+          231,
+          136,
+          38,
+          36,
+          13,
+          162,
+          226,
+          98,
+          200,
+          4,
+          49,
+          25,
+          191,
+          238,
+          147,
+          80,
+          193,
+          93,
+          80,
+          249,
+          184,
+          145,
+          78,
+          71,
+          31,
+          29
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:04c3976305efbf8a98c60297f6734b1a@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-02.wav": {
+    "seconds": 2.332289208949078,
+    "control_p95_ms": 0.3036250127479434,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          146,
+          3,
+          209,
+          204,
+          228,
+          223,
+          47,
+          243,
+          199,
+          101,
+          141,
+          215,
+          253,
+          42,
+          168,
+          100,
+          4,
+          254,
+          123,
+          72,
+          36,
+          179,
+          161,
+          180,
+          48,
+          226,
+          204,
+          165,
+          186,
+          172,
+          195,
+          51
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:ea52046b622308138e32cda09a114268@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-03.wav": {
+    "seconds": 2.1712945829494856,
+    "control_p95_ms": 0.25170797016471624,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          36,
+          246,
+          73,
+          206,
+          231,
+          207,
+          88,
+          87,
+          26,
+          109,
+          64,
+          129,
+          129,
+          41,
+          183,
+          228,
+          205,
+          126,
+          219,
+          219,
+          210,
+          90,
+          244,
+          253,
+          232,
+          127,
+          97,
+          199,
+          195,
+          217,
+          63,
+          95
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:e5c57aba000b04d20797a2982571f5b0@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-04.wav": {
+    "seconds": 2.1615947920363396,
+    "control_p95_ms": 0.2078750403597951,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          130,
+          40,
+          134,
+          149,
+          86,
+          143,
+          74,
+          88,
+          185,
+          47,
+          8,
+          244,
+          112,
+          118,
+          150,
+          78,
+          50,
+          13,
+          64,
+          93,
+          210,
+          115,
+          84,
+          153,
+          242,
+          182,
+          135,
+          173,
+          76,
+          135,
+          252,
+          207
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:0d0318ae7f76b6804ac2a943517bdbeb@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-05.wav": {
+    "seconds": 2.339138915995136,
+    "control_p95_ms": 0.4529579891823232,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          215,
+          192,
+          200,
+          230,
+          37,
+          84,
+          169,
+          145,
+          47,
+          202,
+          130,
+          213,
+          213,
+          67,
+          138,
+          225,
+          129,
+          227,
+          175,
+          158,
+          241,
+          7,
+          168,
+          167,
+          10,
+          47,
+          189,
+          28,
+          82,
+          251,
+          203,
+          142
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:55ca2d7b4d121d8ae960af5d0a0668dc@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-06.wav": {
+    "seconds": 2.442325583018828,
+    "control_p95_ms": 2.0189170027151704,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          20,
+          182,
+          218,
+          221,
+          77,
+          247,
+          204,
+          164,
+          93,
+          200,
+          105,
+          97,
+          18,
+          118,
+          95,
+          118,
+          41,
+          203,
+          192,
+          146,
+          27,
+          224,
+          14,
+          75,
+          54,
+          154,
+          18,
+          106,
+          219,
+          242,
+          158,
+          244
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:dbd283d21a0a6b0dcb238e679659e5d9@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-07.wav": {
+    "seconds": 2.174414166016504,
+    "control_p95_ms": 0.28241699328646064,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          104,
+          43,
+          132,
+          29,
+          153,
+          84,
+          151,
+          65,
+          105,
+          156,
+          166,
+          105,
+          112,
+          77,
+          198,
+          19,
+          218,
+          67,
+          0,
+          200,
+          62,
+          44,
+          121,
+          140,
+          102,
+          27,
+          78,
+          42,
+          176,
+          95,
+          222,
+          179
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:931a9e7ab3c51bfd9655e77c7364efaa@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-08.wav": {
+    "seconds": 2.7478938329732046,
+    "control_p95_ms": 0.4425420193001628,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          93,
+          118,
+          253,
+          184,
+          100,
+          232,
+          146,
+          234,
+          236,
+          236,
+          145,
+          153,
+          247,
+          219,
+          45,
+          90,
+          107,
+          19,
+          67,
+          51,
+          42,
+          36,
+          90,
+          52,
+          237,
+          151,
+          78,
+          222,
+          187,
+          118,
+          158,
+          245
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:170cc77289c9e8eb239b3c5091edefa3@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-09.wav": {
+    "seconds": 2.722588792035822,
+    "control_p95_ms": 0.5289580440148711,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          100,
+          213,
+          72,
+          207,
+          208,
+          188,
+          137,
+          174,
+          142,
+          133,
+          116,
+          166,
+          72,
+          83,
+          139,
+          117,
+          165,
+          242,
+          177,
+          1,
+          171,
+          4,
+          187,
+          121,
+          70,
+          55,
+          112,
+          240,
+          164,
+          228,
+          110,
+          117
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:266d7823f212d00efb9819a6b822e995@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-10.wav": {
+    "seconds": 2.4741210829815827,
+    "control_p95_ms": 0.4607909941114485,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          101,
+          49,
+          30,
+          62,
+          133,
+          113,
+          156,
+          243,
+          251,
+          102,
+          7,
+          168,
+          69,
+          191,
+          7,
+          98,
+          158,
+          111,
+          245,
+          12,
+          44,
+          236,
+          1,
+          77,
+          225,
+          85,
+          47,
+          172,
+          170,
+          67,
+          193,
+          80
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:ddb93d513144da8097c22212caeeb8ab@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-11.wav": {
+    "seconds": 2.470616250007879,
+    "control_p95_ms": 0.5192080279812217,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          162,
+          111,
+          104,
+          134,
+          21,
+          183,
+          234,
+          236,
+          73,
+          56,
+          101,
+          137,
+          0,
+          183,
+          148,
+          169,
+          132,
+          242,
+          123,
+          179,
+          224,
+          52,
+          169,
+          151,
+          231,
+          96,
+          203,
+          143,
+          62,
+          160,
+          30,
+          116
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:0c9d989b9690124ddaa333e60b896444@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-12.wav": {
+    "seconds": 2.816976332978811,
+    "control_p95_ms": 0.7815419812686741,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          7,
+          66,
+          252,
+          141,
+          48,
+          197,
+          18,
+          103,
+          34,
+          226,
+          89,
+          43,
+          117,
+          218,
+          122,
+          13,
+          70,
+          72,
+          145,
+          36,
+          140,
+          5,
+          65,
+          132,
+          208,
+          57,
+          201,
+          228,
+          103,
+          88,
+          167,
+          114
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:49f41caf9d25cc22923fb04d9c8952c5@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-13.wav": {
+    "seconds": 2.8409124999889173,
+    "control_p95_ms": 0.4116670461371541,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          36,
+          159,
+          128,
+          11,
+          175,
+          99,
+          59,
+          0,
+          151,
+          186,
+          110,
+          146,
+          210,
+          6,
+          122,
+          0,
+          239,
+          243,
+          178,
+          150,
+          50,
+          87,
+          66,
+          189,
+          191,
+          182,
+          83,
+          109,
+          48,
+          198,
+          152,
+          116
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:875488623c115c6d96f36bc618925f3f@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-14.wav": {
+    "seconds": 2.1861549160094,
+    "control_p95_ms": 0.2921670093201101,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          160,
+          170,
+          118,
+          79,
+          187,
+          193,
+          52,
+          90,
+          221,
+          59,
+          101,
+          245,
+          166,
+          76,
+          237,
+          197,
+          21,
+          198,
+          19,
+          108,
+          26,
+          3,
+          61,
+          228,
+          121,
+          55,
+          238,
+          100,
+          207,
+          116,
+          47,
+          168
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:196b4be2cb271278c28aeba587b91bbd@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-15.wav": {
+    "seconds": 2.3650019170017913,
+    "control_p95_ms": 0.4650420160032809,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          78,
+          130,
+          118,
+          28,
+          45,
+          219,
+          138,
+          119,
+          233,
+          184,
+          135,
+          31,
+          121,
+          196,
+          203,
+          228,
+          192,
+          136,
+          17,
+          166,
+          143,
+          169,
+          225,
+          153,
+          236,
+          73,
+          122,
+          35,
+          249,
+          215,
+          10,
+          31
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:337f8eff8568901c5a128d84fc1f0475@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-16.wav": {
+    "seconds": 2.421390458010137,
+    "control_p95_ms": 0.3892919630743563,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          200,
+          67,
+          0,
+          43,
+          36,
+          18,
+          77,
+          253,
+          100,
+          126,
+          200,
+          107,
+          153,
+          28,
+          154,
+          79,
+          28,
+          74,
+          58,
+          198,
+          114,
+          98,
+          17,
+          205,
+          140,
+          121,
+          117,
+          68,
+          87,
+          186,
+          159,
+          211
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:118001be49164aca5fd8a50da04f744a@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-17.wav": {
+    "seconds": 2.491664250032045,
+    "control_p95_ms": 0.4230409977026284,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          108,
+          141,
+          195,
+          81,
+          230,
+          245,
+          3,
+          20,
+          90,
+          89,
+          148,
+          163,
+          89,
+          107,
+          173,
+          59,
+          196,
+          77,
+          27,
+          82,
+          63,
+          4,
+          244,
+          50,
+          75,
+          15,
+          212,
+          37,
+          253,
+          125,
+          37,
+          77
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:19d87569b876081546c51e29da561111@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-18.wav": {
+    "seconds": 2.4223746670177206,
+    "control_p95_ms": 0.3724170383065939,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          146,
+          201,
+          186,
+          75,
+          139,
+          102,
+          39,
+          149,
+          141,
+          183,
+          165,
+          243,
+          155,
+          154,
+          206,
+          200,
+          76,
+          156,
+          183,
+          128,
+          0,
+          220,
+          73,
+          169,
+          67,
+          196,
+          18,
+          127,
+          66,
+          4,
+          71,
+          215
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:1e170d0f19021c649941a4cd514e57a5@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-19.wav": {
+    "seconds": 2.1619162909919396,
+    "control_p95_ms": 0.1793749979697168,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          102,
+          95,
+          85,
+          53,
+          109,
+          59,
+          215,
+          87,
+          193,
+          26,
+          121,
+          67,
+          147,
+          205,
+          15,
+          178,
+          136,
+          83,
+          158,
+          250,
+          234,
+          152,
+          197,
+          212,
+          37,
+          116,
+          97,
+          136,
+          211,
+          247,
+          172,
+          29
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:b5488b19bc05ce0a9c1b41e90d52566c@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-20.wav": {
+    "seconds": 2.2244782500201836,
+    "control_p95_ms": 0.29808300314471126,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          76,
+          157,
+          5,
+          3,
+          2,
+          229,
+          135,
+          32,
+          187,
+          217,
+          216,
+          154,
+          27,
+          99,
+          92,
+          109,
+          9,
+          227,
+          252,
+          61,
+          84,
+          254,
+          240,
+          111,
+          64,
+          219,
+          79,
+          105,
+          227,
+          192,
+          163,
+          229
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:e30addfb7f8bcf162000e90c63dba260@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-21.wav": {
+    "seconds": 2.297923208971042,
+    "control_p95_ms": 0.36866602022200823,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          146,
+          60,
+          186,
+          28,
+          43,
+          55,
+          129,
+          242,
+          41,
+          121,
+          160,
+          236,
+          171,
+          196,
+          64,
+          223,
+          15,
+          29,
+          119,
+          166,
+          114,
+          215,
+          248,
+          188,
+          34,
+          152,
+          138,
+          106,
+          45,
+          42,
+          107,
+          233
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:e5060b2bb4bcf3d8d3d7e366e0f9ab39@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-22.wav": {
+    "seconds": 2.640701166994404,
+    "control_p95_ms": 0.4997500218451023,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          203,
+          16,
+          248,
+          87,
+          217,
+          227,
+          47,
+          116,
+          213,
+          107,
+          112,
+          58,
+          202,
+          109,
+          147,
+          25,
+          157,
+          158,
+          167,
+          138,
+          25,
+          8,
+          87,
+          227,
+          71,
+          205,
+          138,
+          191,
+          17,
+          161,
+          52,
+          199
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:263cd3c8fd34ed683ce3354d3e281ba1@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-23.wav": {
+    "seconds": 2.8003159999498166,
+    "control_p95_ms": 0.7457920000888407,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          251,
+          218,
+          33,
+          108,
+          199,
+          191,
+          22,
+          206,
+          157,
+          73,
+          8,
+          66,
+          141,
+          182,
+          168,
+          163,
+          91,
+          207,
+          15,
+          237,
+          216,
+          252,
+          226,
+          7,
+          110,
+          232,
+          235,
+          149,
+          13,
+          107,
+          227,
+          201
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:da508e3c664a1c833f165c3f5cc6c1c9@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-24.wav": {
+    "seconds": 3.1985325409914367,
+    "control_p95_ms": 1.2935000122524798,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          77,
+          55,
+          151,
+          23,
+          13,
+          201,
+          87,
+          201,
+          60,
+          34,
+          162,
+          18,
+          34,
+          0,
+          245,
+          254,
+          122,
+          217,
+          58,
+          47,
+          53,
+          117,
+          186,
+          126,
+          234,
+          34,
+          164,
+          255,
+          183,
+          151,
+          242,
+          221
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:33882c3a6a1e0cea97ad9f386354f116@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-25.wav": {
+    "seconds": 2.8892423750367016,
+    "control_p95_ms": 1.3139999937266111,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          125,
+          255,
+          185,
+          134,
+          140,
+          209,
+          79,
+          25,
+          243,
+          25,
+          195,
+          149,
+          5,
+          175,
+          82,
+          207,
+          235,
+          74,
+          199,
+          188,
+          115,
+          79,
+          248,
+          195,
+          104,
+          174,
+          248,
+          15,
+          168,
+          79,
+          67,
+          141
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:121bbbf86a59d84961f7aaf4dd0b3666@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-26.wav": {
+    "seconds": 2.5420914579881355,
+    "control_p95_ms": 0.6857920088805258,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          83,
+          81,
+          211,
+          187,
+          63,
+          138,
+          78,
+          207,
+          118,
+          158,
+          208,
+          76,
+          45,
+          210,
+          36,
+          70,
+          171,
+          15,
+          150,
+          129,
+          2,
+          37,
+          150,
+          179,
+          67,
+          245,
+          30,
+          109,
+          10,
+          159,
+          117,
+          114
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:7ce7df62cc44b12dbace8071213c4b69@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-27.wav": {
+    "seconds": 2.456997917033732,
+    "control_p95_ms": 0.4230420454405248,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          179,
+          231,
+          3,
+          236,
+          176,
+          87,
+          228,
+          52,
+          11,
+          118,
+          149,
+          103,
+          111,
+          5,
+          53,
+          35,
+          127,
+          68,
+          120,
+          27,
+          202,
+          180,
+          130,
+          69,
+          143,
+          52,
+          165,
+          42,
+          173,
+          149,
+          87,
+          158
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:5e22be59586d88d3a40f4c8978afe1b6@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-28.wav": {
+    "seconds": 2.6147322499891743,
+    "control_p95_ms": 0.6791250198148191,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          93,
+          100,
+          141,
+          56,
+          169,
+          77,
+          222,
+          179,
+          154,
+          146,
+          200,
+          126,
+          110,
+          87,
+          186,
+          220,
+          233,
+          230,
+          245,
+          40,
+          94,
+          17,
+          53,
+          118,
+          68,
+          251,
+          40,
+          229,
+          58,
+          13,
+          86,
+          35
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:bbc8b65e40cbad4f6200fa8c0f33020f@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-29.wav": {
+    "seconds": 2.4549680409836583,
+    "control_p95_ms": 0.4087080014869571,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          203,
+          92,
+          177,
+          167,
+          98,
+          217,
+          196,
+          36,
+          134,
+          42,
+          201,
+          131,
+          117,
+          70,
+          169,
+          79,
+          151,
+          128,
+          174,
+          19,
+          146,
+          251,
+          230,
+          53,
+          40,
+          246,
+          253,
+          83,
+          162,
+          56,
+          206,
+          129
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:3d3dcfe721b17be7e0cd61509a763a68@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-30.wav": {
+    "seconds": 2.1774154999875464,
+    "control_p95_ms": 0.2982919686473906,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          64,
+          31,
+          98,
+          23,
+          186,
+          38,
+          100,
+          139,
+          241,
+          51,
+          202,
+          232,
+          131,
+          84,
+          121,
+          191,
+          209,
+          187,
+          113,
+          22,
+          1,
+          32,
+          187,
+          150,
+          222,
+          215,
+          223,
+          127,
+          45,
+          140,
+          173,
+          45
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:0529a06cc0cfa4ae594384cfba778e1b@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  },
+  "stem-31.wav": {
+    "seconds": 2.2576054999954067,
+    "control_p95_ms": 0.3576669842004776,
+    "source": {
+      "evidence": {
+        "channel": 0,
+        "container": "wav",
+        "container_sha256": [
+          16,
+          178,
+          12,
+          46,
+          160,
+          40,
+          227,
+          195,
+          186,
+          117,
+          66,
+          53,
+          176,
+          80,
+          94,
+          232,
+          232,
+          165,
+          6,
+          230,
+          222,
+          180,
+          46,
+          14,
+          114,
+          77,
+          140,
+          235,
+          253,
+          72,
+          55,
+          243
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source member samples after decoder priming",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": 1,
+          "channel_layout": null,
+          "codec": "pcm_s16le",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            48000
+          ]
+        }
+      },
+      "key": "83e1ebd541bc80af7b5e3fe88c4a17fb:26160e7e91b82b0e789990c7d68514ba@1",
+      "signal": {
+        "audio": {
+          "format": {
+            "rate": 48000,
+            "sample": "s16_le",
+            "valid_bits": 16
+          },
+          "frames": 345600000
+        }
+      },
+      "source_bytes": 691200044
+    }
+  }
+}

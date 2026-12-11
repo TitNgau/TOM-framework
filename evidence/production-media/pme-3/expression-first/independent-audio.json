@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "ffmpeg",
+    "-v",
+    "error",
+    "-i",
+    "/private/tmp/tom-pme-dev-20261211/runs/audio32-full/audio-envelope-0/tom.wav",
+    "-map",
+    "0:a:0",
+    "-f",
+    "f32le",
+    "-c:a",
+    "pcm_f32le",
+    "-"
+  ],
+  "reference_argv": [
+    "ffmpeg",
+    "-v",
+    "error",
+    "-i",
+    "/private/tmp/tom-pme-dev-20261211/runs/audio32-full/audio-envelope-0/direct.wav",
+    "-map",
+    "0:a:0",
+    "-f",
+    "f32le",
+    "-c:a",
+    "pcm_f32le",
+    "-"
+  ],
+  "mono_samples": 345600000,
+  "bytes": 2764800000,
+  "f32le_sha256": "cd0aabb4e8ef827f690dfa54b40b9dea7042e69290a0c81cadab5eeb7ffce59c",
+  "output_sha256": "a0a458fe4be9e9ed335a3a0dd3980ce3e0811ba7e1429006cfe6196e85939444"
+}

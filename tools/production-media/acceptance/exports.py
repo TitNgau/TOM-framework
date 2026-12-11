@@ -59,12 +59,13 @@ def export(sdk, root, name, program, inputs, output_bytes):
     filename = "mix.wav" if "audio" in program else "export.mp4"
     receipt = root / f"{name}.samples.jsonl"
     if os.environ.get("TOM_ACCEPT_SAVED_PROGRAM"):
-        plan = sdk.call("production_save_program", expected=revision(sdk), slot="acceptance-program",
+        plan = sdk.call("production_save_program", expected=revision(sdk),
                         spec={"program": program, "inputs": inputs})
         record(root / "saved-program.json", plan)
         sdk.call("save")
+        binary = sdk.process.args[0]
         sdk.close()
-        sdk.__init__(BINARY, root)
+        sdk.__init__(binary, root)
         request = dict(computation=plan["key"], file=filename, max_bytes=output_bytes,
                        expected=revision(sdk))
         step = "production_run_program"

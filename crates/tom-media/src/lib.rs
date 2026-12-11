@@ -40,6 +40,7 @@ pub enum Error {
     Cancelled,
     Timeout,
     Backend,
+    PublicationUncertain(io::Error),
 }
 impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -52,6 +53,10 @@ impl fmt::Display for Error {
             Self::Limit => f.write_str("media resource limit exceeded"),
             Self::Cancelled => f.write_str("media operation cancelled"),
             Self::Timeout => f.write_str("media operation deadline exceeded"),
+            Self::PublicationUncertain(error) => write!(
+                f,
+                "output visible, directory synchronization uncertain: {error}"
+            ),
             Self::Backend => f.write_str("media backend failed or returned incomplete data"),
         }
     }

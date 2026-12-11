@@ -5,19 +5,47 @@ use std::{
     io,
     os::{
         fd::{AsFd, AsRawFd, FromRawFd, OwnedFd, RawFd},
-        unix::process::CommandExt,
+        unix::{net::UnixStream, process::CommandExt},
     },
     process::{Child, Command},
     time::Duration,
 };
 
+/// Keep the lifeline with the child. Dropping it tells the watchdog the host
+/// no longer owns this worker, including after a hard termination of the host.
+pub struct Grant {
+    pub descriptors: Vec<RawFd>,
+    _lifeline: UnixStream,
+}
+
+/// The watchdog runs only post-fork and uses direct Unix descriptor/process
+/// operations. The encoder process is the group leader during its lifetime.
+unsafe fn watch_host(reader: RawFd, leader: libc::pid_t, fd_limit: i32) -> ! {
+    for fd in 0..fd_limit {
+        if fd != reader {
+            unsafe { libc::close(fd) };
+        }
+    }
+    let mut event = libc::pollfd {
+        fd: reader,
+        events: libc::POLLIN,
+        revents: 0,
+    };
+    loop {
+        let status = unsafe { libc::poll(&mut event, 1, 100) };
+        if unsafe { libc::getppid() } != leader {
+            unsafe { libc::_exit(0) };
+        }
+        if status > 0 {
+            unsafe { libc::kill(-leader, libc::SIGKILL) };
+            unsafe { libc::_exit(0) };
+        }
+    }
+}
+
 /// Assign private, seekable input descriptors without giving the worker source paths.
-/// The descriptor owners stay alive in the command until it has spawned.
-pub fn grant(
-    command: &mut Command,
-    files: &[File],
-    output_cap: Option<u64>,
-) -> io::Result<Vec<RawFd>> {
+/// Retain the returned grant while the child is in use.
+pub fn grant(command: &mut Command, files: &[File], output_cap: Option<u64>) -> io::Result<Grant> {
     const FIRST: RawFd = 10;
     let count: RawFd = files
         .len()
@@ -35,10 +63,30 @@ pub fn grant(
         }
         mappings.push((unsafe { OwnedFd::from_raw_fd(copy) }, target));
     }
+    let (watch, lifeline) = UnixStream::pair()?;
+    let mut limit = libc::rlimit {
+        rlim_cur: 0,
+        rlim_max: 0,
+    };
+    if unsafe { libc::getrlimit(libc::RLIMIT_NOFILE, &mut limit) } != 0 {
+        return Err(io::Error::last_os_error());
+    }
+    let fd_limit = i32::try_from(limit.rlim_cur).map_err(|_| io::ErrorKind::InvalidInput)?;
     command.process_group(0);
     // The child only performs async-signal-safe descriptor and limit operations before exec.
     unsafe {
         command.pre_exec(move || {
+            let leader = libc::getpid();
+            if libc::getpgrp() != leader {
+                return Err(io::ErrorKind::InvalidInput.into());
+            }
+            let watchdog = libc::fork();
+            if watchdog < 0 {
+                return Err(io::Error::last_os_error());
+            }
+            if watchdog == 0 {
+                watch_host(watch.as_raw_fd(), leader, fd_limit);
+            }
             for (source, target) in &mappings {
                 if libc::dup2(source.as_raw_fd(), *target) < 0 {
                     return Err(io::Error::last_os_error());
@@ -56,7 +104,10 @@ pub fn grant(
             Ok(())
         });
     }
-    Ok((FIRST..upper).collect())
+    Ok(Grant {
+        descriptors: (FIRST..upper).collect(),
+        _lifeline: lifeline,
+    })
 }
 
 /// Kill the process group created for this child while its unreaped PID is still reserved.

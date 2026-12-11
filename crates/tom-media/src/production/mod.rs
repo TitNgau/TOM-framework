@@ -1,5 +1,6 @@
 //! Seekable source and bounded streaming execution contracts.
 mod audio_range;
+mod envelope;
 pub mod pipeline;
 pub use audio_range::read_audio_range;
 mod process;

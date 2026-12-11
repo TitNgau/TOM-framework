@@ -1,0 +1,20 @@
+{
+  "trial": 0,
+  "direct": {
+    "seconds": 303.27494458301226,
+    "rss_bytes": 4662919168,
+    "bytes": 2764800128
+  },
+  "tom": {
+    "seconds": 178.84650250000414,
+    "rss_bytes": 2440527872,
+    "bytes": 2764800128,
+    "control_p95_ms": 0.6007079500705004,
+    "request": {
+      "computation": "83e1ebd541bc80af7b5e3fe88c4a17fb:56b1e0c943dd019e7b425400f530b03f@1",
+      "expected": "83e1ebd541bc80af7b5e3fe88c4a17fb:221e2b3129ef3d3a28a1daeee9dc5e08:33",
+      "file": "audio-envelope-0/tom.wav",
+      "max_bytes": 4294967296
+    }
+  }
+}

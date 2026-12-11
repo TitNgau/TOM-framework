@@ -41,8 +41,18 @@ pub fn read_audio_range(
         .filter(|size| *size <= budget)
         .ok_or(Error::Limit)?;
     let mut command = Command::new(ffmpeg);
-    let descriptor = tom_media_process::grant(&mut command, &[file.try_clone()?], None)?[0];
-    let mut filter = format!("atrim=start_sample={start}:end_sample={end}");
+    let grant = tom_media_process::grant(&mut command, &[file.try_clone()?], None)?;
+    let descriptor = grant.descriptors[0];
+    let seek = pcm_seek_base(media, signal.format.rate, start);
+    let offset = seek * u64::from(signal.format.rate);
+    let mut filter = format!(
+        "atrim=start_sample={}:end_sample={}",
+        start - offset,
+        end - offset
+    );
+    if seek > 0 {
+        command.args(["-ss", &seek.to_string()]);
+    }
     if media.evidence.stream.channel_count != Some(1) {
         let channel = media.evidence.channel.ok_or(Error::Backend)?;
         filter.push_str(&format!(",pan=mono|c0=c{channel}"));
@@ -91,9 +101,22 @@ pub fn read_audio_range(
             }
         }
     }
-    guard.wait()?;
+    guard.wait(cancel)?;
     if data.len() as u64 != size {
         return Err(Error::Replaced);
     }
     Ok(data)
+}
+
+/// WAV stores complete PCM samples on a zero-origin grid. The demuxer can
+/// skip directly to an integral second and the residual trim stays in samples.
+pub(super) fn pcm_seek_base(media: &OriginalMedia, rate: u32, start: u64) -> u64 {
+    if media.evidence.container == "wav"
+        && media.evidence.stream.codec.starts_with("pcm_")
+        && media.evidence.stream.source_start == Some(tom_core::Time::ZERO)
+    {
+        start / u64::from(rate)
+    } else {
+        0
+    }
 }

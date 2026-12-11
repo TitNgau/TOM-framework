@@ -62,6 +62,7 @@ impl Error {
     pub fn code(&self) -> &'static str {
         match self {
             Self::Denied => "denied",
+            Self::Media(tom_media::Error::PublicationUncertain(_)) => "commit_uncertain",
             Self::Timeout | Self::Media(tom_media::Error::Timeout) => "timeout",
             Self::ContractMismatch => "contract_mismatch",
             Self::Media(tom_media::Error::Cancelled) => "cancelled",

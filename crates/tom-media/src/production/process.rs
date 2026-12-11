@@ -36,13 +36,18 @@ impl ChildGuard {
         self.0.as_mut().unwrap()
     }
 
-    pub(crate) fn wait(&mut self) -> Result<()> {
-        let status = self.child().wait()?;
-        self.0 = None;
-        if status.success() {
-            Ok(())
-        } else {
-            Err(Error::Backend)
+    pub(crate) fn wait(&mut self, cancel: &Cancel) -> Result<()> {
+        loop {
+            cancel.check()?;
+            if let Some(status) = self.child().try_wait()? {
+                self.0 = None;
+                return if status.success() {
+                    Ok(())
+                } else {
+                    Err(Error::Backend)
+                };
+            }
+            std::thread::sleep(POLL);
         }
     }
 }
@@ -61,8 +66,8 @@ pub(crate) fn scan(
     maximum_row: usize,
     mut row: impl FnMut(&[u8]) -> Result<()>,
 ) -> Result<()> {
-    let fds = tom_media_process::grant(&mut command, &[file.try_clone()?], None)?;
-    command.args(["-fd", &fds[0].to_string(), "-i", "fd:"]);
+    let grant = tom_media_process::grant(&mut command, &[file.try_clone()?], None)?;
+    command.args(["-fd", &grant.descriptors[0].to_string(), "-i", "fd:"]);
     scan_child(command, maximum_row, cancel, &mut row)
 }
 
@@ -104,19 +109,20 @@ pub(crate) fn watch_lines(
         }
         row(&line)?;
     }
-    guard.wait()
+    guard.wait(cancel)
 }
 
 pub(crate) struct ReaderProcess {
     input: ChildStdin,
     output: BufReader<ChildStdout>,
     _child: ChildGuard,
+    _grant: tom_media_process::Grant,
 }
 
 impl ReaderProcess {
     pub(crate) fn start(mut command: Command, file: &File) -> Result<Self> {
-        let fds = tom_media_process::grant(&mut command, &[file.try_clone()?], None)?;
-        command.arg(fds[0].to_string());
+        let grant = tom_media_process::grant(&mut command, &[file.try_clone()?], None)?;
+        command.arg(grant.descriptors[0].to_string());
         let child = command
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -128,6 +134,7 @@ impl ReaderProcess {
             input,
             output: BufReader::new(output),
             _child: guard,
+            _grant: grant,
         })
     }
 

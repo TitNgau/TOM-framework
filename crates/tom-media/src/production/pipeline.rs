@@ -32,6 +32,9 @@ pub struct GainPoint {
     /// Sample position in the processing rate, measured from the use start.
     pub sample: u64,
     pub value: f64,
+    /// Keep this level until the next control point.
+    #[serde(default)]
+    pub hold: bool,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -56,6 +59,8 @@ pub struct AudioMix {
     pub clips: Vec<AudioClip>,
     /// Explicit left and right multipliers of the mixed mono bus.
     pub stereo: [f64; 2],
+    #[serde(default)]
+    pub aac_bitrate: Option<u64>,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Serialize)]
@@ -295,7 +300,13 @@ impl StagedOutput {
                         suffix.len() == 32 && suffix.bytes().all(|b| b.is_ascii_hexdigit())
                     })
             {
-                fs::remove_dir_all(entry.path())?;
+                let directory = entry.path();
+                match fs::remove_file(directory.join("output")) {
+                    Ok(()) => {}
+                    Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                    Err(error) => return Err(error.into()),
+                }
+                fs::remove_dir(directory)?;
             }
         }
         Ok(())
@@ -309,15 +320,36 @@ impl StagedOutput {
             return Err(Error::Replaced);
         }
         let size = self.file.metadata()?.len();
-        fs::hard_link(&self.file, &self.target)?;
-        File::open(&self.parent)?.sync_all()?;
+        match fs::hard_link(&self.file, &self.target) {
+            Ok(()) => {}
+            Err(error)
+                if error.kind() == std::io::ErrorKind::AlreadyExists && self.is_linked()? => {}
+            Err(error) => return Err(error.into()),
+        }
+        File::open(&self.parent)
+            .and_then(|dir| dir.sync_all())
+            .map_err(Error::PublicationUncertain)?;
         Ok(size)
+    }
+
+    pub fn is_linked(&self) -> Result<bool> {
+        use std::os::unix::fs::MetadataExt;
+        let staging = self.file.symlink_metadata()?;
+        match self.target.symlink_metadata() {
+            Ok(target) => {
+                Ok(target.is_file()
+                    && (target.dev(), target.ino()) == (staging.dev(), staging.ino()))
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(false),
+            Err(error) => Err(error.into()),
+        }
     }
 }
 
 impl Drop for StagedOutput {
     fn drop(&mut self) {
-        let _ = fs::remove_dir_all(&self.directory);
+        let _ = fs::remove_file(&self.file);
+        let _ = fs::remove_dir(&self.directory);
     }
 }
 
@@ -359,18 +391,33 @@ impl Execution<'_> {
             "4",
         ]);
         let media = inputs.iter().map(|input| &input.media).collect::<Vec<_>>();
-        let files = inputs
+        let mut files = inputs
             .iter()
             .map(|input| input.file.try_clone())
             .collect::<std::io::Result<Vec<_>>>()?;
-        let descriptors = tom_media_process::grant(&mut command, &files, Some(self.output_bytes))?;
+        let curves = match program {
+            Program::Audio(audio) => {
+                super::envelope::Curve::prepare(audio, &mut files, self.max_inputs)?
+            }
+            _ => Vec::new(),
+        };
+        let grant = tom_media_process::grant(&mut command, &files, Some(self.output_bytes))?;
+        let descriptors = &grant.descriptors;
+        let envelope_fds = curves
+            .iter()
+            .zip(&descriptors[inputs.len()..])
+            .map(|(curve, fd)| (curve.track, *fd))
+            .collect::<Vec<_>>();
         match program {
-            Program::Audio(audio) => compile_audio(&mut command, audio, &media, &descriptors)?,
+            Program::Audio(audio) => {
+                compile_audio(&mut command, audio, &media, descriptors, &envelope_fds)?
+            }
+
             Program::AudioFile(audio) => {
-                compile_audio_file(&mut command, audio, &media, &descriptors)?
+                compile_audio_file(&mut command, audio, &media, descriptors)?
             }
             Program::Video(video) => {
-                compile_video(&mut command, video, &media, &descriptors, self.worker_bytes)?
+                compile_video(&mut command, video, &media, descriptors, self.worker_bytes)?
             }
         }
         command.arg(&destination.file);
@@ -378,8 +425,27 @@ impl Execution<'_> {
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .spawn()?;
-        process::watch_lines(child, ROW_BYTES, self.cancel, |row| self.progress.line(row))?;
+        drop(command);
+        drop(files);
+        std::thread::scope(|scope| {
+            let writers = curves
+                .into_iter()
+                .map(|curve| scope.spawn(|| curve.write(self.cancel)))
+                .collect::<Vec<_>>();
+            process::watch_lines(child, ROW_BYTES, self.cancel, |row| self.progress.line(row))?;
+            for writer in writers {
+                writer.join().map_err(|_| Error::Backend)??;
+            }
+            Ok::<_, Error>(())
+        })?;
         self.cancel.check()?;
+        if let Program::Video(plan) = program
+            && self.progress.snapshot().frames != plan.frames
+        {
+            return Err(Error::Invalid(
+                "encoded frame extent differs from the program".into(),
+            ));
+        }
         let output = OpenOptions::new().read(true).open(&destination.file)?;
         let size = output.metadata()?.len();
         if size == 0 || size > self.output_bytes {
@@ -445,6 +511,7 @@ fn compile_audio(
     mix: &AudioMix,
     media: &[&OriginalMedia],
     fds: &[i32],
+    envelopes: &[(usize, i32)],
 ) -> Result<()> {
     if mix.rate == 0 || mix.frames == 0 || mix.clips.is_empty() {
         return Err(Error::Invalid("empty sample grid".into()));
@@ -486,38 +553,56 @@ fn compile_audio(
             filters.push(format!("lowpass=f={hz}"));
         }
         let gain = number(clip.gain)?;
+        let mut stream = format!("{ordinal}:{member}");
         if clip.envelope.is_empty() {
             filters.push(format!("volume={gain}"));
         } else {
-            let envelope = envelope_expression(&clip.envelope)?;
-            filters.push(format!(
-                "aeval=exprs='val(0)*{gain}*({envelope})':channel_layout=mono"
-            ));
+            verify_envelope(&clip.envelope)?;
+            if let Some(index) = envelopes.iter().position(|(track, _)| *track == ordinal) {
+                filters.push("aformat=sample_fmts=dblp".into());
+                let envelope_input = mix.clips.len() + index;
+                graph.push(format!("[{stream}]{}[curved{ordinal}]", filters.join(",")));
+                graph.push(format!(
+                    "[curved{ordinal}][{envelope_input}:a:0]amultiply[gain{ordinal}]"
+                ));
+                stream = format!("gain{ordinal}");
+                filters.clear();
+            }
         }
         filters.push(format!("adelay={}S:all=1", clip.at));
         filters.push(format!("atrim=end_sample={}", mix.frames));
-        graph.push(format!(
-            "[{ordinal}:{member}]{}[a{ordinal}]",
-            filters.join(",")
-        ));
+        graph.push(format!("[{stream}]{}[a{ordinal}]", filters.join(",")));
         labels.push_str(&format!("[a{ordinal}]"));
+    }
+    for (_, fd) in envelopes {
+        command.args([
+            "-protocol_whitelist",
+            "fd",
+            "-f",
+            "f64le",
+            "-ar",
+            &mix.rate.to_string(),
+            "-ch_layout",
+            "mono",
+            "-fd",
+            &fd.to_string(),
+            "-i",
+            "fd:",
+        ]);
     }
     let [left, right] = [number(mix.stereo[0])?, number(mix.stereo[1])?];
     graph.push(format!(
         "{labels}amix=inputs={}:duration=longest:normalize=0,pan=stereo|c0={left}*c0|c1={right}*c0,apad=whole_len={},atrim=end_sample={}[out]",
         mix.clips.len(), mix.frames, mix.frames));
-    command.args([
-        "-filter_complex",
-        &graph.join(";"),
-        "-map",
-        "[out]",
-        "-c:a",
-        "pcm_f32le",
-        "-rf64",
-        "auto",
-        "-f",
-        "wav",
-    ]);
+    command.args(["-filter_complex", &graph.join(";"), "-map", "[out]"]);
+    if let Some(bitrate) = mix.aac_bitrate {
+        if bitrate == 0 {
+            return Err(Error::Invalid("AAC bitrate".into()));
+        }
+        command.args(["-c:a", "aac", "-b:a", &bitrate.to_string(), "-f", "ipod"]);
+    } else {
+        command.args(["-c:a", "pcm_f32le", "-rf64", "auto", "-f", "wav"]);
+    }
     Ok(())
 }
 
@@ -584,9 +669,8 @@ fn compile_audio_file(
     Ok(())
 }
 
-fn envelope_expression(points: &[GainPoint]) -> Result<String> {
-    if points.len() > 128
-        || points[0].sample != 0
+fn verify_envelope(points: &[GainPoint]) -> Result<()> {
+    if points[0].sample != 0
         || points
             .windows(2)
             .any(|pair| pair[0].sample >= pair[1].sample)
@@ -595,18 +679,10 @@ fn envelope_expression(points: &[GainPoint]) -> Result<String> {
             "ordered envelope points, starting at sample zero, required".into(),
         ));
     }
-    let mut expr = number(points.last().unwrap().value)?;
-    for pair in points.windows(2).rev() {
-        let [start, end] = [pair[0], pair[1]];
-        let a = number(start.value)?;
-        let b = number(end.value)?;
-        let length = end.sample - start.sample;
-        expr = format!(
-            "if(lt(n,{}),{a}+({b}-{a})*(n-{})/{length},{expr})",
-            end.sample, start.sample
-        );
+    for point in points {
+        number(point.value)?;
     }
-    Ok(expr)
+    Ok(())
 }
 
 pub fn check_program(
@@ -617,7 +693,7 @@ pub fn check_program(
     let mut command = Command::new("ffmpeg");
     let fds = vec![0; sources.len()];
     match program {
-        Program::Audio(mix) => compile_audio(&mut command, mix, sources, &fds),
+        Program::Audio(mix) => compile_audio(&mut command, mix, sources, &fds, &[]),
         Program::AudioFile(audio) => compile_audio_file(&mut command, audio, sources, &fds),
         Program::Video(plan) => compile_video(&mut command, plan, sources, &fds, workspace_bytes),
     }
@@ -809,8 +885,13 @@ fn compile_video(
             }
             filters.push("format=yuva420p".into());
         }
+        if is_still && (layer.fade_in_frames != 0 || layer.fade_out_frames != 0) {
+            filters.push("loop=loop=-1:size=1:start=0".into());
+            filters.push(format!("settb={den}/{num}"));
+            filters.push("setpts=N".into());
+        }
         if visual.constant_rate != Some(plan.rate) && !is_still {
-            filters.push(format!("fps={num}/{den}"));
+            filters.push(format!("fps={num}/{den}:round=up:eof_action=pass"));
         }
         if layer.fade_in_frames != 0 {
             filters.push(format!("fade=t=in:s=0:n={}:alpha=1", layer.fade_in_frames));
