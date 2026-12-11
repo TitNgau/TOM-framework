@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/fast_start_smoke.py", line 89, in <module>
+    run(args.tom.resolve(),args.source.resolve(),args.evidence.resolve())
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/fast_start_smoke.py", line 74, in run
+    assert ours==theirs and len([row for row in ours if row["stream_index"]==0])==90
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+stale prepared output rejected, valid output adopted without copying, recovery verified
+{"seconds": 6.248823834001087, "windows": 2, "output_bytes": 30157064, "control_p95_ms": 0.5185000482015312}

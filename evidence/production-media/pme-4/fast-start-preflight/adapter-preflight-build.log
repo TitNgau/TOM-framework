@@ -1,0 +1,8 @@
+   Compiling tom-media-process v2.0.0 (/private/tmp/tom-pme-dev-20261211/TOM-framework/crates/tom-media-process)
+   Compiling tom-core v2.0.0 (/private/tmp/tom-pme-dev-20261211/TOM-framework/crates/tom-core)
+   Compiling tom-media v2.0.0 (/private/tmp/tom-pme-dev-20261211/TOM-framework/crates/tom-media)
+   Compiling tom-local v2.0.0 (/private/tmp/tom-pme-dev-20261211/TOM-framework/crates/tom-local)
+   Compiling tom-exchange v2.0.0 (/private/tmp/tom-pme-dev-20261211/TOM-framework/crates/tom-exchange)
+   Compiling tom-sdk v2.0.0 (/private/tmp/tom-pme-dev-20261211/TOM-framework/crates/tom-sdk)
+   Compiling tom-cli v2.0.0 (/private/tmp/tom-pme-dev-20261211/TOM-framework/crates/tom-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.14s

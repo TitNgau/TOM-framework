@@ -1,0 +1,26 @@
+{
+  "Streaming": {
+    "configuration": "{\"settings\":{\"width\":3840,\"height\":2160,\"frame_rate\":[30,1],\"sample_rate\":48000,\"frames\":240,\"window_frames\":120,\"video_bitrate\":30000000,\"audio_bitrate\":256000,\"max_output_bytes\":34359738368},\"audio_tracks\":{\"track-00\":0.15},\"visual_tracks\":{\"track-32\":{\"target\":{\"x\":0,\"y\":0,\"width\":3840,\"height\":2160},\"sampling\":\"lanczos\",\"flip_x\":true},\"track-33\":{\"target\":{\"x\":96,\"y\":72,\"width\":384,\"height\":216},\"sampling\":\"lanczos\"}}}",
+    "configuration_sha256": "81f7ea64ca73747aeec5071dfc147c8d22a14f9b28d5cf657d64bb4c33607d3d",
+    "definition": {
+      "configuration_schema": "tom.production.timeline.1",
+      "implementation": "tom.ffmpeg.timeline",
+      "version": 1
+    },
+    "key": "edb16919ad9523666ae23d72296673f1:9123d5952b8fce5871eae88116f488c9@1",
+    "use_inputs": [
+      {
+        "object": "edb16919ad9523666ae23d72296673f1:329af022e8280ac811f0bb6d3605f91c@1",
+        "range": null
+      },
+      {
+        "object": "edb16919ad9523666ae23d72296673f1:44752311dc66009faaef2375c3c80358@1",
+        "range": null
+      },
+      {
+        "object": "edb16919ad9523666ae23d72296673f1:fc1fe66112ad993cff61cfb7b241be0b@1",
+        "range": null
+      }
+    ]
+  }
+}
