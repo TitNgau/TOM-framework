@@ -10,6 +10,8 @@ def read(path):
 
 
 def resource(samples):
+    disk=[row["output_paths"] for row in samples if "output_paths" in row
+          and any("role" in file for file in row["output_paths"]["files"])]
     def gpu_peak(field):
         measurements=[row["system_gpu"][field] for row in samples if field in row.get("system_gpu",{})]
         return max(measurements) if measurements else None
@@ -19,11 +21,9 @@ def resource(samples):
         peak_tree_cpu_pct=max((sum(proc.get("cpu_pct",0) for proc in row.get("tree",[])) for row in samples),default=0),
         system_gpu_peak_pct=gpu_peak("Device Utilization %"),
         system_gpu_peak_in_use_bytes=gpu_peak("In use system memory"),
-        peak_task_file_allocated_bytes=max((row["output_paths"]["allocated"] for row in samples
-                                            if "output_paths" in row),default=None),
-        peak_staged_file_allocated_bytes=max((sum(file["allocated"] for file in row["output_paths"]["files"]
-                                                 if file.get("role")=="staged")
-                                              for row in samples if "output_paths" in row),default=None),
+        peak_task_file_allocated_bytes=max((entry["allocated"] for entry in disk),default=None),
+        peak_staged_file_allocated_bytes=max((sum(file["allocated"] for file in entry["files"]
+                                                 if file["role"]=="staged") for entry in disk),default=None),
     ) if samples else None
 
 
