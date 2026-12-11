@@ -1,0 +1,10 @@
+{
+  "trial": 2,
+  "frames": 39600,
+  "direct_seconds": 699.929607625003,
+  "tom_seconds": 700.0779495830066,
+  "control_p95_ms": 0.41454099118709564,
+  "throughput_fraction": 0.9997881065128649,
+  "direct_fps": 56.57711799672325,
+  "tom_fps": 56.565129673898866
+}

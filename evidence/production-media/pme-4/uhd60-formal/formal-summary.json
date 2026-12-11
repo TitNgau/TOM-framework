@@ -1,0 +1,6 @@
+{
+  "reference": "/private/tmp/tom-pme0-20261211/runs/reference-4k60",
+  "trials": 3,
+  "throughput_fraction": 0.9998979023220764,
+  "tom_median_fps": 56.565129673898866
+}

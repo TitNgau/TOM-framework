@@ -1,0 +1,1659 @@
+[
+  {
+    "at_seconds": 0.00367220799671486,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 704512,
+        "cpu_pct": 0.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        }
+      ],
+      "logical": 226937659,
+      "allocated": 235409408
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 48,
+      "Tiler Utilization %": 49,
+      "In use system memory": 612810752,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 0.5580793330445886,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 548618240,
+        "cpu_pct": 34.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 1310768,
+          "allocated": 1314816
+        }
+      ],
+      "logical": 228248427,
+      "allocated": 236724224
+    }
+  },
+  {
+    "at_seconds": 1.0938157500349917,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 602832896,
+        "cpu_pct": 92.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 4980784,
+          "allocated": 5771264
+        }
+      ],
+      "logical": 231918443,
+      "allocated": 241180672
+    }
+  },
+  {
+    "at_seconds": 1.639841708005406,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 621395968,
+        "cpu_pct": 90.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 8912944,
+          "allocated": 8916992
+        }
+      ],
+      "logical": 235850603,
+      "allocated": 244326400
+    }
+  },
+  {
+    "at_seconds": 2.1841103750048205,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 625393664,
+        "cpu_pct": 98.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 12845104,
+          "allocated": 13111296
+        }
+      ],
+      "logical": 239782763,
+      "allocated": 248520704
+    }
+  },
+  {
+    "at_seconds": 2.7220466660219245,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 630571008,
+        "cpu_pct": 96.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 16777264,
+          "allocated": 17305600
+        }
+      ],
+      "logical": 243714923,
+      "allocated": 252715008
+    }
+  },
+  {
+    "at_seconds": 3.2673529160092585,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 648331264,
+        "cpu_pct": 91.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 20447280,
+          "allocated": 20451328
+        }
+      ],
+      "logical": 247384939,
+      "allocated": 255860736
+    }
+  },
+  {
+    "at_seconds": 3.80983412504429,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 659210240,
+        "cpu_pct": 96.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 24379440,
+          "allocated": 24645632
+        }
+      ],
+      "logical": 251317099,
+      "allocated": 260055040
+    }
+  },
+  {
+    "at_seconds": 4.343646833032835,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 667058176,
+        "cpu_pct": 92.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 28311600,
+          "allocated": 28839936
+        }
+      ],
+      "logical": 255249259,
+      "allocated": 264249344
+    }
+  },
+  {
+    "at_seconds": 4.886438083020039,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 673726464,
+        "cpu_pct": 93.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 32243760,
+          "allocated": 33034240
+        }
+      ],
+      "logical": 259181419,
+      "allocated": 268443648
+    }
+  },
+  {
+    "at_seconds": 5.429943750030361,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 695353344,
+        "cpu_pct": 91.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 35913776,
+          "allocated": 36179968
+        }
+      ],
+      "logical": 262851435,
+      "allocated": 271589376
+    },
+    "system_gpu": {
+      "Device Utilization %": 48,
+      "Renderer Utilization %": 48,
+      "Tiler Utilization %": 48,
+      "In use system memory": 618872832,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 6.001542708021589,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 700219392,
+        "cpu_pct": 85.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 40108080,
+          "allocated": 40374272
+        }
+      ],
+      "logical": 267045739,
+      "allocated": 275783680
+    }
+  },
+  {
+    "at_seconds": 6.537367250013631,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 704217088,
+        "cpu_pct": 97.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 44040240,
+          "allocated": 44568576
+        }
+      ],
+      "logical": 270977899,
+      "allocated": 279977984
+    }
+  },
+  {
+    "at_seconds": 7.082987291039899,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 711524352,
+        "cpu_pct": 104.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 47710256,
+          "allocated": 47714304
+        }
+      ],
+      "logical": 274647915,
+      "allocated": 283123712
+    }
+  },
+  {
+    "at_seconds": 7.626910666003823,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 717176832,
+        "cpu_pct": 92.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 51642416,
+          "allocated": 51908608
+        }
+      ],
+      "logical": 278580075,
+      "allocated": 287318016
+    }
+  },
+  {
+    "at_seconds": 8.162211666000076,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 727613440,
+        "cpu_pct": 97.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 55574576,
+          "allocated": 56102912
+        }
+      ],
+      "logical": 282512235,
+      "allocated": 291512320
+    }
+  },
+  {
+    "at_seconds": 8.705546458018944,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 733413376,
+        "cpu_pct": 98.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 59244592,
+          "allocated": 59248640
+        }
+      ],
+      "logical": 286182251,
+      "allocated": 294658048
+    }
+  },
+  {
+    "at_seconds": 9.239842875045724,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 740311040,
+        "cpu_pct": 90.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 63176752,
+          "allocated": 63442944
+        }
+      ],
+      "logical": 290114411,
+      "allocated": 298852352
+    }
+  },
+  {
+    "at_seconds": 9.782236375031061,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 760070144,
+        "cpu_pct": 95.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 66846768,
+          "allocated": 67637248
+        }
+      ],
+      "logical": 293784427,
+      "allocated": 303046656
+    }
+  },
+  {
+    "at_seconds": 10.31726558302762,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 769163264,
+        "cpu_pct": 98.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 70778928,
+          "allocated": 84414464
+        }
+      ],
+      "logical": 297716587,
+      "allocated": 319823872
+    }
+  },
+  {
+    "at_seconds": 10.859620333008934,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 775241728,
+        "cpu_pct": 88.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 74711088,
+          "allocated": 84414464
+        }
+      ],
+      "logical": 301648747,
+      "allocated": 319823872
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 48,
+      "Tiler Utilization %": 48,
+      "In use system memory": 614612992,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 11.429478750040289,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 783908864,
+        "cpu_pct": 88.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 78643248,
+          "allocated": 84414464
+        }
+      ],
+      "logical": 305580907,
+      "allocated": 319823872
+    }
+  },
+  {
+    "at_seconds": 11.971788083028514,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 786350080,
+        "cpu_pct": 97.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 82575408,
+          "allocated": 84414464
+        }
+      ],
+      "logical": 309513067,
+      "allocated": 319823872
+    }
+  },
+  {
+    "at_seconds": 12.507695250038523,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 792657920,
+        "cpu_pct": 91.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 86507568,
+          "allocated": 101191680
+        }
+      ],
+      "logical": 313445227,
+      "allocated": 336601088
+    }
+  },
+  {
+    "at_seconds": 13.049702291027643,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 814546944,
+        "cpu_pct": 76.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 90439728,
+          "allocated": 101191680
+        }
+      ],
+      "logical": 317377387,
+      "allocated": 336601088
+    }
+  },
+  {
+    "at_seconds": 13.588257541006897,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 820641792,
+        "cpu_pct": 93.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 94109744,
+          "allocated": 101191680
+        }
+      ],
+      "logical": 321047403,
+      "allocated": 336601088
+    }
+  },
+  {
+    "at_seconds": 14.130090375023428,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 826802176,
+        "cpu_pct": 88.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 98041904,
+          "allocated": 101191680
+        }
+      ],
+      "logical": 324979563,
+      "allocated": 336601088
+    }
+  },
+  {
+    "at_seconds": 14.673806833045091,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 835780608,
+        "cpu_pct": 95.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 101974064,
+          "allocated": 117968896
+        }
+      ],
+      "logical": 328911723,
+      "allocated": 353378304
+    }
+  },
+  {
+    "at_seconds": 15.210571666015312,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 840253440,
+        "cpu_pct": 93.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 105906224,
+          "allocated": 117968896
+        }
+      ],
+      "logical": 332843883,
+      "allocated": 353378304
+    }
+  },
+  {
+    "at_seconds": 15.754519916023128,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 849264640,
+        "cpu_pct": 91.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 109576240,
+          "allocated": 117968896
+        }
+      ],
+      "logical": 336513899,
+      "allocated": 353378304
+    }
+  },
+  {
+    "at_seconds": 16.298914875020273,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 857325568,
+        "cpu_pct": 94.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 113508400,
+          "allocated": 117968896
+        }
+      ],
+      "logical": 340446059,
+      "allocated": 353378304
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 49,
+      "Tiler Utilization %": 49,
+      "In use system memory": 610304000,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 16.862384333042428,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 861257728,
+        "cpu_pct": 75.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 117440560,
+          "allocated": 117968896
+        }
+      ],
+      "logical": 344378219,
+      "allocated": 353378304
+    }
+  },
+  {
+    "at_seconds": 17.40140466601588,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 872136704,
+        "cpu_pct": 98.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 121634864,
+          "allocated": 134746112
+        }
+      ],
+      "logical": 348572523,
+      "allocated": 370155520
+    }
+  },
+  {
+    "at_seconds": 17.947944416024256,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 873824256,
+        "cpu_pct": 102.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 125042736,
+          "allocated": 134746112
+        }
+      ],
+      "logical": 351980395,
+      "allocated": 370155520
+    }
+  },
+  {
+    "at_seconds": 18.491283750045113,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 882311168,
+        "cpu_pct": 94.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 128974896,
+          "allocated": 134746112
+        }
+      ],
+      "logical": 355912555,
+      "allocated": 370155520
+    }
+  },
+  {
+    "at_seconds": 19.026871583017055,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 886325248,
+        "cpu_pct": 89.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 132907056,
+          "allocated": 134746112
+        }
+      ],
+      "logical": 359844715,
+      "allocated": 370155520
+    }
+  },
+  {
+    "at_seconds": 19.566835541045293,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 896729088,
+        "cpu_pct": 88.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 136839216,
+          "allocated": 151523328
+        }
+      ],
+      "logical": 363776875,
+      "allocated": 386932736
+    }
+  },
+  {
+    "at_seconds": 20.110354666016065,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 906330112,
+        "cpu_pct": 96.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 140771376,
+          "allocated": 151523328
+        }
+      ],
+      "logical": 367709035,
+      "allocated": 386932736
+    }
+  },
+  {
+    "at_seconds": 20.653967624995857,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 911245312,
+        "cpu_pct": 91.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 144703536,
+          "allocated": 151523328
+        }
+      ],
+      "logical": 371641195,
+      "allocated": 386932736
+    }
+  },
+  {
+    "at_seconds": 21.19555195805151,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 918650880,
+        "cpu_pct": 92.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 148373552,
+          "allocated": 151523328
+        }
+      ],
+      "logical": 375311211,
+      "allocated": 386932736
+    }
+  },
+  {
+    "at_seconds": 21.729665250051767,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 927268864,
+        "cpu_pct": 77.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 152305712,
+          "allocated": 168300544
+        }
+      ],
+      "logical": 379243371,
+      "allocated": 403709952
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 48,
+      "Tiler Utilization %": 49,
+      "In use system memory": 606011392,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 22.29541625001002,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 933707776,
+        "cpu_pct": 86.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 156237872,
+          "allocated": 168300544
+        }
+      ],
+      "logical": 383175531,
+      "allocated": 403709952
+    }
+  },
+  {
+    "at_seconds": 22.828722750011366,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 940703744,
+        "cpu_pct": 93.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 160170032,
+          "allocated": 168300544
+        }
+      ],
+      "logical": 387107691,
+      "allocated": 403709952
+    }
+  },
+  {
+    "at_seconds": 23.36993791599525,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 952188928,
+        "cpu_pct": 94.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 163840048,
+          "allocated": 168300544
+        }
+      ],
+      "logical": 390777707,
+      "allocated": 403709952
+    }
+  },
+  {
+    "at_seconds": 23.902634416008368,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 957923328,
+        "cpu_pct": 92.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 167772208,
+          "allocated": 168300544
+        }
+      ],
+      "logical": 394709867,
+      "allocated": 403709952
+    }
+  },
+  {
+    "at_seconds": 24.4384078750154,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 966492160,
+        "cpu_pct": 88.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 171442224,
+          "allocated": 185077760
+        }
+      ],
+      "logical": 398379883,
+      "allocated": 420487168
+    }
+  },
+  {
+    "at_seconds": 24.982939375040587,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 975486976,
+        "cpu_pct": 93.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 175374384,
+          "allocated": 185077760
+        }
+      ],
+      "logical": 402312043,
+      "allocated": 420487168
+    }
+  },
+  {
+    "at_seconds": 25.522369208047166,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 981385216,
+        "cpu_pct": 97.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 179306544,
+          "allocated": 185077760
+        }
+      ],
+      "logical": 406244203,
+      "allocated": 420487168
+    }
+  },
+  {
+    "at_seconds": 26.05791216599755,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 991232000,
+        "cpu_pct": 89.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 183238704,
+          "allocated": 185077760
+        }
+      ],
+      "logical": 410176363,
+      "allocated": 420487168
+    }
+  },
+  {
+    "at_seconds": 26.599470458051655,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 997359616,
+        "cpu_pct": 97.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 186908720,
+          "allocated": 201854976
+        }
+      ],
+      "logical": 413846379,
+      "allocated": 437264384
+    }
+  },
+  {
+    "at_seconds": 27.13532020803541,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 1005404160,
+        "cpu_pct": 90.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 190840880,
+          "allocated": 201854976
+        }
+      ],
+      "logical": 417778539,
+      "allocated": 437264384
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 49,
+      "Tiler Utilization %": 49,
+      "In use system memory": 636272640,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 27.7024544160231,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 1012547584,
+        "cpu_pct": 89.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 194773040,
+          "allocated": 201854976
+        }
+      ],
+      "logical": 421710699,
+      "allocated": 437264384
+    }
+  },
+  {
+    "at_seconds": 28.24365829100134,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 1018773504,
+        "cpu_pct": 90.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 198705200,
+          "allocated": 201854976
+        }
+      ],
+      "logical": 425642859,
+      "allocated": 437264384
+    }
+  },
+  {
+    "at_seconds": 28.78400091599906,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 1023574016,
+        "cpu_pct": 73.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 202637360,
+          "allocated": 218632192
+        }
+      ],
+      "logical": 429575019,
+      "allocated": 454041600
+    }
+  },
+  {
+    "at_seconds": 29.32171341602225,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 1032912896,
+        "cpu_pct": 88.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 206307376,
+          "allocated": 218632192
+        }
+      ],
+      "logical": 433245035,
+      "allocated": 454041600
+    }
+  },
+  {
+    "at_seconds": 29.856598250044044,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 1039532032,
+        "cpu_pct": 77.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 210239536,
+          "allocated": 218632192
+        }
+      ],
+      "logical": 437177195,
+      "allocated": 454041600
+    }
+  },
+  {
+    "at_seconds": 30.39018191600917,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 1049968640,
+        "cpu_pct": 67.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 213909552,
+          "allocated": 218632192
+        }
+      ],
+      "logical": 440847211,
+      "allocated": 454041600
+    }
+  },
+  {
+    "at_seconds": 30.917127291031647,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 1054916608,
+        "cpu_pct": 78.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 217579568,
+          "allocated": 218632192
+        }
+      ],
+      "logical": 444517227,
+      "allocated": 454041600
+    }
+  },
+  {
+    "at_seconds": 31.45778400002746,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 1060585472,
+        "cpu_pct": 73.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 221511728,
+          "allocated": 235409408
+        }
+      ],
+      "logical": 448449387,
+      "allocated": 470818816
+    }
+  },
+  {
+    "at_seconds": 31.99876604101155,
+    "tree": [
+      {
+        "pid": 51543,
+        "parent_pid": 48776,
+        "rss_bytes": 1127038976,
+        "cpu_pct": 19.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/candidate.mp4",
+          "logical": 226937659,
+          "allocated": 235409408
+        },
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/final-comparisons/picture-matrix/matrix-2160p30-2-1/reference.mp4",
+          "logical": 225443888,
+          "allocated": 235409408
+        }
+      ],
+      "logical": 452381547,
+      "allocated": 470818816
+    }
+  }
+]

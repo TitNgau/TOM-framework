@@ -1,0 +1,46 @@
+{
+  "configuration": "{\"program\":{\"video\":{\"width\":3840,\"height\":2160,\"rate\":[60,1],\"frames\":39600,\"layers\":[{\"input\":0,\"source\":[0,1],\"start_frame\":0,\"end_frame\":39600,\"target\":{\"x\":0,\"y\":0,\"width\":3840,\"height\":2160},\"crop\":null,\"flip_x\":true,\"rotation_degrees\":0.0,\"opacity\":1.0,\"fade_in_frames\":0,\"fade_out_frames\":0,\"sampling\":\"lanczos\",\"paint\":null},{\"input\":1,\"source\":[0,1],\"start_frame\":0,\"end_frame\":39600,\"target\":{\"x\":96,\"y\":72,\"width\":960,\"height\":540},\"crop\":null,\"flip_x\":false,\"rotation_degrees\":0.0,\"opacity\":1.0,\"fade_in_frames\":0,\"fade_out_frames\":0,\"sampling\":\"lanczos\",\"paint\":null}],\"audio\":{\"input\":2,\"source\":[0,1],\"gain\":0.8},\"codec\":\"h264_videotoolbox\",\"container\":\"mp4\",\"bitrate\":45000000,\"hardware_decode\":true,\"tuning\":null}},\"inputs\":[\"59b597a260a5717b721f4b7a8fe96816:7fdb09261338dc7a8c40937002c9f4e3@1\",\"59b597a260a5717b721f4b7a8fe96816:2d2c39e05ea12af766971f1f11b4db35@1\",\"59b597a260a5717b721f4b7a8fe96816:672704f664cdbce5bbcf2da7cab04fe4@1\"],\"previous\":null}",
+  "configuration_sha256": "cce3bf9489328d3ed89b80c85d166c7df1b17d8df0f001494d4b624f39829452",
+  "definition": {
+    "configuration_schema": "tom.production.program.1",
+    "implementation": "tom.ffmpeg.streaming",
+    "version": 1
+  },
+  "key": "59b597a260a5717b721f4b7a8fe96816:a717207ae0e2f939a24ecf5f45f4731d@1",
+  "use_inputs": [
+    {
+      "object": "59b597a260a5717b721f4b7a8fe96816:7fdb09261338dc7a8c40937002c9f4e3@1",
+      "range": {
+        "VisualTime": [
+          [
+            0,
+            1
+          ],
+          [
+            660,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "object": "59b597a260a5717b721f4b7a8fe96816:2d2c39e05ea12af766971f1f11b4db35@1",
+      "range": {
+        "VisualTime": [
+          [
+            0,
+            1
+          ],
+          [
+            660,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "object": "59b597a260a5717b721f4b7a8fe96816:672704f664cdbce5bbcf2da7cab04fe4@1",
+      "range": null
+    }
+  ]
+}
