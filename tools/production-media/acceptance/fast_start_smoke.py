@@ -1,5 +1,6 @@
-"""Verify that reserved MP4 index space preserves the encoded media packets."""
+"""Verify leading MP4 indexes, encoded slices, and decoded media."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -10,8 +11,55 @@ from wordcut import program
 
 def packet_digests(path):
     argv=["ffprobe","-v","error","-show_packets","-show_data_hash","sha256",
-          "-show_entries","packet=stream_index,pts,dts,duration,data_hash","-of","json",str(path)]
+          "-show_entries","packet=stream_index,pts,dts,duration,data_hash,size,pos","-of","json",str(path)]
     return argv,json.loads(subprocess.check_output(argv))["packets"]
+
+
+def h264_units(path, packet):
+    with path.open("rb") as file:
+        file.seek(int(packet["pos"]))
+        data = file.read(int(packet["size"]))
+    offset = 0
+    units = []
+    while offset < len(data):
+        size = int.from_bytes(data[offset:offset+4],"big")
+        unit = data[offset+4:offset+4+size]
+        assert size > 0 and len(unit) == size
+        offset += 4+size
+        nal_type = unit[0] & 31
+        unregistered = nal_type == 6 and len(unit) > 1 and unit[1] == 5
+        units.append(dict(nal_type=nal_type,bytes=size,sha256=hashlib.sha256(unit).hexdigest(),
+                          unregistered_user_data=unregistered))
+    return units
+
+
+def compare(front, reference, expected_frames):
+    a, ours = packet_digests(front)
+    b, theirs = packet_digests(reference)
+    def grid(rows):
+        return [[packet[field] for field in ("stream_index","pts","dts","duration")] for packet in rows]
+    assert grid(ours) == grid(theirs)
+    assert len([row for row in ours if row["stream_index"]==0]) == expected_frames
+    encoder_metadata = []
+    for ours_packet, their_packet in zip(ours,theirs):
+        if ours_packet["data_hash"] == their_packet["data_hash"]:
+            continue
+        assert ours_packet["stream_index"] == 0, (ours_packet,their_packet)
+        left = h264_units(front,ours_packet)
+        right = h264_units(reference,their_packet)
+        assert [entry for entry in left if not entry["unregistered_user_data"]] == [
+            entry for entry in right if not entry["unregistered_user_data"]], (left,right)
+        encoder_metadata.append(dict(pts=ours_packet["pts"],tom=left,reference=right))
+    def decoded(path):
+        argv = ["ffmpeg","-v","error","-i",str(path),"-pix_fmt","yuv420p","-map","0:v:0",
+                "-an","-threads:v","1","-f","framemd5","pipe:1"]
+        output = subprocess.check_output(argv).decode()
+        assert sum(line and not line.startswith("#") for line in output.splitlines()) == expected_frames
+        return dict(argv=argv,output=output)
+    frames=[decoded(front),decoded(reference)]
+    assert frames[0]["output"] == frames[1]["output"]
+    return dict(packet_probe=[a,b],packets=ours,reference_packets=theirs,
+                different_h264_user_data=encoder_metadata,frame_digests=frames)
 
 
 def boxes(path):
@@ -33,6 +81,7 @@ def boxes(path):
 
 
 def run(tom, source, root):
+    frames = 1_800
     import os
     setup(tom,root,{"picture.mp4":source})
     script=root/"encoder"
@@ -47,8 +96,8 @@ def run(tom, source, root):
         video=bind(sdk,"picture.mp4")[0]
         audio=bind(sdk,"sound","picture.mp4",stream=1,channel=0)[0]
         plan=program("video")
-        plan["video"]["frames"]=90
-        plan["video"]["layers"][0]["end_frame"]=90
+        plan["video"]["frames"]=frames
+        plan["video"]["layers"][0]["end_frame"]=frames
         sdk.call("production_export",request="front",spec=dict(program=plan,inputs=[video,audio],
                  expected=revision(sdk),file="front.mp4",max_bytes=500*2**20))
         await_ready(sdk,"front")
@@ -69,16 +118,14 @@ def run(tom, source, root):
     argv=["ffmpeg",*direct]
     subprocess.run(argv,check=True,stdout=subprocess.DEVNULL)
     front,reference=root/"front.mp4",root/"reference.mp4"
-    a, ours=packet_digests(front)
-    b, theirs=packet_digests(reference)
-    assert ours==theirs and len([row for row in ours if row["stream_index"]==0])==90
+    proof = compare(front,reference,frames)
     layout=boxes(front)
     names=[part["type"] for part in layout]
     assert names.index("moov")<names.index("mdat")
-    record(root/"fast-start.json",dict(encoded_argv=opts,reference_argv=argv,packet_probe=[a,b],
-           packets=ours,index_layout=layout,normal_layout=boxes(reference),
-           bytes=front.stat().st_size,reference_bytes=reference.stat().st_size))
-    print("exact encoded video and audio packets, moov precedes mdat",flush=True)
+    record(root/"fast-start.json",dict(encoded_argv=opts,reference_argv=argv,
+           index_layout=layout,normal_layout=boxes(reference),
+           bytes=front.stat().st_size,reference_bytes=reference.stat().st_size,**proof))
+    print("verified coded slices, audio and decoded frames, moov precedes mdat",flush=True)
 
 
 if __name__=="__main__":
