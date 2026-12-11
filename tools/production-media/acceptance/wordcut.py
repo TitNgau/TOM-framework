@@ -134,7 +134,8 @@ def direct_measure(root, kind, run):
         argv += ["-map","0:v:0","-map","0:a:0","-t","300","-c:v","h264_videotoolbox","-allow_sw","0",
                  "-profile:v","high","-b:v","8000000","-pix_fmt","yuv420p","-af",
                  "atrim=end_sample=14400000,asetpts=PTS-STARTPTS,volume=1","-c:a","aac","-b:a","192000",
-                 "-movflags","+faststart","-f","mp4"]
+                 "-color_range","tv","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709",
+                 "-moov_size",str(4*2**20),"-f","mp4"]
     else:
         argv += ["-map","0:a:0","-vn","-af","atrim=end_sample=14400000,asetpts=PTS-STARTPTS,"
                  "aformat=sample_fmts=flt:channel_layouts=mono","-ar","48000","-c:a","libmp3lame",
