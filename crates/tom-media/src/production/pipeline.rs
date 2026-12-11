@@ -11,7 +11,7 @@ use std::{
     sync::{Arc, atomic::AtomicU64},
 };
 use tom_core::{
-    Time,
+    ContentRange, Time,
     original::{OriginalMedia, OriginalSignal},
 };
 
@@ -50,6 +50,9 @@ pub struct AudioClip {
     pub envelope: Vec<GainPoint>,
     #[serde(default)]
     pub low_pass_hz: Option<u32>,
+    /// Optional left and right contributions before the output stereo bus.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub route: Option<[f64; 2]>,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -212,11 +215,27 @@ pub struct VideoPlan {
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct AdapterUse {
+    pub input: usize,
+    pub range: Option<ContentRange>,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct AdapterPlan {
+    /// References inside the configuration address the declared uses in order.
+    pub uses: Vec<AdapterUse>,
+    pub configuration: serde_json::Value,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Program {
     Audio(AudioMix),
     AudioFile(AudioFile),
     Video(VideoPlan),
+    Adapter(AdapterPlan),
 }
 
 #[derive(Default)]
@@ -489,6 +508,7 @@ impl Execution<'_> {
                 self.worker_bytes,
                 false,
             )?,
+            Program::Adapter(_) => return Err(Error::Unsupported("adapter-specific program")),
         }
         command.arg(&destination.file);
         let child = command
@@ -552,7 +572,7 @@ impl Execution<'_> {
                 bitrate,
                 destination,
                 "s16-stereo",
-                Stdio::from(pcm.into_inner()),
+                Stdio::from(pcm),
             )?;
         } else {
             file.seek(SeekFrom::Start(0))?;
@@ -625,7 +645,6 @@ impl Execution<'_> {
         if size == 0 || size > self.output_bytes {
             return Err(Error::Limit);
         }
-        output.sync_all()?;
         Ok(size)
     }
 }
@@ -651,7 +670,7 @@ pub(super) fn seconds(time: Time) -> Result<String> {
     ))
 }
 
-fn open_input(
+pub(super) fn open_input(
     command: &mut Command,
     fd: i32,
     seek: Time,
@@ -692,6 +711,7 @@ fn compile_audio(
     }
     let mut graph = Vec::new();
     let mut labels = String::new();
+    let per_clip_routes = mix.clips.iter().any(|clip| clip.route.is_some());
     for (ordinal, clip) in mix.clips.iter().enumerate() {
         let source = media
             .get(clip.input)
@@ -743,6 +763,11 @@ fn compile_audio(
                 filters.clear();
             }
         }
+        if per_clip_routes {
+            let [left, right] = clip.route.unwrap_or([1.0, 1.0]);
+            let (left, right) = (number(left)?, number(right)?);
+            filters.push(format!("pan=stereo|c0={left}*c0|c1={right}*c0"));
+        }
         filters.push(format!("adelay={}S:all=1", clip.at));
         filters.push(format!("atrim=end_sample={}", mix.frames));
         graph.push(format!("[{stream}]{}[a{ordinal}]", filters.join(",")));
@@ -752,8 +777,9 @@ fn compile_audio(
         open_audio_input(command, *fd, "f64le", "mono", mix.rate);
     }
     let [left, right] = [number(mix.stereo[0])?, number(mix.stereo[1])?];
+    let right_source = usize::from(per_clip_routes);
     graph.push(format!(
-        "{labels}amix=inputs={}:duration=longest:normalize=0,pan=stereo|c0={left}*c0|c1={right}*c0,apad=whole_len={},atrim=end_sample={}[out]",
+        "{labels}amix=inputs={}:duration=longest:normalize=0,pan=stereo|c0={left}*c0|c1={right}*c{right_source},apad=whole_len={},atrim=end_sample={}[out]",
         mix.clips.len(), mix.frames, mix.frames));
     command.args(["-filter_complex", &graph.join(";"), "-map", "[out]"]);
     audio_sink(command, mix.aac_bitrate)
@@ -886,6 +912,7 @@ pub fn check_program(
         Program::Video(plan) => {
             compile_video(&mut command, plan, sources, &fds, workspace_bytes, false)
         }
+        Program::Adapter(_) => Err(Error::Unsupported("adapter-specific program")),
     }
 }
 
@@ -925,9 +952,9 @@ fn compile_video(
     worker_bytes: u64,
     preview: bool,
 ) -> Result<()> {
-    let Some(base) = plan.layers.first() else {
+    if plan.layers.is_empty() && !preview {
         return Err(Error::Invalid("missing visual layers".into()));
-    };
+    }
     if plan.width == 0 || plan.height == 0 || plan.width % 2 != 0 || plan.height % 2 != 0 {
         return Err(Error::Invalid(
             "even output dimensions required by this encoder adapter".into(),
@@ -977,19 +1004,21 @@ fn compile_video(
         b_frames: Some(0),
         fast_start: false,
     });
-    let full_base = base.start_frame == 0
-        && base.end_frame == plan.frames
-        && base.target
-            == (Rect {
-                x: 0,
-                y: 0,
-                width: plan.width,
-                height: plan.height,
-            })
-        && base.rotation_degrees == 0.0
-        && base.opacity == 1.0
-        && base.fade_in_frames == 0
-        && base.fade_out_frames == 0;
+    let full_base = plan.layers.first().is_some_and(|base| {
+        base.start_frame == 0
+            && base.end_frame == plan.frames
+            && base.target
+                == (Rect {
+                    x: 0,
+                    y: 0,
+                    width: plan.width,
+                    height: plan.height,
+                })
+            && base.rotation_degrees == 0.0
+            && base.opacity == 1.0
+            && base.fade_in_frames == 0
+            && base.fade_out_frames == 0
+    });
     let mut graph = Vec::new();
     let mut used = 0;
     let mut output = if full_base {
@@ -1414,7 +1443,7 @@ impl VideoPreviewStream {
             height: self.height,
             pts: i64::try_from(first).map_err(|_| Error::Limit)?,
             interval: Some(interval),
-            rgb24: Arc::from(samples),
+            rgb24: Arc::new(super::FramePixels::new(samples)),
         }))
     }
 }

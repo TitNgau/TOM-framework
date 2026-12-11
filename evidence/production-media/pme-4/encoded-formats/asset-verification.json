@@ -1,0 +1,1157 @@
+{
+  "vfr.mp4": {
+    "seconds": 0.5247615419793874,
+    "index": {
+      "probe": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_frames",
+        "-show_streams",
+        "-show_entries",
+        "stream=time_base,width,height,has_b_frames:frame=pts,best_effort_timestamp,duration",
+        "-of",
+        "json",
+        "/private/tmp/tom-pme-dev-20261211/runs/formats-output/resources/vfr.mp4"
+      ],
+      "decode": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/formats-output/resources/vfr.mp4",
+        "-map",
+        "0:v:0",
+        "-vf",
+        "scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+        "-fps_mode",
+        "passthrough",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ]
+    },
+    "origin_pts": 59059,
+    "key": "24787f5dd349755b9724d9dbb3613323:4d2bb9006b2ce0916c6afb52577d11e4@1",
+    "observed": [
+      {
+        "frame": 149,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 30,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 172800,
+          "seeks": 1
+        },
+        "height": 180,
+        "interval": [
+          [
+            "119119",
+            "10000"
+          ],
+          [
+            "3003",
+            "250"
+          ]
+        ],
+        "pts": "416416",
+        "sha256": "ad0b41325dee91fc5aaf704679434a25d6ce59904d5fe3aaa341d7051ca2fb52",
+        "width": 320
+      },
+      {
+        "frame": 75,
+        "cache": {
+          "decoded": 2,
+          "decoder_steps": 106,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 345600,
+          "seeks": 2
+        },
+        "height": 180,
+        "interval": [
+          [
+            "3003",
+            "500"
+          ],
+          [
+            "61061",
+            "10000"
+          ]
+        ],
+        "pts": "239239",
+        "sha256": "13648cf327e164604ce6a73ef7cfc761ff36c17a7a62ad83583500bf6b9298c8",
+        "width": 320
+      },
+      {
+        "frame": 3,
+        "cache": {
+          "decoded": 3,
+          "decoder_steps": 110,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 518400,
+          "seeks": 3
+        },
+        "height": 180,
+        "interval": [
+          [
+            "1001",
+            "5000"
+          ],
+          [
+            "3003",
+            "10000"
+          ]
+        ],
+        "pts": "65065",
+        "sha256": "a340907c98faa61f63f169194c4f9bdfadc8caeaf3664bafc9cd9392bc2ea6d9",
+        "width": 320
+      },
+      {
+        "frame": 1,
+        "cache": {
+          "decoded": 4,
+          "decoder_steps": 112,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 691200,
+          "seeks": 4
+        },
+        "height": 180,
+        "interval": [
+          [
+            "1001",
+            "30000"
+          ],
+          [
+            "1001",
+            "10000"
+          ]
+        ],
+        "pts": "60060",
+        "sha256": "cdda6ff90547e30a7f563548d8403e9da4804cb296319e8446bf20690e341fb2",
+        "width": 320
+      },
+      {
+        "frame": 0,
+        "cache": {
+          "decoded": 5,
+          "decoder_steps": 113,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 864000,
+          "seeks": 5
+        },
+        "height": 180,
+        "interval": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1001",
+            "30000"
+          ]
+        ],
+        "pts": "59059",
+        "sha256": "f4aee080ae002c06341209183ddd9e635d1027865e64b49fa5ce771a787b3449",
+        "width": 320
+      }
+    ],
+    "points": 150,
+    "source_sha256": "5f03c7930e66314735b84cd122c8137346b385517e12a33c8a60bc8d8e82f9f8",
+    "source": {
+      "evidence": {
+        "channel": null,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "container_sha256": [
+          95,
+          3,
+          199,
+          147,
+          14,
+          102,
+          49,
+          71,
+          53,
+          184,
+          76,
+          209,
+          34,
+          200,
+          19,
+          115,
+          70,
+          179,
+          133,
+          81,
+          126,
+          18,
+          163,
+          60,
+          138,
+          96,
+          188,
+          141,
+          142,
+          130,
+          249,
+          248
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source display timestamps",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": null,
+          "channel_layout": null,
+          "codec": "h264",
+          "source_start": [
+            59059,
+            30000
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            30000
+          ]
+        }
+      },
+      "key": "24787f5dd349755b9724d9dbb3613323:4d2bb9006b2ce0916c6afb52577d11e4@1",
+      "signal": {
+        "visual": {
+          "color_primaries": null,
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": null,
+          "constant_rate": null,
+          "duration": [
+            3003,
+            250
+          ],
+          "frames": 150,
+          "height": 180,
+          "index_sha256": [
+            125,
+            233,
+            144,
+            197,
+            137,
+            46,
+            42,
+            229,
+            13,
+            133,
+            30,
+            249,
+            7,
+            20,
+            202,
+            221,
+            122,
+            161,
+            199,
+            71,
+            219,
+            57,
+            226,
+            224,
+            49,
+            7,
+            130,
+            208,
+            203,
+            220,
+            145,
+            161
+          ],
+          "pixel_format": "yuv420p",
+          "rotation": 0,
+          "width": 320
+        }
+      },
+      "source_bytes": 241229
+    }
+  },
+  "fraction.mp4": {
+    "seconds": 0.38533229200402275,
+    "index": {
+      "probe": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_frames",
+        "-show_streams",
+        "-show_entries",
+        "stream=time_base,width,height,has_b_frames:frame=pts,best_effort_timestamp,duration",
+        "-of",
+        "json",
+        "/private/tmp/tom-pme-dev-20261211/runs/formats-output/resources/fraction.mp4"
+      ],
+      "decode": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/formats-output/resources/fraction.mp4",
+        "-map",
+        "0:v:0",
+        "-vf",
+        "scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+        "-fps_mode",
+        "passthrough",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ]
+    },
+    "origin_pts": 0,
+    "key": "24787f5dd349755b9724d9dbb3613323:4c86348e0ab97c3b257136f633f06400@1",
+    "observed": [
+      {
+        "frame": 359,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 60,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 172800,
+          "seeks": 1
+        },
+        "height": 180,
+        "interval": [
+          [
+            "359359",
+            "30000"
+          ],
+          [
+            "3003",
+            "250"
+          ]
+        ],
+        "pts": "359359",
+        "sha256": "b5104a02006837fb3621b865cb003f6e2f325c5303a68323578153ceaa331f33",
+        "width": 320
+      },
+      {
+        "frame": 180,
+        "cache": {
+          "decoded": 2,
+          "decoder_steps": 91,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 345600,
+          "seeks": 2
+        },
+        "height": 180,
+        "interval": [
+          [
+            "3003",
+            "500"
+          ],
+          [
+            "181181",
+            "30000"
+          ]
+        ],
+        "pts": "180180",
+        "sha256": "d9c3680704b3459c981c302cb64b834818e3cc6a9cf69550026fe7c59b738ff7",
+        "width": 320
+      },
+      {
+        "frame": 3,
+        "cache": {
+          "decoded": 3,
+          "decoder_steps": 95,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 518400,
+          "seeks": 3
+        },
+        "height": 180,
+        "interval": [
+          [
+            "1001",
+            "10000"
+          ],
+          [
+            "1001",
+            "7500"
+          ]
+        ],
+        "pts": "3003",
+        "sha256": "cf8e31861ab689d0634fab7825eee5e8ab99a94b6fda3db6446537def15e9989",
+        "width": 320
+      },
+      {
+        "frame": 1,
+        "cache": {
+          "decoded": 4,
+          "decoder_steps": 97,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 691200,
+          "seeks": 4
+        },
+        "height": 180,
+        "interval": [
+          [
+            "1001",
+            "30000"
+          ],
+          [
+            "1001",
+            "15000"
+          ]
+        ],
+        "pts": "1001",
+        "sha256": "3ddf124db33c24e47fd5cee7bd1768e0995b329a7a6b1cb600cf1bd9cbb6379f",
+        "width": 320
+      },
+      {
+        "frame": 0,
+        "cache": {
+          "decoded": 5,
+          "decoder_steps": 98,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 864000,
+          "seeks": 5
+        },
+        "height": 180,
+        "interval": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1001",
+            "30000"
+          ]
+        ],
+        "pts": "0",
+        "sha256": "b872534ee62fda7e87a64bed7a8bcf323432bfa54e2f849f4b45e7b1e1c55943",
+        "width": 320
+      }
+    ],
+    "points": 360,
+    "source_sha256": "674ac50e08e4973895d084d082089e4de8d2de684f6a6fcdf3a7eaf6cdfdb7a9",
+    "source": {
+      "evidence": {
+        "channel": null,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "container_sha256": [
+          103,
+          74,
+          197,
+          14,
+          8,
+          228,
+          151,
+          56,
+          149,
+          208,
+          132,
+          208,
+          130,
+          8,
+          158,
+          77,
+          232,
+          210,
+          222,
+          104,
+          79,
+          106,
+          111,
+          205,
+          243,
+          167,
+          234,
+          246,
+          205,
+          253,
+          183,
+          169
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source display timestamps",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": null,
+          "channel_layout": null,
+          "codec": "h264",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            30000
+          ]
+        }
+      },
+      "key": "24787f5dd349755b9724d9dbb3613323:4c86348e0ab97c3b257136f633f06400@1",
+      "signal": {
+        "visual": {
+          "color_primaries": null,
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": null,
+          "constant_rate": [
+            30000,
+            1001
+          ],
+          "duration": [
+            3003,
+            250
+          ],
+          "frames": 360,
+          "height": 180,
+          "index_sha256": [
+            159,
+            237,
+            242,
+            111,
+            245,
+            171,
+            188,
+            189,
+            27,
+            185,
+            46,
+            139,
+            125,
+            219,
+            7,
+            170,
+            167,
+            251,
+            191,
+            40,
+            4,
+            245,
+            171,
+            32,
+            194,
+            92,
+            237,
+            225,
+            4,
+            81,
+            169,
+            149
+          ],
+          "pixel_format": "yuv420p",
+          "rotation": 0,
+          "width": 320
+        }
+      },
+      "source_bytes": 396083
+    }
+  },
+  "prores.mov": {
+    "seconds": 0.396721167024225,
+    "index": {
+      "probe": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_frames",
+        "-show_streams",
+        "-show_entries",
+        "stream=time_base,width,height,has_b_frames:frame=pts,best_effort_timestamp,duration",
+        "-of",
+        "json",
+        "/private/tmp/tom-pme-dev-20261211/runs/formats-output/resources/prores.mov"
+      ],
+      "decode": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/formats-output/resources/prores.mov",
+        "-map",
+        "0:v:0",
+        "-vf",
+        "scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+        "-fps_mode",
+        "passthrough",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ]
+    },
+    "origin_pts": 0,
+    "key": "24787f5dd349755b9724d9dbb3613323:c4fb52dea51498e825f6b636a225bfed@1",
+    "observed": [
+      {
+        "frame": 359,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 1,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 172800,
+          "seeks": 1
+        },
+        "height": 180,
+        "interval": [
+          [
+            "359359",
+            "30000"
+          ],
+          [
+            "3003",
+            "250"
+          ]
+        ],
+        "pts": "359359",
+        "sha256": "62400e2ddd5f5e6f48e4fed58b6bd061e82d2b795d435ef864c281c181a3d5dc",
+        "width": 320
+      },
+      {
+        "frame": 180,
+        "cache": {
+          "decoded": 2,
+          "decoder_steps": 2,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 345600,
+          "seeks": 2
+        },
+        "height": 180,
+        "interval": [
+          [
+            "3003",
+            "500"
+          ],
+          [
+            "181181",
+            "30000"
+          ]
+        ],
+        "pts": "180180",
+        "sha256": "c6358946b97068dc367b07e5990258a88100a1ce91a76eca0a9964ae6b4ae0de",
+        "width": 320
+      },
+      {
+        "frame": 3,
+        "cache": {
+          "decoded": 3,
+          "decoder_steps": 3,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 518400,
+          "seeks": 3
+        },
+        "height": 180,
+        "interval": [
+          [
+            "1001",
+            "10000"
+          ],
+          [
+            "1001",
+            "7500"
+          ]
+        ],
+        "pts": "3003",
+        "sha256": "1a8364ccfd36a7cea1f678eba550ac98bfc9e22548df8838e04d8254d74347fa",
+        "width": 320
+      },
+      {
+        "frame": 1,
+        "cache": {
+          "decoded": 4,
+          "decoder_steps": 4,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 691200,
+          "seeks": 4
+        },
+        "height": 180,
+        "interval": [
+          [
+            "1001",
+            "30000"
+          ],
+          [
+            "1001",
+            "15000"
+          ]
+        ],
+        "pts": "1001",
+        "sha256": "dbc0a86ceabaf3f9d06272ae99dad86e88d93241bd4e44080ab6cf739f140bad",
+        "width": 320
+      },
+      {
+        "frame": 0,
+        "cache": {
+          "decoded": 5,
+          "decoder_steps": 5,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 864000,
+          "seeks": 5
+        },
+        "height": 180,
+        "interval": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1001",
+            "30000"
+          ]
+        ],
+        "pts": "0",
+        "sha256": "a7e47ee6b8f28c29147b60bee245d37ccc9e5caf338aad436fcf5c42aa3da337",
+        "width": 320
+      }
+    ],
+    "points": 360,
+    "source_sha256": "6de1650c2c190032244b9a37fc755a77aa0aaa5a3106457c5cab762e58d10161",
+    "source": {
+      "evidence": {
+        "channel": null,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "container_sha256": [
+          109,
+          225,
+          101,
+          12,
+          44,
+          25,
+          0,
+          50,
+          36,
+          75,
+          154,
+          55,
+          252,
+          117,
+          90,
+          119,
+          170,
+          10,
+          170,
+          90,
+          49,
+          6,
+          69,
+          124,
+          92,
+          171,
+          118,
+          46,
+          88,
+          209,
+          1,
+          97
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source display timestamps",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": null,
+          "channel_layout": null,
+          "codec": "prores",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            30000
+          ]
+        }
+      },
+      "key": "24787f5dd349755b9724d9dbb3613323:c4fb52dea51498e825f6b636a225bfed@1",
+      "signal": {
+        "visual": {
+          "color_primaries": null,
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": null,
+          "constant_rate": [
+            30000,
+            1001
+          ],
+          "duration": [
+            3003,
+            250
+          ],
+          "frames": 360,
+          "height": 180,
+          "index_sha256": [
+            80,
+            91,
+            55,
+            238,
+            91,
+            139,
+            255,
+            231,
+            80,
+            235,
+            19,
+            45,
+            205,
+            100,
+            15,
+            123,
+            104,
+            231,
+            5,
+            196,
+            55,
+            1,
+            198,
+            113,
+            7,
+            144,
+            29,
+            120,
+            248,
+            154,
+            239,
+            101
+          ],
+          "pixel_format": "yuv422p10le",
+          "rotation": 0,
+          "width": 320
+        }
+      },
+      "source_bytes": 8050510
+    }
+  },
+  "coded-hevc.mp4": {
+    "seconds": 0.8934807499754243,
+    "index": {
+      "probe": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_frames",
+        "-show_streams",
+        "-show_entries",
+        "stream=time_base,width,height,has_b_frames:frame=pts,best_effort_timestamp,duration",
+        "-of",
+        "json",
+        "/private/tmp/tom-pme-dev-20261211/runs/formats-output/resources/coded-hevc.mp4"
+      ],
+      "decode": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/formats-output/resources/coded-hevc.mp4",
+        "-map",
+        "0:v:0",
+        "-vf",
+        "scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+        "-fps_mode",
+        "passthrough",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ]
+    },
+    "origin_pts": 0,
+    "key": "24787f5dd349755b9724d9dbb3613323:8b93eaf86f62e1e5f492536bf2182247@1",
+    "observed": [
+      {
+        "frame": 359,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 120,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 172800,
+          "seeks": 1
+        },
+        "height": 180,
+        "interval": [
+          [
+            "359359",
+            "30000"
+          ],
+          [
+            "3003",
+            "250"
+          ]
+        ],
+        "pts": "359359",
+        "sha256": "b204de19ee09f87a538d8f5e9d7f0f9df14bd9844d8f11647bff00f41e5ff50f",
+        "width": 320
+      },
+      {
+        "frame": 180,
+        "cache": {
+          "decoded": 2,
+          "decoder_steps": 181,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 345600,
+          "seeks": 2
+        },
+        "height": 180,
+        "interval": [
+          [
+            "3003",
+            "500"
+          ],
+          [
+            "181181",
+            "30000"
+          ]
+        ],
+        "pts": "180180",
+        "sha256": "70bb57f3c45759509da61e6f436d060d9adc00daa5d3ac298575d765d4de3d0e",
+        "width": 320
+      },
+      {
+        "frame": 3,
+        "cache": {
+          "decoded": 3,
+          "decoder_steps": 185,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 518400,
+          "seeks": 3
+        },
+        "height": 180,
+        "interval": [
+          [
+            "1001",
+            "10000"
+          ],
+          [
+            "1001",
+            "7500"
+          ]
+        ],
+        "pts": "3003",
+        "sha256": "b4408f499c120f2117bba38fca18ece68e6dc81e8ea34af7ab66640a0c397242",
+        "width": 320
+      },
+      {
+        "frame": 1,
+        "cache": {
+          "decoded": 4,
+          "decoder_steps": 187,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 691200,
+          "seeks": 4
+        },
+        "height": 180,
+        "interval": [
+          [
+            "1001",
+            "30000"
+          ],
+          [
+            "1001",
+            "15000"
+          ]
+        ],
+        "pts": "1001",
+        "sha256": "a2131a507495c9a227d7bf6a890abe56f6b1b5cb0a8bb8abb338b2b932e5f2fe",
+        "width": 320
+      },
+      {
+        "frame": 0,
+        "cache": {
+          "decoded": 5,
+          "decoder_steps": 188,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 864000,
+          "seeks": 5
+        },
+        "height": 180,
+        "interval": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1001",
+            "30000"
+          ]
+        ],
+        "pts": "0",
+        "sha256": "dd8ec051c8dd0ae00bb843b8580ab3e573df42ee9a10835ea006ae89aa48324f",
+        "width": 320
+      }
+    ],
+    "points": 360,
+    "source_sha256": "50ccfe1008e036441c782edb4560800301bbc7aef8f81b011defd71ca81d2b8e",
+    "source": {
+      "evidence": {
+        "channel": null,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2",
+        "container_sha256": [
+          80,
+          204,
+          254,
+          16,
+          8,
+          224,
+          54,
+          68,
+          28,
+          120,
+          46,
+          219,
+          69,
+          96,
+          128,
+          3,
+          1,
+          187,
+          199,
+          174,
+          248,
+          248,
+          27,
+          1,
+          29,
+          239,
+          215,
+          28,
+          168,
+          29,
+          43,
+          142
+        ],
+        "implementation": "ffprobe-cli-v1/9.0.1",
+        "interpretation": "source display timestamps",
+        "provider": "tom.ffmpeg.original",
+        "role": null,
+        "stream": {
+          "channel_count": null,
+          "channel_layout": null,
+          "codec": "hevc",
+          "source_start": [
+            0,
+            1
+          ],
+          "stream": 0,
+          "time_base": [
+            1,
+            30000
+          ]
+        }
+      },
+      "key": "24787f5dd349755b9724d9dbb3613323:8b93eaf86f62e1e5f492536bf2182247@1",
+      "signal": {
+        "visual": {
+          "color_primaries": null,
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": null,
+          "constant_rate": [
+            30000,
+            1001
+          ],
+          "duration": [
+            3003,
+            250
+          ],
+          "frames": 360,
+          "height": 180,
+          "index_sha256": [
+            8,
+            120,
+            242,
+            230,
+            55,
+            9,
+            23,
+            126,
+            184,
+            49,
+            160,
+            1,
+            82,
+            108,
+            68,
+            236,
+            47,
+            48,
+            144,
+            84,
+            251,
+            69,
+            93,
+            190,
+            206,
+            248,
+            192,
+            49,
+            5,
+            84,
+            166,
+            224
+          ],
+          "pixel_format": "yuv420p",
+          "rotation": 0,
+          "width": 320
+        }
+      },
+      "source_bytes": 311345
+    }
+  },
+  "audio_range": {
+    "argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/formats-output/resources/sound.wav",
+      "-af",
+      "atrim=start_sample=1234:end_sample=3199,pan=mono|c0=c1",
+      "-c:a",
+      "pcm_s24le",
+      "-f",
+      "s24le",
+      "-"
+    ],
+    "bytes": 5895,
+    "sha256": "5e35d3ab576a6401ce0e58ca83ed94105328fbbca45afd97df2a6f1299fe9786"
+  }
+}

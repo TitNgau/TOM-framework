@@ -12,7 +12,7 @@ from exports import rect
 from extended import png
 
 sys.path.insert(0, str(ROOT / "adapters/ffmpeg"))
-from timeline import Settings, Timeline, render, save_configuration, reopen_configuration
+from timeline import RenderCancelled, Settings, Timeline, render, save_configuration, reopen_configuration
 
 
 def configuration(smoke):
@@ -82,7 +82,7 @@ def verify(path, expected, evidence):
                                                  audio_sha256=sha.hexdigest(),sha256=digest(path)))
 
 
-def run(binary, root, test_input):
+def run(binary, root, test_input, cancel_test):
     smoke=test_input is not None
     if smoke:
         fixture(binary, root, test_input)
@@ -102,12 +102,31 @@ def run(binary, root, test_input):
     try:
         config, audio, picture = reopen_configuration(sdk.call,computation)
         auth = Timeline(sdk.call,revision(sdk))
-        output = render(auth,root,"mixed.mp4",config,audio,picture,root/"mixed-windows.jsonl")
+        def stopped():
+            if not cancel_test:
+                return False
+            try:
+                current=sdk.call("production_progress",request="timeline-window-0",role="observer")
+            except RuntimeError:
+                return False
+            return current["frames"]>=3
+        try:
+            output = render(auth,root,"mixed.mp4",config,audio,picture,root/"mixed-windows.jsonl",cancelled=stopped)
+        except RenderCancelled:
+            assert cancel_test and not (root/"mixed.mp4").exists() and not (root/".timeline-output").exists()
+            state=sdk.call("production_task",request="timeline-window-0",role="observer")
+            assert state["state"]=="cancelled",state
+            record(root/"mixed-cancelled.json",state)
+            return
+        assert not cancel_test
         record(root/"mixed-output.json",output)
     finally:
         sdk.close()
     verify(root/"mixed.mp4",config.frames,root)
-    print(json.dumps(output),flush=True)
+    if not smoke:
+        from mixed_spotcheck import run as check_content
+        check_content(binary,root)
+    print(json.dumps({key:output[key] for key in ("seconds","windows","output_bytes","control_p95_ms")}),flush=True)
 
 
 if __name__=="__main__":
@@ -115,5 +134,8 @@ if __name__=="__main__":
     parser.add_argument("tom",type=Path)
     parser.add_argument("root",type=Path)
     parser.add_argument("--smoke-source",type=Path)
+    parser.add_argument("--cancel-smoke",action="store_true")
     args=parser.parse_args()
-    run(args.tom.resolve(),args.root.resolve(),args.smoke_source.resolve() if args.smoke_source else None)
+    if args.cancel_smoke and not args.smoke_source:
+        parser.error("--cancel-smoke requires --smoke-source")
+    run(args.tom.resolve(),args.root.resolve(),args.smoke_source.resolve() if args.smoke_source else None,args.cancel_smoke)

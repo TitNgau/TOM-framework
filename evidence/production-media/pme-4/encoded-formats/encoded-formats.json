@@ -1,0 +1,237 @@
+{
+  "prores": {
+    "config": {
+      "configuration": "{\"program\":{\"video\":{\"width\":320,\"height\":180,\"rate\":[30000,1001],\"frames\":60,\"layers\":[{\"input\":0,\"source\":[0,1],\"start_frame\":0,\"end_frame\":60,\"target\":{\"x\":0,\"y\":0,\"width\":320,\"height\":180},\"crop\":null,\"flip_x\":false,\"rotation_degrees\":0.0,\"opacity\":1.0,\"fade_in_frames\":0,\"fade_out_frames\":0,\"sampling\":\"lanczos\",\"paint\":null}],\"audio\":null,\"codec\":\"prores\",\"container\":\"mov\",\"bitrate\":3000000,\"hardware_decode\":false,\"tuning\":null}},\"inputs\":[\"24787f5dd349755b9724d9dbb3613323:c4fb52dea51498e825f6b636a225bfed@1\"],\"previous\":null}",
+      "configuration_sha256": "dffff0fab99fc02973af6ad35c79e13837445e958d7cc40a69c00810b1dab674",
+      "definition": {
+        "configuration_schema": "tom.production.program.1",
+        "implementation": "tom.ffmpeg.streaming",
+        "version": 1
+      },
+      "key": "24787f5dd349755b9724d9dbb3613323:1c47c62d55fadbf86b2c0479c289de00@1",
+      "use_inputs": [
+        {
+          "object": "24787f5dd349755b9724d9dbb3613323:c4fb52dea51498e825f6b636a225bfed@1",
+          "range": {
+            "VisualTime": [
+              [
+                0,
+                1
+              ],
+              [
+                1001,
+                500
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "probe_argv": [
+      "ffprobe",
+      "-v",
+      "error",
+      "-show_streams",
+      "-of",
+      "json",
+      "/private/tmp/tom-pme-dev-20261211/runs/formats-output/representative.mov"
+    ],
+    "streams": {
+      "index": 0,
+      "codec_name": "prores",
+      "codec_long_name": "Apple ProRes (iCodec Pro)",
+      "profile": "Standard",
+      "codec_type": "video",
+      "codec_tag_string": "apcn",
+      "codec_tag": "0x6e637061",
+      "width": 320,
+      "height": 180,
+      "coded_width": 320,
+      "coded_height": 180,
+      "has_b_frames": 0,
+      "sample_aspect_ratio": "1:1",
+      "display_aspect_ratio": "16:9",
+      "pix_fmt": "yuv422p10le",
+      "level": -99,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "field_order": "progressive",
+      "id": "0x1",
+      "r_frame_rate": "30000/1001",
+      "avg_frame_rate": "30000/1001",
+      "time_base": "1/90000",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 180180,
+      "duration": "2.002000",
+      "bit_rate": "4951096",
+      "bits_per_raw_sample": "10",
+      "nb_frames": "60",
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "handler_name": "VideoHandler",
+        "vendor_id": "FFMP",
+        "encoder": "Lavc63.1.101 prores_aw"
+      }
+    },
+    "decode_argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/formats-output/representative.mov",
+      "-map",
+      "0:v:0",
+      "-c:v",
+      "rawvideo",
+      "-threads:v",
+      "1",
+      "-pix_fmt",
+      "yuv422p10le",
+      "-f",
+      "rawvideo",
+      "-"
+    ],
+    "decoded_sha256": "a354c55b24ebf10c994b9927f555020bf38f0f913b00e6d1d0a4d7e72f581f88",
+    "file_sha256": "e4252c7076d93a2f1a5061c6e0c5d1194720d9a2f739452760d26ea1fc0632fb"
+  },
+  "hevc_videotoolbox": {
+    "config": {
+      "configuration": "{\"program\":{\"video\":{\"width\":320,\"height\":180,\"rate\":[30000,1001],\"frames\":60,\"layers\":[{\"input\":0,\"source\":[0,1],\"start_frame\":0,\"end_frame\":60,\"target\":{\"x\":0,\"y\":0,\"width\":320,\"height\":180},\"crop\":null,\"flip_x\":false,\"rotation_degrees\":0.0,\"opacity\":1.0,\"fade_in_frames\":0,\"fade_out_frames\":0,\"sampling\":\"lanczos\",\"paint\":null}],\"audio\":null,\"codec\":\"hevc_videotoolbox\",\"container\":\"mp4\",\"bitrate\":3000000,\"hardware_decode\":false,\"tuning\":null}},\"inputs\":[\"24787f5dd349755b9724d9dbb3613323:c4fb52dea51498e825f6b636a225bfed@1\"],\"previous\":null}",
+      "configuration_sha256": "5c62133efc9bd8c3ce3cb80f9d74911c25dc8642459387a43e2dd76e449992da",
+      "definition": {
+        "configuration_schema": "tom.production.program.1",
+        "implementation": "tom.ffmpeg.streaming",
+        "version": 1
+      },
+      "key": "24787f5dd349755b9724d9dbb3613323:a6608a6b2f1690e9ea1451d687102172@1",
+      "use_inputs": [
+        {
+          "object": "24787f5dd349755b9724d9dbb3613323:c4fb52dea51498e825f6b636a225bfed@1",
+          "range": {
+            "VisualTime": [
+              [
+                0,
+                1
+              ],
+              [
+                1001,
+                500
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "probe_argv": [
+      "ffprobe",
+      "-v",
+      "error",
+      "-show_streams",
+      "-of",
+      "json",
+      "/private/tmp/tom-pme-dev-20261211/runs/formats-output/representative.mp4"
+    ],
+    "streams": {
+      "index": 0,
+      "codec_name": "hevc",
+      "codec_long_name": "H.265 / HEVC (High Efficiency Video Coding)",
+      "profile": "Main",
+      "codec_type": "video",
+      "codec_tag_string": "hev1",
+      "codec_tag": "0x31766568",
+      "width": 320,
+      "height": 180,
+      "coded_width": 320,
+      "coded_height": 192,
+      "has_b_frames": 0,
+      "sample_aspect_ratio": "1:1",
+      "display_aspect_ratio": "16:9",
+      "pix_fmt": "yuv420p",
+      "level": 63,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "chroma_location": "left",
+      "field_order": "progressive",
+      "view_ids_available": "",
+      "view_pos_available": "",
+      "id": "0x1",
+      "r_frame_rate": "30000/1001",
+      "avg_frame_rate": "30000/1001",
+      "time_base": "1/90000",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 180180,
+      "duration": "2.002000",
+      "bit_rate": "2348627",
+      "nb_frames": "60",
+      "extradata_size": 110,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "encoder": "Lavc63.1.101 hevc_videotoolbox"
+      }
+    },
+    "decode_argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/formats-output/representative.mp4",
+      "-map",
+      "0:v:0",
+      "-c:v",
+      "rawvideo",
+      "-threads:v",
+      "1",
+      "-pix_fmt",
+      "yuv420p",
+      "-f",
+      "rawvideo",
+      "-"
+    ],
+    "decoded_sha256": "0ee7b5ed40c7def6ba1b94765e4d88d9f8b6b854ad052d5a42a277ce69bc8b0e",
+    "file_sha256": "e3f068d34fc000ac3695ebb3514d55b98a3ff2859adb9822cbd819ed6c32037f"
+  }
+}

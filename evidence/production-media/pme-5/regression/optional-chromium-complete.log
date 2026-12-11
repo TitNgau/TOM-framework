@@ -1,0 +1,12 @@
+    Blocking waiting for file lock on build directory
+   Compiling tom-sdk v2.0.0 (/private/tmp/tom-pme-dev-20261211/TOM-framework/crates/tom-sdk)
+    Finished `release` profile [optimized] target(s) in 6.43s
+     Running tests/f4_cancel.rs (/private/tmp/tom-pme-dev-20261211/target/release/deps/f4_cancel-5270c7a6e2a84fd7)
+
+running 1 test
+tom.chromium started pid=18933
+real Chromium pid=18933 cancelled and reaped; no output and scratch removed
+test real_chromium_is_reaped_when_public_rust_request_is_cancelled ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 1.05s
+

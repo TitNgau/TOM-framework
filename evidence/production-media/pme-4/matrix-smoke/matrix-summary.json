@@ -1,0 +1,130 @@
+{
+  "1080p30-1": {
+    "rounds": [
+      {
+        "seconds": 3.118946207978297,
+        "direct_seconds": 3.203370833012741,
+        "control_p95_ms": 0.3997089806944132,
+        "throughput_ratio": 1.027068317118931,
+        "actual_frames": 120
+      }
+    ],
+    "seconds": 3.118946207978297,
+    "direct_seconds": 3.203370833012741,
+    "ratio": 1.027068317118931,
+    "fps": 38.47453338343532,
+    "nominal_duration_s": 4
+  },
+  "1080p30-2": {
+    "rounds": [
+      {
+        "seconds": 3.1128219999955036,
+        "direct_seconds": 3.196596583002247,
+        "control_p95_ms": 0.4764999612234533,
+        "throughput_ratio": 1.0269127444508117,
+        "actual_frames": 120
+      }
+    ],
+    "seconds": 3.1128219999955036,
+    "direct_seconds": 3.196596583002247,
+    "ratio": 1.0269127444508117,
+    "fps": 38.550228699287445,
+    "nominal_duration_s": 4
+  },
+  "1080p60-1": {
+    "rounds": [
+      {
+        "seconds": 5.756674957985524,
+        "direct_seconds": 5.892949582950678,
+        "control_p95_ms": 0.38079102523624897,
+        "throughput_ratio": 1.0236724543177684,
+        "actual_frames": 240
+      }
+    ],
+    "seconds": 5.756674957985524,
+    "direct_seconds": 5.892949582950678,
+    "ratio": 1.0236724543177684,
+    "fps": 41.69073323604586,
+    "nominal_duration_s": 4
+  },
+  "1080p60-2": {
+    "rounds": [
+      {
+        "seconds": 5.843123500002548,
+        "direct_seconds": 5.84952745802002,
+        "control_p95_ms": 0.4372499533928931,
+        "throughput_ratio": 1.0010959819722225,
+        "actual_frames": 240
+      }
+    ],
+    "seconds": 5.843123500002548,
+    "direct_seconds": 5.84952745802002,
+    "ratio": 1.0010959819722225,
+    "fps": 41.07392219245329,
+    "nominal_duration_s": 4
+  },
+  "2160p30-1": {
+    "rounds": [
+      {
+        "seconds": 4.81436975003453,
+        "direct_seconds": 4.820419084047899,
+        "control_p95_ms": 0.34733297070488334,
+        "throughput_ratio": 1.0012565162892455,
+        "actual_frames": 120
+      }
+    ],
+    "seconds": 4.81436975003453,
+    "direct_seconds": 4.820419084047899,
+    "ratio": 1.0012565162892455,
+    "fps": 24.92538093883199,
+    "nominal_duration_s": 4
+  },
+  "2160p30-2": {
+    "rounds": [
+      {
+        "seconds": 4.805204875010531,
+        "direct_seconds": 4.786203375027981,
+        "control_p95_ms": 0.3962090122513473,
+        "throughput_ratio": 0.9960456420742083,
+        "actual_frames": 120
+      }
+    ],
+    "seconds": 4.805204875010531,
+    "direct_seconds": 4.786203375027981,
+    "ratio": 0.9960456420742083,
+    "fps": 24.972920639463265,
+    "nominal_duration_s": 4
+  },
+  "2160p60-1": {
+    "rounds": [
+      {
+        "seconds": 9.027872083010152,
+        "direct_seconds": 9.135123333020601,
+        "control_p95_ms": 0.42345799738541245,
+        "throughput_ratio": 1.0118800143626634,
+        "actual_frames": 240
+      }
+    ],
+    "seconds": 9.027872083010152,
+    "direct_seconds": 9.135123333020601,
+    "ratio": 1.0118800143626634,
+    "fps": 26.584337681485746,
+    "nominal_duration_s": 4
+  },
+  "2160p60-2": {
+    "rounds": [
+      {
+        "seconds": 9.018277874973137,
+        "direct_seconds": 9.130853999988176,
+        "control_p95_ms": 0.4848749958910048,
+        "throughput_ratio": 1.0124831067057107,
+        "actual_frames": 240
+      }
+    ],
+    "seconds": 9.018277874973137,
+    "direct_seconds": 9.130853999988176,
+    "ratio": 1.0124831067057107,
+    "fps": 26.61261976258576,
+    "nominal_duration_s": 4
+  }
+}

@@ -78,6 +78,7 @@ pub type Result<T> = std::result::Result<T, Error>;
 pub struct Cancel {
     flag: Arc<AtomicBool>,
     deadline: Option<std::time::Instant>,
+    parent: Option<Arc<Cancel>>,
 }
 impl Cancel {
     pub fn cancel(&self) {
@@ -93,7 +94,18 @@ impl Cancel {
             ..Self::default()
         })
     }
+    /// Cancellation propagates to a child while the child can stop independently.
+    pub fn child(&self) -> Self {
+        Self {
+            parent: Some(Arc::new(self.clone())),
+            ..Self::default()
+        }
+    }
+
     pub fn check(&self) -> Result<()> {
+        if let Some(parent) = &self.parent {
+            parent.check()?;
+        }
         if self.flag.load(Ordering::Relaxed) {
             Err(Error::Cancelled)
         } else if self

@@ -137,6 +137,11 @@ fn uses(program: &Program, media: &[&OriginalMedia]) -> Result<Vec<ObjectInput>>
             }
             Ok(uses)
         }
+        Program::Adapter(plan) => plan
+            .uses
+            .iter()
+            .map(|slot| input(media, slot.input, slot.range.clone()))
+            .collect(),
     }
 }
 
@@ -293,6 +298,7 @@ impl Session {
             Program::Audio(mix) => mix.clips.len(),
             Program::AudioFile(_) => 1,
             Program::Video(video) => video.layers.len() + usize::from(video.audio.is_some()),
+            Program::Adapter(plan) => plan.uses.len(),
         };
         if media.len() > self.production.policy.max_inputs_per_worker
             || occurrences > self.production.policy.max_inputs_per_worker

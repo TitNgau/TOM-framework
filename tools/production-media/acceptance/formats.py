@@ -88,7 +88,35 @@ def argv_summary(probe, decode):
     return dict(probe=probe, decode=decode)
 
 
-def run(binary, root, live):
+def check_encoders(sdk, root, key):
+    outs={}
+    for codec,container,name,pixels in (
+            ("prores","mov","representative.mov","yuv422p10le"),
+            ("hevc_videotoolbox","mp4","representative.mp4","yuv420p")):
+        extent=60
+        program=dict(video=dict(width=320,height=180,rate=[30000,1001],frames=extent,
+            layers=[layer(0,0,extent,rect(0,0,320,180))],audio=None,codec=codec,container=container,
+            bitrate=3_000_000,hardware_decode=False))
+        selected=sdk.call("production_save_program",expected=revision(sdk),spec=dict(program=program,inputs=[key]))
+        sdk.call("production_run_program",request=codec,spec=dict(computation=selected["key"],
+            expected=revision(sdk),file=name,max_bytes=GIB))
+        await_ready(sdk,codec)
+        commit(sdk,codec)
+        output=root/name
+        probe=["ffprobe","-v","error","-show_streams","-of","json",str(output)]
+        video,=json.loads(subprocess.check_output(probe))["streams"]
+        assert (video["codec_name"],video["width"],video["height"],video["pix_fmt"],video["avg_frame_rate"],
+                int(video["nb_frames"]))==(codec.split("_")[0],320,180,pixels,"30000/1001",extent),video
+        decode=["ffmpeg","-v","error","-i",str(output),"-map","0:v:0","-c:v","rawvideo","-threads:v","1",
+                "-pix_fmt",pixels,"-f","rawvideo","-"]
+        decoded=subprocess.check_output(decode)
+        assert len(decoded)==extent*320*180*(4 if container=="mov" else 3/2)
+        outs[codec]=dict(config=selected,probe_argv=probe,streams=video,decode_argv=decode,
+                        decoded_sha256=hashlib.sha256(decoded).hexdigest(),file_sha256=digest(output))
+    record(root/"encoded-formats.json",outs)
+
+
+def run(binary, root, live, check_output_formats):
     fixtures = generate(root.with_name(root.name+"-fixtures"), live)
     setup(binary, root, fixtures)
     s = Server(binary, root)
@@ -134,6 +162,8 @@ def run(binary, root, live):
                                                                       file="composite.mkv",max_bytes=GIB))
         await_ready(s,"rotated")
         commit(s,"rotated")
+        if check_output_formats:
+            check_encoders(s,root,assets["prores.mov"])
         s.call("save")
     finally:
         s.close()
@@ -168,5 +198,6 @@ if __name__=="__main__":
     parser.add_argument("tom",type=Path)
     parser.add_argument("root",type=Path)
     parser.add_argument("--live",type=Path)
+    parser.add_argument("--check-encoders",action="store_true")
     args=parser.parse_args()
-    run(args.tom.resolve(),args.root.resolve(),args.live)
+    run(args.tom.resolve(),args.root.resolve(),args.live,args.check_encoders)

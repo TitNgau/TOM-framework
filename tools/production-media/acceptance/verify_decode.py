@@ -1,5 +1,6 @@
 """Independently decode every displayed video frame and account for AAC padding."""
 import argparse
+from fractions import Fraction
 import hashlib
 import json
 from pathlib import Path
@@ -16,6 +17,11 @@ def run(path, frames, rate, evidence):
     picture=next(stream for stream in streams if stream["codec_type"]=="video")
     audio=next(stream for stream in streams if stream["codec_type"]=="audio")
     assert int(picture["nb_frames"])==frames and picture["avg_frame_rate"]==f"{rate}/1"
+    assert picture["start_pts"]==0 and audio["start_pts"]==0
+    audio_rate=int(audio["sample_rate"])
+    effective=int(audio["duration_ts"])*Fraction(audio["time_base"])*audio_rate
+    expected_samples=Fraction(frames*audio_rate,rate)
+    assert abs(effective-expected_samples)<=1,(effective,expected_samples,audio)
     argv=["ffmpeg","-hide_banner","-nostats","-nostdin","-loglevel","warning","-hwaccel","videotoolbox",
           "-progress","pipe:1","-stats_period","5","-i",str(path),"-map","0:v:0","-an","-fps_mode","passthrough",
           "-f","null","-"]
@@ -47,10 +53,14 @@ def run(path, frames, rate, evidence):
                     first=packet.strip()
                 last=packet.strip()
         assert read.wait()==0
+    decoded=amount//(audio["channels"]*4)
+    assert 0 <= decoded-effective < 1024,(decoded,effective,last)
     record(evidence/"verification.json", dict(video_frames=frames,video_fps=rate,decode_seconds=measured,
             probe=streams_argv,video_argv=argv,audio_argv=raw,packet_argv=pts,first_audio_packet=first,last_audio_packet=last,
-            number_of_audio_packets=packets,audio_codec=audio["codec_name"],decoded_samples=amount//(audio["channels"]*4),
-            container_audio_samples=int(audio["duration_ts"]),audio_time_base=audio["time_base"],audio_sha256=sha.hexdigest()))
+            number_of_audio_packets=packets,audio_codec=audio["codec_name"],decoded_samples=decoded,
+            effective_audio_samples=int(effective),expected_audio_time=str(expected_samples/audio_rate),
+            pcm_tail_samples=int(decoded-effective),container_audio_samples=int(audio["duration_ts"]),
+            audio_time_base=audio["time_base"],audio_sha256=sha.hexdigest()))
 
 
 if __name__=="__main__":

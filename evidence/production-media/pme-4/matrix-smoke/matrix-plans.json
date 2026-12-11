@@ -1,0 +1,918 @@
+{
+  "1080p30-1": {
+    "plan": {
+      "video": {
+        "width": 1920,
+        "height": 1080,
+        "rate": [
+          30,
+          1
+        ],
+        "frames": 120,
+        "layers": [
+          {
+            "input": 0,
+            "source": [
+              0,
+              1
+            ],
+            "start_frame": 0,
+            "end_frame": 120,
+            "target": {
+              "x": 0,
+              "y": 0,
+              "width": 1920,
+              "height": 1080
+            },
+            "sampling": "lanczos",
+            "flip_x": true
+          }
+        ],
+        "audio": {
+          "input": 1,
+          "source": [
+            0,
+            1
+          ],
+          "gain": 0.8
+        },
+        "codec": "h264_videotoolbox",
+        "container": "mp4",
+        "bitrate": 8000000,
+        "hardware_decode": false
+      }
+    },
+    "computation": "54a68cc267c83b77ca2c2031a3260f5e:8371246d4dd991cdff79c64c6555608d@1",
+    "argv": [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "warning",
+      "-nostats",
+      "-nostdin",
+      "-n",
+      "-stats_period",
+      "0.25",
+      "-progress",
+      "pipe:1",
+      "-filter_threads",
+      "4",
+      "-filter_complex_threads",
+      "4",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/matrix-smoke/resources/hd-30.mp4",
+      "-filter_complex",
+      "[0:v]hflip[visual]",
+      "-map",
+      "[visual]",
+      "-map",
+      "0:a:0",
+      "-af",
+      "volume=0.8",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "256000",
+      "-t",
+      "4",
+      "-c:v",
+      "h264_videotoolbox",
+      "-allow_sw",
+      "0",
+      "-profile:v",
+      "high",
+      "-pix_fmt",
+      "yuv420p",
+      "-b:v",
+      "8000000",
+      "-color_range",
+      "tv",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-colorspace",
+      "bt709",
+      "-bf",
+      "0",
+      "-g",
+      "60",
+      "-video_track_timescale",
+      "90000",
+      "-f",
+      "mp4"
+    ]
+  },
+  "1080p30-2": {
+    "plan": {
+      "video": {
+        "width": 1920,
+        "height": 1080,
+        "rate": [
+          30,
+          1
+        ],
+        "frames": 120,
+        "layers": [
+          {
+            "input": 0,
+            "source": [
+              0,
+              1
+            ],
+            "start_frame": 0,
+            "end_frame": 120,
+            "target": {
+              "x": 0,
+              "y": 0,
+              "width": 1920,
+              "height": 1080
+            },
+            "sampling": "lanczos",
+            "flip_x": true
+          },
+          {
+            "input": 1,
+            "source": [
+              0,
+              1
+            ],
+            "start_frame": 0,
+            "end_frame": 120,
+            "target": {
+              "x": 48,
+              "y": 36,
+              "width": 480,
+              "height": 270
+            },
+            "sampling": "lanczos"
+          }
+        ],
+        "audio": {
+          "input": 2,
+          "source": [
+            0,
+            1
+          ],
+          "gain": 0.8
+        },
+        "codec": "h264_videotoolbox",
+        "container": "mp4",
+        "bitrate": 8000000,
+        "hardware_decode": false
+      }
+    },
+    "computation": "54a68cc267c83b77ca2c2031a3260f5e:43e60fcc5a6c1334d038af24fde4fc2a@1",
+    "argv": [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "warning",
+      "-nostats",
+      "-nostdin",
+      "-n",
+      "-stats_period",
+      "0.25",
+      "-progress",
+      "pipe:1",
+      "-filter_threads",
+      "4",
+      "-filter_complex_threads",
+      "4",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/matrix-smoke/resources/hd-30.mp4",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/matrix-smoke/resources/overlay.mp4",
+      "-filter_complex",
+      "[0:v]hflip[primary];[1:v]scale=480:270:flags=lanczos,fps=30/1:round=up:eof_action=pass[mark];[primary][mark]overlay=x=48:y=36:shortest=1[visual]",
+      "-map",
+      "[visual]",
+      "-map",
+      "0:a:0",
+      "-af",
+      "volume=0.8",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "256000",
+      "-t",
+      "4",
+      "-c:v",
+      "h264_videotoolbox",
+      "-allow_sw",
+      "0",
+      "-profile:v",
+      "high",
+      "-pix_fmt",
+      "yuv420p",
+      "-b:v",
+      "8000000",
+      "-color_range",
+      "tv",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-colorspace",
+      "bt709",
+      "-bf",
+      "0",
+      "-g",
+      "60",
+      "-video_track_timescale",
+      "90000",
+      "-f",
+      "mp4"
+    ]
+  },
+  "1080p60-1": {
+    "plan": {
+      "video": {
+        "width": 1920,
+        "height": 1080,
+        "rate": [
+          60,
+          1
+        ],
+        "frames": 240,
+        "layers": [
+          {
+            "input": 0,
+            "source": [
+              0,
+              1
+            ],
+            "start_frame": 0,
+            "end_frame": 240,
+            "target": {
+              "x": 0,
+              "y": 0,
+              "width": 1920,
+              "height": 1080
+            },
+            "sampling": "lanczos",
+            "flip_x": true
+          }
+        ],
+        "audio": {
+          "input": 1,
+          "source": [
+            0,
+            1
+          ],
+          "gain": 0.8
+        },
+        "codec": "h264_videotoolbox",
+        "container": "mp4",
+        "bitrate": 12000000,
+        "hardware_decode": false
+      }
+    },
+    "computation": "54a68cc267c83b77ca2c2031a3260f5e:e02280e5ceadd5512782813e2e5ff92a@1",
+    "argv": [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "warning",
+      "-nostats",
+      "-nostdin",
+      "-n",
+      "-stats_period",
+      "0.25",
+      "-progress",
+      "pipe:1",
+      "-filter_threads",
+      "4",
+      "-filter_complex_threads",
+      "4",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/matrix-smoke/resources/hd-60.mp4",
+      "-filter_complex",
+      "[0:v]hflip[visual]",
+      "-map",
+      "[visual]",
+      "-map",
+      "0:a:0",
+      "-af",
+      "volume=0.8",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "256000",
+      "-t",
+      "4",
+      "-c:v",
+      "h264_videotoolbox",
+      "-allow_sw",
+      "0",
+      "-profile:v",
+      "high",
+      "-pix_fmt",
+      "yuv420p",
+      "-b:v",
+      "12000000",
+      "-color_range",
+      "tv",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-colorspace",
+      "bt709",
+      "-bf",
+      "0",
+      "-g",
+      "120",
+      "-video_track_timescale",
+      "90000",
+      "-f",
+      "mp4"
+    ]
+  },
+  "1080p60-2": {
+    "plan": {
+      "video": {
+        "width": 1920,
+        "height": 1080,
+        "rate": [
+          60,
+          1
+        ],
+        "frames": 240,
+        "layers": [
+          {
+            "input": 0,
+            "source": [
+              0,
+              1
+            ],
+            "start_frame": 0,
+            "end_frame": 240,
+            "target": {
+              "x": 0,
+              "y": 0,
+              "width": 1920,
+              "height": 1080
+            },
+            "sampling": "lanczos",
+            "flip_x": true
+          },
+          {
+            "input": 1,
+            "source": [
+              0,
+              1
+            ],
+            "start_frame": 0,
+            "end_frame": 240,
+            "target": {
+              "x": 48,
+              "y": 36,
+              "width": 480,
+              "height": 270
+            },
+            "sampling": "lanczos"
+          }
+        ],
+        "audio": {
+          "input": 2,
+          "source": [
+            0,
+            1
+          ],
+          "gain": 0.8
+        },
+        "codec": "h264_videotoolbox",
+        "container": "mp4",
+        "bitrate": 12000000,
+        "hardware_decode": false
+      }
+    },
+    "computation": "54a68cc267c83b77ca2c2031a3260f5e:ea4ee59ac83c3d45c190488477dda069@1",
+    "argv": [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "warning",
+      "-nostats",
+      "-nostdin",
+      "-n",
+      "-stats_period",
+      "0.25",
+      "-progress",
+      "pipe:1",
+      "-filter_threads",
+      "4",
+      "-filter_complex_threads",
+      "4",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/matrix-smoke/resources/hd-60.mp4",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/matrix-smoke/resources/overlay.mp4",
+      "-filter_complex",
+      "[0:v]hflip[primary];[1:v]scale=480:270:flags=lanczos[mark];[primary][mark]overlay=x=48:y=36:shortest=1[visual]",
+      "-map",
+      "[visual]",
+      "-map",
+      "0:a:0",
+      "-af",
+      "volume=0.8",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "256000",
+      "-t",
+      "4",
+      "-c:v",
+      "h264_videotoolbox",
+      "-allow_sw",
+      "0",
+      "-profile:v",
+      "high",
+      "-pix_fmt",
+      "yuv420p",
+      "-b:v",
+      "12000000",
+      "-color_range",
+      "tv",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-colorspace",
+      "bt709",
+      "-bf",
+      "0",
+      "-g",
+      "120",
+      "-video_track_timescale",
+      "90000",
+      "-f",
+      "mp4"
+    ]
+  },
+  "2160p30-1": {
+    "plan": {
+      "video": {
+        "width": 3840,
+        "height": 2160,
+        "rate": [
+          30,
+          1
+        ],
+        "frames": 120,
+        "layers": [
+          {
+            "input": 0,
+            "source": [
+              0,
+              1
+            ],
+            "start_frame": 0,
+            "end_frame": 120,
+            "target": {
+              "x": 0,
+              "y": 0,
+              "width": 3840,
+              "height": 2160
+            },
+            "sampling": "lanczos",
+            "flip_x": true
+          }
+        ],
+        "audio": {
+          "input": 1,
+          "source": [
+            0,
+            1
+          ],
+          "gain": 0.8
+        },
+        "codec": "h264_videotoolbox",
+        "container": "mp4",
+        "bitrate": 30000000,
+        "hardware_decode": true
+      }
+    },
+    "computation": "54a68cc267c83b77ca2c2031a3260f5e:408cf68ea2b24e1df33b19f0af582f25@1",
+    "argv": [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "warning",
+      "-nostats",
+      "-nostdin",
+      "-n",
+      "-stats_period",
+      "0.25",
+      "-progress",
+      "pipe:1",
+      "-filter_threads",
+      "4",
+      "-filter_complex_threads",
+      "4",
+      "-hwaccel",
+      "videotoolbox",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/matrix-smoke/resources/uhd-30.mp4",
+      "-filter_complex",
+      "[0:v]hflip[visual]",
+      "-map",
+      "[visual]",
+      "-map",
+      "0:a:0",
+      "-af",
+      "volume=0.8",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "256000",
+      "-t",
+      "4",
+      "-c:v",
+      "h264_videotoolbox",
+      "-allow_sw",
+      "0",
+      "-profile:v",
+      "high",
+      "-pix_fmt",
+      "yuv420p",
+      "-b:v",
+      "30000000",
+      "-color_range",
+      "tv",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-colorspace",
+      "bt709",
+      "-bf",
+      "0",
+      "-g",
+      "60",
+      "-video_track_timescale",
+      "90000",
+      "-f",
+      "mp4"
+    ]
+  },
+  "2160p30-2": {
+    "plan": {
+      "video": {
+        "width": 3840,
+        "height": 2160,
+        "rate": [
+          30,
+          1
+        ],
+        "frames": 120,
+        "layers": [
+          {
+            "input": 0,
+            "source": [
+              0,
+              1
+            ],
+            "start_frame": 0,
+            "end_frame": 120,
+            "target": {
+              "x": 0,
+              "y": 0,
+              "width": 3840,
+              "height": 2160
+            },
+            "sampling": "lanczos",
+            "flip_x": true
+          },
+          {
+            "input": 1,
+            "source": [
+              0,
+              1
+            ],
+            "start_frame": 0,
+            "end_frame": 120,
+            "target": {
+              "x": 96,
+              "y": 72,
+              "width": 960,
+              "height": 540
+            },
+            "sampling": "lanczos"
+          }
+        ],
+        "audio": {
+          "input": 2,
+          "source": [
+            0,
+            1
+          ],
+          "gain": 0.8
+        },
+        "codec": "h264_videotoolbox",
+        "container": "mp4",
+        "bitrate": 30000000,
+        "hardware_decode": true
+      }
+    },
+    "computation": "54a68cc267c83b77ca2c2031a3260f5e:c80f8bd1e979efa575f5ac5b20d4024b@1",
+    "argv": [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "warning",
+      "-nostats",
+      "-nostdin",
+      "-n",
+      "-stats_period",
+      "0.25",
+      "-progress",
+      "pipe:1",
+      "-filter_threads",
+      "4",
+      "-filter_complex_threads",
+      "4",
+      "-hwaccel",
+      "videotoolbox",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/matrix-smoke/resources/uhd-30.mp4",
+      "-hwaccel",
+      "videotoolbox",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/matrix-smoke/resources/overlay.mp4",
+      "-filter_complex",
+      "[0:v]hflip[primary];[1:v]fps=30/1:round=up:eof_action=pass[mark];[primary][mark]overlay=x=96:y=72:shortest=1[visual]",
+      "-map",
+      "[visual]",
+      "-map",
+      "0:a:0",
+      "-af",
+      "volume=0.8",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "256000",
+      "-t",
+      "4",
+      "-c:v",
+      "h264_videotoolbox",
+      "-allow_sw",
+      "0",
+      "-profile:v",
+      "high",
+      "-pix_fmt",
+      "yuv420p",
+      "-b:v",
+      "30000000",
+      "-color_range",
+      "tv",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-colorspace",
+      "bt709",
+      "-bf",
+      "0",
+      "-g",
+      "60",
+      "-video_track_timescale",
+      "90000",
+      "-f",
+      "mp4"
+    ]
+  },
+  "2160p60-1": {
+    "plan": {
+      "video": {
+        "width": 3840,
+        "height": 2160,
+        "rate": [
+          60,
+          1
+        ],
+        "frames": 240,
+        "layers": [
+          {
+            "input": 0,
+            "source": [
+              0,
+              1
+            ],
+            "start_frame": 0,
+            "end_frame": 240,
+            "target": {
+              "x": 0,
+              "y": 0,
+              "width": 3840,
+              "height": 2160
+            },
+            "sampling": "lanczos",
+            "flip_x": true
+          }
+        ],
+        "audio": {
+          "input": 1,
+          "source": [
+            0,
+            1
+          ],
+          "gain": 0.8
+        },
+        "codec": "h264_videotoolbox",
+        "container": "mp4",
+        "bitrate": 45000000,
+        "hardware_decode": true
+      }
+    },
+    "computation": "54a68cc267c83b77ca2c2031a3260f5e:335c611abce30ef57a83426157102818@1",
+    "argv": [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "warning",
+      "-nostats",
+      "-nostdin",
+      "-n",
+      "-stats_period",
+      "0.25",
+      "-progress",
+      "pipe:1",
+      "-filter_threads",
+      "4",
+      "-filter_complex_threads",
+      "4",
+      "-hwaccel",
+      "videotoolbox",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/matrix-smoke/resources/uhd-60.mp4",
+      "-filter_complex",
+      "[0:v]hflip[visual]",
+      "-map",
+      "[visual]",
+      "-map",
+      "0:a:0",
+      "-af",
+      "volume=0.8",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "256000",
+      "-t",
+      "4",
+      "-c:v",
+      "h264_videotoolbox",
+      "-allow_sw",
+      "0",
+      "-profile:v",
+      "high",
+      "-pix_fmt",
+      "yuv420p",
+      "-b:v",
+      "45000000",
+      "-color_range",
+      "tv",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-colorspace",
+      "bt709",
+      "-bf",
+      "0",
+      "-g",
+      "120",
+      "-video_track_timescale",
+      "90000",
+      "-f",
+      "mp4"
+    ]
+  },
+  "2160p60-2": {
+    "plan": {
+      "video": {
+        "width": 3840,
+        "height": 2160,
+        "rate": [
+          60,
+          1
+        ],
+        "frames": 240,
+        "layers": [
+          {
+            "input": 0,
+            "source": [
+              0,
+              1
+            ],
+            "start_frame": 0,
+            "end_frame": 240,
+            "target": {
+              "x": 0,
+              "y": 0,
+              "width": 3840,
+              "height": 2160
+            },
+            "sampling": "lanczos",
+            "flip_x": true
+          },
+          {
+            "input": 1,
+            "source": [
+              0,
+              1
+            ],
+            "start_frame": 0,
+            "end_frame": 240,
+            "target": {
+              "x": 96,
+              "y": 72,
+              "width": 960,
+              "height": 540
+            },
+            "sampling": "lanczos"
+          }
+        ],
+        "audio": {
+          "input": 2,
+          "source": [
+            0,
+            1
+          ],
+          "gain": 0.8
+        },
+        "codec": "h264_videotoolbox",
+        "container": "mp4",
+        "bitrate": 45000000,
+        "hardware_decode": true
+      }
+    },
+    "computation": "54a68cc267c83b77ca2c2031a3260f5e:3dea2da06a0e0457cb01e57a4f656d89@1",
+    "argv": [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "warning",
+      "-nostats",
+      "-nostdin",
+      "-n",
+      "-stats_period",
+      "0.25",
+      "-progress",
+      "pipe:1",
+      "-filter_threads",
+      "4",
+      "-filter_complex_threads",
+      "4",
+      "-hwaccel",
+      "videotoolbox",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/matrix-smoke/resources/uhd-60.mp4",
+      "-hwaccel",
+      "videotoolbox",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/matrix-smoke/resources/overlay.mp4",
+      "-filter_complex",
+      "[0:v]hflip[primary];[primary][1:v]overlay=x=96:y=72:shortest=1[visual]",
+      "-map",
+      "[visual]",
+      "-map",
+      "0:a:0",
+      "-af",
+      "volume=0.8",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "256000",
+      "-t",
+      "4",
+      "-c:v",
+      "h264_videotoolbox",
+      "-allow_sw",
+      "0",
+      "-profile:v",
+      "high",
+      "-pix_fmt",
+      "yuv420p",
+      "-b:v",
+      "45000000",
+      "-color_range",
+      "tv",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-colorspace",
+      "bt709",
+      "-bf",
+      "0",
+      "-g",
+      "120",
+      "-video_track_timescale",
+      "90000",
+      "-f",
+      "mp4"
+    ]
+  }
+}

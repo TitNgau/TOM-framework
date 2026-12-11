@@ -8,7 +8,7 @@ use std::{
     fs::{File, OpenOptions},
     io::Write,
     path::PathBuf,
-    sync::{Arc, Mutex},
+    sync::{Arc, Mutex, mpsc},
     thread::{self, JoinHandle},
     time::{Duration, Instant},
 };
@@ -57,7 +57,7 @@ impl Default for ProductionPolicy {
             max_edit_buffers: 2,
             frame_cache_bytes: 96 * 1024 * 1024,
             max_readers: 4,
-            preview_frames: 6,
+            preview_frames: 12,
             max_previews: 2,
             max_tasks: 2,
             max_receipts: 128,
@@ -302,6 +302,10 @@ impl VerifiedReader {
         }
         Ok(())
     }
+    pub(super) fn make_interactive(&mut self) {
+        self.reader.make_interactive();
+    }
+
     pub fn stats(&self) -> FrameCacheStats {
         self.reader.stats()
     }
@@ -630,7 +634,7 @@ impl Session {
                     bytes: 0,
                 };
                 reader.read_interval(scan.first, scan.end, cancel, |_, frame| {
-                    hash.update(&frame.rgb24);
+                    hash.update(&**frame.rgb24);
                     snapshot.frames += 1;
                     snapshot.bytes = snapshot.bytes.saturating_add(frame.rgb24.len() as u64);
                     progress.report(snapshot);
@@ -728,8 +732,13 @@ impl Session {
                     pin(&mut audio.input)?;
                 }
             }
+            Program::Adapter(plan) => {
+                for selected in &mut plan.uses {
+                    pin(&mut selected.input)?;
+                }
+            }
         }
-        if sources.len() > policy.max_inputs_per_worker {
+        if sources.is_empty() || sources.len() > policy.max_inputs_per_worker {
             return Err(tom_media::Error::Limit.into());
         }
         self.production.add(
@@ -751,22 +760,49 @@ impl Session {
                 let staged = StagedOutput::create(&outputs, &namespace, target)?;
                 let metadata = files.iter().map(|input| &input.media).collect::<Vec<_>>();
                 executor.validate(&program, &metadata, policy)?;
-                executor.write(
-                    &program,
-                    files,
-                    StreamExecution {
-                        destination: &staged,
-                        policy,
-                        output_bytes: request.max_bytes,
-                        cancel,
-                        progress,
-                    },
-                )?;
+                let runtime = cancel.child();
+                thread::scope(|scope| {
+                    let (finished, heartbeat) = mpsc::channel::<()>();
+                    let checked_bindings = &bindings;
+                    let checked_files = &pinned;
+                    let checked_runtime = &runtime;
+                    let watch = scope.spawn(move || -> Result<()> {
+                        while heartbeat.recv_timeout(Duration::from_millis(200))
+                            == Err(mpsc::RecvTimeoutError::Timeout)
+                        {
+                            checked_runtime.check()?;
+                            for (binding, file) in checked_bindings.iter().zip(checked_files) {
+                                if binding.verify_open(file).is_err() {
+                                    checked_runtime.cancel();
+                                    return Err(tom_media::Error::Replaced.into());
+                                }
+                            }
+                        }
+                        Ok(())
+                    });
+                    let result = executor.write(
+                        &program,
+                        files,
+                        StreamExecution {
+                            destination: &staged,
+                            policy,
+                            output_bytes: request.max_bytes,
+                            cancel: &runtime,
+                            progress,
+                        },
+                    );
+                    drop(finished);
+                    watch
+                        .join()
+                        .map_err(|_| Error::invalid("source monitoring failed"))??;
+                    result
+                })?;
                 cancel.check()?;
                 let encoded = staged.file.symlink_metadata()?;
                 if !encoded.is_file() || encoded.len() == 0 || encoded.len() > request.max_bytes {
                     return Err(tom_media::Error::Limit.into());
                 }
+                File::open(&staged.file)?.sync_all()?;
                 for (binding, file) in bindings.iter().zip(&pinned) {
                     binding.verify_open(file)?;
                 }
@@ -1194,7 +1230,7 @@ impl Session {
                 Ok(
                     json!({"width":frame.width,"height":frame.height,"pts":frame.pts.to_string(),
                     "interval":frame.interval.map(crate::protocol::range_json),
-                    "sha256":hex_digest(&Sha256::digest(&frame.rgb24).into()),"cache":stats}),
+                    "sha256":frame.rgb24.sha256(),"cache":stats}),
                 )
             }
             "production_close_reader" => {

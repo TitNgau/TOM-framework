@@ -1,0 +1,10 @@
+{
+  "command": "production_run_program",
+  "request": "video60-encode",
+  "spec": {
+    "computation": "59b597a260a5717b721f4b7a8fe96816:ecc03c19d0939aee7274603f47fa897f@1",
+    "file": "export.mp4",
+    "max_bytes": 10737418240,
+    "expected": "59b597a260a5717b721f4b7a8fe96816:bdc131a54e905c8bb043f0f98bfb6c6d:4"
+  }
+}

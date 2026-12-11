@@ -7,9 +7,11 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools/production-media"))
 sys.path.insert(0, str(ROOT / "examples/general-media"))
 from accept import Server, digest
 from extended import revision
+from reference import profile_gpu
 
 
 def record(path, data):
@@ -79,3 +81,17 @@ def independent_rgb(path, frame, height, width, rate):
     assert len(data) == height * width * 3
     import hashlib
     return hashlib.sha256(data).hexdigest()
+
+
+def output_storage(directory):
+    locations = [*directory.glob("*.mp4"),*directory.glob(".tom-stream-*/output")]
+    samples = []
+    for path in locations:
+        try:
+            info = path.stat()
+        except FileNotFoundError:
+            continue
+        samples.append(dict(name=path.relative_to(directory).as_posix(),
+                            logical=info.st_size,allocated=info.st_blocks*512))
+    return dict(files=samples,logical=sum(item["logical"] for item in samples),
+                allocated=sum(item["allocated"] for item in samples))

@@ -37,3 +37,10 @@
 在已构建的 `tom` 可执行文件旁运行 `bash tools/production-media/build-adapters.sh 目标目录`。FFmpeg libav 与 libmp3lame 可以通过 `TOM_FFMPEG_PREFIX` 和 `TOM_LAME_PREFIX` 指定，安装后的 CLI 自动发现两个适配器。宿主也可通过公开配置指定适配器路径。FFmpeg 编码器与解码器的实际配置、能力和质量随部署核验。[复现](reproduction.md)
 
 `production_preview_rendered` 从已保存的计算配置读取输入范围和画布规则，采用与导出相同的 Visual 图。帧可携带同一时间段的 F32 音频采样区间。首轮核对了双图层的旋转、透明度和一条立体声音轨，四处独立定位结果与完整无损导出逐字节一致。该适配器对被截断的动画图层和改变帧率的图层拒绝可能改变语义的跳转。[预览验证](../../evidence/production-media/pme-5/preview-composed/)
+
+## 可扩展配置与实时操作
+
+- StreamExecutor 可使用自定义 schema、按序声明用到的 Object 与范围，并接收固定的授权描述符。SDK 统一执行额度、时限、源有效性、发布前修订检查与文件同步。已有 FFmpeg 型配置的字段和行为可继续使用。示例以自定义 FLAC schema 保存、重开并独立核对真实音频。[适配器证据](../../evidence/production-media/pme-4/alternate-adapter/)
+- 参考 Audio 图接受每条使用的左右轨贡献系数和明确的总输出路由。有界 PCM16 优化路径可在相同采样率下处理有增益包络的共同混音，逐轨任意路由和重采样可走 FFmpeg 连续执行。[样本验证](../../evidence/production-media/pme-3/routing/)
+- 主机可以绑定保存的纯 Visual 与额外 Audio 配置用于同一呈现时钟，并通过 production_preview_refresh 替换当前计算计划。首个无界面适配器验证共享时格的 PCM16 混音和静态 Visual 图的精确定位。音频设备时钟、状态型计算跨任意切点的实时恢复及改变帧率图层的直接跳转仍待验证。[预览刷新](../../evidence/production-media/pme-5/preview-refresh/)
+- 可复用的代理适配器透过公共执行、核验与发布接口写出压缩媒体，保存生成所用版本、源与代理摘要以及完整帧时格关联。正常预览和原始最终输出按所选表示执行。[代理实测](../../evidence/production-media/pme-2/generated-proxy/)

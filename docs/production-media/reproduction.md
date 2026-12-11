@@ -42,3 +42,38 @@ cargo test --locked --release -p tom-sdk --test f5_continuous minute_outputs_and
 - `seeks.json` 提供通过 FFmpeg 进程启动、定位、解码一帧并生成原始像素摘要的耗时和证据。系统文件缓存未人为清空。包索引用于基准规模对照。精确显示序列及跨运行后端一致性需按专项设计复验。
 
 若要重建 [证据摘要](../../evidence/production-media/reference-summary.json)，将每个后端任务的 `evidence/` 复制到一个汇总目录，以 `reference-4k30`、`reference-4k60`、`reference-audio32` 命名，再执行 `python3 tools/production-media/summary.py 汇总目录`。该工具同时生成相对路径、字节数和 SHA-256 清单。
+
+## 生产接口、完整工程和独立验收
+
+以下从专项工作树运行。将 run 指向前段生成三个 reference 目录的父目录。使用同机可用的 FFmpeg、libav 和 libmp3lame 安装位置。五分钟产品对照需本机正式版 WordCut 2.0.12。
+
+```bash
+export PYTHONDONTWRITEBYTECODE=1 TOM_ACCEPT_SAVED_PROGRAM=1
+export TOM_FFMPEG_PREFIX=/opt/homebrew/opt/ffmpeg TOM_LAME_PREFIX=/opt/homebrew/opt/lame
+bash tools/production-media/build-adapters.sh "$run/build/release"
+cargo build --locked --release -p tom-sdk --example production_preview --example production_adapter
+tom="$run/build/release/tom"
+cli=tools/production-media/acceptance
+jobs="$run/production"
+mkdir "$jobs"
+
+python3 "$cli/sources.py" "$tom" "$jobs/indexed" "$run"
+python3 "$cli/seek_suite.py" "$tom" "$jobs/indexed" "$run" "$jobs/seek-pairs" --threads 4
+python3 "$cli/exports.py" "$tom" "$jobs/encode60-full" "$run" video60
+python3 "$cli/exports.py" "$tom" "$jobs/encode30-full" "$run" video30
+python3 "$cli/exports.py" "$tom" "$jobs/audio32-full" "$run" audio32
+python3 "$cli/authority.py" "$tom" "$jobs/heavy" "$run"
+python3 "$cli/edit_mappings.py" "$tom" "$jobs/heavy" "$jobs/forked-mapping-check"
+python3 "$cli/mixed_export.py" "$tom" "$jobs/heavy"
+python3 "$cli/verify_decode.py" "$jobs/encode60-full/export.mp4" 39600 60 "$jobs/uhd60-independent"
+python3 "$cli/verify_decode.py" "$jobs/encode30-full/export.mp4" 163440 30 "$jobs/uhd30-independent"
+python3 "$cli/verify_decode.py" "$jobs/heavy/mixed.mp4" 163440 30 "$jobs/mixed-independent"
+
+"$run/build/release/examples/production_preview" "$jobs/indexed" "$run/build/release/tom-frame-reader" "$jobs/preview-surface"
+python3 "$cli/program_preview.py" "$tom" "$jobs/mix-preview" --mix
+bash "$cli/physical-disk.sh" "$tom" "$jobs/volume-test"
+bash "$cli/calibrate-wordcut.sh"
+bash "$cli/full-comparisons.sh" "$tom" "$jobs" "$run" "$wordcut_fixture" "$jobs/formal"
+```
+
+WordCut 标定脚本会打印生成目录。把该目录赋给 wordcut_fixture。完整重复对照串行执行，长时 UHD30 单侧约需 50 分钟。测量过程中保持 VideoToolbox 会话连续运行。Chromium 选配回归可使用隔离环境中的 puppeteer-core 24.31.0 和 pngjs 7.0.0。磁盘耗尽测试只挂载它创建的临时卷，结果随实际命令一并保留。

@@ -70,16 +70,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         if clock.elapsed() > Duration::from_secs(602) {
             return Err("preview exceeded the playback window".into());
         }
-        let Some(item) = preview.take_prepared(Duration::from_millis(12))? else {
-            thread::sleep(Duration::from_micros(400));
+        let Some(item) = preview.take_prepared(Duration::from_millis(28))? else {
+            tom_media::production::wait_playback_deadline(
+                Instant::now() + Duration::from_micros(400),
+            );
             continue;
         };
         let target = Duration::from_nanos((item.ordinal - FIRST) * 1_000_000_000 / 30);
-        let wait = target.saturating_sub(clock.elapsed());
-        if !wait.is_zero() {
-            thread::sleep(wait);
-        }
         surface.copy_from_slice(&item.frame.rgb24);
+        tom_media::production::wait_playback_deadline(clock + target);
         let presented = clock.elapsed();
         let delay = presented.saturating_sub(target);
         let is_late = delay >= Duration::from_nanos(1_000_000_000 / 30);

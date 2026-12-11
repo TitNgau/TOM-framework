@@ -34,6 +34,7 @@ pub struct PreviewRequest {
 #[serde(deny_unknown_fields)]
 pub struct RenderedPreviewRequest {
     pub computation: ComputationRef,
+    pub mix: Option<ComputationRef>,
     pub first_frame: u64,
     pub end_frame: u64,
 }
@@ -307,6 +308,22 @@ impl Preview {
         Ok(())
     }
 
+    /// Keep the playhead and transport state when replacing the rendered plan.
+    fn restore_transport(&mut self, previous: &Self) -> Result<()> {
+        let previous = guard(&previous.state)?;
+        let mut state = guard(&self.state)?;
+        state.speed = previous.speed;
+        if (state.first..state.end).contains(&previous.next) {
+            state.clear(previous.next)?;
+        }
+        if previous.armed || previous.playing.is_some() {
+            state.arm();
+        }
+        drop(state);
+        self.state.1.notify_all();
+        Ok(())
+    }
+
     /// Consume one frame when due. The caller controls the display cadence.
     pub fn take(&mut self) -> Result<Option<PreviewFrame>> {
         self.take_prepared(Duration::ZERO)
@@ -395,9 +412,11 @@ fn ratio(value: Time) -> f64 {
     parts.0 as f64 / parts.1 as f64
 }
 
+type PreviewSource = (OriginalMedia, OriginalBinding);
+
 fn visual_window(
     plan: &VideoPlan,
-    sources: &[(OriginalMedia, OriginalBinding)],
+    sources: &[PreviewSource],
     start: u64,
     end: u64,
 ) -> Result<(VideoPlan, Vec<Input>)> {
@@ -492,6 +511,7 @@ impl Session {
             return Err(tom_media::Error::Limit.into());
         }
         let mut reader = reader;
+        reader.make_interactive();
         Preview::new(
             move |frame, cancel| {
                 Ok(Presentation {
@@ -505,6 +525,26 @@ impl Session {
         )
     }
 
+    fn preview_program(
+        &self,
+        access: Access,
+        key: ComputationRef,
+    ) -> Result<(Program, Vec<PreviewSource>)> {
+        let saved = self.stream_program(access, key)?;
+        if saved.definition.implementation != "tom.ffmpeg.streaming" {
+            return Err(Error::ContractMismatch);
+        }
+        let config: crate::production_program::ProgramBindings =
+            serde_json::from_str(&saved.configuration)?;
+        let mut sources = Vec::with_capacity(config.inputs.len());
+        for key in config.inputs {
+            let (media, binding) = self.project.original(&key)?;
+            Self::check_resource(&self.resources, binding)?;
+            sources.push((media.clone(), binding.clone()));
+        }
+        Ok((config.program, sources))
+    }
+
     /// Preview a saved Visual plan using the same transform and composition
     /// graph as encoding. Caller selects any source representations in the plan.
     pub fn prepare_rendered_preview(
@@ -513,27 +553,49 @@ impl Session {
         spec: RenderedPreviewRequest,
     ) -> Result<Preview> {
         access.require(Access::Read)?;
-        let saved = self.stream_program(access, spec.computation)?;
-        if saved.definition.implementation != "tom.ffmpeg.streaming" {
-            return Err(Error::ContractMismatch);
-        }
-        let config: crate::production_program::ProgramBindings =
-            serde_json::from_str(&saved.configuration)?;
-        let Program::Video(mut plan) = config.program else {
+        let (program, sources) = self.preview_program(access, spec.computation)?;
+        let Program::Video(mut plan) = program else {
             return Err(Error::invalid("expected Visual computation"));
         };
         let soundtrack = plan.audio.take();
         if spec.first_frame >= spec.end_frame || spec.end_frame > plan.frames {
             return Err(Error::invalid("preview frame range"));
         }
-        let mut sources = Vec::new();
-        for key in &config.inputs {
-            let (media, binding) = self.project.original(key)?;
-            Self::check_resource(&self.resources, binding)?;
-            sources.push((media.clone(), binding.clone()));
-        }
         let rate = plan.rate;
-        let first = *config.inputs.first().ok_or(Error::ContractMismatch)?;
+        let first = sources.first().ok_or(Error::ContractMismatch)?.0.key;
+        let mix = if let Some(key) = spec.mix {
+            if soundtrack.is_some() {
+                return Err(Error::invalid("preview already has a soundtrack"));
+            }
+            let (program, inputs) = self.preview_program(access, key)?;
+            let Program::Audio(mix) = program else {
+                return Err(Error::invalid("expected Audio mix computation"));
+            };
+            if frames_to_time(spec.end_frame, rate)?.ceil_sample(mix.rate)? > mix.frames {
+                return Err(Error::invalid("mix does not cover preview range"));
+            }
+            Some((mix, inputs))
+        } else {
+            None
+        };
+        let sound_layout = if let Some((mix, _)) = &mix {
+            Some((mix.rate, 2))
+        } else if let Some(track) = soundtrack {
+            let (media, _) = sources.get(track.input).ok_or(Error::ContractMismatch)?;
+            let OriginalSignal::Audio(audio) = media.signal else {
+                return Err(Error::ContractMismatch);
+            };
+            Some((
+                audio.format.rate,
+                media
+                    .evidence
+                    .stream
+                    .channel_count
+                    .ok_or(Error::ContractMismatch)?,
+            ))
+        } else {
+            None
+        };
         let shared = PreviewRequest {
             original: first,
             proxy: None,
@@ -549,8 +611,18 @@ impl Session {
             .and_then(|n| n.checked_mul(3))
             .ok_or(tom_media::Error::Limit)?;
         let capacity = policy.preview_frames;
+        let audio_bytes = if let Some((sample_rate, channels)) = sound_layout {
+            frames_to_time(1, rate)?
+                .ceil_sample(sample_rate)?
+                .checked_mul(u64::from(channels) * 4)
+                .filter(|size| *size <= policy.max_audio_read_bytes)
+                .ok_or(tom_media::Error::Limit)?
+        } else {
+            0
+        };
         let queue = bytes
-            .checked_mul(capacity as u64)
+            .checked_add(audio_bytes)
+            .and_then(|frame| frame.checked_mul(capacity as u64 + 2))
             .filter(|bytes| *bytes < policy.worker_memory_bytes)
             .ok_or(tom_media::Error::Limit)?;
         let workspace = policy.worker_memory_bytes - queue;
@@ -564,6 +636,7 @@ impl Session {
                 if active.is_none() || expected != ordinal {
                     // Release the prior worker before constructing the new seek window.
                     drop(active.take());
+                    drop(sound.take());
                     stamps.clear();
                     let (window, inputs) = visual_window(&plan, &sources, ordinal, spec.end_frame)?;
                     for input in &inputs {
@@ -580,7 +653,26 @@ impl Session {
                         policy.max_frame_bytes,
                         workspace,
                     )?);
-                    sound = if let Some(track) = soundtrack {
+                    sound = if let Some((mix, sources)) = &mix {
+                        let first = frames_to_time(ordinal, rate)?.ceil_sample(mix.rate)?;
+                        let end = frames_to_time(spec.end_frame, rate)?.ceil_sample(mix.rate)?;
+                        let mut inputs = Vec::with_capacity(sources.len());
+                        for (media, binding) in sources {
+                            let file = binding.open()?;
+                            stamps.push((binding.clone(), file.try_clone()?));
+                            inputs.push(Input {
+                                file,
+                                media: media.clone(),
+                            });
+                        }
+                        Some(AudioPreviewStream::open_mix(
+                            mix.clone(),
+                            inputs,
+                            first,
+                            end,
+                            workspace,
+                        )?)
+                    } else if let Some(track) = soundtrack {
                         let (media, binding) =
                             sources.get(track.input).ok_or(Error::ContractMismatch)?;
                         let start = track.source.checked_add(frames_to_time(ordinal, rate)?)?;
@@ -595,7 +687,7 @@ impl Session {
                             track.gain,
                         )?;
                         stamps.push((binding.clone(), file));
-                        Some((stream, ordinal))
+                        Some(stream)
                     } else {
                         None
                     };
@@ -608,23 +700,16 @@ impl Session {
                     .ok_or(Error::ContractMismatch)?
                     .read(cancel)?
                     .ok_or(Error::ContractMismatch)?;
-                for (binding, file) in &stamps {
-                    binding.verify_open(file)?;
-                }
                 expected = ordinal.saturating_add(1);
                 frame.pts = i64::try_from(ordinal).map_err(|_| tom_media::Error::Limit)?;
                 frame.interval = Some(Span::new(
                     frames_to_time(ordinal, rate)?,
                     frames_to_time(expected, rate)?,
                 )?);
-                let audio = if let Some((stream, first)) = &mut sound {
+                let audio = if let Some(stream) = &mut sound {
                     let sample_rate = stream.rate();
                     let first_sample = frames_to_time(ordinal, rate)?.ceil_sample(sample_rate)?;
                     let end_sample = frames_to_time(expected, rate)?.ceil_sample(sample_rate)?;
-                    let origin = frames_to_time(*first, rate)?.ceil_sample(sample_rate)?;
-                    if first_sample < origin {
-                        return Err(Error::ContractMismatch);
-                    }
                     let frames = end_sample - first_sample;
                     let bytes = stream.read(frames, policy.max_audio_read_bytes, cancel)?;
                     Some(PreviewAudio {
@@ -637,6 +722,9 @@ impl Session {
                 } else {
                     None
                 };
+                for (binding, file) in &stamps {
+                    binding.verify_open(file)?;
+                }
                 Ok(Presentation {
                     picture: frame,
                     audio,
@@ -674,6 +762,18 @@ impl Session {
             self.production.previews.insert(name.into(), preview);
             return Ok(json!({"state":"prepared"}));
         }
+        if op == "production_preview_refresh" {
+            let previous = self
+                .production
+                .previews
+                .get(name)
+                .ok_or_else(|| Error::invalid("preview"))?;
+            let mut replacement = self.prepare_rendered_preview(access, val(req, "spec")?)?;
+            replacement.restore_transport(previous)?;
+            let status = replacement.stats()?;
+            self.production.previews.insert(name.into(), replacement);
+            return Ok(json!(status));
+        }
         if op == "production_preview_close" {
             return Ok(json!({"closed": self.production.previews.remove(name).is_some()}));
         }
@@ -695,7 +795,7 @@ impl Session {
                 "ordinal":item.ordinal, "interval":item.frame.interval.map(crate::protocol::range_json),
                 "width":item.frame.width, "height":item.frame.height,
                 "sha256":req.get("digest").and_then(Value::as_bool).unwrap_or(false)
-                    .then(|| format!("{:x}", Sha256::digest(&item.frame.rgb24))),
+                    .then(|| item.frame.rgb24.sha256().to_owned()),
                 "lateness_us":item.lateness.as_micros(),"present_after_us":item.present_after.as_micros(),
                 "audio":item.audio.map(|audio| json!({"first_sample":audio.first_sample,"end_sample":audio.end_sample,
                     "rate":audio.sample_rate,"channels":audio.channels,

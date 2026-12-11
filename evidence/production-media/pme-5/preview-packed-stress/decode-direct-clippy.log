@@ -1,0 +1,11 @@
+    Checking tom-media v2.0.0 (/private/tmp/tom-pme-dev-20261211/TOM-framework/crates/tom-media)
+error[E0063]: missing field `interactive` in initializer of `production::reader::FrameReader`
+   --> crates/tom-media/src/production/reader.rs:100:12
+    |
+100 |         Ok(Self {
+    |            ^^^^ missing `interactive`
+
+For more information about this error, try `rustc --explain E0063`.
+error: could not compile `tom-media` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `tom-media` (lib test) due to 1 previous error

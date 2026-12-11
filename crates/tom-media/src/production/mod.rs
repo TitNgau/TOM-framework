@@ -10,10 +10,10 @@ mod process;
 mod reader;
 mod source;
 
-pub use reader::{FrameCacheStats, FrameReader, VideoFrame};
+pub use reader::{FrameCacheStats, FramePixels, FrameReader, VideoFrame};
 pub use source::{
     FfmpegOriginal, FrameIndex, FrameIndexEvidence, FramePoint, IndexedSource, OriginalProvider,
     OriginalRequest, source_digest,
 };
 
-pub use tom_media_process::{interactive_thread, no_follow_flag};
+pub use tom_media_process::{interactive_thread, no_follow_flag, wait_playback_deadline};

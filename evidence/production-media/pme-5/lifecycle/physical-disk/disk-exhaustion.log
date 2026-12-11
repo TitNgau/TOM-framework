@@ -1,0 +1,3 @@
+hdiutil: create: -format requires -srcfolder or -srcdevice
+Usage:	hdiutil create <sizespec> [options] <imagepath>
+	hdiutil create -help

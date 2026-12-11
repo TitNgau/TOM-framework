@@ -27,3 +27,10 @@
 - 十分钟代理的后续 IPC 实测共交付 18,000 帧，30.002 fps，无丢帧，外部宿主迟到 26 帧，超过 0.1% 判据。随后 1,000 次代理随机定位 P95 62.88 ms，抽样源帧可独立核对。保留独立宿主和服务时钟的全量帧记录。[后续预览数据](../../evidence/production-media/pme-5/preview-clocked/)
 - 经保存重开的 Visual／Audio 计划以双图层和立体声音轨完成合成预览，四处定位的 RGB24 像素和 F32 采样区间均与独立解码的完整无损导出一致。另用滚动双窗口实际核验混合媒体计划重开后的 UHD 输出、时格和音频样本。[合成预览](../../evidence/production-media/pme-5/preview-composed/) [混合导出冒烟](../../evidence/production-media/pme-5/mixed-smoke/)
 - 更新监护和发布收据后再次硬终止运行中的服务器。29–32 ms 量级的取消和紧接着的硬终止复测保留了进程证据。实际硬终止用例 31.69 ms 重开并清除旧工作进程。终止前成功发布的请求在重开后保有相同收据，重复提交不会再写一份输出。[生命周期复测](../../evidence/production-media/pme-5/lifecycle/lifecycle.json)
+
+- 直接消费像素的第一轮独立宿主在后台编码期间迟到 35 帧、丢帧 18 帧。随后使用有界 12 帧预读及平台原生呈现时钟，十分钟复测实到 18,000 帧，30.002 fps，10 帧迟到（0.056%），零丢帧和欠载，首批缓冲约 168 ms。此轮同时运行 UHD 编码，记录保留独立时钟及按时消费的 RGB 摘要。[首轮](../../evidence/production-media/pme-5/preview-direct-first/) [最新十分钟实测](../../evidence/production-media/pme-5/preview-native-clock/)
+- 在实际 64 MiB HFS+ 测试卷上把可用空间填充到 2,060,288 字节。失败后空间与目录恢复到原状态，释放填充文件后通过同一公共管线正常写出 8,021,647 字节。[实际 ENOSPC 及释放后重试](../../evidence/production-media/pme-5/lifecycle/physical-disk/)
+- 添加可配置的公开代理生成，实测重新绑定代理与原始源的完整时间网格，保存生成配置、源和代理摘要。三路独立 PCM16 音频及同一素材的额外使用经时变增益和双声道路由，与版本化双图层 Visual 一起消费。四个位置的音频样本和视频像素与独立解码吻合。[源代理关联](../../evidence/production-media/pme-2/generated-proxy/) [多轨预览验证](../../evidence/production-media/pme-5/preview-mix/)
+
+- 合成预览通过公共刷新操作从已保存的第一版配置切到第二版，保留了第 89 帧的暂停位置。旋转修改后的画面、时变多轨 Audio 样本均与各自完整导出独立核对。[改版刷新证据](../../evidence/production-media/pme-5/preview-refresh/)
+- 实际编码子进程被终止后 25.49 ms 进入失败终态。最初源文件替换只在任务结束前识别，约需 12.61 秒。增加运行中核验后，在已经编码三帧时替换源文件，59.95 ms 内拒绝继续执行，清理暂存并无输出。公共取消复测 72.45 ms。单独的滚动混合适配器亦在实际视频窗口工作时完成了取消和清理。[运行中源失效](../../evidence/production-media/pme-5/lifecycle/live-source-check/) [滚动合成取消](../../evidence/production-media/pme-5/lifecycle/timeline-cancel/)

@@ -1,0 +1,25 @@
+   Compiling tom-sdk v2.0.0 (/private/tmp/tom-pme-dev-20261211/TOM-framework/crates/tom-sdk)
+    Finished `release` profile [optimized] target(s) in 2.12s
+     Running tests/f4_cancel.rs (/private/tmp/tom-pme-dev-20261211/target/release/deps/f4_cancel-5270c7a6e2a84fd7)
+
+running 1 test
+tom.chromium: Cannot find module '/private/tmp/tom-pme-dev-20261211/chromium-deps/node_modules/pngjs'
+Require stack:
+- /private/var/folders/j_/z8qp0pqd7zv9qn2wv7bcs89w0000gn/T/tom-f4-chrome-08e0866886cac867c61a4e664cc35c3e/chromium.mjs
+
+thread '<unnamed>' panicked at crates/tom-sdk/tests/f4_cancel.rs:173:13:
+Chromium did not start
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'real_chromium_is_reaped_when_public_rust_request_is_cancelled' panicked at crates/tom-sdk/tests/f4_cancel.rs:186:47:
+called `Result::unwrap()` on an `Err` value: Any { .. }
+test real_chromium_is_reaped_when_public_rust_request_is_cancelled ... FAILED
+
+failures:
+
+failures:
+    real_chromium_is_reaped_when_public_rust_request_is_cancelled
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 10.96s
+
+error: test failed, to rerun pass `-p tom-sdk --test f4_cancel`

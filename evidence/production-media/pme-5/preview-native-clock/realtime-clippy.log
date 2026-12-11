@@ -1,0 +1,55 @@
+    Checking tom-media-process v2.0.0 (/private/tmp/tom-pme-dev-20261211/TOM-framework/crates/tom-media-process)
+error: use of deprecated struct `libc::mach_timebase_info`: Use the `mach2` crate instead
+   --> crates/tom-media-process/src/lib.rs:209:30
+    |
+209 |         let mut base = libc::mach_timebase_info { numer: 0, denom: 0 };
+    |                              ^^^^^^^^^^^^^^^^^^
+    |
+    = note: `-D deprecated` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(deprecated)]`
+
+error: use of deprecated function `libc::mach_timebase_info`: Use the `mach2` crate instead
+   --> crates/tom-media-process/src/lib.rs:210:27
+    |
+210 |         if unsafe { libc::mach_timebase_info(&mut base) } == 0 && base.numer != 0 {
+    |                           ^^^^^^^^^^^^^^^^^^
+
+error: use of deprecated function `libc::mach_absolute_time`: Use the `mach2` crate instead
+   --> crates/tom-media-process/src/lib.rs:217:43
+    |
+217 |                 let stop = unsafe { libc::mach_absolute_time() }.saturating_add(ticks);
+    |                                           ^^^^^^^^^^^^^^^^^^
+
+error: use of deprecated field `libc::mach_timebase_info::numer`: Use the `mach2` crate instead
+   --> crates/tom-media-process/src/lib.rs:209:51
+    |
+209 |         let mut base = libc::mach_timebase_info { numer: 0, denom: 0 };
+    |                                                   ^^^^^^^^
+
+error: use of deprecated field `libc::mach_timebase_info::denom`: Use the `mach2` crate instead
+   --> crates/tom-media-process/src/lib.rs:209:61
+    |
+209 |         let mut base = libc::mach_timebase_info { numer: 0, denom: 0 };
+    |                                                             ^^^^^^^^
+
+error: use of deprecated field `libc::mach_timebase_info::numer`: Use the `mach2` crate instead
+   --> crates/tom-media-process/src/lib.rs:210:67
+    |
+210 |         if unsafe { libc::mach_timebase_info(&mut base) } == 0 && base.numer != 0 {
+    |                                                                   ^^^^^^^^^^
+
+error: use of deprecated field `libc::mach_timebase_info::denom`: Use the `mach2` crate instead
+   --> crates/tom-media-process/src/lib.rs:212:60
+    |
+212 |                 let ticks = (delay.as_nanos() * u128::from(base.denom) / u128::from(base.numer))
+    |                                                            ^^^^^^^^^^
+
+error: use of deprecated field `libc::mach_timebase_info::numer`: Use the `mach2` crate instead
+   --> crates/tom-media-process/src/lib.rs:212:85
+    |
+212 |                 let ticks = (delay.as_nanos() * u128::from(base.denom) / u128::from(base.numer))
+    |                                                                                     ^^^^^^^^^^
+
+error: could not compile `tom-media-process` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `tom-media-process` (lib test) due to 8 previous errors

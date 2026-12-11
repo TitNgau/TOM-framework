@@ -1,0 +1,105 @@
+{
+  "config": {
+    "configuration": "{\"program\":{\"audio\":{\"rate\":48000,\"frames\":48000,\"clips\":[{\"input\":0,\"sample\":347,\"extent\":48000,\"at\":0,\"gain\":1.0,\"envelope\":[],\"low_pass_hz\":null,\"route\":[1.0,0.0]},{\"input\":1,\"sample\":921,\"extent\":48000,\"at\":0,\"gain\":1.0,\"envelope\":[],\"low_pass_hz\":null,\"route\":[0.0,1.0]}],\"stereo\":[1.0,1.0],\"aac_bitrate\":null}},\"inputs\":[\"593912481119f3ddb1af7c076f60039a:869e9870c1e55522fcb25162c5e5554f@1\",\"593912481119f3ddb1af7c076f60039a:a229c6aa40af9c093a1c8af0c94b8aae@1\"],\"previous\":null}",
+    "configuration_sha256": "6d2d1d58c421baa49aad047d6a1d669c2adb71e95ef91fb9add8db65cc9494ef",
+    "definition": {
+      "configuration_schema": "tom.production.program.1",
+      "implementation": "tom.ffmpeg.streaming",
+      "version": 1
+    },
+    "key": "593912481119f3ddb1af7c076f60039a:d3ca59c3409bceba2c6394fce973d176@1",
+    "use_inputs": [
+      {
+        "object": "593912481119f3ddb1af7c076f60039a:869e9870c1e55522fcb25162c5e5554f@1",
+        "range": {
+          "AudioSamples": {
+            "end": 48347,
+            "start": 347
+          }
+        }
+      },
+      {
+        "object": "593912481119f3ddb1af7c076f60039a:a229c6aa40af9c093a1c8af0c94b8aae@1",
+        "range": {
+          "AudioSamples": {
+            "end": 48921,
+            "start": 921
+          }
+        }
+      }
+    ]
+  },
+  "fixture_argv": [
+    [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-nostdin",
+      "-f",
+      "lavfi",
+      "-i",
+      "sine=frequency=301:sample_rate=48000:duration=2",
+      "-c:a",
+      "pcm_s16le",
+      "/private/tmp/tom-pme-dev-20261211/runs/audio-routed.fixtures/signal-0.wav"
+    ],
+    [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-nostdin",
+      "-f",
+      "lavfi",
+      "-i",
+      "sine=frequency=481:sample_rate=48000:duration=2",
+      "-c:a",
+      "pcm_s16le",
+      "/private/tmp/tom-pme-dev-20261211/runs/audio-routed.fixtures/signal-1.wav"
+    ]
+  ],
+  "reference": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/audio-routed.fixtures/signal-0.wav",
+        "-af",
+        "atrim=start_sample=347:end_sample=48347",
+        "-f",
+        "f32le",
+        "-"
+      ],
+      "sha256": "49032b20f302055013b27733a9f747c99b5f106e64e4b30ed7aed9697746b335"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        "/private/tmp/tom-pme-dev-20261211/runs/audio-routed.fixtures/signal-1.wav",
+        "-af",
+        "atrim=start_sample=921:end_sample=48921",
+        "-f",
+        "f32le",
+        "-"
+      ],
+      "sha256": "f815d696e84fbd9649a509904122e21e6327fcad9796f07f50aad09b811eeed8"
+    }
+  ],
+  "decoded_argv": [
+    "ffmpeg",
+    "-v",
+    "error",
+    "-i",
+    "/private/tmp/tom-pme-dev-20261211/runs/audio-routed/routed.wav",
+    "-f",
+    "f32le",
+    "-"
+  ],
+  "bytes": 384000,
+  "frames": 48000,
+  "sha256": "2c54f2a4c04bfbb5450d6d8c52374978fcd338f04357eb76a1809d85094b4a60"
+}

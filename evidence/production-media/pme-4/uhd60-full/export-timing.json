@@ -1,0 +1,17 @@
+{
+  "seconds": 712.1813431250048,
+  "control_p95_ms": 0.5869580199941993,
+  "samples": 12820,
+  "peak_observed_rss_bytes": 1911947264,
+  "progress": {
+    "bytes": 3732903069,
+    "frames": 39600,
+    "micros": 660000000
+  },
+  "result": {
+    "object": null,
+    "state": "committed"
+  },
+  "output_bytes": 3732903069,
+  "fps": 55.60381549204562
+}

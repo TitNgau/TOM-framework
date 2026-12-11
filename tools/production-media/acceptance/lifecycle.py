@@ -2,6 +2,8 @@
 import argparse
 import json
 import os
+import shutil
+import signal
 from pathlib import Path
 import subprocess
 import time
@@ -84,6 +86,20 @@ def run(binary, root, source):
         s.call("production_cancel", request=request)
         assert not (root/"stale.mp4").exists()
         assert not list(root.glob(".tom-stream-*"))
+        child_spec=spec("worker-killed",count=360)
+        s.call("production_export",request="worker-killed",spec=child_spec)
+        until=time.monotonic()+3
+        while True:
+            active=[entry for entry in ps_tree(s.process.pid) if entry["parent_pid"]==s.process.pid]
+            if active:
+                break
+            assert time.monotonic()<until,"encoder did not start"
+            time.sleep(.01)
+        os.kill(active[0]["pid"],signal.SIGKILL)
+        killed, elapsed=wait(s,"worker-killed")
+        assert killed["state"]=="failed" and not (root/"worker-killed.mp4").exists(),killed
+        assert not list(root.glob(".tom-stream-*"))
+        result["worker_killed"]=dict(worker=active[0],response=killed,terminal_ms=elapsed)
         s.call("save")
         preserved = spec("already-published", count=30)
         s.call("production_export", request="already-published", spec=preserved)
@@ -127,6 +143,24 @@ def run(binary, root, source):
             if remaining:
                 time.sleep(.05)
         result["hard_restart"] = dict(ms=(time.monotonic()-started)*1000, surviving_pids=sorted(remaining))
+        original_path=root/"resources/picture.mp4"
+        replacement=original_path.with_suffix(".replacement")
+        shutil.copyfile(original_path,replacement)
+        expect=revision(reopen)
+        export_request={**child_spec,"file":"source-replaced.mp4","expected":expect}
+        reopen.call("production_export",request="source-replaced",spec=export_request)
+        until=time.monotonic()+5
+        while True:
+            live=reopen.call("production_progress",request="source-replaced",role="observer")
+            if live["frames"]>=3:
+                break
+            assert time.monotonic()<until,"encoder produced no frames"
+            time.sleep(.01)
+        os.replace(replacement,original_path)
+        invalid,elapsed=wait(reopen,"source-replaced",timeout=20)
+        assert invalid["state"]=="failed" and invalid["code"]=="identity",invalid
+        assert not (root/"source-replaced.mp4").exists() and not list(root.glob(".tom-stream-*"))
+        result["inflight_source_replaced"]=dict(result=invalid,frames_before_replacement=live["frames"],elapsed_ms=elapsed)
         record(root/"lifecycle.json", result)
         assert not remaining, result
     finally:

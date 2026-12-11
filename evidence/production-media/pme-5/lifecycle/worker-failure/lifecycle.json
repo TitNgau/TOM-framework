@@ -1,0 +1,108 @@
+{
+  "competing_task": {
+    "code": "limit",
+    "error": "media resource limit exceeded",
+    "ok": false
+  },
+  "in_flight_cancel_ms": 44.7288749855943,
+  "before_cancel": [
+    {
+      "pid": 19909,
+      "parent_pid": 19906,
+      "rss_bytes": 5308416,
+      "cpu_pct": 0.5
+    },
+    {
+      "pid": 19915,
+      "parent_pid": 19909,
+      "rss_bytes": 106659840,
+      "cpu_pct": 21.4
+    },
+    {
+      "pid": 19916,
+      "parent_pid": 19915,
+      "rss_bytes": 999424,
+      "cpu_pct": 0.0
+    }
+  ],
+  "after_cancel": [
+    {
+      "pid": 19909,
+      "parent_pid": 19906,
+      "rss_bytes": 5341184,
+      "cpu_pct": 0.5
+    }
+  ],
+  "over-size": {
+    "response": {
+      "code": "failed",
+      "detail": "media backend failed or returned incomplete data",
+      "state": "failed"
+    },
+    "elapsed_ms": 552.7030829689465
+  },
+  "deadline": {
+    "response": {
+      "code": "timeout",
+      "detail": "media operation deadline exceeded",
+      "state": "failed"
+    },
+    "elapsed_ms": 10.638083971571177
+  },
+  "stale_publish": {
+    "code": "conflict",
+    "error": "stale revision or conflicting public identity",
+    "ok": false
+  },
+  "worker_killed": {
+    "worker": {
+      "pid": 19933,
+      "parent_pid": 19909,
+      "rss_bytes": 376832,
+      "cpu_pct": 0.0
+    },
+    "response": {
+      "code": "failed",
+      "detail": "media backend failed or returned incomplete data",
+      "state": "failed"
+    },
+    "terminal_ms": 23.9310420001857
+  },
+  "before_kill": [
+    {
+      "pid": 19909,
+      "parent_pid": 19906,
+      "rss_bytes": 5668864,
+      "cpu_pct": 0.0
+    },
+    {
+      "pid": 19943,
+      "parent_pid": 19909,
+      "rss_bytes": 547880960,
+      "cpu_pct": 53.4
+    },
+    {
+      "pid": 19944,
+      "parent_pid": 19943,
+      "rss_bytes": 1048576,
+      "cpu_pct": 0.0
+    }
+  ],
+  "durable_retry": {
+    "object": null,
+    "state": "committed"
+  },
+  "hard_restart": {
+    "ms": 40.26012500980869,
+    "surviving_pids": []
+  },
+  "inflight_source_replaced": {
+    "result": {
+      "code": "identity",
+      "detail": "original media binding changed or its evidence does not match",
+      "state": "failed"
+    },
+    "frames_before_replacement": 4,
+    "elapsed_ms": 12614.135625015479
+  }
+}

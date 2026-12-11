@@ -1,0 +1,39 @@
+{
+  "tom_argv": [
+    "ffmpeg",
+    "-v",
+    "error",
+    "-i",
+    "/private/tmp/tom-pme-dev-20261211/runs/audio32-full/audio-native-reviewed/measured.wav",
+    "-map",
+    "0:a:0",
+    "-c:a",
+    "pcm_f32le",
+    "-f",
+    "f32le",
+    "-"
+  ],
+  "direct_argv": [
+    "ffmpeg",
+    "-v",
+    "error",
+    "-i",
+    "/private/tmp/tom-pme-dev-20261211/runs/audio32-full/audio-envelope-optimized-0/direct.wav",
+    "-map",
+    "0:a:0",
+    "-c:a",
+    "pcm_f32le",
+    "-f",
+    "f32le",
+    "-"
+  ],
+  "comparison_argv": [
+    "/private/tmp/tom-pme-dev-20261211/runs/audio32-full/audio-native-reviewed/compare-f32",
+    "/dev/fd/3",
+    "/dev/fd/4"
+  ],
+  "samples": 691200000,
+  "different": 0,
+  "max_abs": 0,
+  "rms": 0
+}

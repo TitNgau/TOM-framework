@@ -1,24 +1,38 @@
 //! Rolling audio tap for frame-clocked previews.
 use super::{
-    pipeline::seconds,
+    pcm_mix,
+    pipeline::{AudioMix, Input, Program, check_program, open_input, seconds},
     process::{ChildGuard, POLL},
 };
 use crate::{Cancel, Error, Result};
 use std::{
     fs::File,
     io::Read,
+    os::fd::AsFd,
     path::Path,
     process::{ChildStdout, Command, Stdio},
+    thread::{self, JoinHandle},
 };
 use tom_core::{
     Time,
     original::{OriginalMedia, OriginalSignal},
 };
 
+enum AudioTransport {
+    Decoder {
+        stdout: ChildStdout,
+        _child: ChildGuard,
+        _grant: tom_media_process::Grant,
+    },
+    Mix {
+        input: Option<File>,
+        writer: Option<JoinHandle<Result<()>>>,
+        cancel: Cancel,
+    },
+}
+
 pub struct AudioPreviewStream {
-    stdout: ChildStdout,
-    _child: ChildGuard,
-    _grant: tom_media_process::Grant,
+    transport: AudioTransport,
     rate: u32,
     channels: u32,
 }
@@ -48,20 +62,10 @@ impl AudioPreviewStream {
         let mut command = Command::new(encoder);
         let grant = tom_media_process::grant(&mut command, &[file], None)?;
         let fd = grant.descriptors[0];
+        command.args(["-hide_banner", "-v", "error", "-nostdin"]);
+        open_input(&mut command, fd, from, false, false)?;
         let child = command
             .args([
-                "-hide_banner",
-                "-v",
-                "error",
-                "-nostdin",
-                "-protocol_whitelist",
-                "fd",
-                "-ss",
-                &seconds(from)?,
-                "-fd",
-                &fd.to_string(),
-                "-i",
-                "fd:",
                 "-map",
                 &format!("0:{}", media.evidence.stream.stream),
                 "-vn",
@@ -81,11 +85,48 @@ impl AudioPreviewStream {
         let mut child = ChildGuard::new(child);
         let stdout = child.child().stdout.take().ok_or(Error::Backend)?;
         Ok(Self {
-            stdout,
-            _child: child,
-            _grant: grant,
+            transport: AudioTransport::Decoder {
+                stdout,
+                _child: child,
+                _grant: grant,
+            },
             rate,
             channels,
+        })
+    }
+
+    /// Read a window of the same PCM mix used for export, keeping the original
+    /// sample coordinates for gain changes and clip alignment.
+    pub fn open_mix(
+        plan: AudioMix,
+        inputs: Vec<Input>,
+        first: u64,
+        end: u64,
+        workspace: u64,
+    ) -> Result<Self> {
+        if first >= end || end > plan.frames || !pcm_mix::supported(&plan, &inputs) {
+            return Err(Error::Unsupported(
+                "preview mix expects a same-rate PCM16 computation with a gain envelope",
+            ));
+        }
+        let media = inputs.iter().map(|input| &input.media).collect::<Vec<_>>();
+        check_program(&Program::Audio(plan.clone()), &media, workspace)?;
+        let mixer = pcm_mix::Mixer::prepare_window(&plan, &inputs, first)?;
+        let input = Some(mixer.descriptor()?);
+        let cancel = Cancel::default();
+        let signal = cancel.clone();
+        let rate = plan.rate;
+        let writer = thread::Builder::new()
+            .name("tom-preview-audio".into())
+            .spawn(move || mixer.write_window(&plan, first, end, &signal))?;
+        Ok(Self {
+            transport: AudioTransport::Mix {
+                input,
+                writer: Some(writer),
+                cancel,
+            },
+            rate,
+            channels: 2,
         })
     }
 
@@ -102,17 +143,47 @@ impl AudioPreviewStream {
             .filter(|n| *n <= bytes)
             .ok_or(Error::Limit)?;
         let mut samples = vec![0; size.try_into().map_err(|_| Error::Limit)?];
-        let mut pending = &mut samples[..];
-        while !pending.is_empty() {
-            cancel.check()?;
-            if tom_media_process::ready(&self.stdout, POLL)? {
-                let value = self.stdout.read(pending)?;
-                if value == 0 {
-                    return Err(Error::Backend);
-                }
-                pending = &mut pending[value..];
+        match &mut self.transport {
+            AudioTransport::Decoder { stdout, .. } => read_samples(stdout, &mut samples, cancel)?,
+            AudioTransport::Mix { input, .. } => {
+                read_samples(input.as_mut().ok_or(Error::Backend)?, &mut samples, cancel)?
             }
         }
         Ok(samples)
     }
+}
+
+impl Drop for AudioPreviewStream {
+    fn drop(&mut self) {
+        if let AudioTransport::Mix {
+            input,
+            writer,
+            cancel,
+        } = &mut self.transport
+        {
+            cancel.cancel();
+            drop(input.take());
+            if let Some(job) = writer.take() {
+                let _ = job.join();
+            }
+        }
+    }
+}
+
+fn read_samples(
+    stream: &mut (impl Read + AsFd),
+    mut pending: &mut [u8],
+    cancel: &Cancel,
+) -> Result<()> {
+    while !pending.is_empty() {
+        cancel.check()?;
+        if tom_media_process::ready(stream, POLL)? {
+            let value = stream.read(pending)?;
+            if value == 0 {
+                return Err(Error::Backend);
+            }
+            pending = &mut pending[value..];
+        }
+    }
+    Ok(())
 }

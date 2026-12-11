@@ -1,0 +1,2 @@
+{"consumed":17677,"consumed_fps":29.463054333558823,"elapsed":599.971740875,"first_ready_ms":132,"frames":18000,"late_at_display":81,"server":{"buffered":0,"buffering":false,"decoded":17746,"delivered":17677,"done":true,"dropped":323,"late":35,"max_buffered":12,"next_frame":45000,"playing":false,"underflow":323},"surface_sample":118}
+Error: "preview missed the delivery or lateness threshold"

@@ -1,0 +1,46 @@
+{
+  "/private/tmp/tom-pme-dev-20261211/runs/formats-output/composite.mkv": {
+    "argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/formats-output/composite.mkv",
+      "-map",
+      "0:v:0",
+      "-c:v",
+      "rawvideo",
+      "-threads:v",
+      "1",
+      "-pix_fmt",
+      "bgra",
+      "-f",
+      "rawvideo",
+      "-"
+    ],
+    "pixels_sha256": "c0dd52b48445dca94d11e02626deb1569f9aba1e525858d108568411437d4122",
+    "frames": 120
+  },
+  "/private/tmp/tom-pme-dev-20261211/runs/formats-output-portable/imported.mkv": {
+    "argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/formats-output-portable/imported.mkv",
+      "-map",
+      "0:v:0",
+      "-c:v",
+      "rawvideo",
+      "-threads:v",
+      "1",
+      "-pix_fmt",
+      "bgra",
+      "-f",
+      "rawvideo",
+      "-"
+    ],
+    "pixels_sha256": "c0dd52b48445dca94d11e02626deb1569f9aba1e525858d108568411437d4122",
+    "frames": 120
+  }
+}

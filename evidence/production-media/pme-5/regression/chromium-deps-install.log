@@ -1,0 +1,66 @@
+Progress: resolved 1, reused 0, downloaded 0, added 0
+[WARN] GET https://registry.npmjs.org/@puppeteer%2Fbrowsers error (ECONNRESET). Will retry in 10 seconds. 2 retries left.
+Progress: resolved 4, reused 0, downloaded 0, added 0
+
+   ╭──────────────────────────────────────────────────────────────────────╮
+   │                                                                      │
+   │                 Update available! 11.25.0 → 12.29.0.                 │
+   │                 Changelog: https://pnpm.io/v/12.29.0                 │
+   │   To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -   │
+   │                                                                      │
+   ╰──────────────────────────────────────────────────────────────────────╯
+
+Progress: resolved 5, reused 0, downloaded 3, added 0
+[WARN] Tarball download average speed 5 KiB/s (size 6 KiB) is below 50 KiB/s: https://registry.npmjs.org/typed-query-selector/-/typed-query-selector-2.12.4.tgz (GET)
+Progress: resolved 6, reused 0, downloaded 5, added 0
+Progress: resolved 6, reused 0, downloaded 6, added 0
+Progress: resolved 7, reused 0, downloaded 6, added 0
+Progress: resolved 7, reused 0, downloaded 7, added 0
+[WARN] Request took 10953ms: https://registry.npmjs.org/@puppeteer%2Fbrowsers
+Progress: resolved 8, reused 0, downloaded 7, added 0
+Progress: resolved 15, reused 0, downloaded 11, added 0
+Progress: resolved 17, reused 0, downloaded 15, added 0
+Progress: resolved 29, reused 0, downloaded 20, added 0
+Progress: resolved 36, reused 0, downloaded 31, added 0
+Progress: resolved 43, reused 0, downloaded 35, added 0
+Progress: resolved 55, reused 0, downloaded 48, added 0
+[WARN] Tarball download average speed 10 KiB/s (size 14 KiB) is below 50 KiB/s: https://registry.npmjs.org/streamx/-/streamx-2.28.1.tgz (GET)
+Progress: resolved 56, reused 0, downloaded 53, added 0
+[WARN] Tarball download average speed 3 KiB/s (size 7 KiB) is below 50 KiB/s: https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.1.0.tgz (GET)
+Progress: resolved 67, reused 0, downloaded 60, added 0
+[WARN] Tarball download average speed 1 KiB/s (size 2 KiB) is below 50 KiB/s: https://registry.npmjs.org/teex/-/teex-1.0.1.tgz (GET)
+Progress: resolved 72, reused 0, downloaded 67, added 0
+Progress: resolved 74, reused 0, downloaded 71, added 0
+[WARN] Tarball download average speed 16 KiB/s (size 19 KiB) is below 50 KiB/s: https://registry.npmjs.org/escodegen/-/escodegen-2.1.0.tgz (GET)
+Progress: resolved 76, reused 0, downloaded 72, added 0
+Progress: resolved 79, reused 0, downloaded 74, added 0
+[WARN] Tarball download average speed 43 KiB/s (size 50 KiB) is below 50 KiB/s: https://registry.npmjs.org/esprima/-/esprima-4.0.1.tgz (GET)
+Progress: resolved 81, reused 0, downloaded 78, added 0
+Packages: +81
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 81, reused 0, downloaded 79, added 0
+Progress: resolved 81, reused 0, downloaded 80, added 0
+Packages are cloned from the content-addressable store to the virtual store.
+  Content-addressable store is at: /private/tmp/tom-pme-dev-20261211/chromium-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 81, reused 0, downloaded 80, added 80
+[WARN] Tarball download average speed 48 KiB/s (size 469 KiB) is below 50 KiB/s: https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz (GET)
+Progress: resolved 81, reused 0, downloaded 81, added 80
+Progress: resolved 81, reused 0, downloaded 81, added 81, done
+
+dependencies:
++ puppeteer-core 24.31.0 (26.1.0 is available)
+
+Done in 30.1s using pnpm v11.25.0
+✓ Lockfile passes supply-chain policies (verified 7m ago)
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 35, reused 23, downloaded 0, added 0
+Packages: +1
++
+Progress: resolved 82, reused 81, downloaded 0, added 0
+Progress: resolved 82, reused 81, downloaded 1, added 1, done
+
+dependencies:
++ pngjs 7.0.0
+
+Done in 3s using pnpm v11.25.0

@@ -199,6 +199,40 @@ pub fn interactive_thread() {
     }
 }
 
+/// Wait for a local presentation deadline using a non-coalesced clock on Darwin.
+pub fn wait_playback_deadline(deadline: std::time::Instant) {
+    #[cfg(target_os = "macos")]
+    {
+        #[repr(C)]
+        struct Timebase {
+            numer: u32,
+            denom: u32,
+        }
+        unsafe extern "C" {
+            fn mach_wait_until(deadline: u64) -> libc::c_int;
+            fn mach_absolute_time() -> u64;
+            fn mach_timebase_info(base: *mut Timebase) -> libc::c_int;
+        }
+        let mut base = Timebase { numer: 0, denom: 0 };
+        if unsafe { mach_timebase_info(&mut base) } == 0 && base.numer != 0 {
+            while let Some(delay) = deadline.checked_duration_since(std::time::Instant::now()) {
+                let ticks = (delay.as_nanos() * u128::from(base.denom) / u128::from(base.numer))
+                    .min(u128::from(u64::MAX)) as u64;
+                if ticks == 0 {
+                    return;
+                }
+                let stop = unsafe { mach_absolute_time() }.saturating_add(ticks);
+                if unsafe { mach_wait_until(stop) } != 0 {
+                    break;
+                }
+            }
+        }
+    }
+    if let Some(delay) = deadline.checked_duration_since(std::time::Instant::now()) {
+        std::thread::sleep(delay);
+    }
+}
+
 /// Opening authority-owned metadata must never follow an alias.
 pub fn no_follow_flag() -> i32 {
     libc::O_NOFOLLOW

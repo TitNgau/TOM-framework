@@ -1,0 +1,33 @@
+{
+  "initial_free_bytes": 65499136,
+  "free_bytes_at_start": 2060288,
+  "response": {
+    "code": "failed",
+    "detail": "media backend failed or returned incomplete data",
+    "state": "failed"
+  },
+  "elapsed_ms": 225.54300003685057,
+  "free_bytes_after_failure": 2060288,
+  "after_release": {
+    "object": null,
+    "state": "committed"
+  },
+  "output_bytes": 8021647,
+  "command": [
+    "ffmpeg",
+    "-v",
+    "error",
+    "-nostdin",
+    "-f",
+    "lavfi",
+    "-i",
+    "testsrc2=size=640x360:rate=30:duration=6",
+    "-c:v",
+    "libx264",
+    "-threads",
+    "2",
+    "-g",
+    "60",
+    "/private/tmp/tom-pme-dev-20261211/runs/disk-exhaustion-actual/result.mp4"
+  ]
+}

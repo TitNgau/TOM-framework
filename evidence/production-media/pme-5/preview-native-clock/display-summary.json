@@ -1,0 +1,22 @@
+{
+  "consumed": 18000,
+  "consumed_fps": 30.001538791425254,
+  "elapsed": 599.96922575,
+  "first_ready_ms": 168,
+  "frames": 18000,
+  "late_at_display": 10,
+  "server": {
+    "buffered": 0,
+    "buffering": false,
+    "decoded": 18000,
+    "delivered": 18000,
+    "done": true,
+    "dropped": 0,
+    "late": 1,
+    "max_buffered": 12,
+    "next_frame": 45000,
+    "playing": false,
+    "underflow": 0
+  },
+  "surface_sample": 15
+}

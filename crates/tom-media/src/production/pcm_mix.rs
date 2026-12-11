@@ -6,18 +6,23 @@ use super::{
 use crate::{Cancel, Error, Result, continuous::WaveSource};
 use std::{
     fs::File,
-    io::{BufReader, Read, Write},
-    os::fd::OwnedFd,
-    os::unix::net::UnixStream,
+    io::Write,
+    os::{
+        fd::OwnedFd,
+        unix::{fs::FileExt, net::UnixStream},
+    },
 };
 use tom_core::{Time, original::OriginalSignal};
 
 pub(super) fn supported(mix: &AudioMix, inputs: &[Input]) -> bool {
-    mix.clips.iter().any(|clip| !clip.envelope.is_empty())
-        && mix.clips.iter().all(|clip| {
+    mix.clips.iter().any(|clip| !clip.envelope.is_empty()) && same_rate_pcm16(mix, inputs)
+}
+
+pub(super) fn same_rate_pcm16(mix: &AudioMix, inputs: &[Input]) -> bool {
+    mix.clips.iter().all(|clip| {
             inputs.get(clip.input).is_some_and(|source| {
                 let media = &source.media;
-                clip.low_pass_hz.is_none() && media.evidence.container == "wav"
+                clip.low_pass_hz.is_none() && clip.route.is_none() && media.evidence.container == "wav"
                     && media.evidence.stream.codec == "pcm_s16le"
                     && media.evidence.stream.channel_count == Some(1)
                     && media.evidence.stream.source_start == Some(Time::ZERO)
@@ -29,23 +34,35 @@ pub(super) fn supported(mix: &AudioMix, inputs: &[Input]) -> bool {
 pub(super) struct Mixer {
     input: File,
     output: UnixStream,
-    readers: Vec<BufReader<File>>,
+    readers: Vec<Option<(File, u64)>>,
 }
 
 impl Mixer {
     pub(super) fn prepare(mix: &AudioMix, inputs: &[Input]) -> Result<Self> {
+        Self::prepare_window(mix, inputs, 0)
+    }
+
+    pub(super) fn prepare_window(mix: &AudioMix, inputs: &[Input], first: u64) -> Result<Self> {
         let (receive, output) = UnixStream::pair()?;
         let mut readers = Vec::with_capacity(mix.clips.len());
         for clip in &mix.clips {
+            if clip.at.saturating_add(clip.extent) <= first {
+                readers.push(None);
+                continue;
+            }
+            let sample = clip
+                .sample
+                .checked_add(first.saturating_sub(clip.at))
+                .ok_or(Error::Limit)?;
             let file = inputs
                 .get(clip.input)
                 .ok_or(Error::Backend)?
                 .file
                 .try_clone()?;
             let reader = WaveSource::from_file(file)
-                .and_then(|source| source.pcm16_file(clip.sample, mix.rate))
+                .and_then(|source| source.pcm16_location(sample, mix.rate, 1))
                 .map_err(|error| Error::Invalid(error.to_string()))?;
-            readers.push(reader);
+            readers.push(Some(reader));
         }
         Ok(Self {
             input: File::from(OwnedFd::from(receive)),
@@ -58,7 +75,17 @@ impl Mixer {
         Ok(self.input.try_clone()?)
     }
 
-    pub(super) fn write(mut self, mix: &AudioMix, cancel: &Cancel) -> Result<()> {
+    pub(super) fn write(self, mix: &AudioMix, cancel: &Cancel) -> Result<()> {
+        self.write_window(mix, 0, mix.frames, cancel)
+    }
+
+    pub(super) fn write_window(
+        mut self,
+        mix: &AudioMix,
+        first: u64,
+        end: u64,
+        cancel: &Cancel,
+    ) -> Result<()> {
         drop(self.input);
         const BLOCK: usize = 32 * 1024;
         let mut bytes = vec![0; BLOCK * 2];
@@ -66,9 +93,9 @@ impl Mixer {
         let mut pcm = vec![0; BLOCK * 8];
         let mut edges = vec![0; mix.clips.len()];
         let [left, right] = mix.stereo;
-        for start in (0..mix.frames).step_by(BLOCK) {
+        for start in (first..end).step_by(BLOCK) {
             cancel.check()?;
-            let count = (mix.frames - start).min(BLOCK as u64) as usize;
+            let count = (end - start).min(BLOCK as u64) as usize;
             accumulation[..count].fill(0.0);
             for ((clip, source), edge) in mix.clips.iter().zip(&mut self.readers).zip(&mut edges) {
                 let first = start.max(clip.at);
@@ -78,7 +105,9 @@ impl Mixer {
                 }
                 let dest = &mut accumulation[(first - start) as usize..(last - start) as usize];
                 let chunk = &mut bytes[..2 * dest.len()];
-                source.read_exact(chunk)?;
+                let (file, offset) = source.as_mut().ok_or(Error::Backend)?;
+                file.read_exact_at(chunk, *offset)?;
+                *offset = offset.checked_add(chunk.len() as u64).ok_or(Error::Limit)?;
                 if clip.envelope.is_empty() {
                     // Match FFmpeg's F32 volume output for the native PCM inputs.
                     let gain = clip.gain as f32 / 32768.0;

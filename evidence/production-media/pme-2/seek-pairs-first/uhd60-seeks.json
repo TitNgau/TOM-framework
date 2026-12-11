@@ -1,0 +1,4410 @@
+{
+  "samples": [
+    {
+      "source_point": {
+        "requested_seconds": 0.341,
+        "seconds": 0.4719351659878157,
+        "framehash": "0,          1,          1,        1, 12441600, 5a00f867f27bb5bec0584f73861c3969cfb206a680d059497057a758fd56527f"
+      },
+      "frame": 21,
+      "cold": {
+        "ms": 277.659457991831,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 22,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 0
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "7",
+            "20"
+          ],
+          [
+            "11",
+            "30"
+          ]
+        ],
+        "pts": "31500",
+        "sha256": "496051d2641f58fe7ee000e7267d435f7ce15868a0c3a9fcea900d428ca00726",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 185.802916996181,
+        "sha256": "496051d2641f58fe7ee000e7267d435f7ce15868a0c3a9fcea900d428ca00726",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "0",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,21),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.50450001750141,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 22,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 0
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "7",
+            "20"
+          ],
+          [
+            "11",
+            "30"
+          ]
+        ],
+        "pts": "31500",
+        "sha256": "496051d2641f58fe7ee000e7267d435f7ce15868a0c3a9fcea900d428ca00726",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 268.8032499863766,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 22,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 0
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "7",
+            "20"
+          ],
+          [
+            "11",
+            "30"
+          ]
+        ],
+        "pts": "31500",
+        "sha256": "496051d2641f58fe7ee000e7267d435f7ce15868a0c3a9fcea900d428ca00726",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 657.588,
+        "seconds": 0.9641465410240926,
+        "framehash": "0,          1,          1,        1, 12441600, 839fc2e3f1e0d55786b86be58bd034377cbee3cacde3daffa67b40ee167f6dea"
+      },
+      "frame": 39456,
+      "cold": {
+        "ms": 676.8353330553509,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 97,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "3288",
+            "5"
+          ],
+          [
+            "39457",
+            "60"
+          ]
+        ],
+        "pts": "59184000",
+        "sha256": "74d31d5d6baa06c891f6cc75933809d25b43a8e59d0f74b05c9a9333b815f531",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 375.37920800969005,
+        "sha256": "74d31d5d6baa06c891f6cc75933809d25b43a8e59d0f74b05c9a9333b815f531",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "656",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,96),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.40133299212903,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 97,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "3288",
+            "5"
+          ],
+          [
+            "39457",
+            "60"
+          ]
+        ],
+        "pts": "59184000",
+        "sha256": "74d31d5d6baa06c891f6cc75933809d25b43a8e59d0f74b05c9a9333b815f531",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 619.6166659938172,
+        "cache": {
+          "decoded": 2,
+          "decoder_steps": 119,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 49766400,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "3288",
+            "5"
+          ],
+          [
+            "39457",
+            "60"
+          ]
+        ],
+        "pts": "59184000",
+        "sha256": "74d31d5d6baa06c891f6cc75933809d25b43a8e59d0f74b05c9a9333b815f531",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 506.919,
+        "seconds": 0.6208587919827551,
+        "framehash": "0,          1,          1,        1, 12441600, 05adf5d8e5f3de2130da846c81f19cf49d0173420b84182a4b6669a9cb51b83e"
+      },
+      "frame": 30416,
+      "cold": {
+        "ms": 467.2704170225188,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 57,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "7604",
+            "15"
+          ],
+          [
+            "10139",
+            "20"
+          ]
+        ],
+        "pts": "45624000",
+        "sha256": "881ab121eac05ec08815b8664c20cdb994c158e6d906d16874118f1076524434",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 276.82650001952425,
+        "sha256": "881ab121eac05ec08815b8664c20cdb994c158e6d906d16874118f1076524434",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "506",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,56),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.09666699357331,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 57,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "7604",
+            "15"
+          ],
+          [
+            "10139",
+            "20"
+          ]
+        ],
+        "pts": "45624000",
+        "sha256": "881ab121eac05ec08815b8664c20cdb994c158e6d906d16874118f1076524434",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 421.6239579836838,
+        "cache": {
+          "decoded": 3,
+          "decoder_steps": 176,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 74649600,
+          "seeks": 2
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "7604",
+            "15"
+          ],
+          [
+            "10139",
+            "20"
+          ]
+        ],
+        "pts": "45624000",
+        "sha256": "881ab121eac05ec08815b8664c20cdb994c158e6d906d16874118f1076524434",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 154.27,
+        "seconds": 0.39672862499719486,
+        "framehash": "0,          1,          1,        1, 12441600, 9b9e690a77694f173a1704b4d2aa0ea8b56fd8371acf1d1eaae68e15127db56d"
+      },
+      "frame": 9257,
+      "cold": {
+        "ms": 249.8304580221884,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 18,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "9257",
+            "60"
+          ],
+          [
+            "1543",
+            "10"
+          ]
+        ],
+        "pts": "13885500",
+        "sha256": "608a894eba730759b09474b952c6540d5daf1015d88cb33cf3c8f6d6aeddc831",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 174.3319170200266,
+        "sha256": "608a894eba730759b09474b952c6540d5daf1015d88cb33cf3c8f6d6aeddc831",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "154",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,17),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 68.75412497902289,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 18,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "9257",
+            "60"
+          ],
+          [
+            "1543",
+            "10"
+          ]
+        ],
+        "pts": "13885500",
+        "sha256": "608a894eba730759b09474b952c6540d5daf1015d88cb33cf3c8f6d6aeddc831",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 192.2822499764152,
+        "cache": {
+          "decoded": 4,
+          "decoder_steps": 194,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 3
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "9257",
+            "60"
+          ],
+          [
+            "1543",
+            "10"
+          ]
+        ],
+        "pts": "13885500",
+        "sha256": "608a894eba730759b09474b952c6540d5daf1015d88cb33cf3c8f6d6aeddc831",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 108.661,
+        "seconds": 0.5537987499847077,
+        "framehash": "0,          0,          0,        1, 12441600, fa8cbc32cad8426daaa7e066a03005064bc1d4d6a7e126d4c5738e72279804d3"
+      },
+      "frame": 6520,
+      "cold": {
+        "ms": 372.1975829685107,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 41,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "326",
+            "3"
+          ],
+          [
+            "6521",
+            "60"
+          ]
+        ],
+        "pts": "9780000",
+        "sha256": "2685a37c3f61bb7366cf5b146ecd5661817b7ceb539b89f704046e7958908a2f",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 232.85791598027572,
+        "sha256": "2685a37c3f61bb7366cf5b146ecd5661817b7ceb539b89f704046e7958908a2f",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "108",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,40),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 68.80429101875052,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 41,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "326",
+            "3"
+          ],
+          [
+            "6521",
+            "60"
+          ]
+        ],
+        "pts": "9780000",
+        "sha256": "2685a37c3f61bb7366cf5b146ecd5661817b7ceb539b89f704046e7958908a2f",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 326.1091250460595,
+        "cache": {
+          "decoded": 5,
+          "decoder_steps": 235,
+          "evicted": 1,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 4
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "326",
+            "3"
+          ],
+          [
+            "6521",
+            "60"
+          ]
+        ],
+        "pts": "9780000",
+        "sha256": "2685a37c3f61bb7366cf5b146ecd5661817b7ceb539b89f704046e7958908a2f",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 303.459,
+        "seconds": 1.1285802909987979,
+        "framehash": "0,          0,          0,        1, 12441600, 27916255133aebf33fc15f03053f7db66c9a0e8a25bfcbf600830e64ddc2e402"
+      },
+      "frame": 18208,
+      "cold": {
+        "ms": 640.6005839817226,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 89,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "4552",
+            "15"
+          ],
+          [
+            "18209",
+            "60"
+          ]
+        ],
+        "pts": "27312000",
+        "sha256": "fbe7204ccf4477d4152b88f1338284804422f77da0c68605c48bfbc85f55a143",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 358.52104099467397,
+        "sha256": "fbe7204ccf4477d4152b88f1338284804422f77da0c68605c48bfbc85f55a143",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "302",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,88),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.53599996631965,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 89,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "4552",
+            "15"
+          ],
+          [
+            "18209",
+            "60"
+          ]
+        ],
+        "pts": "27312000",
+        "sha256": "fbe7204ccf4477d4152b88f1338284804422f77da0c68605c48bfbc85f55a143",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 581.5692920004949,
+        "cache": {
+          "decoded": 6,
+          "decoder_steps": 324,
+          "evicted": 2,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 5
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "4552",
+            "15"
+          ],
+          [
+            "18209",
+            "60"
+          ]
+        ],
+        "pts": "27312000",
+        "sha256": "fbe7204ccf4477d4152b88f1338284804422f77da0c68605c48bfbc85f55a143",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 305.77,
+        "seconds": 1.2068948340020142,
+        "framehash": "0,          1,          1,        1, 12441600, 02599b683a43f806712b052323d9456e53563a47a332cad4d9c1dc1fdf6b54ad"
+      },
+      "frame": 18347,
+      "cold": {
+        "ms": 730.8700000285171,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 108,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "18347",
+            "60"
+          ],
+          [
+            "1529",
+            "5"
+          ]
+        ],
+        "pts": "27520500",
+        "sha256": "ce8a7b095910713a066ec692eda55ecf2bba49b725f6ba30b792fb4b923cae56",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 408.1846670014784,
+        "sha256": "ce8a7b095910713a066ec692eda55ecf2bba49b725f6ba30b792fb4b923cae56",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "304",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,107),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.4266670034267,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 108,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "18347",
+            "60"
+          ],
+          [
+            "1529",
+            "5"
+          ]
+        ],
+        "pts": "27520500",
+        "sha256": "ce8a7b095910713a066ec692eda55ecf2bba49b725f6ba30b792fb4b923cae56",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 680.5771670187823,
+        "cache": {
+          "decoded": 7,
+          "decoder_steps": 432,
+          "evicted": 3,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 6
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "18347",
+            "60"
+          ],
+          [
+            "1529",
+            "5"
+          ]
+        ],
+        "pts": "27520500",
+        "sha256": "ce8a7b095910713a066ec692eda55ecf2bba49b725f6ba30b792fb4b923cae56",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 421.078,
+        "seconds": 0.7821229999535717,
+        "framehash": "0,          0,          0,        1, 12441600, 3252e8f8228e2a4c57309b8a0b47e25218d17a3fba26f8fcfedf7e3ff4dfa4db"
+      },
+      "frame": 25265,
+      "cold": {
+        "ms": 507.8651250223629,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 66,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "5053",
+            "12"
+          ],
+          [
+            "4211",
+            "10"
+          ]
+        ],
+        "pts": "37897500",
+        "sha256": "0e76403a09f863c09d23e2508ea00486a1cdb649873fd3861a5b3d5c0a87f409",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 303.41970798326656,
+        "sha256": "0e76403a09f863c09d23e2508ea00486a1cdb649873fd3861a5b3d5c0a87f409",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "420",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,65),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.56233299570158,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 66,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "5053",
+            "12"
+          ],
+          [
+            "4211",
+            "10"
+          ]
+        ],
+        "pts": "37897500",
+        "sha256": "0e76403a09f863c09d23e2508ea00486a1cdb649873fd3861a5b3d5c0a87f409",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 450.1474999706261,
+        "cache": {
+          "decoded": 8,
+          "decoder_steps": 498,
+          "evicted": 4,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 7
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "5053",
+            "12"
+          ],
+          [
+            "4211",
+            "10"
+          ]
+        ],
+        "pts": "37897500",
+        "sha256": "0e76403a09f863c09d23e2508ea00486a1cdb649873fd3861a5b3d5c0a87f409",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 656.281,
+        "seconds": 0.39350025000749156,
+        "framehash": "0,          0,          0,        1, 12441600, 3283e32a4f19e7347baee02361729f939c1ffe0e1f30aed9e6aede18459b4cfd"
+      },
+      "frame": 39377,
+      "cold": {
+        "ms": 247.760665952228,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 18,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "39377",
+            "60"
+          ],
+          [
+            "6563",
+            "10"
+          ]
+        ],
+        "pts": "59065500",
+        "sha256": "1c07bf30700e5a271321ef25e2bc8d5e14d08c540aee9784f11553046d8133c3",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 179.1339159826748,
+        "sha256": "1c07bf30700e5a271321ef25e2bc8d5e14d08c540aee9784f11553046d8133c3",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "656",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,17),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.90420800866559,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 18,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "39377",
+            "60"
+          ],
+          [
+            "6563",
+            "10"
+          ]
+        ],
+        "pts": "59065500",
+        "sha256": "1c07bf30700e5a271321ef25e2bc8d5e14d08c540aee9784f11553046d8133c3",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 191.26074999803677,
+        "cache": {
+          "decoded": 9,
+          "decoder_steps": 516,
+          "evicted": 5,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 8
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "39377",
+            "60"
+          ],
+          [
+            "6563",
+            "10"
+          ]
+        ],
+        "pts": "59065500",
+        "sha256": "1c07bf30700e5a271321ef25e2bc8d5e14d08c540aee9784f11553046d8133c3",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 431.17,
+        "seconds": 0.9504621659871191,
+        "framehash": "0,          1,          1,        1, 12441600, 832c23e9caf196c0b06efabdcebbdf9573aa4a6b7ac7a6b0b615c993bb58bcf0"
+      },
+      "frame": 25871,
+      "cold": {
+        "ms": 542.9544160142541,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 72,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "25871",
+            "60"
+          ],
+          [
+            "2156",
+            "5"
+          ]
+        ],
+        "pts": "38806500",
+        "sha256": "fc6a4cfa481908646f36a899789a6e9d28c6ada85eab9be8876d7413e4158d78",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 315.1919160154648,
+        "sha256": "fc6a4cfa481908646f36a899789a6e9d28c6ada85eab9be8876d7413e4158d78",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "430",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,71),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.17208299273625,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 72,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "25871",
+            "60"
+          ],
+          [
+            "2156",
+            "5"
+          ]
+        ],
+        "pts": "38806500",
+        "sha256": "fc6a4cfa481908646f36a899789a6e9d28c6ada85eab9be8876d7413e4158d78",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 485.6430419604294,
+        "cache": {
+          "decoded": 10,
+          "decoder_steps": 588,
+          "evicted": 6,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 9
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "25871",
+            "60"
+          ],
+          [
+            "2156",
+            "5"
+          ]
+        ],
+        "pts": "38806500",
+        "sha256": "fc6a4cfa481908646f36a899789a6e9d28c6ada85eab9be8876d7413e4158d78",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 132.255,
+        "seconds": 0.36773433396592736,
+        "framehash": "0,          1,          1,        1, 12441600, 7fc246394783d1b4b8be9aeefb69d2974b6562df780aef9863336cf3ef65280a"
+      },
+      "frame": 7936,
+      "cold": {
+        "ms": 245.40104100015014,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 17,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1984",
+            "15"
+          ],
+          [
+            "7937",
+            "60"
+          ]
+        ],
+        "pts": "11904000",
+        "sha256": "e8c190ebd69f7981f3f53b217f474647f811845945c7e750193122ecbb2fe1ca",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 178.72099997475743,
+        "sha256": "e8c190ebd69f7981f3f53b217f474647f811845945c7e750193122ecbb2fe1ca",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "132",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,16),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 70.32699999399483,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 17,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1984",
+            "15"
+          ],
+          [
+            "7937",
+            "60"
+          ]
+        ],
+        "pts": "11904000",
+        "sha256": "e8c190ebd69f7981f3f53b217f474647f811845945c7e750193122ecbb2fe1ca",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 187.3294580145739,
+        "cache": {
+          "decoded": 11,
+          "decoder_steps": 605,
+          "evicted": 7,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 10
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1984",
+            "15"
+          ],
+          [
+            "7937",
+            "60"
+          ]
+        ],
+        "pts": "11904000",
+        "sha256": "e8c190ebd69f7981f3f53b217f474647f811845945c7e750193122ecbb2fe1ca",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 222.685,
+        "seconds": 0.5330688750254922,
+        "framehash": "0,          1,          1,        1, 12441600, 441301f0ee6dd0e7df773e2d1e8a9fdf7d77e442b7eb362209cdb4109e7cf8da"
+      },
+      "frame": 13362,
+      "cold": {
+        "ms": 385.2916249888949,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 43,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "2227",
+            "10"
+          ],
+          [
+            "13363",
+            "60"
+          ]
+        ],
+        "pts": "20043000",
+        "sha256": "a17cc2c258b787ed4b183ad2e39cfb957c90afbaee0f1baa9977c033edb52bd7",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 233.91620896290988,
+        "sha256": "a17cc2c258b787ed4b183ad2e39cfb957c90afbaee0f1baa9977c033edb52bd7",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "222",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,42),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 68.91433300916106,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 43,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "2227",
+            "10"
+          ],
+          [
+            "13363",
+            "60"
+          ]
+        ],
+        "pts": "20043000",
+        "sha256": "a17cc2c258b787ed4b183ad2e39cfb957c90afbaee0f1baa9977c033edb52bd7",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 325.25591598823667,
+        "cache": {
+          "decoded": 12,
+          "decoder_steps": 648,
+          "evicted": 8,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 11
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "2227",
+            "10"
+          ],
+          [
+            "13363",
+            "60"
+          ]
+        ],
+        "pts": "20043000",
+        "sha256": "a17cc2c258b787ed4b183ad2e39cfb957c90afbaee0f1baa9977c033edb52bd7",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 452.517,
+        "seconds": 0.5341905420063995,
+        "framehash": "0,          1,          1,        1, 12441600, bdab8d924a34115c8e47dd972a98d601293ce4d36c329dc40986eb946c24fae3"
+      },
+      "frame": 27152,
+      "cold": {
+        "ms": 336.42350003356114,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 33,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "6788",
+            "15"
+          ],
+          [
+            "9051",
+            "20"
+          ]
+        ],
+        "pts": "40728000",
+        "sha256": "ef4c3ef1feaf41cce814653931d4791ff389133a9cf12d69f5cb11bcb6907634",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 216.969083994627,
+        "sha256": "ef4c3ef1feaf41cce814653931d4791ff389133a9cf12d69f5cb11bcb6907634",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "452",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,32),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 70.15941699501127,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 33,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "6788",
+            "15"
+          ],
+          [
+            "9051",
+            "20"
+          ]
+        ],
+        "pts": "40728000",
+        "sha256": "ef4c3ef1feaf41cce814653931d4791ff389133a9cf12d69f5cb11bcb6907634",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 275.3992909565568,
+        "cache": {
+          "decoded": 13,
+          "decoder_steps": 681,
+          "evicted": 9,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 12
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "6788",
+            "15"
+          ],
+          [
+            "9051",
+            "20"
+          ]
+        ],
+        "pts": "40728000",
+        "sha256": "ef4c3ef1feaf41cce814653931d4791ff389133a9cf12d69f5cb11bcb6907634",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 632.077,
+        "seconds": 0.28928775002714247,
+        "framehash": "0,          0,          0,        1, 12441600, a88cc060ee9049320f9aa420bb51cc9e8564e4fee4c929b8885ea6312de57b4b"
+      },
+      "frame": 37925,
+      "cold": {
+        "ms": 185.25020795641467,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 6,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "7585",
+            "12"
+          ],
+          [
+            "6321",
+            "10"
+          ]
+        ],
+        "pts": "56887500",
+        "sha256": "2ccea1bf7dba5f39eea68fb5d59d8742165233fa18285d740d38a817f9eb583d",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 144.06858303118497,
+        "sha256": "2ccea1bf7dba5f39eea68fb5d59d8742165233fa18285d740d38a817f9eb583d",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "632",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,5),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 68.73450003331527,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 6,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "7585",
+            "12"
+          ],
+          [
+            "6321",
+            "10"
+          ]
+        ],
+        "pts": "56887500",
+        "sha256": "2ccea1bf7dba5f39eea68fb5d59d8742165233fa18285d740d38a817f9eb583d",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 124.9770830036141,
+        "cache": {
+          "decoded": 14,
+          "decoder_steps": 687,
+          "evicted": 10,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 13
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "7585",
+            "12"
+          ],
+          [
+            "6321",
+            "10"
+          ]
+        ],
+        "pts": "56887500",
+        "sha256": "2ccea1bf7dba5f39eea68fb5d59d8742165233fa18285d740d38a817f9eb583d",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 215.98,
+        "seconds": 1.105574874964077,
+        "framehash": "0,          0,          0,        1, 12441600, 767369f84eb22eb25b90fb281f8a10ef4a420df27f18ed720da4de4325fc8d69"
+      },
+      "frame": 12959,
+      "cold": {
+        "ms": 809.1763750417158,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 120,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "12959",
+            "60"
+          ],
+          [
+            "216",
+            "1"
+          ]
+        ],
+        "pts": "19438500",
+        "sha256": "d23925e5e4c895ea260831ceb61a55fc658700956045f192ffabba806e3a713e",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 442.92795803630725,
+        "sha256": "d23925e5e4c895ea260831ceb61a55fc658700956045f192ffabba806e3a713e",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "214",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,119),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 70.6191660137847,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 120,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "12959",
+            "60"
+          ],
+          [
+            "216",
+            "1"
+          ]
+        ],
+        "pts": "19438500",
+        "sha256": "d23925e5e4c895ea260831ceb61a55fc658700956045f192ffabba806e3a713e",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 747.6657920051366,
+        "cache": {
+          "decoded": 15,
+          "decoder_steps": 807,
+          "evicted": 11,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 14
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "12959",
+            "60"
+          ],
+          [
+            "216",
+            "1"
+          ]
+        ],
+        "pts": "19438500",
+        "sha256": "d23925e5e4c895ea260831ceb61a55fc658700956045f192ffabba806e3a713e",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 506.718,
+        "seconds": 0.6575201249797828,
+        "framehash": "0,          1,          1,        1, 12441600, 6100dc3ef15d970c44b6300faf45efb75738dd4dc6b592388b6f8d3e72237753"
+      },
+      "frame": 30404,
+      "cold": {
+        "ms": 414.402374997735,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 45,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "7601",
+            "15"
+          ],
+          [
+            "2027",
+            "4"
+          ]
+        ],
+        "pts": "45606000",
+        "sha256": "8409f3a10d2b584ef813209e65611e345d1bbfc446c58535f9debd99dfa2e3bd",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 245.77495898120105,
+        "sha256": "8409f3a10d2b584ef813209e65611e345d1bbfc446c58535f9debd99dfa2e3bd",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "506",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,44),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 68.88824998168275,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 45,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "7601",
+            "15"
+          ],
+          [
+            "2027",
+            "4"
+          ]
+        ],
+        "pts": "45606000",
+        "sha256": "8409f3a10d2b584ef813209e65611e345d1bbfc446c58535f9debd99dfa2e3bd",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 342.5804160069674,
+        "cache": {
+          "decoded": 16,
+          "decoder_steps": 852,
+          "evicted": 12,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 15
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "7601",
+            "15"
+          ],
+          [
+            "2027",
+            "4"
+          ]
+        ],
+        "pts": "45606000",
+        "sha256": "8409f3a10d2b584ef813209e65611e345d1bbfc446c58535f9debd99dfa2e3bd",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 225.758,
+        "seconds": 1.252554707985837,
+        "framehash": "0,          1,          1,        1, 12441600, 40c7e7cece0958787cf7036e4914ca8164362fbbc1bc113ddb55ea425c6cc639"
+      },
+      "frame": 13546,
+      "cold": {
+        "ms": 735.0375829846598,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 107,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "6773",
+            "30"
+          ],
+          [
+            "13547",
+            "60"
+          ]
+        ],
+        "pts": "20319000",
+        "sha256": "c6d764a3d7c31f178d31a7b8753e7568630625f5bc28937acc73091ae85e72d2",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 414.07195798819885,
+        "sha256": "c6d764a3d7c31f178d31a7b8753e7568630625f5bc28937acc73091ae85e72d2",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "224",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,106),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 68.91704199369997,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 107,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "6773",
+            "30"
+          ],
+          [
+            "13547",
+            "60"
+          ]
+        ],
+        "pts": "20319000",
+        "sha256": "c6d764a3d7c31f178d31a7b8753e7568630625f5bc28937acc73091ae85e72d2",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 678.5464170388877,
+        "cache": {
+          "decoded": 17,
+          "decoder_steps": 959,
+          "evicted": 13,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 16
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "6773",
+            "30"
+          ],
+          [
+            "13547",
+            "60"
+          ]
+        ],
+        "pts": "20319000",
+        "sha256": "c6d764a3d7c31f178d31a7b8753e7568630625f5bc28937acc73091ae85e72d2",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 353.991,
+        "seconds": 1.1193572919582948,
+        "framehash": "0,          1,          1,        1, 12441600, 19cab9e38ea568df6a71b3f7696bf15ef6da5ba6700502a05be1268e1d507a32"
+      },
+      "frame": 21240,
+      "cold": {
+        "ms": 161.02429199963808,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 1,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "354",
+            "1"
+          ],
+          [
+            "21241",
+            "60"
+          ]
+        ],
+        "pts": "31860000",
+        "sha256": "d6e77d5e261ad4a0baf70807f32bf9edae0e1a0633b2c0da8d3cb975f6101ce4",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 128.95016703987494,
+        "sha256": "d6e77d5e261ad4a0baf70807f32bf9edae0e1a0633b2c0da8d3cb975f6101ce4",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "354",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,0),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.37775004189461,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 1,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "354",
+            "1"
+          ],
+          [
+            "21241",
+            "60"
+          ]
+        ],
+        "pts": "31860000",
+        "sha256": "d6e77d5e261ad4a0baf70807f32bf9edae0e1a0633b2c0da8d3cb975f6101ce4",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 105.70745798759162,
+        "cache": {
+          "decoded": 18,
+          "decoder_steps": 960,
+          "evicted": 14,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 17
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "354",
+            "1"
+          ],
+          [
+            "21241",
+            "60"
+          ]
+        ],
+        "pts": "31860000",
+        "sha256": "d6e77d5e261ad4a0baf70807f32bf9edae0e1a0633b2c0da8d3cb975f6101ce4",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 149.485,
+        "seconds": 0.9821739160106517,
+        "framehash": "0,          1,          1,        1, 12441600, acfa071097685851a39a73e9e99d358a36236b44c2a85f289de8cb2586d82e86"
+      },
+      "frame": 8970,
+      "cold": {
+        "ms": 695.4564999905415,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 91,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "299",
+            "2"
+          ],
+          [
+            "8971",
+            "60"
+          ]
+        ],
+        "pts": "13455000",
+        "sha256": "d2e70eab9581f2f59cf12fdd9f1b3289bb31f0aa2f622943bc035a80d9cb809c",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 364.40112499985844,
+        "sha256": "d2e70eab9581f2f59cf12fdd9f1b3289bb31f0aa2f622943bc035a80d9cb809c",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "148",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,90),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.88016702234745,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 91,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "299",
+            "2"
+          ],
+          [
+            "8971",
+            "60"
+          ]
+        ],
+        "pts": "13455000",
+        "sha256": "d2e70eab9581f2f59cf12fdd9f1b3289bb31f0aa2f622943bc035a80d9cb809c",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 614.3707079463638,
+        "cache": {
+          "decoded": 19,
+          "decoder_steps": 1051,
+          "evicted": 15,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 18
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "299",
+            "2"
+          ],
+          [
+            "8971",
+            "60"
+          ]
+        ],
+        "pts": "13455000",
+        "sha256": "d2e70eab9581f2f59cf12fdd9f1b3289bb31f0aa2f622943bc035a80d9cb809c",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 518.562,
+        "seconds": 0.5469562080106698,
+        "framehash": "0,          0,          0,        1, 12441600, 648e4bd68d53cff06c8246bf52f9286de0878f207c4f3f3e09bf19b84e9db5f5"
+      },
+      "frame": 31114,
+      "cold": {
+        "ms": 347.74004202336073,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 35,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "15557",
+            "30"
+          ],
+          [
+            "6223",
+            "12"
+          ]
+        ],
+        "pts": "46671000",
+        "sha256": "92d7b6484e6a5862e8a767dab71f9c6e20428d3336edf78d426eed8c4faf792b",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 218.5802079620771,
+        "sha256": "92d7b6484e6a5862e8a767dab71f9c6e20428d3336edf78d426eed8c4faf792b",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "518",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,34),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 68.7746669864282,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 35,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "15557",
+            "30"
+          ],
+          [
+            "6223",
+            "12"
+          ]
+        ],
+        "pts": "46671000",
+        "sha256": "92d7b6484e6a5862e8a767dab71f9c6e20428d3336edf78d426eed8c4faf792b",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 287.5783340423368,
+        "cache": {
+          "decoded": 20,
+          "decoder_steps": 1086,
+          "evicted": 16,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 19
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "15557",
+            "30"
+          ],
+          [
+            "6223",
+            "12"
+          ]
+        ],
+        "pts": "46671000",
+        "sha256": "92d7b6484e6a5862e8a767dab71f9c6e20428d3336edf78d426eed8c4faf792b",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 372.751,
+        "seconds": 0.7024722089990973,
+        "framehash": "0,          1,          1,        1, 12441600, 8fc799b3f9c0a4cfa4638ff3a714344fcfe5078dccfbe0c175d5dcff4b6c07b7"
+      },
+      "frame": 22366,
+      "cold": {
+        "ms": 408.9374169707298,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 47,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "11183",
+            "30"
+          ],
+          [
+            "22367",
+            "60"
+          ]
+        ],
+        "pts": "33549000",
+        "sha256": "b1ff67672b2c7997986b042e3a64f71f017390ed0b4511e77c5d3ad02a4c7f81",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 258.57983296737075,
+        "sha256": "b1ff67672b2c7997986b042e3a64f71f017390ed0b4511e77c5d3ad02a4c7f81",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "372",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,46),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.2742089740932,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 47,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "11183",
+            "30"
+          ],
+          [
+            "22367",
+            "60"
+          ]
+        ],
+        "pts": "33549000",
+        "sha256": "b1ff67672b2c7997986b042e3a64f71f017390ed0b4511e77c5d3ad02a4c7f81",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 360.5420420062728,
+        "cache": {
+          "decoded": 21,
+          "decoder_steps": 1133,
+          "evicted": 17,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 20
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "11183",
+            "30"
+          ],
+          [
+            "22367",
+            "60"
+          ]
+        ],
+        "pts": "33549000",
+        "sha256": "b1ff67672b2c7997986b042e3a64f71f017390ed0b4511e77c5d3ad02a4c7f81",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 149.895,
+        "seconds": 1.5019606670248322,
+        "framehash": "0,          0,          0,        1, 12441600, efb9fa3ea54eb6a0168a4e00c5cf89b9840349b4b046ccfe1065129dd4d1ddbb"
+      },
+      "frame": 8994,
+      "cold": {
+        "ms": 779.9000840168446,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 115,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1499",
+            "10"
+          ],
+          [
+            "1799",
+            "12"
+          ]
+        ],
+        "pts": "13491000",
+        "sha256": "2b9dcc9c77135240ee30f995351ac2f78d934ab9627393d952cf4ada52acc858",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 422.3169169854373,
+        "sha256": "2b9dcc9c77135240ee30f995351ac2f78d934ab9627393d952cf4ada52acc858",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "148",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,114),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.19408397516236,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 115,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1499",
+            "10"
+          ],
+          [
+            "1799",
+            "12"
+          ]
+        ],
+        "pts": "13491000",
+        "sha256": "2b9dcc9c77135240ee30f995351ac2f78d934ab9627393d952cf4ada52acc858",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 746.9936659908853,
+        "cache": {
+          "decoded": 22,
+          "decoder_steps": 1248,
+          "evicted": 18,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 21
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1499",
+            "10"
+          ],
+          [
+            "1799",
+            "12"
+          ]
+        ],
+        "pts": "13491000",
+        "sha256": "2b9dcc9c77135240ee30f995351ac2f78d934ab9627393d952cf4ada52acc858",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 78.854,
+        "seconds": 0.7498731249943376,
+        "framehash": "0,          1,          1,        1, 12441600, 7ee32ad7e739865d304af59c0a1933ffcb708b9152171ea4b00cca3d97cd92fc"
+      },
+      "frame": 4732,
+      "cold": {
+        "ms": 439.23837499460205,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 53,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1183",
+            "15"
+          ],
+          [
+            "4733",
+            "60"
+          ]
+        ],
+        "pts": "7098000",
+        "sha256": "91749dfb6017a7486713c0e4e1b3d454d3dd7fca3342d9cd7cda477381c09d09",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 264.44391696713865,
+        "sha256": "91749dfb6017a7486713c0e4e1b3d454d3dd7fca3342d9cd7cda477381c09d09",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "78",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,52),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 70.91162499273196,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 53,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1183",
+            "15"
+          ],
+          [
+            "4733",
+            "60"
+          ]
+        ],
+        "pts": "7098000",
+        "sha256": "91749dfb6017a7486713c0e4e1b3d454d3dd7fca3342d9cd7cda477381c09d09",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 382.8971670009196,
+        "cache": {
+          "decoded": 23,
+          "decoder_steps": 1301,
+          "evicted": 19,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 22
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1183",
+            "15"
+          ],
+          [
+            "4733",
+            "60"
+          ]
+        ],
+        "pts": "7098000",
+        "sha256": "91749dfb6017a7486713c0e4e1b3d454d3dd7fca3342d9cd7cda477381c09d09",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 317.592,
+        "seconds": 1.1430303750094026,
+        "framehash": "0,          0,          0,        1, 12441600, 091c734193f2842dab5ab1b247185fce91f4df08a09802acae55acb8f9850a4a"
+      },
+      "frame": 19056,
+      "cold": {
+        "ms": 679.6337910345756,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 97,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1588",
+            "5"
+          ],
+          [
+            "19057",
+            "60"
+          ]
+        ],
+        "pts": "28584000",
+        "sha256": "b85b97b7eb5f5b6f3d9fdb695d509030e3ce08967aa8f76bf79a407070e68fb9",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 392.15441700071096,
+        "sha256": "b85b97b7eb5f5b6f3d9fdb695d509030e3ce08967aa8f76bf79a407070e68fb9",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "316",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,96),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 68.84650001302361,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 97,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1588",
+            "5"
+          ],
+          [
+            "19057",
+            "60"
+          ]
+        ],
+        "pts": "28584000",
+        "sha256": "b85b97b7eb5f5b6f3d9fdb695d509030e3ce08967aa8f76bf79a407070e68fb9",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 617.072332999669,
+        "cache": {
+          "decoded": 24,
+          "decoder_steps": 1398,
+          "evicted": 20,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 23
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1588",
+            "5"
+          ],
+          [
+            "19057",
+            "60"
+          ]
+        ],
+        "pts": "28584000",
+        "sha256": "b85b97b7eb5f5b6f3d9fdb695d509030e3ce08967aa8f76bf79a407070e68fb9",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 276.749,
+        "seconds": 0.6374939999659546,
+        "framehash": "0,          0,          0,        1, 12441600, 8a82940df89e4cf2e2c34b4e6474d42502a1b59eecae2031e7a68bff4ae60d93"
+      },
+      "frame": 16605,
+      "cold": {
+        "ms": 399.8802499845624,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 46,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1107",
+            "4"
+          ],
+          [
+            "8303",
+            "30"
+          ]
+        ],
+        "pts": "24907500",
+        "sha256": "ad7e3350268613ee80c17098274569553dda219e353d020163ae1a4053d65476",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 261.50229101767763,
+        "sha256": "ad7e3350268613ee80c17098274569553dda219e353d020163ae1a4053d65476",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "276",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,45),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 71.71137497061864,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 46,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1107",
+            "4"
+          ],
+          [
+            "8303",
+            "30"
+          ]
+        ],
+        "pts": "24907500",
+        "sha256": "ad7e3350268613ee80c17098274569553dda219e353d020163ae1a4053d65476",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 340.55633295793086,
+        "cache": {
+          "decoded": 25,
+          "decoder_steps": 1444,
+          "evicted": 21,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 24
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1107",
+            "4"
+          ],
+          [
+            "8303",
+            "30"
+          ]
+        ],
+        "pts": "24907500",
+        "sha256": "ad7e3350268613ee80c17098274569553dda219e353d020163ae1a4053d65476",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 372.708,
+        "seconds": 0.6377545829745941,
+        "framehash": "0,          1,          1,        1, 12441600, b07ba82a16a6bd5683352cb2498bc4dd7196f862cc4c482d56185af7313cd0a2"
+      },
+      "frame": 22363,
+      "cold": {
+        "ms": 402.909875032492,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 44,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "22363",
+            "60"
+          ],
+          [
+            "5591",
+            "15"
+          ]
+        ],
+        "pts": "33544500",
+        "sha256": "183307594a162c2bcbf4b883ca7664e945eb8a81591eda72eb1897f531d0070c",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 242.8929999587126,
+        "sha256": "183307594a162c2bcbf4b883ca7664e945eb8a81591eda72eb1897f531d0070c",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "372",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,43),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 71.92208303604275,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 44,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "22363",
+            "60"
+          ],
+          [
+            "5591",
+            "15"
+          ]
+        ],
+        "pts": "33544500",
+        "sha256": "183307594a162c2bcbf4b883ca7664e945eb8a81591eda72eb1897f531d0070c",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 328.2267500180751,
+        "cache": {
+          "decoded": 26,
+          "decoder_steps": 1488,
+          "evicted": 22,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 25
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "22363",
+            "60"
+          ],
+          [
+            "5591",
+            "15"
+          ]
+        ],
+        "pts": "33544500",
+        "sha256": "183307594a162c2bcbf4b883ca7664e945eb8a81591eda72eb1897f531d0070c",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 305.615,
+        "seconds": 1.2567905000178143,
+        "framehash": "0,          0,          0,        1, 12441600, c3c76d821ee5f79a14e74bcd2cccc282970559b985dda1359c7b17c37356838a"
+      },
+      "frame": 18337,
+      "cold": {
+        "ms": 681.0769999865443,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 98,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "18337",
+            "60"
+          ],
+          [
+            "9169",
+            "30"
+          ]
+        ],
+        "pts": "27505500",
+        "sha256": "bb4af05ecd60cffdec617037f561fc15c98b51d0c2fcfb76f5af4c977628949f",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 387.4482910032384,
+        "sha256": "bb4af05ecd60cffdec617037f561fc15c98b51d0c2fcfb76f5af4c977628949f",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "304",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,97),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 70.41516702156514,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 98,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "18337",
+            "60"
+          ],
+          [
+            "9169",
+            "30"
+          ]
+        ],
+        "pts": "27505500",
+        "sha256": "bb4af05ecd60cffdec617037f561fc15c98b51d0c2fcfb76f5af4c977628949f",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 618.6392920208164,
+        "cache": {
+          "decoded": 27,
+          "decoder_steps": 1586,
+          "evicted": 23,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 26
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "18337",
+            "60"
+          ],
+          [
+            "9169",
+            "30"
+          ]
+        ],
+        "pts": "27505500",
+        "sha256": "bb4af05ecd60cffdec617037f561fc15c98b51d0c2fcfb76f5af4c977628949f",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 49.71,
+        "seconds": 1.1941020840313286,
+        "framehash": "0,          0,          0,        1, 12441600, 6e38dec30acb34dd20047027daa6b470fe9f8b4ed4393a82c1a570bc84200514"
+      },
+      "frame": 2983,
+      "cold": {
+        "ms": 718.9047079882585,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 104,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "2983",
+            "60"
+          ],
+          [
+            "746",
+            "15"
+          ]
+        ],
+        "pts": "4474500",
+        "sha256": "cf9547644f18963bde561d166d617c9575b6c827a152d916fe5215424d945d57",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 401.1694170185365,
+        "sha256": "cf9547644f18963bde561d166d617c9575b6c827a152d916fe5215424d945d57",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "48",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,103),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.3443330237642,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 104,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "2983",
+            "60"
+          ],
+          [
+            "746",
+            "15"
+          ]
+        ],
+        "pts": "4474500",
+        "sha256": "cf9547644f18963bde561d166d617c9575b6c827a152d916fe5215424d945d57",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 657.6099580270238,
+        "cache": {
+          "decoded": 28,
+          "decoder_steps": 1690,
+          "evicted": 24,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 27
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "2983",
+            "60"
+          ],
+          [
+            "746",
+            "15"
+          ]
+        ],
+        "pts": "4474500",
+        "sha256": "cf9547644f18963bde561d166d617c9575b6c827a152d916fe5215424d945d57",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 365.533,
+        "seconds": 1.1494068339816295,
+        "framehash": "0,          0,          0,        1, 12441600, 9cfd2a0b5602429e750c1444cba9e2a9099487ab7e22e4a7a0148ae6612b4ef5"
+      },
+      "frame": 21932,
+      "cold": {
+        "ms": 652.6564999949187,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 93,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "5483",
+            "15"
+          ],
+          [
+            "7311",
+            "20"
+          ]
+        ],
+        "pts": "32898000",
+        "sha256": "8f67ddf18d912547e54e948a9169614a316ba04bdf7ff2ed83712ec216f91d9b",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 376.9808750366792,
+        "sha256": "8f67ddf18d912547e54e948a9169614a316ba04bdf7ff2ed83712ec216f91d9b",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "364",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,92),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 70.22008299827576,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 93,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "5483",
+            "15"
+          ],
+          [
+            "7311",
+            "20"
+          ]
+        ],
+        "pts": "32898000",
+        "sha256": "8f67ddf18d912547e54e948a9169614a316ba04bdf7ff2ed83712ec216f91d9b",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 596.6730830259621,
+        "cache": {
+          "decoded": 29,
+          "decoder_steps": 1783,
+          "evicted": 25,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 28
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "5483",
+            "15"
+          ],
+          [
+            "7311",
+            "20"
+          ]
+        ],
+        "pts": "32898000",
+        "sha256": "8f67ddf18d912547e54e948a9169614a316ba04bdf7ff2ed83712ec216f91d9b",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 272.893,
+        "seconds": 0.7707478750380687,
+        "framehash": "0,          0,          0,        1, 12441600, ebb590a91f1640d79373b55f1a1d0d8041ea2205f8d53cbbe3e62813036865a4"
+      },
+      "frame": 16374,
+      "cold": {
+        "ms": 451.1625840095803,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 55,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "2729",
+            "10"
+          ],
+          [
+            "3275",
+            "12"
+          ]
+        ],
+        "pts": "24561000",
+        "sha256": "fe5759232910313a2f8b571864a0b29f507e7c7502fff27bb925a37a297e042d",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 278.5628749988973,
+        "sha256": "fe5759232910313a2f8b571864a0b29f507e7c7502fff27bb925a37a297e042d",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "272",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,54),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.07891598530114,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 55,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "2729",
+            "10"
+          ],
+          [
+            "3275",
+            "12"
+          ]
+        ],
+        "pts": "24561000",
+        "sha256": "fe5759232910313a2f8b571864a0b29f507e7c7502fff27bb925a37a297e042d",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 391.63237501634285,
+        "cache": {
+          "decoded": 30,
+          "decoder_steps": 1838,
+          "evicted": 26,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 29
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "2729",
+            "10"
+          ],
+          [
+            "3275",
+            "12"
+          ]
+        ],
+        "pts": "24561000",
+        "sha256": "fe5759232910313a2f8b571864a0b29f507e7c7502fff27bb925a37a297e042d",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 306.414,
+        "seconds": 0.45522624999284744,
+        "framehash": "0,          0,          0,        1, 12441600, 3a9f5cf075627e174ff8afcd69b6fe447c87abf37cee34f2d341384bef30f51b"
+      },
+      "frame": 18385,
+      "cold": {
+        "ms": 290.9792910213582,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 26,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "3677",
+            "12"
+          ],
+          [
+            "9193",
+            "30"
+          ]
+        ],
+        "pts": "27577500",
+        "sha256": "2fb4fcc23f77cbb488a70deae50174a49476d442a190fa16886e4b2bd3e7b24e",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 195.53608301794156,
+        "sha256": "2fb4fcc23f77cbb488a70deae50174a49476d442a190fa16886e4b2bd3e7b24e",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "306",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,25),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 70.16304205171764,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 26,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "3677",
+            "12"
+          ],
+          [
+            "9193",
+            "30"
+          ]
+        ],
+        "pts": "27577500",
+        "sha256": "2fb4fcc23f77cbb488a70deae50174a49476d442a190fa16886e4b2bd3e7b24e",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 228.48120896378532,
+        "cache": {
+          "decoded": 31,
+          "decoder_steps": 1864,
+          "evicted": 27,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 30
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "3677",
+            "12"
+          ],
+          [
+            "9193",
+            "30"
+          ]
+        ],
+        "pts": "27577500",
+        "sha256": "2fb4fcc23f77cbb488a70deae50174a49476d442a190fa16886e4b2bd3e7b24e",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 182.513,
+        "seconds": 0.48329370899591595,
+        "framehash": "0,          0,          0,        1, 12441600, 8e9378b69fd4edf8f0a38f510c68ddd6fec0559a8d7a55918c7aee746cd52ffe"
+      },
+      "frame": 10951,
+      "cold": {
+        "ms": 326.6431670053862,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 32,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "10951",
+            "60"
+          ],
+          [
+            "2738",
+            "15"
+          ]
+        ],
+        "pts": "16426500",
+        "sha256": "4124733fa680d4744cf438bbc65ac47673a2228d0b8069cb83a9470723a1fbd3",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 217.2223330126144,
+        "sha256": "4124733fa680d4744cf438bbc65ac47673a2228d0b8069cb83a9470723a1fbd3",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "182",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,31),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.2810409818776,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 32,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "10951",
+            "60"
+          ],
+          [
+            "2738",
+            "15"
+          ]
+        ],
+        "pts": "16426500",
+        "sha256": "4124733fa680d4744cf438bbc65ac47673a2228d0b8069cb83a9470723a1fbd3",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 267.43108400842175,
+        "cache": {
+          "decoded": 32,
+          "decoder_steps": 1896,
+          "evicted": 28,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 31
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "10951",
+            "60"
+          ],
+          [
+            "2738",
+            "15"
+          ]
+        ],
+        "pts": "16426500",
+        "sha256": "4124733fa680d4744cf438bbc65ac47673a2228d0b8069cb83a9470723a1fbd3",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 148.691,
+        "seconds": 0.5726179580087774,
+        "framehash": "0,          1,          1,        1, 12441600, 794f3a2c5ce8bd27ba716aac1902b7edd6e0d94f3b9b301f45ea9f95fb018ee8"
+      },
+      "frame": 8922,
+      "cold": {
+        "ms": 389.81491699814796,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 43,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1487",
+            "10"
+          ],
+          [
+            "8923",
+            "60"
+          ]
+        ],
+        "pts": "13383000",
+        "sha256": "18e14761108eb8da5bb62b761d2a69a24b53e305f6161e99c473a124ed7cdc84",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 238.1804590113461,
+        "sha256": "18e14761108eb8da5bb62b761d2a69a24b53e305f6161e99c473a124ed7cdc84",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "148",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,42),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.96566703310236,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 43,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1487",
+            "10"
+          ],
+          [
+            "8923",
+            "60"
+          ]
+        ],
+        "pts": "13383000",
+        "sha256": "18e14761108eb8da5bb62b761d2a69a24b53e305f6161e99c473a124ed7cdc84",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 326.454084017314,
+        "cache": {
+          "decoded": 33,
+          "decoder_steps": 1939,
+          "evicted": 29,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 32
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1487",
+            "10"
+          ],
+          [
+            "8923",
+            "60"
+          ]
+        ],
+        "pts": "13383000",
+        "sha256": "18e14761108eb8da5bb62b761d2a69a24b53e305f6161e99c473a124ed7cdc84",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 216.592,
+        "seconds": 0.541586457984522,
+        "framehash": "0,          0,          0,        1, 12441600, 66371517c962927aed7c59a5e1697abeb24a015312fd6dead48355bbe42573c0"
+      },
+      "frame": 12996,
+      "cold": {
+        "ms": 358.0605830065906,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 37,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1083",
+            "5"
+          ],
+          [
+            "12997",
+            "60"
+          ]
+        ],
+        "pts": "19494000",
+        "sha256": "a32f1b23e41b2de65a3e73e51a53782b3ef191dad3edd8261e92e248606f5823",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 221.4555829996243,
+        "sha256": "a32f1b23e41b2de65a3e73e51a53782b3ef191dad3edd8261e92e248606f5823",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "216",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,36),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 68.89191700611264,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 37,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1083",
+            "5"
+          ],
+          [
+            "12997",
+            "60"
+          ]
+        ],
+        "pts": "19494000",
+        "sha256": "a32f1b23e41b2de65a3e73e51a53782b3ef191dad3edd8261e92e248606f5823",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 297.01620899140835,
+        "cache": {
+          "decoded": 34,
+          "decoder_steps": 1976,
+          "evicted": 30,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 33
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1083",
+            "5"
+          ],
+          [
+            "12997",
+            "60"
+          ]
+        ],
+        "pts": "19494000",
+        "sha256": "a32f1b23e41b2de65a3e73e51a53782b3ef191dad3edd8261e92e248606f5823",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 645.597,
+        "seconds": 1.1403416250250302,
+        "framehash": "0,          0,          0,        1, 12441600, 839fc2e3f1e0d55786b86be58bd034377cbee3cacde3daffa67b40ee167f6dea"
+      },
+      "frame": 38736,
+      "cold": {
+        "ms": 680.1882500294596,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 97,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "3228",
+            "5"
+          ],
+          [
+            "38737",
+            "60"
+          ]
+        ],
+        "pts": "58104000",
+        "sha256": "74d31d5d6baa06c891f6cc75933809d25b43a8e59d0f74b05c9a9333b815f531",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 391.62487495923415,
+        "sha256": "74d31d5d6baa06c891f6cc75933809d25b43a8e59d0f74b05c9a9333b815f531",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "644",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,96),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 70.03745797555894,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 97,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "3228",
+            "5"
+          ],
+          [
+            "38737",
+            "60"
+          ]
+        ],
+        "pts": "58104000",
+        "sha256": "74d31d5d6baa06c891f6cc75933809d25b43a8e59d0f74b05c9a9333b815f531",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 625.9010410285555,
+        "cache": {
+          "decoded": 35,
+          "decoder_steps": 2073,
+          "evicted": 31,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 34
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "3228",
+            "5"
+          ],
+          [
+            "38737",
+            "60"
+          ]
+        ],
+        "pts": "58104000",
+        "sha256": "74d31d5d6baa06c891f6cc75933809d25b43a8e59d0f74b05c9a9333b815f531",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 169.783,
+        "seconds": 1.2383537919959053,
+        "framehash": "0,          0,          0,        1, 12441600, e40d44fe3f2f6292f582cfe28717f61124e093c99f639a10fe6f946f13e18c73"
+      },
+      "frame": 10187,
+      "cold": {
+        "ms": 741.4786249864846,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 108,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "10187",
+            "60"
+          ],
+          [
+            "849",
+            "5"
+          ]
+        ],
+        "pts": "15280500",
+        "sha256": "d2d43ed751a692672a2fefa596602deb675de20adcd8cb2fb7a538fb2f32684f",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 415.14654201455414,
+        "sha256": "d2d43ed751a692672a2fefa596602deb675de20adcd8cb2fb7a538fb2f32684f",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "168",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,107),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 68.84354102658108,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 108,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "10187",
+            "60"
+          ],
+          [
+            "849",
+            "5"
+          ]
+        ],
+        "pts": "15280500",
+        "sha256": "d2d43ed751a692672a2fefa596602deb675de20adcd8cb2fb7a538fb2f32684f",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 675.0322080333717,
+        "cache": {
+          "decoded": 36,
+          "decoder_steps": 2181,
+          "evicted": 32,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 35
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "10187",
+            "60"
+          ],
+          [
+            "849",
+            "5"
+          ]
+        ],
+        "pts": "15280500",
+        "sha256": "d2d43ed751a692672a2fefa596602deb675de20adcd8cb2fb7a538fb2f32684f",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 308.983,
+        "seconds": 0.827724082977511,
+        "framehash": "0,          0,          0,        1, 12441600, 4c552de84064faadc7024f7d57173b3cb68d172b339c06bc09a8bd5132365ebe"
+      },
+      "frame": 18539,
+      "cold": {
+        "ms": 474.01533304946497,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 60,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "18539",
+            "60"
+          ],
+          [
+            "309",
+            "1"
+          ]
+        ],
+        "pts": "27808500",
+        "sha256": "793aa8529f7d4aa77d8fc7bca059583504059a400ebda4d6e818fee2fb8cea3c",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 298.1661250232719,
+        "sha256": "793aa8529f7d4aa77d8fc7bca059583504059a400ebda4d6e818fee2fb8cea3c",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "308",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,59),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 72.0469580264762,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 60,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "18539",
+            "60"
+          ],
+          [
+            "309",
+            "1"
+          ]
+        ],
+        "pts": "27808500",
+        "sha256": "793aa8529f7d4aa77d8fc7bca059583504059a400ebda4d6e818fee2fb8cea3c",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 416.0739160142839,
+        "cache": {
+          "decoded": 37,
+          "decoder_steps": 2241,
+          "evicted": 33,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 36
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "18539",
+            "60"
+          ],
+          [
+            "309",
+            "1"
+          ]
+        ],
+        "pts": "27808500",
+        "sha256": "793aa8529f7d4aa77d8fc7bca059583504059a400ebda4d6e818fee2fb8cea3c",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 511.737,
+        "seconds": 1.1084374579950236,
+        "framehash": "0,          1,          1,        1, 12441600, 53d3df9f1efaea2229b0d47eaae8160feae311259d2bb9aed081ae97e9c3cd96"
+      },
+      "frame": 30705,
+      "cold": {
+        "ms": 729.7361249802634,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 106,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "2047",
+            "4"
+          ],
+          [
+            "15353",
+            "30"
+          ]
+        ],
+        "pts": "46057500",
+        "sha256": "64e9026f00b151d884aa3f7edb1c6e6e5c795bd4dfc7de37e820aceeeef5b801",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 405.5797499604523,
+        "sha256": "64e9026f00b151d884aa3f7edb1c6e6e5c795bd4dfc7de37e820aceeeef5b801",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "510",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,105),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 68.8080420368351,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 106,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "2047",
+            "4"
+          ],
+          [
+            "15353",
+            "30"
+          ]
+        ],
+        "pts": "46057500",
+        "sha256": "64e9026f00b151d884aa3f7edb1c6e6e5c795bd4dfc7de37e820aceeeef5b801",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 662.4237499781884,
+        "cache": {
+          "decoded": 38,
+          "decoder_steps": 2347,
+          "evicted": 34,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 37
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "2047",
+            "4"
+          ],
+          [
+            "15353",
+            "30"
+          ]
+        ],
+        "pts": "46057500",
+        "sha256": "64e9026f00b151d884aa3f7edb1c6e6e5c795bd4dfc7de37e820aceeeef5b801",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 497.737,
+        "seconds": 1.123433083994314,
+        "framehash": "0,          1,          1,        1, 12441600, 97e8319a95db8cefa0fca7ea437e4d8e9bcdfece5d9e265e75921b69a4ce6029"
+      },
+      "frame": 29865,
+      "cold": {
+        "ms": 724.7416250174865,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 106,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1991",
+            "4"
+          ],
+          [
+            "14933",
+            "30"
+          ]
+        ],
+        "pts": "44797500",
+        "sha256": "8efdd0a6d5d58767d25cc8ad8299fa092f866da7f2c023502d28c7738863748d",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 424.53012499026954,
+        "sha256": "8efdd0a6d5d58767d25cc8ad8299fa092f866da7f2c023502d28c7738863748d",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "496",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,105),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 71.77287497324869,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 106,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1991",
+            "4"
+          ],
+          [
+            "14933",
+            "30"
+          ]
+        ],
+        "pts": "44797500",
+        "sha256": "8efdd0a6d5d58767d25cc8ad8299fa092f866da7f2c023502d28c7738863748d",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 664.796958968509,
+        "cache": {
+          "decoded": 39,
+          "decoder_steps": 2453,
+          "evicted": 35,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 38
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "1991",
+            "4"
+          ],
+          [
+            "14933",
+            "30"
+          ]
+        ],
+        "pts": "44797500",
+        "sha256": "8efdd0a6d5d58767d25cc8ad8299fa092f866da7f2c023502d28c7738863748d",
+        "width": 3840
+      }
+    },
+    {
+      "source_point": {
+        "requested_seconds": 383.367,
+        "seconds": 1.0781285830307752,
+        "framehash": "0,          1,          1,        1, 12441600, 2c4c1f2de99f5db5459c7b061afdff6e4d999f6c4d83208b084dadceac4c001f"
+      },
+      "frame": 23003,
+      "cold": {
+        "ms": 619.0157909877598,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 84,
+          "evicted": 0,
+          "hits": 0,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "23003",
+            "60"
+          ],
+          [
+            "1917",
+            "5"
+          ]
+        ],
+        "pts": "34504500",
+        "sha256": "866cf3611ee4375a0c3811b1ade7f288c5b60fccab9c3fd301f9ca153b58c062",
+        "width": 3840
+      },
+      "direct": {
+        "ms": 346.7781669460237,
+        "sha256": "866cf3611ee4375a0c3811b1ade7f288c5b60fccab9c3fd301f9ca153b58c062",
+        "argv": [
+          "ffmpeg",
+          "-v",
+          "error",
+          "-ss",
+          "382",
+          "-i",
+          "/private/tmp/tom-pme-dev-20261211/runs/indexed/resources/picture60.mp4",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "select=eq(n\\,83),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24",
+          "-frames:v",
+          "1",
+          "-an",
+          "-threads:v",
+          "1",
+          "-c:v",
+          "rawvideo",
+          "-f",
+          "rawvideo",
+          "-"
+        ]
+      },
+      "cache": {
+        "ms": 69.09145798999816,
+        "cache": {
+          "decoded": 1,
+          "decoder_steps": 84,
+          "evicted": 0,
+          "hits": 1,
+          "retained_bytes": 24883200,
+          "seeks": 1
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "23003",
+            "60"
+          ],
+          [
+            "1917",
+            "5"
+          ]
+        ],
+        "pts": "34504500",
+        "sha256": "866cf3611ee4375a0c3811b1ade7f288c5b60fccab9c3fd301f9ca153b58c062",
+        "width": 3840
+      },
+      "resident": {
+        "ms": 552.3080840357579,
+        "cache": {
+          "decoded": 40,
+          "decoder_steps": 2537,
+          "evicted": 36,
+          "hits": 0,
+          "retained_bytes": 99532800,
+          "seeks": 39
+        },
+        "height": 2160,
+        "interval": [
+          [
+            "23003",
+            "60"
+          ],
+          [
+            "1917",
+            "5"
+          ]
+        ],
+        "pts": "34504500",
+        "sha256": "866cf3611ee4375a0c3811b1ade7f288c5b60fccab9c3fd301f9ca153b58c062",
+        "width": 3840
+      }
+    }
+  ],
+  "stats_p95_ms": {
+    "cold": 741.4786249864846,
+    "resident": 680.5771670187823,
+    "cache": 71.77287497324869,
+    "direct": 422.3169169854373
+  }
+}

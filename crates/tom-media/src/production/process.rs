@@ -164,14 +164,17 @@ impl ReaderProcess {
 
     pub(crate) fn bytes(&mut self, mut dst: &mut [u8], cancel: &Cancel) -> Result<()> {
         while !dst.is_empty() {
-            let data = self.slice(cancel)?;
-            if data.is_empty() {
+            cancel.check()?;
+            if self.output.buffer().is_empty() && !tom_media_process::ready(self, POLL)? {
+                continue;
+            }
+            // BufReader drains any bytes already buffered with the reply
+            // header, then reads the rest directly into the frame allocation.
+            let count = self.output.read(dst)?;
+            if count == 0 {
                 return Err(Error::Backend);
             }
-            let amount = data.len().min(dst.len());
-            dst[..amount].copy_from_slice(&data[..amount]);
-            self.output.consume(amount);
-            dst = &mut dst[amount..];
+            dst = &mut dst[count..];
         }
         Ok(())
     }

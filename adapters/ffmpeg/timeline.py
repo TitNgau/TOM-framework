@@ -177,20 +177,46 @@ class Timeline:
         return layers
 
 
-def run_job(call, expected, tag, program, keys, file, limit):
+class RenderCancelled(RuntimeError):
+    pass
+
+
+def run_job(call, expected, tag, program, keys, file, limit, cancelled, interactions):
+    if cancelled():
+        raise RenderCancelled(tag)
     call("production_export", request=tag, spec=dict(program=program, inputs=keys, file=file,
                                                      max_bytes=limit, expected=expected))
+    stopping = False
     while True:
+        began = time.monotonic()
+        assert call("revision", role="observer")["revision"]
+        interactions.append((time.monotonic()-began)*1000)
+        if not stopping and cancelled():
+            call("production_cancel", request=tag)
+            stopping = True
         state = call("production_task", request=tag, role="observer")
         if state["state"] != "running":
+            if stopping:
+                raise RenderCancelled(tag)
             if state["state"] != "ready":
                 raise RuntimeError(state)
             break
-        time.sleep(.02)
+        time.sleep(.025)
     return call("production_commit", request=tag, expected=expected)
 
 
-def render(timeline, root, output, config, audio_tracks, visual_tracks, trace):
+def wait_worker(worker, cancelled):
+    while worker.poll() is None:
+        if cancelled():
+            worker.kill()
+            worker.wait()
+            raise RenderCancelled("compressed transport")
+        time.sleep(.02)
+    if worker.returncode:
+        raise RuntimeError("stream muxing failed")
+
+
+def render(timeline, root, output, config, audio_tracks, visual_tracks, trace, *, cancelled=lambda: False):
     """Render a pinned project with one rolling compressed window per worker."""
     root = Path(root).resolve()
     target = root / output
@@ -214,10 +240,14 @@ def render(timeline, root, output, config, audio_tracks, visual_tracks, trace):
     cap = config.max_output_bytes
     mux = None
     window_peak = 0
+    working_peak = 0
+    interactions = []
     begun = time.monotonic()
+    audio_budget = min(cap, (audio_frames * config.audio_bitrate + 4*config.sample_rate-1)
+                            // (4*config.sample_rate) + 1024**2)
     try:
         run_job(timeline.call, timeline.expected, "timeline-audio", {"audio":mix}, audio_keys,
-                str(soundtrack.relative_to(root)), min(cap, 512 * 1024**2))
+                str(soundtrack.relative_to(root)), audio_budget, cancelled, interactions)
         log_path = temporary / "mux.log"
         mux_args = ["ffmpeg", "-v", "warning", "-nostdin", "-n", "-copyts", "-f", "mpegts", "-i", "pipe:0",
                     "-i", str(soundtrack), "-map", "0:v:0", "-map", "1:a:0", "-c", "copy",
@@ -246,7 +276,7 @@ def render(timeline, root, output, config, audio_tracks, visual_tracks, trace):
                     tag = f"timeline-window-{tip}"
                     run_job(timeline.call, timeline.expected, tag, {"video":plan}, keys, str(active.relative_to(root)),
                             min(cap, max(16*1024**2, config.video_bitrate * config.window_frames //
-                                            int(config.frame_rate) // 4)))
+                                            int(config.frame_rate) // 4)), cancelled, interactions)
                     size = active.stat().st_size
                     window_peak = max(window_peak, size)
                     offset = str(tip // config.frame_rate)
@@ -254,13 +284,16 @@ def render(timeline, root, output, config, audio_tracks, visual_tracks, trace):
                             "-bsf:v", "h264_mp4toannexb", "-output_ts_offset", offset, "-mpegts_copyts", "1",
                             "-mpegts_flags", "+initial_discontinuity", "-muxdelay", "0", "-muxpreload", "0",
                             "-f", "mpegts", "pipe:1"]
-                    subprocess.run(pack, stdout=mux.stdin, check=True)
+                    with subprocess.Popen(pack, stdout=mux.stdin) as packetizer:
+                        wait_worker(packetizer,cancelled)
+                    work_bytes = size + soundtrack.stat().st_size
+                    working_peak = max(working_peak, work_bytes)
                     active.unlink()
                     report.write(json.dumps(dict(start=tip, end=end, input_count=len(keys), bytes=size,
-                                                  at_seconds=time.monotonic()-begun, argv=pack, plan=plan, inputs=keys)) + "\n")
+                        intermediate_compressed_bytes=work_bytes, at_seconds=time.monotonic()-begun,
+                        argv=pack, plan=plan, inputs=keys)) + "\n")
             mux.stdin.close()
-            if mux.wait() != 0:
-                raise RuntimeError("stream muxing failed")
+            wait_worker(mux,cancelled)
         probe = ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(stage)]
         streams = json.loads(subprocess.check_output(probe))["streams"]
         picture, audio = streams
@@ -272,13 +305,18 @@ def render(timeline, root, output, config, audio_tracks, visual_tracks, trace):
             raise RuntimeError("project changed before final publication")
         if stage.stat().st_size > cap:
             raise RuntimeError("output budget exhausted")
+        if cancelled():
+            raise RenderCancelled("publication")
         with stage.open("rb") as staged:
             os.fsync(staged.fileno())
         os.link(stage, target)
         return dict(seconds=time.monotonic()-begun, output=target.as_posix(), mux_argv=mux_args, probe=probe,
                     windows=(total+config.window_frames-1)//config.window_frames,
                     max_window_bytes=window_peak, aac_bytes=soundtrack.stat().st_size,
-                    output_bytes=target.stat().st_size, layers=len(layers), audio_clips=len(mix["clips"]),
+                    max_temporary_compressed_bytes=working_peak, control_samples=len(interactions),
+                    control_p95_ms=sorted(interactions)[(95*len(interactions)+99)//100-1],
+                    control_latency_ms=interactions, output_bytes=target.stat().st_size,
+                    layers=len(layers), audio_clips=len(mix["clips"]),
                     streams=streams, owner_revision=timeline.expected)
     finally:
         if mux is not None and mux.poll() is None:

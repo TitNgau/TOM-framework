@@ -14,3 +14,7 @@
 | PME-I10／补充性能／后端 | 初轮两条 MP3 路径低于 WordCut 2.0.12 | 消除重复格式处理，单流解码时把样本直接交给 libmp3lame；经过核验的 PCM16 WAV 可按文件区间读取，原始编码和输出规格保持 | 默认部署的五轮并发配对中位数已恢复，保留首轮离群和隔离确认要求。[产品对照](wordcut-baseline.md) |
 | PME-I11／PME-5／测试宿主 | 后续十分钟 IPC 交付完整 18,000 帧，宿主仍迟到 26 帧 | 调度延迟主要出现在 IPC 返回后到消费。独立宿主直接消费像素，并保留呈现时钟和服务时钟的独立测量 | 首次、第二次 IPC 均超门槛。[逐帧数据](../../evidence/production-media/pme-5/preview-clocked/) |
 | PME-I12／PME-5／复现脚本 | 直接复制权威目录后被写入者路径校验拒绝，公开 fork 复跑后首次读取映射页的格式解析错误 | 使用公开 fork 保留原权威，按公共映射分页记录格式更改音频端点，再通过原子提交应用 | 复测更改全部 100,000 条，重开后核对采样区间和冲突行为。[首跑与复测](../../evidence/production-media/pme-5/authority/) |
+| PME-I13／回归／环境 | 初次选配 Chromium 复跑时，旧临时环境缺少 Puppeteer 包清单，恢复 Puppeteer 后还缺 PNG 模块 | 使用隔离依赖环境补齐 puppeteer-core 24.31.0 与 pngjs 7.0.0，保持原项目测试及断言 | 真 Chromium 已启动、取消并清理。[回归记录](../../evidence/production-media/pme-5/regression/) |
+| PME-I14／PME-2／性能 | 两段完整 UHD 源固定 40 点的首轮，冷读 P95 为 581.91／741.48 ms。对照按软件解码为 343.18／422.32 ms | 首轮仍有初始化探测、输出行复制和临时 RGB 分配。复用转换缓冲，以相同线程设置重复读取，在命中时复用不可变像素的已计算摘要 | 绝对门槛内，首轮相对比例未达要求。[首轮原始配对](../../evidence/production-media/pme-2/seek-pairs-first/) |
+| PME-I15／PME-3—5／读取 | 同一个已授权 PCM16 输入在多次使用时，默认文件描述符克隆共享游标 | 精确读取已解析数据区的独立偏移，使多个使用可以并行或交错读取。已实际比较同源重叠的多轨图和完整 32 路结果 | 两小时逐值核对无差异。[多轨](../../evidence/production-media/pme-5/preview-mix/) [两小时复测](../../evidence/production-media/pme-3/native-reviewed/) |
+| PME-I16／PME-5／负载与实时 | 紧随读帧优化的十分钟复测，在同时构建、编码及回归的压力下丢帧 323、宿主迟到 81，大部分集中在两分钟内 | 像素读出采用直接缓冲传输，并把交互解码线程标为低调度延迟。在持续后台负载一致的时窗重新实测。保留所有失败数据 | 该轮未通过，另一独立时钟实测曾通过。记录随最新复测更新。[压力首跑](../../evidence/production-media/pme-5/preview-packed-stress/) |

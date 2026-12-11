@@ -7,7 +7,7 @@ import statistics
 import subprocess
 import time
 
-from common import Server, commit, p95, record, revision
+from common import Server, commit, output_storage, p95, profile_gpu, record, revision
 from exports import GIB, ps_tree, verify_video, video_plan
 
 
@@ -19,7 +19,11 @@ def run_direct(directory, argv):
     with progress.open("w") as log,(directory/"reference-stderr.log").open("w") as diagnostics:
         proc=subprocess.Popen(argv,stdout=log,stderr=diagnostics)
         while proc.poll() is None:
-            samples.append(dict(at_seconds=time.perf_counter()-started,tree=ps_tree(proc.pid)))
+            sample=dict(at_seconds=time.perf_counter()-started,tree=ps_tree(proc.pid),
+                        output_paths=output_storage(directory))
+            if len(samples) % 10 == 0:
+                sample["system_gpu"]=profile_gpu()
+            samples.append(sample)
             time.sleep(.5)
         assert proc.returncode==0
     with Path(argv[-1]).open("rb") as file:
@@ -36,6 +40,7 @@ def run_tom(sdk, directory, spec, name):
     queries=[]
     with (directory/"tom-progress.jsonl").open("w",buffering=1) as raw:
         next_sample=started
+        next_gpu=started
         while True:
             before=time.perf_counter()
             sdk.call("revision",role="observer")
@@ -43,8 +48,12 @@ def run_tom(sdk, directory, spec, name):
             status=sdk.call("production_task",request=name,role="observer")
             if before>=next_sample or status["state"]!="running":
                 progress=sdk.call("production_progress",request=name,role="observer")
-                raw.write(json.dumps(dict(at_seconds=before-started,progress=progress,status=status,
-                                           tree=ps_tree(sdk.process.pid)))+"\n")
+                sample=dict(at_seconds=before-started,progress=progress,status=status,
+                            tree=ps_tree(sdk.process.pid),output_paths=output_storage(directory))
+                if before>=next_gpu:
+                    sample["system_gpu"]=profile_gpu()
+                    next_gpu=before+5
+                raw.write(json.dumps(sample)+"\n")
                 next_sample=before+.5
             if status["state"]!="running":
                 assert status["state"]=="ready",status

@@ -29,6 +29,7 @@ impl WaveSource {
     pub fn from_file(file: File) -> Result<Self> {
         let file_len = file.metadata()?.len();
         let mut input = BufReader::new(file);
+        input.seek(SeekFrom::Start(0))?;
         let mut header = [0; 12];
         input.read_exact(&mut header)?;
         let riff_end = 8 + u64::from(word(&header[4..8]));
@@ -88,11 +89,18 @@ impl WaveSource {
 
     /// Expose verified, packed PCM16 to the streaming mixer without a conversion
     /// through its generic F32 endpoint.
-    pub(crate) fn pcm16_file(self, sample: u64, rate: u32) -> Result<BufReader<File>> {
-        self.pcm16_at(sample, rate, 1)
+    pub(crate) fn pcm16_at(self, sample: u64, rate: u32, channels: u16) -> Result<File> {
+        let (mut file, offset) = self.pcm16_location(sample, rate, channels)?;
+        file.seek(SeekFrom::Start(offset))?;
+        Ok(file)
     }
 
-    pub(crate) fn pcm16_at(self, sample: u64, rate: u32, channels: u16) -> Result<BufReader<File>> {
+    pub(crate) fn pcm16_location(
+        self,
+        sample: u64,
+        rate: u32,
+        channels: u16,
+    ) -> Result<(File, u64)> {
         if self.bits != 16
             || self.format != (Format::Audio { rate, channels })
             || sample >= self.remaining
@@ -103,9 +111,7 @@ impl WaveSource {
             .checked_mul(u64::from(channels) * 2)
             .and_then(|bytes| bytes.checked_add(self.data_start))
             .ok_or(Fault::Limit)?;
-        let mut input = self.input;
-        input.seek(SeekFrom::Start(offset))?;
-        Ok(input)
+        Ok((self.input.into_inner(), offset))
     }
 
     pub fn remaining(&self) -> u64 {
