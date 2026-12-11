@@ -161,6 +161,7 @@ impl Preview {
         let worker = thread::Builder::new()
             .name("tom-source-preview".into())
             .spawn(move || {
+                tom_media::production::interactive_thread();
                 let mut queued = spec.first_frame;
                 let mut generation = 0;
                 loop {
@@ -417,7 +418,8 @@ impl Session {
             "production_preview_take" => Ok(json!(preview.take()?.map(|item| json!({
                 "ordinal":item.ordinal, "interval":item.frame.interval.map(crate::protocol::range_json),
                 "width":item.frame.width, "height":item.frame.height,
-                "sha256":format!("{:x}", Sha256::digest(&item.frame.rgb24)),
+                "sha256":req.get("digest").and_then(Value::as_bool).unwrap_or(false)
+                    .then(|| format!("{:x}", Sha256::digest(&item.frame.rgb24))),
                 "lateness_us":item.lateness.as_micros(),
             })))),
             _ => Err(Error::invalid("preview operation")),

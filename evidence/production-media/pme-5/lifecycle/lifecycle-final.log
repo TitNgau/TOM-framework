@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/lifecycle.py", line 105, in run
+    page = reopen.call("query", role="observer", kind="placements", domain="later")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/examples/general-media/accept.py", line 88, in call
+    answer = CLIENT.call(self.socket, TOKENS[role], dict(op=op, **fields))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/tom-sdk.py", line 18, in call
+    connection.connect(str(path))
+ConnectionRefusedError: [Errno 61] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/lifecycle.py", line 134, in <module>
+    run(args.tom.resolve(), args.root.resolve(), args.source.resolve())
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/lifecycle.py", line 124, in run
+    reopen.close()
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/examples/general-media/accept.py", line 95, in close
+    self.call("stop")
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/examples/general-media/accept.py", line 88, in call
+    answer = CLIENT.call(self.socket, TOKENS[role], dict(op=op, **fields))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/tom-sdk.py", line 18, in call
+    connection.connect(str(path))
+ConnectionRefusedError: [Errno 61] Connection refused

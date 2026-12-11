@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/lifecycle.py", line 134, in <module>
+    run(args.tom.resolve(), args.root.resolve(), args.source.resolve())
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/lifecycle.py", line 122, in run
+    assert not remaining, result
+           ^^^^^^^^^^^^^
+AssertionError: {'competing_task': {'code': 'limit', 'error': 'media resource limit exceeded', 'ok': False}, 'in_flight_cancel_ms': 67.93362501775846, 'before_cancel': [{'pid': 1740, 'parent_pid': 1734, 'rss_bytes': 5275648, 'cpu_pct': 0.9}, {'pid': 1752, 'parent_pid': 1740, 'rss_bytes': 56360960, 'cpu_pct': 27.7}], 'after_cancel': [{'pid': 1740, 'parent_pid': 1734, 'rss_bytes': 5275648, 'cpu_pct': 0.6}], 'over-size': {'response': {'code': 'failed', 'detail': 'media backend failed or returned incomplete data', 'state': 'failed'}, 'elapsed_ms': 913.2897920208052}, 'deadline': {'response': {'code': 'timeout', 'detail': 'media operation deadline exceeded', 'state': 'failed'}, 'elapsed_ms': 12.321665999479592}, 'stale_publish': {'code': 'conflict', 'error': 'stale revision or conflicting public identity', 'ok': False}, 'before_kill': [{'pid': 1740, 'parent_pid': 1734, 'rss_bytes': 5259264, 'cpu_pct': 0.0}, {'pid': 1799, 'parent_pid': 1740, 'rss_bytes': 299073536, 'cpu_pct': 16.9}], 'hard_restart': {'ms': 5051.748124998994, 'surviving_pids': [1799]}}

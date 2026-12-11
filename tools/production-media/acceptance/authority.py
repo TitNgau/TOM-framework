@@ -113,8 +113,17 @@ def run(binary, root, sources):
             if start % 20000 == 0:
                 print("mapping", start, flush=True)
         assert s.call("relation_get", id="map-099999", role="observer") is not None
+        s.call("save")
 
         def action(name, edits, scope="heavy-audio"):
+            for edit in edits:
+                command = edit.get("ChangePlacement") or edit.get("CreatePlacement")
+                if not command:
+                    continue
+                spec = command["spec"]
+                spec["position"]["Time"] = [[str(x) for x in part] for part in spec["position"]["Time"]]
+                if spec["source"] and "VisualTime" in spec["source"]:
+                    spec["source"]["VisualTime"] = [[str(x) for x in part] for part in spec["source"]["VisualTime"]]
             return timed(s.call, op="general_action", label={"scope":scope,"action":name},
                          expected=revision(s), edits=edits)[1]
 
@@ -122,12 +131,10 @@ def run(binary, root, sources):
             return {"computation": None, "parameters": {"gain": {"Rational":[str(10 + i % 3), "100"]}}}
 
         edits_ms = []
-        last = None
         for i in range(HISTORY):
             target = ident(0,i % CLIPS)
             value = settings(i)
             edits_ms.append(action(f"gain-{i:04}", [{"SetPlacementSettings":{"id": target, "settings": value}}]))
-            last = (target, value)
         original = s.call("general_instance", id=ident(32, 1))["spec"]
         moved = s.call("general_instance", id=ident(33, 2))["spec"]
         a,b = pos(1), pos(2)
@@ -142,6 +149,7 @@ def run(binary, root, sources):
             {"CreatePlacement":{"id":"relocated-graphic","spec":dict(moved, domain=DOMAINS[34],
                                                                       position=position(pos(2)+1,pos(2)+5))}},
         ]
+        record(root / "history-first.json", {"edit_ms":edits_ms,"p95_ms":p95(edits_ms)})
         structural = action("split-and-relocate", modifications, "heavy-visual")
         _, undo_ms = timed(s.call, op="general_undo", scope="heavy-audio", expected=revision(s))
         _, save_ms = timed(s.call, op="save")
@@ -154,6 +162,13 @@ def run(binary, root, sources):
     finally:
         s.close()
     results["first_rss_bytes"] = s.peak_rss
+    return finish(binary, root, results)
+
+
+def finish(binary, root, results):
+    last_id = ident(0, (HISTORY-1) % CLIPS)
+    gain = Fraction(10 + (HISTORY-1)%3, 100)
+    expected = {"computation":None,"parameters":{"gain":{"Rational":[str(gain.numerator),str(gain.denominator)]}}}
     s, reopen_ms = timed(Server, binary=binary, base=root)
     try:
         count = 0
@@ -170,7 +185,8 @@ def run(binary, root, sources):
                     break
         assert count == CLIPS * 40 + 1, count
         _, redo_ms = timed(s.call, op="general_redo", scope="heavy-audio", expected=revision(s))
-        assert s.call("general_instance", id=last[0])["settings"] == last[1]
+        assert s.call("general_instance", id=last_id)["settings"] == expected
+        key = s.call("relation_get", id="map-000000", role="observer")["ContentMap"]["source"]["object"]
         cursor = None
         covered = 0
         projection = []
@@ -210,5 +226,9 @@ if __name__ == "__main__":
     parser.add_argument("tom", type=Path)
     parser.add_argument("root", type=Path)
     parser.add_argument("reference", type=Path)
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
-    run(args.tom.resolve(), args.root.resolve(), args.reference.resolve())
+    if args.resume:
+        finish(args.tom.resolve(), args.root.resolve(), json.loads((args.root / "authority-first.json").read_text()))
+    else:
+        run(args.tom.resolve(), args.root.resolve(), args.reference.resolve())

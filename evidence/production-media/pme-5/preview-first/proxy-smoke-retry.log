@@ -1,0 +1,8 @@
+{"scheduled_frames": 180, "measured_seconds": 5.98198208300164, "prepared_ms": 76.83191704563797, "delivery_fps": 30.09036093763751, "late_at_host": 1, "session": {"buffered": 0, "decoded": 180, "delivered": 180, "done": true, "dropped": 0, "late": 0, "max_buffered": 6, "next_frame": 27180, "playing": false, "underflow": 0}, "cold_media_startup_sample": {"height": 720, "interval": [["900", "1"], ["27001", "30"]], "lateness_us": 227, "ordinal": 27000, "sha256": "4cb6eacb4d39bca7a756c2c925212381f442440333626960098328bcd7d14fd4", "width": 1280, "host_elapsed_ms": 9.102832991629839, "host_lateness_ms": 9.102832991629839}, "seek_count": 0, "seek_p95_ms": null}
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/preview.py", line 106, in <module>
+    run(args.tom.resolve(), args.root.resolve(), args.evidence.resolve(), args.frames, args.seeks)
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/preview.py", line 92, in run
+    assert throughput >= 29.97 and (count - len(receipt) + count_late) / count <= .001
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

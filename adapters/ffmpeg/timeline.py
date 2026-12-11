@@ -1,0 +1,253 @@
+"""Windowed export from TOM's public Timeline, media and production-job APIs.
+
+The caller supplies an authenticated SDK call function and an authorized output
+root. Complete windows travel through an MPEG transport stream into an MP4
+muxer. Only one compressed window and a compressed soundtrack are staged.
+"""
+from dataclasses import dataclass
+from fractions import Fraction
+import json
+import os
+from pathlib import Path
+import subprocess
+import time
+
+
+def exact(value, rate):
+    numerator = value * rate
+    if numerator.denominator != 1:
+        raise ValueError("placement is not on the output grid")
+    return int(numerator)
+
+
+def fraction(value):
+    return Fraction(*map(int, value))
+
+
+def clock(value):
+    return [value.numerator, value.denominator]
+
+
+@dataclass
+class Layer:
+    key: str
+    start: int
+    end: int
+    source: int
+    still: bool
+    track: str
+    properties: dict
+
+
+@dataclass
+class Settings:
+    width: int
+    height: int
+    frame_rate: Fraction
+    sample_rate: int
+    frames: int
+    window_frames: int
+    video_bitrate: int
+    audio_bitrate: int
+    max_output_bytes: int
+
+
+class Timeline:
+    def __init__(self, call, revision):
+        self.call = call
+        self.expected = revision
+        self.sources = {}
+
+    def entries(self, track):
+        cursor = None
+        while True:
+            page = self.call("query", role="observer", kind="placements", domain=track, cursor=cursor, limit=128)
+            if self.call("revision", role="observer")["revision"] != self.expected:
+                raise ValueError("project changed while collecting the export plan")
+            yield from page["entries"]
+            cursor = page["next"]
+            if cursor is None:
+                return
+
+    def signal(self, key):
+        if key not in self.sources:
+            self.sources[key] = self.call("production_original", key=key, role="observer")["signal"]
+        return self.sources[key]
+
+    def audio(self, tracks, rate, frames):
+        slots = []
+        clips = []
+        for track, default in tracks.items():
+            prior = None
+            for _, entry in self.entries(track):
+                spec = entry["spec"]
+                key = spec["object"]
+                signal = self.signal(key)["audio"]
+                if signal["format"]["rate"] != rate:
+                    raise ValueError("this windowed adapter requires a shared source sample rate")
+                start, end = [exact(fraction(value), rate) for value in spec["position"]["Time"]]
+                selected = spec["source"]["AudioSamples"]
+                first, last = int(selected["start"]), int(selected["end"])
+                if end - start != last - first:
+                    raise ValueError("audio range would retime the source")
+                settings = entry.get("settings", {})
+                parameters = settings.get("parameters", {})
+                if any(parameter != "gain" for parameter in parameters) or settings.get("computation"):
+                    raise ValueError("unsupported audio placement settings")
+                gain = float(fraction(parameters["gain"]["Rational"])) if "gain" in parameters else default
+                if prior and prior[0] == key and prior[1] == start and prior[2] == first:
+                    clip = prior[3]
+                    clip["extent"] += last - first
+                    if clip["envelope"][-1]["value"] != gain:
+                        clip["envelope"].append(dict(sample=start-clip["at"], value=gain, hold=True))
+                else:
+                    slot = len(slots)
+                    slots.append(key)
+                    clip = dict(input=slot, sample=first, extent=last-first, at=start, gain=1,
+                                envelope=[dict(sample=0,value=gain,hold=True)])
+                    clips.append(clip)
+                prior = key, end, last, clip
+        for clip in clips:
+            if len(clip["envelope"]) == 1:
+                clip["gain"] = clip.pop("envelope")[0]["value"]
+        return slots, dict(rate=rate, frames=frames, clips=clips, stereo=[1.0,.75])
+
+    def picture(self, tracks, rate):
+        layers = []
+        for track, properties in tracks.items():
+            prior = None
+            for _, entry in self.entries(track):
+                spec = entry["spec"]
+                key = spec["object"]
+                signal = self.signal(key)["visual"]
+                start, end = [exact(fraction(value), rate) for value in spec["position"]["Time"]]
+                still = signal["duration"] is None
+                if still:
+                    source = 0
+                else:
+                    first, last = map(fraction, spec["source"]["VisualTime"])
+                    if exact(last-first, rate) != end-start:
+                        raise ValueError("picture range would retime the source")
+                    source = exact(first, rate)
+                settings = entry.get("settings", {})
+                if settings.get("parameters") or settings.get("computation"):
+                    raise ValueError("unsupported visual placement settings")
+                if prior and prior.key == key and prior.end == start and (
+                        still or prior.source + prior.end - prior.start == source):
+                    prior.end = end
+                else:
+                    prior = Layer(key, start, end, source, still, track, properties)
+                    layers.append(prior)
+        return layers
+
+
+def run_job(call, expected, tag, program, keys, file, limit):
+    call("production_export", request=tag, spec=dict(program=program, inputs=keys, file=file,
+                                                     max_bytes=limit, expected=expected))
+    while True:
+        state = call("production_task", request=tag, role="observer")
+        if state["state"] != "running":
+            if state["state"] != "ready":
+                raise RuntimeError(state)
+            break
+        time.sleep(.02)
+    return call("production_commit", request=tag, expected=expected)
+
+
+def render(timeline, root, output, config, audio_tracks, visual_tracks, trace):
+    """Render a pinned project with one rolling compressed window per worker."""
+    root = Path(root).resolve()
+    target = root / output
+    if target.parent != root or target.exists() or config.window_frames < 1:
+        raise ValueError("output path, file collision or window budget")
+    if config.frame_rate != 30 and config.frame_rate != 60:
+        raise ValueError("transport adapter requires an integral 30 or 60 fps grid")
+    if config.frames % config.frame_rate or config.window_frames % config.frame_rate:
+        raise ValueError("transport adapter expects integer-second window boundaries")
+    total = config.frames
+    audio_frames = exact(Fraction(total)/config.frame_rate, config.sample_rate)
+    audio_keys, mix = timeline.audio(audio_tracks, config.sample_rate, audio_frames)
+    layers = timeline.picture(visual_tracks, config.frame_rate)
+    mix["aac_bitrate"] = config.audio_bitrate
+    temporary = root / ".timeline-output"
+    temporary.mkdir(mode=0o700)
+    # The public production jobs use paths in this same authorized root.
+    soundtrack = temporary / "sound.m4a"
+    stage = temporary / "final.mp4"
+    active = temporary / "window.mp4"
+    cap = config.max_output_bytes
+    mux = None
+    window_peak = 0
+    begun = time.monotonic()
+    try:
+        run_job(timeline.call, timeline.expected, "timeline-audio", {"audio":mix}, audio_keys,
+                str(soundtrack.relative_to(root)), min(cap, 512 * 1024**2))
+        log_path = temporary / "mux.log"
+        mux_args = ["ffmpeg", "-v", "warning", "-nostdin", "-n", "-copyts", "-f", "mpegts", "-i", "pipe:0",
+                    "-i", str(soundtrack), "-map", "0:v:0", "-map", "1:a:0", "-c", "copy",
+                    "-video_track_timescale", "90000", "-fs", str(cap), "-f", "mp4", str(stage)]
+        with log_path.open("wb") as log:
+            mux = subprocess.Popen(mux_args, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=log)
+            with Path(trace).open("w", buffering=1) as report:
+                for tip in range(0, total, config.window_frames):
+                    end = min(total, tip + config.window_frames)
+                    keys = []
+                    window = []
+                    for layer in layers:
+                        left, right = max(tip,layer.start), min(end,layer.end)
+                        if left >= right:
+                            continue
+                        # A source cut and its edit-relative destination share exactly one grid.
+                        source = Fraction(layer.source + (0 if layer.still else left-layer.start))/config.frame_rate
+                        window.append(dict(input=len(keys), source=clock(source), start_frame=left-tip, end_frame=right-tip,
+                                           **layer.properties))
+                        keys.append(layer.key)
+                    if not keys:
+                        raise ValueError("empty visual interval in a program requiring a full video bed")
+                    plan = dict(width=config.width, height=config.height, frames=end-tip, rate=clock(config.frame_rate),
+                                layers=window, codec="h264_videotoolbox", container="mp4", audio=None,
+                                bitrate=config.video_bitrate, hardware_decode=True)
+                    tag = f"timeline-window-{tip}"
+                    run_job(timeline.call, timeline.expected, tag, {"video":plan}, keys, str(active.relative_to(root)),
+                            min(cap, max(16*1024**2, config.video_bitrate * config.window_frames //
+                                            int(config.frame_rate) // 4)))
+                    size = active.stat().st_size
+                    window_peak = max(window_peak, size)
+                    offset = str(tip // config.frame_rate)
+                    pack = ["ffmpeg", "-v", "error", "-nostdin", "-i", str(active), "-map", "0:v:0", "-c:v", "copy",
+                            "-bsf:v", "h264_mp4toannexb", "-output_ts_offset", offset, "-mpegts_copyts", "1",
+                            "-mpegts_flags", "+initial_discontinuity", "-muxdelay", "0", "-muxpreload", "0",
+                            "-f", "mpegts", "pipe:1"]
+                    subprocess.run(pack, stdout=mux.stdin, check=True)
+                    active.unlink()
+                    report.write(json.dumps(dict(start=tip, end=end, input_count=len(keys), bytes=size,
+                                                  at_seconds=time.monotonic()-begun, argv=pack, plan=plan)) + "\n")
+            mux.stdin.close()
+            if mux.wait() != 0:
+                raise RuntimeError("stream muxing failed")
+        probe = ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(stage)]
+        streams = json.loads(subprocess.check_output(probe))["streams"]
+        picture, audio = streams
+        if (picture["width"], picture["height"], int(picture["nb_frames"])) != (config.width, config.height, total):
+            raise RuntimeError("incomplete staged visual output")
+        if abs(Fraction(audio["duration"]) - Fraction(total)/config.frame_rate) > Fraction(1, 30):
+            raise RuntimeError("incomplete staged audio output")
+        if timeline.call("revision", role="observer")["revision"] != timeline.expected:
+            raise RuntimeError("project changed before final publication")
+        if stage.stat().st_size > cap:
+            raise RuntimeError("output budget exhausted")
+        with stage.open("rb") as staged:
+            os.fsync(staged.fileno())
+        os.link(stage, target)
+        return dict(seconds=time.monotonic()-begun, output=target.as_posix(), mux_argv=mux_args, probe=probe,
+                    windows=(total+config.window_frames-1)//config.window_frames,
+                    max_window_bytes=window_peak, aac_bytes=soundtrack.stat().st_size,
+                    output_bytes=target.stat().st_size, layers=len(layers), audio_clips=len(mix["clips"]),
+                    streams=streams, owner_revision=timeline.expected)
+    finally:
+        if mux is not None and mux.poll() is None:
+            mux.kill()
+            mux.wait()
+        for name in (active, soundtrack, stage, temporary / "mux.log"):
+            name.unlink(missing_ok=True)
+        temporary.rmdir()

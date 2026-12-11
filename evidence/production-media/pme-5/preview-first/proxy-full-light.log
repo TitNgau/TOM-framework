@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/preview.py", line 106, in <module>
+    run(args.tom.resolve(), args.root.resolve(), args.evidence.resolve(), args.frames, args.seeks)
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/preview.py", line 41, in run
+    assert frame["ordinal"] >= ordinal, (ordinal, frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (37484, {'height': 720, 'interval': [['37483', '30'], ['18742', '15']], 'lateness_us': 34142, 'ordinal': 37483, 'sha256': None, 'width': 1280})

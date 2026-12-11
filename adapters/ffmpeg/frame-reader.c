@@ -46,10 +46,12 @@ static int send_frame(struct Reader *reader, int64_t pts, int64_t anchor, int se
         avcodec_flush_buffers(reader->codec);
         reader->drained = 0;
     }
+    uint64_t decoded = 0;
     for (;;) {
         av_frame_unref(reader->frame);
         int rc = next_frame(reader);
         if (rc < 0) return rc;
+        decoded++;
         int64_t actual = reader->frame->best_effort_timestamp;
         if (actual == AV_NOPTS_VALUE || actual > pts) return AVERROR_INVALIDDATA;
         if (actual == pts) break;
@@ -71,7 +73,7 @@ static int send_frame(struct Reader *reader, int64_t pts, int64_t anchor, int se
     rc = sws_scale(reader->scale, (const uint8_t *const *) reader->frame->data,
                    reader->frame->linesize, 0, height, pixels, stride);
     if (rc == height &&
-        printf("ok %" PRId64 " %d %d\n", pts, width, height) > 0) {
+        printf("ok %" PRId64 " %d %d %" PRIu64 "\n", pts, width, height, decoded) > 0) {
         rc = 0;
         size_t row_bytes = (size_t) width * 3;
         for (int y = 0; y < height; y++) {

@@ -79,6 +79,33 @@ pub struct Session {
     pub(crate) device: crate::device_service::DeviceService,
 }
 
+pub(crate) fn validate_public_edits(edits: &mut [Edit]) -> Result<()> {
+    // Exchange and verified media registration have separate permission and validation paths.
+    if edits.iter().any(|e| {
+        matches!(
+            e,
+            Edit::RegisterOpenProperty(_)
+                | Edit::RegisterObject(
+                    ObjectVersion::Audio(_)
+                        | ObjectVersion::Visual(_)
+                        | ObjectVersion::Media(_)
+                        | ObjectVersion::Original(_)
+                )
+        )
+    }) {
+        return Err(Error::Denied);
+    }
+    for edit in edits {
+        if let Edit::RegisterOwnedProperty(p) = edit {
+            if !token(&p.property.representation) {
+                return Err(Error::invalid("owned property type"));
+            }
+            p.property.value = serde_json::to_string(&protocol::parse_value(&p.property.value)?)?;
+        }
+    }
+    Ok(())
+}
+
 pub(crate) fn val<T: DeserializeOwned>(v: &Value, k: &str) -> Result<T> {
     Ok(serde_json::from_value(
         v.get(k).ok_or_else(|| Error::invalid(k))?.clone(),
@@ -268,30 +295,7 @@ impl Session {
             "attach" | "rebind" => self.attach(req, op == "rebind", cancel),
             "edit" => {
                 let mut edits: Vec<Edit> = val(req, "edits")?;
-                // Exchange and verified media registration have separate permission and validation paths.
-                if edits.iter().any(|e| {
-                    matches!(
-                        e,
-                        Edit::RegisterOpenProperty(_)
-                            | Edit::RegisterObject(
-                                ObjectVersion::Audio(_)
-                                    | ObjectVersion::Visual(_)
-                                    | ObjectVersion::Media(_)
-                                    | ObjectVersion::Original(_)
-                            )
-                    )
-                }) {
-                    return Err(Error::Denied);
-                }
-                for edit in &mut edits {
-                    if let Edit::RegisterOwnedProperty(p) = edit {
-                        if !token(&p.property.representation) {
-                            return Err(Error::invalid("owned property type"));
-                        }
-                        p.property.value =
-                            serde_json::to_string(&protocol::parse_value(&p.property.value)?)?;
-                    }
-                }
+                validate_public_edits(&mut edits)?;
                 let r = self.project.commit(revision(req)?, edits)?;
                 Ok(json!({"revision":r}))
             }

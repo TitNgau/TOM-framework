@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/preview.py", line 106, in <module>
+    run(args.tom.resolve(), args.root.resolve(), args.evidence.resolve(), args.frames, args.seeks)
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/preview.py", line 18, in run
+    assert s.call("production_preview_open", request="proxy", spec=dict(original=original,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/examples/general-media/accept.py", line 90, in call
+    raise RuntimeError(answer)
+RuntimeError: {'code': 'identity', 'error': 'PCM content length or digest differs from the bound Audio version', 'ok': False}

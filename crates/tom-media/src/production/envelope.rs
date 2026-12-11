@@ -61,22 +61,7 @@ impl<'a> Curve<'a> {
             let count = (self.frames - sample).min(BLOCK as u64) as usize;
             let mut out = &mut block[..count * 8];
             for cell in out.chunks_exact_mut(8) {
-                while self
-                    .points
-                    .get(edge + 1)
-                    .is_some_and(|p| p.sample <= sample)
-                {
-                    edge += 1;
-                }
-                let current = self.points[edge];
-                let level = if let Some(next) = self.points.get(edge + 1).filter(|_| !current.hold)
-                {
-                    current.value
-                        + (next.value - current.value) * (sample - current.sample) as f64
-                            / (next.sample - current.sample) as f64
-                } else {
-                    current.value
-                };
+                let level = level_at(self.points, sample, &mut edge);
                 cell.copy_from_slice(&(self.gain * level).to_le_bytes());
                 sample += 1;
             }
@@ -98,5 +83,19 @@ impl<'a> Curve<'a> {
             }
         }
         Ok(())
+    }
+}
+
+pub(super) fn level_at(points: &[GainPoint], sample: u64, edge: &mut usize) -> f64 {
+    while points.get(*edge + 1).is_some_and(|p| p.sample <= sample) {
+        *edge += 1;
+    }
+    let current = points[*edge];
+    if let Some(next) = points.get(*edge + 1).filter(|_| !current.hold) {
+        current.value
+            + (next.value - current.value) * (sample - current.sample) as f64
+                / (next.sample - current.sample) as f64
+    } else {
+        current.value
     }
 }

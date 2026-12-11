@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/lifecycle.py", line 126, in <module>
+    run(args.tom.resolve(), args.root.resolve(), args.source.resolve())
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/lifecycle.py", line 92, in run
+    assert len(result["before_kill"]) > 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

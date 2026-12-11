@@ -1,6 +1,7 @@
 //! Seekable source and bounded streaming execution contracts.
 mod audio_range;
 mod envelope;
+mod pcm_mix;
 pub mod pipeline;
 pub use audio_range::read_audio_range;
 mod process;
@@ -12,3 +13,5 @@ pub use source::{
     FfmpegOriginal, FrameIndex, FrameIndexEvidence, FramePoint, IndexedSource, OriginalProvider,
     OriginalRequest, source_digest,
 };
+
+pub use tom_media_process::interactive_thread;

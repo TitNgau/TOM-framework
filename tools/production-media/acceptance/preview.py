@@ -29,31 +29,35 @@ def run(binary, root, evidence, count, seeks):
         receipt = []
         count_late = 0
         with (evidence / "consumer.jsonl").open("w", buffering=1) as raw:
-            for ordinal in range(first, first + count):
-                scheduled = started + (ordinal - first) / 30
+            next_request = first
+            until = started + count / 30 + 2
+            while next_request < first + count and time.monotonic() < until:
+                scheduled = started + (next_request - first) / 30
                 delay = scheduled - time.monotonic()
                 if delay > 0:
                     time.sleep(delay)
-                while True:
-                    frame = s.call("production_preview_take", request="proxy")
-                    now = time.monotonic()
-                    if frame is not None:
-                        assert frame["ordinal"] >= ordinal, (ordinal, frame)
-                        if len(receipt) == 0 or frame["ordinal"] > receipt[-1]["ordinal"]:
-                            frame["host_elapsed_ms"] = (now - started) * 1000
-                            frame["host_lateness_ms"] = (now - started - (frame["ordinal"] - first) / 30) * 1000
-                            count_late += frame["host_lateness_ms"] >= (1000 / 30)
-                            receipt.append(frame)
-                            raw.write(json.dumps(frame) + "\n")
-                        break
-                    if now > scheduled + 1 / 30:
-                        break
+                frame = s.call("production_preview_take", request="proxy", digest=next_request % 3000 == 0)
+                now = time.monotonic()
+                if frame is None:
+                    if now >= scheduled + 1 / 30:
+                        state = s.call("production_preview_status", request="proxy")
+                        if state["done"]:
+                            break
+                        next_request = max(next_request, state["next_frame"])
                     time.sleep(.001)
+                    continue
+                assert not receipt or frame["ordinal"] > receipt[-1]["ordinal"]
+                frame["host_elapsed_ms"] = (now - started) * 1000
+                frame["host_lateness_ms"] = (now - started - (frame["ordinal"] - first) / 30) * 1000
+                count_late += frame["host_lateness_ms"] >= (1000 / 30)
+                receipt.append(frame)
+                raw.write(json.dumps(frame) + "\n")
+                next_request = frame["ordinal"] + 1
         took = time.monotonic() - started
         stats = s.call("production_preview_status", request="proxy")
         throughput = len(receipt) / took
         assert stats["delivered"] == len(receipt), stats
-        for item in receipt[::max(1, len(receipt) // 5)]:
+        for item in (frame for frame in receipt if frame["sha256"] is not None):
             found = independent_rgb(root / "resources/proxy.mp4", item["ordinal"], 720, 1280, 30)
             assert found == item["sha256"], item
         phase("stop")

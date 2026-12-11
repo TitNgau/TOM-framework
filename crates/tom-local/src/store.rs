@@ -22,6 +22,22 @@ const MAX_SNAPSHOT: u64 = 256 * 1024 * 1024;
 const MAX_TEXT_RESOURCES: usize = 256 * 1024 * 1024;
 const SNAPSHOT: &str = "state.json";
 
+/// Physical limits for local checkpoint I/O. Existing callers retain the defaults.
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct ProjectPolicy {
+    pub snapshot_bytes: u64,
+    pub text_resource_bytes: usize,
+}
+impl Default for ProjectPolicy {
+    fn default() -> Self {
+        Self {
+            snapshot_bytes: MAX_SNAPSHOT,
+            text_resource_bytes: MAX_TEXT_RESOURCES,
+        }
+    }
+}
+
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Envelope<'a> {
@@ -80,6 +96,7 @@ impl MediaBinding {
 pub struct Project {
     pub(super) root: PathBuf,
     _lock: File,
+    policy: ProjectPolicy,
     pub(super) model: Model,
     bindings: BTreeMap<ObjectRef, PathBuf>,
     media: BTreeMap<ObjectRef, MediaBinding>,
@@ -101,17 +118,22 @@ pub struct OpenTimings {
 impl Project {
     /// Create a new authority directory. Existing state is never overwritten.
     pub fn create(path: impl AsRef<Path>) -> Result<Self> {
+        Self::create_with_policy(path, ProjectPolicy::default())
+    }
+
+    pub fn create_with_policy(path: impl AsRef<Path>, policy: ProjectPolicy) -> Result<Self> {
         fs::create_dir(path.as_ref())?;
         let root = path.as_ref().canonicalize()?;
-        let mut project = Self::empty(root, true)?;
+        let mut project = Self::empty(root, true, policy)?;
         fs::create_dir(project.root.join("text"))?;
         project.saved = None;
         Ok(project)
     }
 
-    fn empty(root: PathBuf, initialize: bool) -> Result<Self> {
+    fn empty(root: PathBuf, initialize: bool, policy: ProjectPolicy) -> Result<Self> {
         Ok(Self {
             _lock: lock(&root, initialize)?,
+            policy,
             root,
             model: Model::new()?,
             bindings: BTreeMap::new(),
@@ -136,7 +158,7 @@ impl Project {
     /// Create an independent writer for a deliberate fork. Existing versions
     /// retain their original issuer and are read-only in the new authority.
     pub fn fork(&self, destination: impl AsRef<Path>) -> Result<Self> {
-        let mut project = Self::create(destination)?;
+        let mut project = Self::create_with_policy(destination, self.policy)?;
         project.model = self.model.fork()?;
         project.bindings = self.bindings.clone();
         project.media = self.media.clone();
@@ -152,14 +174,25 @@ impl Project {
         Ok(Self::open_profiled(path)?.0)
     }
 
+    pub fn open_with_policy(path: impl AsRef<Path>, policy: ProjectPolicy) -> Result<Self> {
+        Ok(Self::open_profiled_with_policy(path, policy)?.0)
+    }
+
     pub fn open_profiled(path: impl AsRef<Path>) -> Result<(Self, OpenTimings)> {
+        Self::open_profiled_with_policy(path, ProjectPolicy::default())
+    }
+
+    pub fn open_profiled_with_policy(
+        path: impl AsRef<Path>,
+        policy: ProjectPolicy,
+    ) -> Result<(Self, OpenTimings)> {
         let root = path.as_ref().canonicalize()?;
         if !root.join("state.lock").exists() {
             #[derive(Deserialize)]
             struct FormatProbe {
                 format: Option<String>,
             }
-            let bytes = read_bounded(&root.join(SNAPSHOT), MAX_SNAPSHOT)?;
+            let bytes = read_bounded(&root.join(SNAPSHOT), policy.snapshot_bytes)?;
             let probe: FormatProbe =
                 serde_json::from_slice(&bytes).map_err(|_| Error::InvalidSnapshot)?;
             return if probe.format.as_deref() == Some(FORMAT) {
@@ -168,7 +201,7 @@ impl Project {
                 Err(Error::UnsupportedFormat)
             };
         }
-        let mut project = Self::empty(root, false)?;
+        let mut project = Self::empty(root, false, policy)?;
         let timings = project.load_snapshot(&project.root.join(SNAPSHOT))?;
         project.recover_media_staging()?;
         Ok((project, timings))
@@ -176,7 +209,7 @@ impl Project {
 
     fn load_snapshot(&mut self, input: &Path) -> Result<OpenTimings> {
         let start = Instant::now();
-        let bytes = read_bounded(input, MAX_SNAPSHOT)?;
+        let bytes = read_bounded(input, self.policy.snapshot_bytes)?;
         let read = start.elapsed();
         let start = Instant::now();
         let envelope: Envelope = match serde_json::from_slice(&bytes) {
@@ -219,7 +252,7 @@ impl Project {
         }
         let mut total = 0;
         payload.model.hydrate_texts(|digest| {
-            let text = self.read_text(digest, MAX_TEXT_RESOURCES - total)?;
+            let text = self.read_text(digest, self.policy.text_resource_bytes - total)?;
             total += text.len();
             Ok::<_, Error>(text)
         })?;
@@ -253,10 +286,10 @@ impl Project {
         for (key, binding) in payload.originals {
             if envelope_minor < ORIGINAL_MINOR
                 || !binding.path.is_absolute()
-                || !payload
+                || payload
                     .model
                     .original_media(&key)
-                    .is_some_and(|media| media.source_bytes == binding.stamp.bytes)
+                    .is_none_or(|media| media.source_bytes != binding.stamp.bytes)
                 || originals.insert(key, binding).is_some()
             {
                 return Err(Error::InvalidSnapshot);
@@ -307,6 +340,15 @@ impl Project {
         edits: impl IntoIterator<Item = Edit>,
     ) -> Result<Revision> {
         Ok(self.model.commit(expected, edits)?)
+    }
+
+    pub fn commit_checked(
+        &mut self,
+        expected: Revision,
+        edits: impl IntoIterator<Item = Edit>,
+        check: impl FnMut() -> tom_core::Result<()>,
+    ) -> Result<Revision> {
+        Ok(self.model.commit_checked(expected, edits, check)?)
     }
 
     pub fn verify_edits(
@@ -462,7 +504,7 @@ impl Project {
         for text in self.query().retained_texts().chain(incoming_texts) {
             if resources.insert(text.sha256()) {
                 bytes += text.content()?.len();
-                if bytes > MAX_TEXT_RESOURCES {
+                if bytes > self.policy.text_resource_bytes {
                     return Err(Error::ResourceLimit);
                 }
             }
@@ -589,7 +631,7 @@ impl Project {
         let mut total = 0;
         let production = self.model.uses_production_media();
         let model = self.model.checkpoint_for_save(|digest, text| {
-            if text.len() > MAX_TEXT_RESOURCES - total {
+            if text.len() > self.policy.text_resource_bytes - total {
                 return Err(Error::ResourceLimit);
             }
             total += text.len();
@@ -621,7 +663,7 @@ impl Project {
             .open(&path)?;
         let result = (|| {
             let minor = if production { ORIGINAL_MINOR } else { MINOR };
-            write_snapshot(&mut temp, &payload, minor)?;
+            write_snapshot(&mut temp, &payload, minor, self.policy.snapshot_bytes)?;
             temp.sync_all()?;
             drop(temp);
             fs::rename(&path, self.root.join(SNAPSHOT))?;
@@ -644,7 +686,12 @@ impl Project {
     }
 }
 
-fn write_snapshot(file: &mut File, payload: &impl Serialize, minor: u32) -> Result<()> {
+fn write_snapshot(
+    file: &mut File,
+    payload: &impl Serialize,
+    minor: u32,
+    budget: u64,
+) -> Result<()> {
     struct HashOutput<W> {
         writer: W,
         hash: Sha256,
@@ -676,7 +723,9 @@ fn write_snapshot(file: &mut File, payload: &impl Serialize, minor: u32) -> Resu
         HashOutput {
             writer: &mut *file,
             hash: Sha256::new(),
-            remaining: MAX_SNAPSHOT - (header.len() + 64 + suffix.len() + 1) as u64,
+            remaining: budget
+                .checked_sub((header.len() + 64 + suffix.len() + 1) as u64)
+                .ok_or(Error::ResourceLimit)?,
         },
     );
     serde_json::to_writer(&mut output, payload).map_err(|error| {

@@ -78,6 +78,15 @@ impl Model {
         self.commit_mode(expected, edits, false, None, || Ok(()))
     }
 
+    pub fn commit_checked(
+        &mut self,
+        expected: Revision,
+        edits: impl IntoIterator<Item = Edit>,
+        mut check: impl FnMut() -> Result<()>,
+    ) -> Result<Revision> {
+        self.commit_mode(expected, edits, false, None, &mut check)
+    }
+
     /// Trusted host ingress for exactly verified public versions, never local issuance.
     pub fn commit_ingress(
         &mut self,

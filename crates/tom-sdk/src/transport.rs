@@ -3,9 +3,9 @@ use crate::{Access, Error, Result, Session};
 use serde_json::{Value, json};
 use std::{
     fs,
-    io::{BufRead, BufReader, Read, Write},
+    io::{self, BufRead, BufReader, Read, Write},
     os::unix::{
-        fs::PermissionsExt,
+        fs::{FileTypeExt, MetadataExt, PermissionsExt},
         net::{UnixListener, UnixStream},
     },
     path::{Path, PathBuf},
@@ -41,12 +41,41 @@ impl Tokens {
     }
 }
 
-struct SocketFile(PathBuf);
+struct SocketFile(PathBuf, (u64, u64));
 impl Drop for SocketFile {
     fn drop(&mut self) {
-        let _ = fs::remove_file(&self.0);
+        if fs::symlink_metadata(&self.0).is_ok_and(|meta| socket_identity(&meta) == Some(self.1)) {
+            let _ = fs::remove_file(&self.0);
+        }
     }
 }
+fn socket_identity(meta: &fs::Metadata) -> Option<(u64, u64)> {
+    meta.file_type()
+        .is_socket()
+        .then(|| (meta.dev(), meta.ino()))
+}
+
+fn bind_local(path: &Path) -> Result<(UnixListener, SocketFile)> {
+    let listener = match UnixListener::bind(path) {
+        Err(error) if error.kind() == io::ErrorKind::AddrInUse => {
+            let identity = socket_identity(&fs::symlink_metadata(path)?);
+            if identity.is_none()
+                || !matches!(UnixStream::connect(path), Err(error)
+                if error.kind() == io::ErrorKind::ConnectionRefused)
+                || socket_identity(&fs::symlink_metadata(path)?) != identity
+            {
+                return Err(error.into());
+            }
+            fs::remove_file(path)?;
+            UnixListener::bind(path)?
+        }
+        result => result?,
+    };
+    let metadata = fs::symlink_metadata(path)?;
+    let identity = socket_identity(&metadata).ok_or_else(|| Error::invalid("socket identity"))?;
+    Ok((listener, SocketFile(path.to_path_buf(), identity)))
+}
+
 fn configure(stream: &UnixStream) -> Result<()> {
     stream.set_read_timeout(Some(TIMEOUT))?;
     stream.set_write_timeout(Some(TIMEOUT))?;
@@ -82,8 +111,7 @@ pub fn serve(path: &Path, mut session: Session, tokens: &Tokens) -> Result<()> {
     if fs::metadata(parent)?.permissions().mode() & 0o077 != 0 {
         return Err(Error::invalid("socket parent directory must be private"));
     }
-    let listener = UnixListener::bind(path)?;
-    let _socket = SocketFile(path.to_path_buf());
+    let (listener, _socket) = bind_local(path)?;
     fs::set_permissions(path, fs::Permissions::from_mode(0o600))?;
     for connection in listener.incoming() {
         let mut stream = connection?;

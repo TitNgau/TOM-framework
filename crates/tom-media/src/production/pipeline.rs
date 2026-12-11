@@ -110,6 +110,16 @@ pub enum VideoCodec {
     Prores,
 }
 
+impl Default for VideoCodec {
+    fn default() -> Self {
+        if cfg!(target_os = "macos") {
+            Self::H264Videotoolbox
+        } else {
+            Self::H264Software
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Container {
@@ -190,10 +200,12 @@ pub struct VideoPlan {
     pub frames: u64,
     pub layers: Vec<VideoLayer>,
     pub audio: Option<VideoAudio>,
+    #[serde(default)]
     pub codec: VideoCodec,
     pub container: Container,
     pub bitrate: u64,
-    pub hardware_decode: bool,
+    #[serde(default)]
+    pub hardware_decode: Option<bool>,
     #[serde(default)]
     pub tuning: Option<VideoTuning>,
 }
@@ -391,6 +403,38 @@ impl Execution<'_> {
             "4",
         ]);
         let media = inputs.iter().map(|input| &input.media).collect::<Vec<_>>();
+        if let Program::Audio(mix) = program
+            && super::pcm_mix::supported(mix, &inputs)
+        {
+            check_program(program, &media, self.worker_bytes)?;
+            let mixer = super::pcm_mix::Mixer::prepare(mix, &inputs)?;
+            let grant = tom_media_process::grant(
+                &mut command,
+                &[mixer.descriptor()?],
+                Some(self.output_bytes),
+            )?;
+            open_audio_input(
+                &mut command,
+                grant.descriptors[0],
+                "f32le",
+                "stereo",
+                mix.rate,
+            );
+            command.args(["-map", "0:a:0"]);
+            audio_sink(&mut command, mix.aac_bitrate)?;
+            command.arg(&destination.file);
+            let child = command
+                .stdin(Stdio::null())
+                .stdout(Stdio::piped())
+                .spawn()?;
+            drop(command);
+            std::thread::scope(|scope| {
+                let writer = scope.spawn(|| mixer.write(mix, self.cancel));
+                process::watch_lines(child, ROW_BYTES, self.cancel, |row| self.progress.line(row))?;
+                writer.join().map_err(|_| Error::Backend)?
+            })?;
+            return self.finalize(program, destination);
+        }
         let mut files = inputs
             .iter()
             .map(|input| input.file.try_clone())
@@ -438,6 +482,10 @@ impl Execution<'_> {
             }
             Ok::<_, Error>(())
         })?;
+        self.finalize(program, destination)
+    }
+
+    fn finalize(&self, program: &Program, destination: &StagedOutput) -> Result<u64> {
         self.cancel.check()?;
         if let Program::Video(plan) = program
             && self.progress.snapshot().frames != plan.frames
@@ -575,27 +623,35 @@ fn compile_audio(
         labels.push_str(&format!("[a{ordinal}]"));
     }
     for (_, fd) in envelopes {
-        command.args([
-            "-protocol_whitelist",
-            "fd",
-            "-f",
-            "f64le",
-            "-ar",
-            &mix.rate.to_string(),
-            "-ch_layout",
-            "mono",
-            "-fd",
-            &fd.to_string(),
-            "-i",
-            "fd:",
-        ]);
+        open_audio_input(command, *fd, "f64le", "mono", mix.rate);
     }
     let [left, right] = [number(mix.stereo[0])?, number(mix.stereo[1])?];
     graph.push(format!(
         "{labels}amix=inputs={}:duration=longest:normalize=0,pan=stereo|c0={left}*c0|c1={right}*c0,apad=whole_len={},atrim=end_sample={}[out]",
         mix.clips.len(), mix.frames, mix.frames));
     command.args(["-filter_complex", &graph.join(";"), "-map", "[out]"]);
-    if let Some(bitrate) = mix.aac_bitrate {
+    audio_sink(command, mix.aac_bitrate)
+}
+
+fn open_audio_input(command: &mut Command, fd: i32, format: &str, channels: &str, rate: u32) {
+    command.args([
+        "-protocol_whitelist",
+        "fd",
+        "-f",
+        format,
+        "-ar",
+        &rate.to_string(),
+        "-ch_layout",
+        channels,
+        "-fd",
+        &fd.to_string(),
+        "-i",
+        "fd:",
+    ]);
+}
+
+fn audio_sink(command: &mut Command, aac_bitrate: Option<u64>) -> Result<()> {
+    if let Some(bitrate) = aac_bitrate {
         if bitrate == 0 {
             return Err(Error::Invalid("AAC bitrate".into()));
         }
@@ -746,7 +802,26 @@ fn compile_video(
         .checked_mul(u64::from(plan.height))
         .and_then(|n| n.checked_mul(32))
         .ok_or(Error::Limit)?;
-    if work > worker_bytes {
+    let working_set = plan.layers.iter().try_fold(work, |bytes, layer| {
+        let source = media
+            .get(layer.input)
+            .ok_or(Error::Invalid("visual binding".into()))?;
+        let OriginalSignal::Visual(visual) = &source.signal else {
+            return Err(Error::Unsupported("expected Visual"));
+        };
+        let source_pixels = u64::from(visual.width) * u64::from(visual.height);
+        let target_pixels = u64::from(layer.target.width) * u64::from(layer.target.height);
+        source_pixels
+            .checked_mul(12)
+            .and_then(|size| size.checked_add(bytes))
+            .and_then(|size| {
+                target_pixels
+                    .checked_mul(4)
+                    .and_then(|target| size.checked_add(target))
+            })
+            .ok_or(Error::Limit)
+    })?;
+    if working_set > worker_bytes {
         return Err(Error::Limit);
     }
     let (num, den) = plan.rate.parts();
@@ -832,7 +907,12 @@ fn compile_video(
             command,
             fds[layer.input],
             layer.source,
-            plan.hardware_decode && !is_still,
+            !is_still
+                && plan.hardware_decode.unwrap_or({
+                    cfg!(target_os = "macos")
+                        && visual.width >= 2560
+                        && matches!(media.evidence.stream.codec.as_str(), "h264" | "hevc")
+                }),
             false,
         )?;
         let stream = media.evidence.stream.stream;

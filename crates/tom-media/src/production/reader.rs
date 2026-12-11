@@ -23,6 +23,7 @@ pub struct VideoFrame {
 pub struct FrameCacheStats {
     pub hits: u64,
     pub decoded: u64,
+    pub decoder_steps: u64,
     pub seeks: u64,
     pub evicted: u64,
     pub retained_bytes: u64,
@@ -151,6 +152,10 @@ impl FrameReader {
         let pts = fields.next().and_then(|f| f.parse::<i64>().ok());
         let width = fields.next().and_then(|f| f.parse::<u32>().ok());
         let height = fields.next().and_then(|f| f.parse::<u32>().ok());
+        let decoded_steps = fields
+            .next()
+            .and_then(|f| f.parse::<u64>().ok())
+            .unwrap_or(1);
         if (status, pts, width, height)
             != (
                 Some("ok"),
@@ -181,6 +186,7 @@ impl FrameReader {
         };
         self.last = Some(position);
         self.stats.decoded += 1;
+        self.stats.decoder_steps = self.stats.decoder_steps.saturating_add(decoded_steps);
         self.stats.seeks += u64::from(!sequential);
         Ok(VideoFrame {
             width: self.shape.0,

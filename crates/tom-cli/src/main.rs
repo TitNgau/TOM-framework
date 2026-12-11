@@ -391,8 +391,20 @@ fn open_media_session(
     } else {
         tom_sdk::general::MediaPolicy::default()
     };
+    let checkpoint_policy = if let Some(path) = std::env::var_os("TOM_PROJECT_POLICY_FILE") {
+        let mut json = Vec::new();
+        File::open(path)?
+            .take(MAX_POLICY_BYTES + 1)
+            .read_to_end(&mut json)?;
+        if json.len() as u64 > MAX_POLICY_BYTES {
+            return Err("project host policy exceeds 16 KiB".into());
+        }
+        serde_json::from_slice(&json)?
+    } else {
+        tom_local::ProjectPolicy::default()
+    };
     let session = tom_sdk::Session::open_with_media_policy(
-        Project::open(project)?,
+        Project::open_with_policy(project, checkpoint_policy)?,
         resources,
         outputs,
         extensions,

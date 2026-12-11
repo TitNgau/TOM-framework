@@ -7,6 +7,7 @@ from pathlib import Path
 import statistics
 import subprocess
 import time
+import threading
 
 from common import Server, bind, commit, digest, record, revision, setup
 from exports import rect, layer, ps_tree
@@ -103,7 +104,55 @@ def tom_measure(sdk, root, labels, kind, run):
     return dict(seconds=duration, result=result, output=str(root / filename), spec=spec, host=samples)
 
 
-def main(binary, fixtures, root, repetitions):
+def resources(pid, done, result):
+    import re
+    next_gpu = 0.0
+    started = time.monotonic()
+    while not done.is_set():
+        elapsed = time.monotonic() - started
+        value = {"seconds":elapsed, "tree":ps_tree(pid)}
+        if elapsed >= next_gpu:
+            stats = subprocess.check_output(["ioreg","-r","-c","AGXAccelerator","-d","1","-w","0","-l"],text=True)
+            keys = "Device Utilization %|Renderer Utilization %|Tiler Utilization %|Alloc system memory|In use system memory"
+            value["system_gpu"] = {name:int(n) for name,n in re.findall(r'"('+keys+r')"=(\d+)',stats)}
+            next_gpu = elapsed + 2
+        result.append(value)
+        done.wait(.2)
+
+
+def direct_measure(root, kind, run):
+    source = root/"resources"/("test-audio.wav" if kind=="wave-mp3" else "test-1080p.mp4")
+    is_video = kind=="video"
+    sink = root/(f"direct-{kind}-{run}"+(".mp4" if is_video else ".mp3"))
+    argv = ["ffmpeg","-hide_banner","-loglevel","warning","-nostdin","-n","-i",str(source)]
+    if is_video:
+        argv += ["-map","0:v:0","-map","0:a:0","-t","300","-c:v","h264_videotoolbox","-allow_sw","0",
+                 "-profile:v","high","-b:v","8000000","-pix_fmt","yuv420p","-c:a","aac","-b:a","192000",
+                 "-movflags","+faststart","-f","mp4"]
+    else:
+        argv += ["-map","0:a:0","-vn","-af","atrim=end_sample=14400000,asetpts=PTS-STARTPTS,"
+                 "aformat=sample_fmts=flt:channel_layouts=mono","-ar","48000","-c:a","libmp3lame",
+                 "-abr","1","-b:a","160k","-f","mp3"]
+    argv.append(str(sink))
+    started=time.perf_counter()
+    with (root/f"direct-{kind}-{run}.log").open("w") as log:
+        proc=subprocess.Popen(argv,stdout=log,stderr=subprocess.STDOUT)
+        observed=[]
+        stop=threading.Event()
+        monitor=threading.Thread(target=resources,args=(proc.pid,stop,observed))
+        monitor.start()
+        try:
+            assert proc.wait()==0
+            with sink.open("rb") as file:
+                os.fsync(file.fileno())
+            duration=time.perf_counter()-started
+        finally:
+            stop.set()
+            monitor.join()
+    return dict(seconds=duration, argv=argv, output=sink.as_posix(), host=observed, bytes=sink.stat().st_size)
+
+
+def main(binary, fixtures, root, repetitions, measure_direct):
     setup(binary, root, {name: fixtures / name for name in ("test-1080p.mp4", "test-audio.wav")})
     sandbox = root / "temp"
     sandbox.mkdir()
@@ -130,9 +179,16 @@ def main(binary, fixtures, root, repetitions):
                     def product():
                         child.stdin.write(json.dumps({"kind":kind,"tag":f"wordcut-{kind}-{ordinal}"}) + "\n")
                         child.stdin.flush()
-                        results = json.loads(child.stdout.readline())
-                        assert results["state"] == "complete", results
-                        return results
+                        stop, observed = threading.Event(), []
+                        monitor = threading.Thread(target=resources,args=(child.pid,stop,observed))
+                        monitor.start()
+                        try:
+                            results = json.loads(child.stdout.readline())
+                            assert results["state"] == "complete", results
+                            return dict(host=observed,**results)
+                        finally:
+                            stop.set()
+                            monitor.join()
                     if ordinal % 2:
                         ours = tom_measure(s, root, labels, kind, ordinal)
                         theirs = product()
@@ -140,6 +196,8 @@ def main(binary, fixtures, root, repetitions):
                         theirs = product()
                         ours = tom_measure(s, root, labels, kind, ordinal)
                     pair = dict(trial=ordinal, kind=kind, tom=ours, wordcut=theirs)
+                    if measure_direct:
+                        pair["direct"] = direct_measure(root, kind, ordinal)
                     rows.append(pair)
                     record(root / "paired-raw.json", rows)
                     print(kind, ordinal, "WordCut", theirs["seconds"], "TOM", ours["seconds"], flush=True)
@@ -149,11 +207,15 @@ def main(binary, fixtures, root, repetitions):
                 paths = [Path(row[engine]["output"]) for engine in ("tom", "wordcut")]
                 verified = verify(*paths, row["kind"]=="video")
                 record(root / f'verify-{row["kind"]}-{row["trial"]}.json', verified)
+                if measure_direct:
+                    direct = row["direct"]["output"]
+                    record(root / f'verify-direct-{row["kind"]}-{row["trial"]}.json',
+                           verify(Path(direct), paths[0], row["kind"]=="video"))
             summary = {}
             for kind in ("video", "wave-mp3", "video-mp3"):
                 result = [row for row in rows if row["kind"] == kind]
                 medians = {engine:statistics.median(row[engine]["seconds"] for row in result)
-                           for engine in ("tom", "wordcut")}
+                           for engine in (("tom", "wordcut", "direct") if measure_direct else ("tom", "wordcut"))}
                 summary[kind] = dict(median_seconds=medians, throughput_ratio=medians["wordcut"]/medians["tom"],
                                      repetitions=len(result))
             record(root / "paired-summary.json", summary)
@@ -170,5 +232,6 @@ if __name__ == "__main__":
     cli.add_argument("fixtures", type=Path)
     cli.add_argument("output", type=Path)
     cli.add_argument("--repetitions", type=int, default=5)
+    cli.add_argument("--direct", action="store_true")
     args = cli.parse_args()
-    main(args.tom.resolve(), args.fixtures.resolve(), args.output.resolve(), args.repetitions)
+    main(args.tom.resolve(), args.fixtures.resolve(), args.output.resolve(), args.repetitions, args.direct)

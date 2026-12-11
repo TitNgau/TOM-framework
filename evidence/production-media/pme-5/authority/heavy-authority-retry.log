@@ -1,0 +1,33 @@
+asset 1 stem-00.wav 2.148262041970156
+asset 26 stem-25.wav 2.1594663329888135
+asset 51 graphic-017.png 0.08616704202722758
+asset 76 graphic-042.png 0.10093591699842364
+asset 101 graphic-067.png 0.046898665954358876
+asset 126 graphic-092.png 0.045828958973288536
+asset 151 graphic-117.png 0.045900375000201166
+asset 176 graphic-142.png 0.08616441604681313
+asset 201 graphic-167.png 0.08642995898844674
+asset 226 graphic-192.png 0.04619449999881908
+asset 251 graphic-217.png 0.04591629101196304
+asset 276 graphic-242.png 0.04589712497545406
+asset 301 graphic-267.png 0.0462757499772124
+asset 326 graphic-292.png 0.04966304200934246
+asset 351 graphic-317.png 0.04497091600205749
+asset 376 graphic-342.png 0.0499918750138022
+asset 401 graphic-367.png 0.13309704198036343
+asset 426 graphic-392.png 0.08565312501741573
+asset 451 graphic-417.png 0.04529162496328354
+asset 476 graphic-442.png 0.04473970900289714
+mapping 0
+mapping 20000
+mapping 40000
+mapping 60000
+mapping 80000
+saved 831.7385420086794 edits-p95 0.4606249858625233
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/authority.py", line 224, in <module>
+    run(args.tom.resolve(), args.root.resolve(), args.reference.resolve())
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/authority.py", line 183, in run
+    assert s.call("general_instance", id=last[0])["settings"] == last[1]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

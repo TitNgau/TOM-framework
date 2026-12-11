@@ -139,3 +139,19 @@ pub fn ready(file: &impl AsFd, wait: Duration) -> io::Result<bool> {
         }
     }
 }
+
+/// Playback threads request the platform's interactive QoS class where available.
+pub fn interactive_thread() {
+    #[cfg(target_os = "macos")]
+    {
+        unsafe extern "C" {
+            fn pthread_set_qos_class_self_np(
+                class: libc::c_uint,
+                relative: libc::c_int,
+            ) -> libc::c_int;
+        }
+        const USER_INTERACTIVE: libc::c_uint = 0x21;
+        // Darwin defines this QoS hint for the calling thread only.
+        unsafe { pthread_set_qos_class_self_np(USER_INTERACTIVE, 0) };
+    }
+}

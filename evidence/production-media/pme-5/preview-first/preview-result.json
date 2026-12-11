@@ -1,0 +1,40 @@
+{
+  "scheduled_frames": 18000,
+  "measured_seconds": 599.9816655000322,
+  "prepared_ms": 76.56587497331202,
+  "delivery_fps": 30.000916753012067,
+  "late_at_host": 672,
+  "session": {
+    "buffered": 0,
+    "decoded": 18000,
+    "delivered": 18000,
+    "done": true,
+    "dropped": 0,
+    "late": 334,
+    "max_buffered": 6,
+    "next_frame": 45000,
+    "playing": false,
+    "underflow": 0
+  },
+  "cold_media_startup_sample": {
+    "height": 720,
+    "interval": [
+      [
+        "900",
+        "1"
+      ],
+      [
+        "27001",
+        "30"
+      ]
+    ],
+    "lateness_us": 462,
+    "ordinal": 27000,
+    "sha256": "4cb6eacb4d39bca7a756c2c925212381f442440333626960098328bcd7d14fd4",
+    "width": 1280,
+    "host_elapsed_ms": 9.459624998271465,
+    "host_lateness_ms": 9.459624998271465
+  },
+  "seek_count": 1000,
+  "seek_p95_ms": 93.9911250025034
+}

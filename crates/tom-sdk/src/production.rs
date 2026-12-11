@@ -4,13 +4,13 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, VecDeque},
     fs::{File, OpenOptions},
     io::Write,
     path::PathBuf,
     sync::{Arc, Mutex},
     thread::{self, JoinHandle},
-    time::Duration,
+    time::{Duration, Instant},
 };
 use streaming::{Execution, Input, Program, Progress, ProgressSnapshot, StagedOutput};
 use tom_core::{
@@ -31,6 +31,8 @@ pub struct ProductionPolicy {
     pub max_index_bytes: u64,
     pub max_frame_bytes: u64,
     pub max_audio_read_bytes: u64,
+    pub edit_buffer_bytes: u64,
+    pub max_edit_buffers: usize,
     pub frame_cache_bytes: u64,
     pub max_readers: usize,
     pub preview_frames: usize,
@@ -51,6 +53,8 @@ impl Default for ProductionPolicy {
             max_index_bytes: 64 * 1024 * 1024,
             max_frame_bytes: 128 * 1024 * 1024,
             max_audio_read_bytes: 16 * 1024 * 1024,
+            edit_buffer_bytes: 64 * 1024 * 1024,
+            max_edit_buffers: 2,
             frame_cache_bytes: 96 * 1024 * 1024,
             max_readers: 4,
             preview_frames: 6,
@@ -71,6 +75,8 @@ impl ProductionPolicy {
         if self.max_source_bytes == 0
             || self.max_index_bytes < 1024
             || self.max_frame_bytes == 0
+            || self.edit_buffer_bytes == 0
+            || self.max_edit_buffers == 0
             || self.max_audio_read_bytes == 0
             || self.max_readers == 0
             || self.preview_frames == 0
@@ -100,7 +106,7 @@ pub enum JobStatus {
 }
 
 pub(super) enum Artifact {
-    Original(IndexedSource, OriginalBinding),
+    Original(Box<IndexedSource>, OriginalBinding),
     Rebind(ObjectRef, [u8; 32], OriginalBinding),
     Output(StagedOutput, Vec<OriginalBinding>, Revision),
 }
@@ -139,6 +145,13 @@ struct Job {
     worker: JoinHandle<()>,
     progress: Arc<Progress>,
     reservation: u64,
+    started: Instant,
+}
+
+struct EditBuffer {
+    expected: Revision,
+    edits: Vec<tom_core::Edit>,
+    bytes: u64,
 }
 
 pub(crate) struct Production {
@@ -147,7 +160,9 @@ pub(crate) struct Production {
     pub(super) ffmpeg: PathBuf,
     reader_worker: Option<PathBuf>,
     jobs: BTreeMap<String, Job>,
+    edit_buffers: BTreeMap<String, EditBuffer>,
     readers: BTreeMap<ObjectRef, VerifiedReader>,
+    reader_order: VecDeque<ObjectRef>,
     pub(super) previews: BTreeMap<String, Preview>,
 }
 
@@ -159,7 +174,9 @@ impl Default for Production {
             ffmpeg: "ffmpeg".into(),
             reader_worker: None,
             jobs: BTreeMap::new(),
+            edit_buffers: BTreeMap::new(),
             readers: BTreeMap::new(),
+            reader_order: VecDeque::new(),
             previews: BTreeMap::new(),
         }
     }
@@ -268,9 +285,10 @@ impl Production {
             let evict = self
                 .jobs
                 .iter()
-                .find(|(_, job)| {
+                .filter(|(_, job)| {
                     job.worker.is_finished() && job.state.lock().is_ok_and(|s| !s.pending())
                 })
+                .min_by_key(|(_, job)| job.started)
                 .map(|(id, _)| id.clone());
             if let Some(id) = evict {
                 if let Some(removed) = self.jobs.remove(&id) {
@@ -281,7 +299,7 @@ impl Production {
             }
         }
         let cancel = match deadline {
-            None => Cancel::default(),
+            None => Cancel::with_timeout(Duration::from_millis(self.policy.max_deadline_ms))?,
             Some(ms) if (1..=self.policy.max_deadline_ms).contains(&ms) => {
                 Cancel::with_timeout(Duration::from_millis(ms))?
             }
@@ -320,9 +338,15 @@ impl Production {
                 worker,
                 progress,
                 reservation,
+                started: Instant::now(),
             },
         );
         Ok(JobStatus::Running)
+    }
+
+    fn close_reader(&mut self, key: ObjectRef) -> bool {
+        self.reader_order.retain(|other| *other != key);
+        self.readers.remove(&key).is_some()
     }
 
     fn job(&self, name: &str) -> Result<&Job> {
@@ -397,7 +421,7 @@ impl Session {
                 {
                     return Err(Error::ContractMismatch);
                 }
-                Ok(Artifact::Original(source, binding))
+                Ok(Artifact::Original(Box::new(source), binding))
             },
         )
     }
@@ -546,6 +570,14 @@ impl Session {
         access.require(Access::Full)?;
         let job = self.production.job(request)?;
         let mut state = lock(&job.state)?;
+        if let State::Ready(artifact) = &*state
+            && let Artifact::Output(staged, _, _) = artifact.as_ref()
+            && staged.is_linked()?
+        {
+            staged.publish(&job.cancel)?;
+            *state = State::Committed(None);
+            return Ok(state.status());
+        }
         if state.pending() {
             job.cancel.cancel();
         }
@@ -601,7 +633,7 @@ impl Session {
         *state = State::Committed(key);
         drop(state);
         if let Some(key) = key {
-            self.production.readers.remove(&key);
+            self.production.close_reader(key);
         }
         Ok(JobStatus::Committed { object: key })
     }
@@ -678,6 +710,26 @@ impl Session {
         })
     }
 
+    fn cached_reader(&mut self, access: Access, key: ObjectRef) -> Result<&mut VerifiedReader> {
+        access.require(Access::Read)?;
+        if !self.production.readers.contains_key(&key) {
+            if self.production.readers.len() >= self.production.policy.max_readers {
+                let Some(eldest) = self.production.reader_order.front().copied() else {
+                    return Err(tom_media::Error::Limit.into());
+                };
+                self.production.close_reader(eldest);
+            }
+            let reader = self.open_original_video(access, key)?;
+            self.production.readers.insert(key, reader);
+        }
+        self.production.reader_order.retain(|other| *other != key);
+        self.production.reader_order.push_back(key);
+        self.production
+            .readers
+            .get_mut(&key)
+            .ok_or_else(|| Error::invalid("frame reader"))
+    }
+
     pub fn read_original_frame(
         &mut self,
         access: Access,
@@ -685,23 +737,12 @@ impl Session {
         frame: u64,
         cancel: &Cancel,
     ) -> Result<(VideoFrame, FrameCacheStats)> {
-        access.require(Access::Read)?;
-        if !self.production.readers.contains_key(&key) {
-            if self.production.readers.len() >= self.production.policy.max_readers {
-                let Some(eldest) = self.production.readers.keys().next().copied() else {
-                    return Err(tom_media::Error::Limit.into());
-                };
-                self.production.readers.remove(&eldest);
-            }
-            let reader = self.open_original_video(access, key)?;
-            self.production.readers.insert(key, reader);
-        }
-        let reader = self.production.readers.get_mut(&key).unwrap();
+        let reader = self.cached_reader(access, key)?;
         let result = reader
             .read(frame, cancel)
             .map(|output| (output, reader.stats()));
         if result.is_err() {
-            self.production.readers.remove(&key);
+            self.production.close_reader(key);
         }
         result
     }
@@ -745,6 +786,73 @@ impl Session {
                 task()?,
                 revision(req)?
             )?)),
+            "production_edit_open" => {
+                access.require(Access::Full)?;
+                let name = task()?;
+                tom_core::computation::identifier(name)?;
+                let expected = revision(req)?;
+                if expected != self.project.query().revision()
+                    || self.production.edit_buffers.contains_key(name)
+                {
+                    return Err(Error::Conflict);
+                }
+                if self.production.edit_buffers.len() == self.production.policy.max_edit_buffers {
+                    return Err(tom_media::Error::Limit.into());
+                }
+                self.production.edit_buffers.insert(
+                    name.into(),
+                    EditBuffer {
+                        expected,
+                        edits: Vec::new(),
+                        bytes: 0,
+                    },
+                );
+                Ok(json!({"revision":expected}))
+            }
+            "production_edit_page" => {
+                access.require(Access::Full)?;
+                cancel.check()?;
+                let buffer = self
+                    .production
+                    .edit_buffers
+                    .get_mut(task()?)
+                    .ok_or_else(|| Error::invalid("edit buffer"))?;
+                if buffer.expected != self.project.query().revision() {
+                    return Err(Error::Conflict);
+                }
+                let mut edits: Vec<tom_core::Edit> = val(req, "edits")?;
+                super::session::validate_public_edits(&mut edits)?;
+                let bytes = serde_json::to_vec(&edits)?.len() as u64;
+                let bytes = buffer
+                    .bytes
+                    .checked_add(bytes)
+                    .filter(|size| *size <= self.production.policy.edit_buffer_bytes)
+                    .ok_or(tom_core::Error::ResourceLimit)?;
+                buffer.edits.extend(edits);
+                buffer.bytes = bytes;
+                Ok(json!({"edits":buffer.edits.len(),"bytes":bytes}))
+            }
+            "production_edit_discard" => {
+                access.require(Access::Full)?;
+                Ok(json!({"discarded":self.production.edit_buffers.remove(task()?).is_some()}))
+            }
+            "production_edit_apply" => {
+                access.require(Access::Full)?;
+                let name = task()?;
+                let expected = revision(req)?;
+                let buffer = self
+                    .production
+                    .edit_buffers
+                    .get(name)
+                    .ok_or_else(|| Error::invalid("edit buffer"))?;
+                if expected != buffer.expected || expected != self.project.query().revision() {
+                    return Err(Error::Conflict);
+                }
+                let buffer = self.production.edit_buffers.remove(name).unwrap();
+                let check = || cancel.check().map_err(|_| tom_core::Error::Cancelled);
+                let revision = self.project.commit_checked(expected, buffer.edits, check)?;
+                Ok(json!({"revision":revision}))
+            }
             "production_register_text" => {
                 use std::io::Read;
                 access.require(Access::Full)?;
@@ -793,8 +901,9 @@ impl Session {
             }
             "production_time_frame" => {
                 let key = val(req, "key")?;
-                let index = self.open_original_video(access, key)?;
-                let ordinal = index.index().at(val(req, "at")?)?;
+                let reader = self.cached_reader(access, key)?;
+                reader.binding.verify_open(&reader.stamp_file)?;
+                let ordinal = reader.index().at(val(req, "at")?)?;
                 Ok(json!({"frame":ordinal}))
             }
             "production_frame" => {
@@ -819,7 +928,7 @@ impl Session {
             "production_close_reader" => {
                 access.require(Access::Read)?;
                 let key: ObjectRef = val(req, "key")?;
-                Ok(json!({"closed":self.production.readers.remove(&key).is_some()}))
+                Ok(json!({"closed":self.production.close_reader(key)}))
             }
             _ if op.starts_with("production_preview_") => {
                 self.production_preview_call(access, op, req)

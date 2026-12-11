@@ -9,7 +9,7 @@ mod pcm;
 mod store;
 
 pub use pcm::{hex_digest, inspect_pcm};
-pub use store::{MediaBinding, OpenTimings, Project};
+pub use store::{MediaBinding, OpenTimings, Project, ProjectPolicy};
 
 use std::{fmt, io};
 

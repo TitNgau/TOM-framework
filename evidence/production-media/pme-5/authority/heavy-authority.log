@@ -1,0 +1,40 @@
+asset 1 stem-00.wav 3.40858579199994
+asset 26 stem-25.wav 2.260114624979906
+asset 51 graphic-017.png 0.045703708950895816
+asset 76 graphic-042.png 0.043853625014889985
+asset 101 graphic-067.png 0.04370604199357331
+asset 126 graphic-092.png 0.04602383403107524
+asset 151 graphic-117.png 0.048092583019752055
+asset 176 graphic-142.png 0.042676040960941464
+asset 201 graphic-167.png 0.041197874990757555
+asset 226 graphic-192.png 0.04577708401484415
+asset 251 graphic-217.png 0.04572562500834465
+asset 276 graphic-242.png 0.04467245802516118
+asset 301 graphic-267.png 0.04180670902132988
+asset 326 graphic-292.png 0.04613699996843934
+asset 351 graphic-317.png 0.04637562501011416
+asset 376 graphic-342.png 0.0456991660175845
+asset 401 graphic-367.png 0.04587579099461436
+asset 426 graphic-392.png 0.046500249998643994
+asset 451 graphic-417.png 0.07606883300468326
+asset 476 graphic-442.png 0.043726916948799044
+mapping 0
+mapping 20000
+mapping 40000
+mapping 60000
+mapping 80000
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/authority.py", line 214, in <module>
+    run(args.tom.resolve(), args.root.resolve(), args.reference.resolve())
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/authority.py", line 145, in run
+    structural = action("split-and-relocate", modifications, "heavy-visual")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/authority.py", line 118, in action
+    return timed(s.call, op="general_action", label={"scope":scope,"action":name},
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/authority.py", line 23, in timed
+    result = call(**fields)
+             ^^^^^^^^^^^^^^
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/examples/general-media/accept.py", line 90, in call
+    raise RuntimeError(answer)
+RuntimeError: {'code': 'invalid', 'error': 'invalid request: signed decimal string', 'ok': False}

@@ -1,0 +1,21 @@
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+hw.model: Mac14,2
+hw.ncpu: 8
+hw.memsize: 25769803776
+v24.22.3
+2.0.12
+ffmpeg version 6.0 Copyright (c) 2000-2023 the FFmpeg developers
+built with Apple clang version 13.1.6 (clang-1316.0.21.2.5)
+configuration: --prefix=/Volumes/tempdisk/sw --extra-cflags=-fno-stack-check --arch=arm64 --cc=/usr/bin/clang --enable-gpl --enable-libvmaf --enable-libbluray --enable-libopenjpeg --enable-libopus --enable-libmp3lame --enable-libx264 --enable-libx265 --enable-libvpx --enable-libwebp --enable-libass --enable-libfreetype --enable-fontconfig --enable-libtheora --enable-libvorbis --enable-libsnappy --enable-libaom --enable-libvidstab --enable-libzimg --enable-libsvtav1 --enable-libkvazaar --enable-version3 --pkg-config-flags=--static --enable-ffplay --enable-postproc --enable-nonfree --enable-neon --enable-runtime-cpudetect --disable-indev=qtkit --disable-indev=x11grab_xcb
+libavutil      58.  2.100 / 58.  2.100
+libavcodec     60.  3.100 / 60.  3.100
+libavformat    60.  3.100 / 60.  3.100
+libavdevice    60.  1.100 / 60.  1.100
+libavfilter     9.  3.100 /  9.  3.100
+libswscale      7.  1.100 /  7.  1.100
+libswresample   4. 10.100 /  4. 10.100
+libpostproc    57.  1.100 / 57.  1.100
+2ab71c524bef0bd179b0383918984b86a41851757c89a519a8ed5115196f0428  /Applications/WordCut.app/Contents/Resources/NativeResources/ffmpeg/ffmpeg
+0e6b709ebf27c20473c508b860e0a3654e06e53d944b34ba3c76215b2b0d5fcf  /Applications/WordCut.app/Contents/Resources/local-engine/native-services.cjs
