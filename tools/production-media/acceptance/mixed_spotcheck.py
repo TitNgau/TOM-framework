@@ -43,7 +43,8 @@ def picture(sdk, root, files, effects, settings, sec, *, artifact=None, origin=0
             filters=[]
             if effect.get("flip_x"):
                 filters.append("hflip")
-            if inputs or (target['width'],target['height']) != (3840,2160):
+            source_shape = sdk.call("production_original",role="observer",key=spec["object"])["signal"]["visual"]
+            if (target["width"],target["height"]) != (source_shape["width"],source_shape["height"]):
                 filters.append(f'scale={target["width"]}:{target["height"]}:flags=lanczos')
             layer=f"[{inputs}:v]"
             if filters:
