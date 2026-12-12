@@ -1,0 +1,23 @@
+[h264_videotoolbox @ 0x76f041180] Error encoding frame: -17691
+[vost#0:0/h264_videotoolbox @ 0x76f098000] [enc:h264_videotoolbox @ 0x76ec287e0] Error submitting video frame to the encoder
+[vost#0:0/h264_videotoolbox @ 0x76f098000] [enc:h264_videotoolbox @ 0x76ec287e0] Error encoding a frame: Generic error in an external library
+[vost#0:0/h264_videotoolbox @ 0x76f098000] Task finished with error code: -542398533 (Generic error in an external library)
+[vost#0:0/h264_videotoolbox @ 0x76f098000] Terminating thread with return code -542398533 (Generic error in an external library)
+{
+  "stopped": true
+}
+{
+  "stopped": true
+}
+{
+  "stopped": true
+}
+{
+  "stopped": true
+}
+{
+  "stopped": true
+}
+{
+  "stopped": true
+}

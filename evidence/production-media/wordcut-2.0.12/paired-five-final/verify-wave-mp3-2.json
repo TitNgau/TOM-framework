@@ -1,0 +1,146 @@
+{
+  "tom": {
+    "argv": [
+      "ffprobe",
+      "-v",
+      "error",
+      "-show_streams",
+      "-of",
+      "json",
+      "/private/tmp/tom-pme-dev-20261211/runs/wordcut-faststart-final/tom-wave-mp3-2.mp3"
+    ],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "mp3",
+        "codec_long_name": "MP3 (MPEG audio layer 3)",
+        "codec_type": "audio",
+        "codec_tag_string": "[0][0][0][0]",
+        "codec_tag": "0x0000",
+        "mime_codec_string": "mp4a.40.34",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 1,
+        "channel_layout": "mono",
+        "bits_per_sample": 0,
+        "initial_padding": 0,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/14112000",
+        "start_pts": 324870,
+        "start_time": "0.023021",
+        "duration_ts": 4233600000,
+        "duration": "300.000000",
+        "bit_rate": "121348",
+        "disposition": {
+          "default": 0,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "encoder": "LAME4.0 "
+        }
+      }
+    ],
+    "sha256": "02476248d134b3f07ce91d4fa6684d2c2fda4eb5c0ef3d8390e7e8212325998e",
+    "decoded_audio_argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/wordcut-faststart-final/tom-wave-mp3-2.mp3",
+      "-f",
+      "f32le",
+      "-"
+    ],
+    "audio_sha256": "c50ed43a53afcec79efdd59843887e8327ee281e9f2c94c1ec9ba3b45cf801bf",
+    "audio_samples_per_channel": 14400000
+  },
+  "wordcut": {
+    "argv": [
+      "ffprobe",
+      "-v",
+      "error",
+      "-show_streams",
+      "-of",
+      "json",
+      "/private/tmp/tom-pme-dev-20261211/runs/wordcut-faststart-final/wordcut-wave-mp3-2.mp3"
+    ],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "mp3",
+        "codec_long_name": "MP3 (MPEG audio layer 3)",
+        "codec_type": "audio",
+        "codec_tag_string": "[0][0][0][0]",
+        "codec_tag": "0x0000",
+        "mime_codec_string": "mp4a.40.34",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 1,
+        "channel_layout": "mono",
+        "bits_per_sample": 0,
+        "initial_padding": 0,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/14112000",
+        "start_pts": 324870,
+        "start_time": "0.023021",
+        "duration_ts": 4233600000,
+        "duration": "300.000000",
+        "bit_rate": "121350",
+        "disposition": {
+          "default": 0,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        }
+      }
+    ],
+    "sha256": "ad483e13475eeee07f70f81c7912e5d13a080ee8824f8ef670bb17bfd201be03",
+    "decoded_audio_argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/wordcut-faststart-final/wordcut-wave-mp3-2.mp3",
+      "-f",
+      "f32le",
+      "-"
+    ],
+    "audio_sha256": "7d05da1a18981998379c941284ded5a92660aa3a815f68bfc93b3b791611659c",
+    "audio_samples_per_channel": 14400000
+  },
+  "audio_rms_difference": 6.374070485116698e-06
+}

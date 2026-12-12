@@ -1,0 +1,29 @@
+{
+  "video": {
+    "median_seconds": {
+      "tom": 43.5053270420176,
+      "wordcut": 43.646189292000024,
+      "direct": 43.48247312498279
+    },
+    "throughput_ratio": 1.0032378161379267,
+    "repetitions": 5
+  },
+  "wave-mp3": {
+    "median_seconds": {
+      "tom": 1.0710914160008542,
+      "wordcut": 1.1112760000000126,
+      "direct": 1.2397240410209633
+    },
+    "throughput_ratio": 1.0375174176534772,
+    "repetitions": 5
+  },
+  "video-mp3": {
+    "median_seconds": {
+      "tom": 1.1128303339937702,
+      "wordcut": 1.194519333000062,
+      "direct": 1.2307222920353524
+    },
+    "throughput_ratio": 1.0734065171580318,
+    "repetitions": 5
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "trial": 0,
+    "frames": 163440,
+    "direct_seconds": 2886.977926291991,
+    "tom_seconds": 2887.5986971250386,
+    "control_p95_ms": 0.46741601545363665,
+    "throughput_fraction": 0.9997850217782458,
+    "direct_fps": 56.61283327161455,
+    "tom_fps": 56.60066274538935
+  },
+  {
+    "trial": 1,
+    "frames": 163440,
+    "direct_seconds": 2886.9186432079878,
+    "tom_seconds": 2887.047719000024,
+    "control_p95_ms": 0.4761249874718487,
+    "throughput_fraction": 0.9999552914241124,
+    "direct_fps": 56.61399582025734,
+    "tom_fps": 56.61146468912891
+  },
+  {
+    "trial": 2,
+    "frames": 163440,
+    "direct_seconds": 2887.199095292017,
+    "tom_seconds": 2887.427762958978,
+    "control_p95_ms": 0.46666699927300215,
+    "throughput_fraction": 0.9999208057531709,
+    "direct_fps": 56.60849654134066,
+    "tom_fps": 56.60401347409294
+  }
+]
