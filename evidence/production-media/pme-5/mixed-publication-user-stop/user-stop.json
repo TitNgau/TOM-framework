@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-12T03:06:39.397495+00:00",
+  "request": "timeline-e311d99ab81fb5f8ed99-window-48600",
+  "state_before": {
+    "state": "running"
+  },
+  "progress_before": {
+    "bytes": 175636528,
+    "frames": 1412,
+    "micros": 47033333
+  },
+  "cancel_reply": {
+    "state": "running"
+  },
+  "completed_windows": 27,
+  "completed_frames": 48600,
+  "cancel_rpc_ms": 0.46137504978105426,
+  "user_requested_stop": true
+}

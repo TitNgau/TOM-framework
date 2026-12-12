@@ -47,4 +47,6 @@ AAC 解码可在定位时因预读或编码延迟出现样本偏移。预览从�
 
 - 公开适配器暂存切换到宿主工程命名空间。成品提交由权威服务核对当前修订、原始版本、文件身份及任务额度，使用同卷链接。实际文件测试覆盖不在授权暂存中的路径、准备后改变修订、无复制接入、重复提交和重开回收。实际 8 秒的双窗口合成及编码中取消均通过。[结果接入](../../evidence/production-media/pme-5/publication-final/) · [双窗口](../../evidence/production-media/pme-5/final-mixed-smoke/) · [编码取消](../../evidence/production-media/pme-5/final-mixed-cancel/)
 - 接入后的首轮全长复测在第 22 个窗口遇到硬件编码故障。保留 21 个成功窗口和实际系统错误。同一窗口以相同已核验输入重新编码，32.50 秒完成并独立解码全部 1,800 帧。[故障与原计划复现](../../evidence/production-media/pme-5/mixed-vt-malfunction/)
-- 为核验有界重试，在公开后台任务中使用真实硬件编码生成短一个半秒区间的故障结果。首次注入发现异常类型接续有误。修复后实际拒绝只生成 105 帧的片段，以同样计划只重试一次，结果为完整 240 帧及每声道 384,000 样本，所有暂存释放。[首次故障注入](../../evidence/production-media/pme-5/timeline-window-retry/) · [成功复测](../../evidence/production-media/pme-5/timeline-window-retry-confirmed/)
+- 为核验有界重试，在公开后台任务中使用真实硬件编码将第一个窗口缩短 0.5 秒。首次注入发现异常类型接续有误。修复后实际拒绝只生成 105 帧的片段，以同样计划只重试一次，结果为完整 240 帧及每声道 384,000 样本，所有暂存释放。[首次故障注入](../../evidence/production-media/pme-5/timeline-window-retry/) · [成功复测](../../evidence/production-media/pme-5/timeline-window-retry-confirmed/)
+
+最新全长复测运行至第 28 个窗口时按用户指示取消，完整完成 27 个窗口。后台任务进入取消，采样到的进程、套接字及暂存全部释放，未发布新版成品。原版 90 分 48 秒混合成品及其独立解码仍作为原版实测证据。[用户取消与清理](../../evidence/production-media/pme-5/mixed-publication-user-stop/)

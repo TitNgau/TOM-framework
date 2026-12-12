@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-12T03:07:26.319155+00:00",
+  "stage_count": 0,
+  "final_publication_exists": false,
+  "sdk_socket_exists": false,
+  "earlier_full_output_bytes": 20524717805,
+  "last_sampled_pids": [
+    3214,
+    3219,
+    3347,
+    4026,
+    4027
+  ],
+  "ps_stdout": "",
+  "user_stop_status": "cancelled"
+}
