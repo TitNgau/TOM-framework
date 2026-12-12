@@ -1,0 +1,3 @@
+usage: video_matrix.py [-h] [--duration DURATION] [--rounds ROUNDS]
+                       tom reference root
+video_matrix.py: error: unrecognized arguments: --heights 1440

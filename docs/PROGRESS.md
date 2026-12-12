@@ -14,3 +14,5 @@
 [PME-2 至 PME-5 审阅索引](production-media/review.md)
 
 [2026-12-12 验收状态报告](reports/2026-12-12-PME-2-to-PME-5-validation-status.md)
+
+【用户已确定】最终定向收口依据 D-0077。1080p 与 2K 的定向编辑和性能、UHD 代表性兼容以及新版公共发布 1080p 全长验证已完成，提交人工验收。[最终定向收口报告](reports/2026-12-12-PME-tier-closeout.md)

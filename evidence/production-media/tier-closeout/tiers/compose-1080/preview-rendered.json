@@ -1,0 +1,511 @@
+{
+  "source_commands": [
+    [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-nostdin",
+      "-f",
+      "lavfi",
+      "-i",
+      "testsrc2=size=1920x1080:rate=30:duration=5",
+      "-c:v",
+      "libx264",
+      "-threads",
+      "2",
+      "-g",
+      "60",
+      "-pix_fmt",
+      "yuv420p",
+      "-colorspace",
+      "bt709",
+      "/private/tmp/tom-closeout/tiers/compose-1080-fixtures/picture.mp4"
+    ],
+    [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-nostdin",
+      "-f",
+      "lavfi",
+      "-i",
+      "aevalsrc=0.2*sin(2*PI*341*t)|0.1*sin(2*PI*571*t):s=48000:d=5",
+      "-c:a",
+      "pcm_s16le",
+      "/private/tmp/tom-closeout/tiers/compose-1080-fixtures/sound.wav"
+    ],
+    [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-nostdin",
+      "-f",
+      "lavfi",
+      "-i",
+      "sine=frequency=311:sample_rate=48000:duration=4",
+      "-c:a",
+      "pcm_s16le",
+      "/private/tmp/tom-closeout/tiers/compose-1080-fixtures/stem-0.wav"
+    ],
+    [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-nostdin",
+      "-f",
+      "lavfi",
+      "-i",
+      "sine=frequency=400:sample_rate=48000:duration=4",
+      "-c:a",
+      "pcm_s16le",
+      "/private/tmp/tom-closeout/tiers/compose-1080-fixtures/stem-1.wav"
+    ],
+    [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-nostdin",
+      "-f",
+      "lavfi",
+      "-i",
+      "sine=frequency=489:sample_rate=48000:duration=4",
+      "-c:a",
+      "pcm_s16le",
+      "/private/tmp/tom-closeout/tiers/compose-1080-fixtures/stem-2.wav"
+    ]
+  ],
+  "plan": {
+    "configuration": "{\"program\":{\"video\":{\"width\":1920,\"height\":1080,\"rate\":[30,1],\"frames\":90,\"layers\":[{\"input\":0,\"source\":[0,1],\"start_frame\":0,\"end_frame\":90,\"target\":{\"x\":0,\"y\":0,\"width\":1920,\"height\":1080},\"crop\":null,\"flip_x\":true,\"rotation_degrees\":0.0,\"opacity\":1.0,\"fade_in_frames\":0,\"fade_out_frames\":0,\"sampling\":\"lanczos\",\"paint\":null},{\"input\":1,\"source\":[0,1],\"start_frame\":0,\"end_frame\":90,\"target\":{\"x\":50,\"y\":70,\"width\":160,\"height\":90},\"crop\":null,\"flip_x\":false,\"rotation_degrees\":13.0,\"opacity\":0.7,\"fade_in_frames\":0,\"fade_out_frames\":0,\"sampling\":\"lanczos\",\"paint\":null}],\"audio\":{\"input\":2,\"source\":[0,1],\"gain\":0.5},\"codec\":\"ffv1\",\"container\":\"matroska\",\"bitrate\":2000000,\"hardware_decode\":false,\"tuning\":null}},\"inputs\":[\"4b8405ab8eaabdb0f987a98647886c8f:a3fe05aeaed18c69414798ac5b34ea96@1\",\"4b8405ab8eaabdb0f987a98647886c8f:1bf06579c6044df15ea43fa07bb52d71@1\",\"4b8405ab8eaabdb0f987a98647886c8f:9440435fc5f062bbed3845ce866e7859@1\"],\"previous\":null}",
+    "configuration_sha256": "28983988bd2401823d3f1f488e320c9322dcf1acd3cd4c8248245017444e8501",
+    "definition": {
+      "configuration_schema": "tom.production.program.1",
+      "implementation": "tom.ffmpeg.streaming",
+      "version": 1
+    },
+    "key": "4b8405ab8eaabdb0f987a98647886c8f:8eb64c0e1c20c14bdba9b2d54b10b541@1",
+    "use_inputs": [
+      {
+        "object": "4b8405ab8eaabdb0f987a98647886c8f:a3fe05aeaed18c69414798ac5b34ea96@1",
+        "range": {
+          "VisualTime": [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "object": "4b8405ab8eaabdb0f987a98647886c8f:1bf06579c6044df15ea43fa07bb52d71@1",
+        "range": {
+          "VisualFrames": {
+            "end": 1,
+            "start": 0
+          }
+        }
+      },
+      {
+        "object": "4b8405ab8eaabdb0f987a98647886c8f:9440435fc5f062bbed3845ce866e7859@1",
+        "range": null
+      }
+    ]
+  },
+  "verify_commands": [
+    [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/private/tmp/tom-closeout/tiers/compose-1080/saved.mkv",
+      "-map",
+      "0:v:0",
+      "-pix_fmt",
+      "rgb24",
+      "-c:v",
+      "rawvideo",
+      "-threads:v",
+      "1",
+      "-f",
+      "framehash",
+      "-hash",
+      "sha256",
+      "-"
+    ],
+    [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/private/tmp/tom-closeout/tiers/compose-1080/saved.mkv",
+      "-map",
+      "0:a:0",
+      "-f",
+      "f32le",
+      "-"
+    ]
+  ],
+  "verifications": [
+    {
+      "audio": {
+        "channels": 2,
+        "end_sample": 1600,
+        "first_sample": 0,
+        "rate": 48000,
+        "sha256": "28258f7174109c41f920d199f9136913954c6f4c684f39b0740a226e9d7ce3a4"
+      },
+      "height": 1080,
+      "interval": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "30"
+        ]
+      ],
+      "lateness_us": 0,
+      "ordinal": 0,
+      "present_after_us": 0,
+      "sha256": "119f9e90d61469e5c41f1c6841840e35bae91586759abd07fb425e56e77ab31a",
+      "width": 1920
+    },
+    {
+      "audio": {
+        "channels": 2,
+        "end_sample": 49600,
+        "first_sample": 48000,
+        "rate": 48000,
+        "sha256": "28258f7174109c41f920d199f9136913954c6f4c684f39b0740a226e9d7ce3a4"
+      },
+      "height": 1080,
+      "interval": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "31",
+          "30"
+        ]
+      ],
+      "lateness_us": 0,
+      "ordinal": 30,
+      "present_after_us": 0,
+      "sha256": "4535f71b8f2b7bd65aaad1a5f027a54c349ab1c3b2cb53384a0431079f0f5f51",
+      "width": 1920
+    },
+    {
+      "audio": {
+        "channels": 2,
+        "end_sample": 72000,
+        "first_sample": 70400,
+        "rate": 48000,
+        "sha256": "996993ac7b816c3961d8f0158408011c402966109f425cfaeaba896d575ac012"
+      },
+      "height": 1080,
+      "interval": [
+        [
+          "22",
+          "15"
+        ],
+        [
+          "3",
+          "2"
+        ]
+      ],
+      "lateness_us": 0,
+      "ordinal": 44,
+      "present_after_us": 0,
+      "sha256": "09026bed6daea94dc215696482c3b0e4760b1c0d35753c19935461dff9adf9f0",
+      "width": 1920
+    },
+    {
+      "audio": {
+        "channels": 2,
+        "end_sample": 142400,
+        "first_sample": 140800,
+        "rate": 48000,
+        "sha256": "463271a27d695cf449d82081c75f67b78e1a358ce33ecb06be2f229bb340b598"
+      },
+      "height": 1080,
+      "interval": [
+        [
+          "44",
+          "15"
+        ],
+        [
+          "89",
+          "30"
+        ]
+      ],
+      "lateness_us": 0,
+      "ordinal": 88,
+      "present_after_us": 0,
+      "sha256": "bb0883fca5ac94ef454de6c685e4d1123fef32eaebd8f1a826d4ebe7c9ba506b",
+      "width": 1920
+    }
+  ],
+  "revised": {
+    "configuration": "{\"program\":{\"video\":{\"width\":1920,\"height\":1080,\"rate\":[30,1],\"frames\":90,\"layers\":[{\"input\":0,\"source\":[0,1],\"start_frame\":0,\"end_frame\":90,\"target\":{\"x\":0,\"y\":0,\"width\":1920,\"height\":1080},\"crop\":null,\"flip_x\":true,\"rotation_degrees\":0.0,\"opacity\":1.0,\"fade_in_frames\":0,\"fade_out_frames\":0,\"sampling\":\"lanczos\",\"paint\":null},{\"input\":1,\"source\":[0,1],\"start_frame\":0,\"end_frame\":90,\"target\":{\"x\":50,\"y\":70,\"width\":160,\"height\":90},\"crop\":null,\"flip_x\":false,\"rotation_degrees\":18.0,\"opacity\":0.7,\"fade_in_frames\":0,\"fade_out_frames\":0,\"sampling\":\"lanczos\",\"paint\":null}],\"audio\":null,\"codec\":\"ffv1\",\"container\":\"matroska\",\"bitrate\":2000000,\"hardware_decode\":false,\"tuning\":null}},\"inputs\":[\"4b8405ab8eaabdb0f987a98647886c8f:a3fe05aeaed18c69414798ac5b34ea96@1\",\"4b8405ab8eaabdb0f987a98647886c8f:1bf06579c6044df15ea43fa07bb52d71@1\"],\"previous\":\"4b8405ab8eaabdb0f987a98647886c8f:8eb64c0e1c20c14bdba9b2d54b10b541@1\"}",
+    "configuration_sha256": "bdad348c1d8f80b5034db643b3b2a62395b099f016fbe0ea8e535c3a0dd80732",
+    "definition": {
+      "configuration_schema": "tom.production.program.1",
+      "implementation": "tom.ffmpeg.streaming",
+      "version": 1
+    },
+    "key": "4b8405ab8eaabdb0f987a98647886c8f:8eb64c0e1c20c14bdba9b2d54b10b541@2",
+    "use_inputs": [
+      {
+        "object": "4b8405ab8eaabdb0f987a98647886c8f:a3fe05aeaed18c69414798ac5b34ea96@1",
+        "range": {
+          "VisualTime": [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "object": "4b8405ab8eaabdb0f987a98647886c8f:1bf06579c6044df15ea43fa07bb52d71@1",
+        "range": {
+          "VisualFrames": {
+            "end": 1,
+            "start": 0
+          }
+        }
+      }
+    ]
+  },
+  "mix": {
+    "configuration": "{\"program\":{\"audio\":{\"rate\":48000,\"frames\":144000,\"clips\":[{\"input\":0,\"sample\":0,\"extent\":140000,\"at\":0,\"gain\":0.3,\"envelope\":[{\"sample\":0,\"value\":1.0,\"hold\":false},{\"sample\":24017,\"value\":0.4,\"hold\":false},{\"sample\":138911,\"value\":0.82,\"hold\":false}],\"low_pass_hz\":null},{\"input\":1,\"sample\":131,\"extent\":140000,\"at\":800,\"gain\":0.35,\"envelope\":[],\"low_pass_hz\":null},{\"input\":2,\"sample\":262,\"extent\":140000,\"at\":1600,\"gain\":0.4,\"envelope\":[],\"low_pass_hz\":null},{\"input\":0,\"sample\":60000,\"extent\":32000,\"at\":43000,\"gain\":0.3,\"envelope\":[],\"low_pass_hz\":null}],\"stereo\":[1.0,0.7],\"aac_bitrate\":null}},\"inputs\":[\"4b8405ab8eaabdb0f987a98647886c8f:aad98fc8423daf358271586c1fe5e4d0@1\",\"4b8405ab8eaabdb0f987a98647886c8f:cd662c23049f79b77dc4982a9d73e288@1\",\"4b8405ab8eaabdb0f987a98647886c8f:41692fca78ef434b0740275245a789fe@1\"],\"previous\":null}",
+    "configuration_sha256": "00e6739f97466e3b8306b1b7fe263e4f2b8e20bc6af00b835265f4d4c5d2b6c5",
+    "definition": {
+      "configuration_schema": "tom.production.program.1",
+      "implementation": "tom.ffmpeg.streaming",
+      "version": 1
+    },
+    "key": "4b8405ab8eaabdb0f987a98647886c8f:3820f2fc4fafe0eb0a80eee1db384db8@1",
+    "use_inputs": [
+      {
+        "object": "4b8405ab8eaabdb0f987a98647886c8f:aad98fc8423daf358271586c1fe5e4d0@1",
+        "range": {
+          "AudioSamples": {
+            "end": 140000,
+            "start": 0
+          }
+        }
+      },
+      {
+        "object": "4b8405ab8eaabdb0f987a98647886c8f:cd662c23049f79b77dc4982a9d73e288@1",
+        "range": {
+          "AudioSamples": {
+            "end": 140131,
+            "start": 131
+          }
+        }
+      },
+      {
+        "object": "4b8405ab8eaabdb0f987a98647886c8f:41692fca78ef434b0740275245a789fe@1",
+        "range": {
+          "AudioSamples": {
+            "end": 140262,
+            "start": 262
+          }
+        }
+      },
+      {
+        "object": "4b8405ab8eaabdb0f987a98647886c8f:aad98fc8423daf358271586c1fe5e4d0@1",
+        "range": {
+          "AudioSamples": {
+            "end": 92000,
+            "start": 60000
+          }
+        }
+      }
+    ]
+  },
+  "mixed_verifications": [
+    {
+      "audio": {
+        "channels": 2,
+        "end_sample": 1600,
+        "first_sample": 0,
+        "rate": 48000,
+        "sha256": "dda1787bebbc23dafb6b579175a1d3e828446f9c7ca1ca60f1c2cb553237976e"
+      },
+      "height": 1080,
+      "interval": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "30"
+        ]
+      ],
+      "lateness_us": 0,
+      "ordinal": 0,
+      "present_after_us": 0,
+      "sha256": "9efccb492ff9e89f4c4a68304fce7d1112ff0e5906e69b2bd1d742fc1b7d7955",
+      "width": 1920
+    },
+    {
+      "audio": {
+        "channels": 2,
+        "end_sample": 49600,
+        "first_sample": 48000,
+        "rate": 48000,
+        "sha256": "dce47aa436f25c414569cc11e91bd6b737eb54e0a23b81e56a98153b9e51f34c"
+      },
+      "height": 1080,
+      "interval": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "31",
+          "30"
+        ]
+      ],
+      "lateness_us": 0,
+      "ordinal": 30,
+      "present_after_us": 0,
+      "sha256": "c570d0956313243ae756e376b93d7767ef4b23db047be616393027916e690424",
+      "width": 1920
+    },
+    {
+      "audio": {
+        "channels": 2,
+        "end_sample": 72000,
+        "first_sample": 70400,
+        "rate": 48000,
+        "sha256": "f87e4ef3f04b1419c8a6520a5ba44283cb9ebe7fccfc62b2495fcf1a30e5576a"
+      },
+      "height": 1080,
+      "interval": [
+        [
+          "22",
+          "15"
+        ],
+        [
+          "3",
+          "2"
+        ]
+      ],
+      "lateness_us": 0,
+      "ordinal": 44,
+      "present_after_us": 0,
+      "sha256": "949549ef611f3369d14bfec632a5fb5dc71e4abb2d88917e6c2aec7eef54f062",
+      "width": 1920
+    },
+    {
+      "audio": {
+        "channels": 2,
+        "end_sample": 142400,
+        "first_sample": 140800,
+        "rate": 48000,
+        "sha256": "48ba9ef82df0ddc845baeca15864a669d9f95a1f344ee84b4e81584525020f18"
+      },
+      "height": 1080,
+      "interval": [
+        [
+          "44",
+          "15"
+        ],
+        [
+          "89",
+          "30"
+        ]
+      ],
+      "lateness_us": 0,
+      "ordinal": 88,
+      "present_after_us": 0,
+      "sha256": "6c6a3218dc6cc9257a531154e7a84a23555da44747838a33947b1072bc2fc8e5",
+      "width": 1920
+    }
+  ],
+  "refreshed_transport": {
+    "buffered": 0,
+    "buffering": false,
+    "decoded": 0,
+    "delivered": 0,
+    "done": false,
+    "dropped": 0,
+    "late": 0,
+    "max_buffered": 0,
+    "next_frame": 89,
+    "playing": false,
+    "underflow": 0
+  },
+  "mixed_verify_commands": [
+    [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/private/tmp/tom-closeout/tiers/compose-1080/revised.mkv",
+      "-map",
+      "0:v:0",
+      "-pix_fmt",
+      "rgb24",
+      "-c:v",
+      "rawvideo",
+      "-threads:v",
+      "1",
+      "-f",
+      "framehash",
+      "-hash",
+      "sha256",
+      "-"
+    ],
+    [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/private/tmp/tom-closeout/tiers/compose-1080/mix.wav",
+      "-map",
+      "0:a:0",
+      "-f",
+      "f32le",
+      "-"
+    ]
+  ],
+  "independent_audio_sources": 3,
+  "background_edit_ms": [
+    1.2601659400388598,
+    0.1901249634101987,
+    0.18599990289658308,
+    0.19129097927361727,
+    0.0889170914888382,
+    0.06174994632601738,
+    0.0613329466432333,
+    0.08608400821685791,
+    0.06195798050612211,
+    0.09845790918916464,
+    0.05479203537106514,
+    0.05558400880545378,
+    0.06204191595315933,
+    0.08966703899204731,
+    0.12270791921764612,
+    0.0635830219835043,
+    0.05595793481916189,
+    0.05050003528594971,
+    0.049749971367418766,
+    0.049291993491351604
+  ],
+  "background_edit_p95_ms": 0.19129097927361727,
+  "rejection": "{'code': 'conflict', 'error': 'stale revision or conflicting public identity', 'ok': False}"
+}

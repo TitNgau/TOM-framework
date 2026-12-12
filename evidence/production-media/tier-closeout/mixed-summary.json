@@ -11,7 +11,7 @@
   "peak_rss": 652722176,
   "physical_output_and_stage_peak": 5531774976,
   "bounded_compressed_intermediate_bytes": 227542442,
-  "luma_max_mse": 1.3594807741769548,
   "max_audio_rms": 0.00023561800750813863,
-  "telemetry_begins_after_s": 188.8628416659776
+  "picture_max_yuv_mse": 1.3594807741769548,
+  "approx_seconds_before_telemetry": 188.8628416659776
 }

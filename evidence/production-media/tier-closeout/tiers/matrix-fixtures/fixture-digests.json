@@ -1,0 +1,14 @@
+{
+  "1440-30.mp4": {
+    "path": "/private/tmp/tom-closeout/tiers/matrix-fixtures/1440-30.mp4",
+    "sha256": "634c568ea004eb4cb4eb9f564bfea6cbfa235bad0b1ec22760f9a60b834fdf1f"
+  },
+  "1440-60.mp4": {
+    "path": "/private/tmp/tom-closeout/tiers/matrix-fixtures/1440-60.mp4",
+    "sha256": "14cd297532ff48d38bfc8451e67c32945a4df7ed54c16e6e1631555c17d36557"
+  },
+  "overlay.mp4": {
+    "path": "/private/tmp/tom-pme0-20261211/runs/reference-4k60/media/overlay.mp4",
+    "sha256": "4e2147c8157ef283a786e6a73787e69929a1b602bce38a7b086fc440a503be56"
+  }
+}

@@ -1,0 +1,1387 @@
+{
+  "argv": [
+    "/private/tmp/tom-pme-dev-20261211/target/release/examples/production_preview",
+    "/private/tmp/tom-closeout/tiers/preview-1440",
+    "/private/tmp/tom-pme-dev-20261211/target/release/tom-frame-reader",
+    "/private/tmp/tom-closeout/tiers/preview-1440/original",
+    "original",
+    "0",
+    "3600"
+  ],
+  "exit_code": 0,
+  "resources": [
+    {
+      "seconds": 0.002575083984993398,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 3063808,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 2.0292777090799063,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.8
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77086720,
+          "cpu_pct": 35.6
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 4.061255000066012,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.6
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77103104,
+          "cpu_pct": 35.3
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 6.094747167080641,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.8
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77479936,
+          "cpu_pct": 38.2
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 8.1287932919804,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.7
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77479936,
+          "cpu_pct": 38.5
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 10.162655499996617,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.0
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77479936,
+          "cpu_pct": 37.3
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 12.195097916992381,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.8
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77479936,
+          "cpu_pct": 38.8
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 14.228259209077805,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 11.5
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 37.1
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 16.261244042078033,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.0
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 39.7
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 18.294426333974116,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.9
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 38.6
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 20.32523175003007,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.9
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 39.1
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 22.358993959031068,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.4
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 36.0
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 24.393615834065713,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.0
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 38.6
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 26.426618749974295,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.4
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 39.1
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 28.458576792036183,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.2
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 38.6
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 30.493093334021978,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.2
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 36.2
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 32.527443709084764,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.4
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 36.4
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 34.56146212504245,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.3
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 33.8
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 36.61097433406394,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.3
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 37.0
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 38.64362254203297,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.8
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 34.8
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 40.67623712506611,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.8
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 35.3
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 42.70930420898367,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.4
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 33.7
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 983040,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 44.73660662502516,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.4
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 34.3
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 46.768408750067465,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.8
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 36.1
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 48.80482633400243,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.0
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 36.3
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 50.83616925007664,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.8
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 31.6
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 52.91192754206713,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.9
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 36.0
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 54.9454067919869,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.9
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 36.4
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 56.98072145902552,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.3
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 36.5
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 59.01196204207372,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.6
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 39.3
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 61.04529854201246,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.0
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 39.6
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 63.07886274997145,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.0
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77512704,
+          "cpu_pct": 39.4
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 65.1117027499713,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.4
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 39.9
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 67.14538250002079,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.3
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 38.9
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 69.17793970904313,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.2
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 40.1
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 71.21166116697714,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.1
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 39.7
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 73.24499995901715,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.7
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 36.6
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 75.27493700000923,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.2
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 34.1
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 77.30036504205782,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.9
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 34.4
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 79.32731979200616,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.7
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 35.2
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 81.36003391700797,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.8
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 33.8
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 83.39043445908464,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.5
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 34.0
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 85.42126037506387,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.9
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 35.2
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 87.4533728749957,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.9
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 33.3
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 89.48675779206678,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.5
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 36.5
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 91.51982562500052,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.4
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 37.4
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 93.55247166706249,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.6
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 38.5
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 95.58400487503968,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.4
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 37.5
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 97.61664800008293,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.7
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77594624,
+          "cpu_pct": 39.2
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 99.64882312505506,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.9
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77643776,
+          "cpu_pct": 35.3
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 101.67990283400286,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.0
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77643776,
+          "cpu_pct": 40.0
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 103.71201970905531,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.8
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77643776,
+          "cpu_pct": 39.5
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 105.7439086670056,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.6
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77643776,
+          "cpu_pct": 38.9
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 107.77616737503558,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.8
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77643776,
+          "cpu_pct": 38.1
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 109.80902579205576,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.2
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77643776,
+          "cpu_pct": 37.8
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 111.83680466702208,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 9.8
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77643776,
+          "cpu_pct": 35.5
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 113.86090970900841,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.6
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77643776,
+          "cpu_pct": 34.8
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 115.89422016707249,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.1
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77643776,
+          "cpu_pct": 36.6
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 117.92740933399182,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 10.4
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77643776,
+          "cpu_pct": 35.9
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seconds": 119.96095425006934,
+      "tree": [
+        {
+          "pid": 6996,
+          "parent_pid": 6827,
+          "rss_bytes": 158629888,
+          "cpu_pct": 5.6
+        },
+        {
+          "pid": 6998,
+          "parent_pid": 6996,
+          "rss_bytes": 77643776,
+          "cpu_pct": 14.4
+        },
+        {
+          "pid": 6999,
+          "parent_pid": 6998,
+          "rss_bytes": 999424,
+          "cpu_pct": 0.0
+        }
+      ]
+    }
+  ],
+  "independent_frames": [
+    0,
+    3000
+  ],
+  "peak_tree_rss_bytes": 237273088
+}

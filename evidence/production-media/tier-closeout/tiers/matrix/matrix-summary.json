@@ -1,0 +1,126 @@
+{
+  "1440p30-1": {
+    "rounds": [
+      {
+        "seconds": 15.239691416034475,
+        "direct_seconds": 15.105578833026811,
+        "control_p95_ms": 0.4996249917894602,
+        "throughput_ratio": 0.9911997835555544,
+        "actual_frames": 1800
+      },
+      {
+        "seconds": 15.229248832911253,
+        "direct_seconds": 15.150443041929975,
+        "control_p95_ms": 0.49045798368752,
+        "throughput_ratio": 0.9948253658571148,
+        "actual_frames": 1800
+      },
+      {
+        "seconds": 15.284122082986869,
+        "direct_seconds": 15.214454040979035,
+        "control_p95_ms": 0.49008289352059364,
+        "throughput_ratio": 0.9954418028310973,
+        "actual_frames": 1800
+      }
+    ],
+    "seconds": 15.239691416034475,
+    "direct_seconds": 15.150443041929975,
+    "ratio": 0.9941436888931624,
+    "fps": 118.11262779941372,
+    "realtime_ratio": 3.93708759331379,
+    "nominal_duration_s": 60
+  },
+  "1440p30-2": {
+    "rounds": [
+      {
+        "seconds": 15.361485416069627,
+        "direct_seconds": 15.24135104205925,
+        "control_p95_ms": 0.7626250153407454,
+        "throughput_ratio": 0.9921795079865972,
+        "actual_frames": 1800
+      },
+      {
+        "seconds": 15.347908874973655,
+        "direct_seconds": 15.243453125003725,
+        "control_p95_ms": 0.784041010774672,
+        "throughput_ratio": 0.9931941379883839,
+        "actual_frames": 1800
+      },
+      {
+        "seconds": 15.382721917005256,
+        "direct_seconds": 15.244562792009674,
+        "control_p95_ms": 0.8533340878784657,
+        "throughput_ratio": 0.991018551479966,
+        "actual_frames": 1800
+      }
+    ],
+    "seconds": 15.361485416069627,
+    "direct_seconds": 15.243453125003725,
+    "ratio": 0.9923163491114975,
+    "fps": 117.17616827061677,
+    "realtime_ratio": 3.9058722756872255,
+    "nominal_duration_s": 60
+  },
+  "1440p60-1": {
+    "rounds": [
+      {
+        "seconds": 29.968228540965356,
+        "direct_seconds": 29.98227641696576,
+        "control_p95_ms": 0.45050005428493023,
+        "throughput_ratio": 1.000468758971896,
+        "actual_frames": 3600
+      },
+      {
+        "seconds": 29.967726166942157,
+        "direct_seconds": 29.81210670794826,
+        "control_p95_ms": 0.543333007954061,
+        "throughput_ratio": 0.9948070982053498,
+        "actual_frames": 3600
+      },
+      {
+        "seconds": 29.86955541698262,
+        "direct_seconds": 29.7739526249934,
+        "control_p95_ms": 0.4778329748660326,
+        "throughput_ratio": 0.9967993232354952,
+        "actual_frames": 3600
+      }
+    ],
+    "seconds": 29.967726166942157,
+    "direct_seconds": 29.81210670794826,
+    "ratio": 0.9948070982053498,
+    "fps": 120.12923436183868,
+    "realtime_ratio": 2.0021539060306446,
+    "nominal_duration_s": 60
+  },
+  "1440p60-2": {
+    "rounds": [
+      {
+        "seconds": 29.966580832959153,
+        "direct_seconds": 29.79555387503933,
+        "control_p95_ms": 0.5194579716771841,
+        "throughput_ratio": 0.9942927436775931,
+        "actual_frames": 3600
+      },
+      {
+        "seconds": 30.07125729206018,
+        "direct_seconds": 29.96287625003606,
+        "control_p95_ms": 0.6245409604161978,
+        "throughput_ratio": 0.9963958593093899,
+        "actual_frames": 3600
+      },
+      {
+        "seconds": 30.003635874949396,
+        "direct_seconds": 29.988174707978033,
+        "control_p95_ms": 0.8202920434996486,
+        "throughput_ratio": 0.9994846902210185,
+        "actual_frames": 3600
+      }
+    ],
+    "seconds": 30.003635874949396,
+    "direct_seconds": 29.96287625003606,
+    "ratio": 0.9986415104794893,
+    "fps": 119.98545826260037,
+    "realtime_ratio": 1.9997576377100061,
+    "nominal_duration_s": 60
+  }
+}

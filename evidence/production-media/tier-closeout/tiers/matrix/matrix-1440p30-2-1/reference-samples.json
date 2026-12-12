@@ -1,0 +1,676 @@
+[
+  {
+    "at_seconds": 0.00428779108915478,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 704512,
+        "cpu_pct": 0.0
+      }
+    ],
+    "output_paths": {
+      "files": [],
+      "logical": 0,
+      "allocated": 0
+    },
+    "system_gpu": {
+      "Device Utilization %": 79,
+      "Renderer Utilization %": 78,
+      "Tiler Utilization %": 79,
+      "In use system memory": 758513664,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 0.5816173750208691,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 306036736,
+        "cpu_pct": 35.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 1048624,
+          "allocated": 1052672
+        }
+      ],
+      "logical": 1048624,
+      "allocated": 1052672
+    }
+  },
+  {
+    "at_seconds": 1.1258482080884278,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 325009408,
+        "cpu_pct": 189.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 4980784,
+          "allocated": 5246976
+        }
+      ],
+      "logical": 4980784,
+      "allocated": 5246976
+    }
+  },
+  {
+    "at_seconds": 1.6707017910666764,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 343736320,
+        "cpu_pct": 198.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 8912944,
+          "allocated": 9441280
+        }
+      ],
+      "logical": 8912944,
+      "allocated": 9441280
+    }
+  },
+  {
+    "at_seconds": 2.214678166084923,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 350666752,
+        "cpu_pct": 201.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 13107248,
+          "allocated": 13635584
+        }
+      ],
+      "logical": 13107248,
+      "allocated": 13635584
+    }
+  },
+  {
+    "at_seconds": 2.759467250085436,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 357531648,
+        "cpu_pct": 201.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 17039408,
+          "allocated": 17829888
+        }
+      ],
+      "logical": 17039408,
+      "allocated": 17829888
+    }
+  },
+  {
+    "at_seconds": 3.305284500005655,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 362217472,
+        "cpu_pct": 199.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 21495856,
+          "allocated": 22024192
+        }
+      ],
+      "logical": 21495856,
+      "allocated": 22024192
+    }
+  },
+  {
+    "at_seconds": 3.8509695410029963,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 366510080,
+        "cpu_pct": 195.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 25952304,
+          "allocated": 26218496
+        }
+      ],
+      "logical": 25952304,
+      "allocated": 26218496
+    }
+  },
+  {
+    "at_seconds": 4.395768291084096,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 372228096,
+        "cpu_pct": 195.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 30670896,
+          "allocated": 31461376
+        }
+      ],
+      "logical": 30670896,
+      "allocated": 31461376
+    }
+  },
+  {
+    "at_seconds": 4.942714875098318,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 376520704,
+        "cpu_pct": 198.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 35127344,
+          "allocated": 35655680
+        }
+      ],
+      "logical": 35127344,
+      "allocated": 35655680
+    }
+  },
+  {
+    "at_seconds": 5.491411125054583,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 381419520,
+        "cpu_pct": 199.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 39583792,
+          "allocated": 39849984
+        }
+      ],
+      "logical": 39583792,
+      "allocated": 39849984
+    },
+    "system_gpu": {
+      "Device Utilization %": 78,
+      "Renderer Utilization %": 77,
+      "Tiler Utilization %": 78,
+      "In use system memory": 864059392,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 6.084971083095297,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 386433024,
+        "cpu_pct": 205.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 44564528,
+          "allocated": 45092864
+        }
+      ],
+      "logical": 44564528,
+      "allocated": 45092864
+    }
+  },
+  {
+    "at_seconds": 6.6345434579998255,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 399392768,
+        "cpu_pct": 199.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 49020976,
+          "allocated": 49287168
+        }
+      ],
+      "logical": 49020976,
+      "allocated": 49287168
+    }
+  },
+  {
+    "at_seconds": 7.180195916094817,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 404946944,
+        "cpu_pct": 199.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 53477424,
+          "allocated": 53481472
+        }
+      ],
+      "logical": 53477424,
+      "allocated": 53481472
+    }
+  },
+  {
+    "at_seconds": 7.726558291004039,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 403783680,
+        "cpu_pct": 194.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 57933872,
+          "allocated": 58724352
+        }
+      ],
+      "logical": 57933872,
+      "allocated": 58724352
+    }
+  },
+  {
+    "at_seconds": 8.271927000023425,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 403898368,
+        "cpu_pct": 190.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 62390320,
+          "allocated": 62918656
+        }
+      ],
+      "logical": 62390320,
+      "allocated": 62918656
+    }
+  },
+  {
+    "at_seconds": 8.815684250090271,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 403849216,
+        "cpu_pct": 197.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 67108912,
+          "allocated": 67112960
+        }
+      ],
+      "logical": 67108912,
+      "allocated": 67112960
+    }
+  },
+  {
+    "at_seconds": 9.362637791084126,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 403832832,
+        "cpu_pct": 202.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 71565360,
+          "allocated": 83890176
+        }
+      ],
+      "logical": 71565360,
+      "allocated": 83890176
+    }
+  },
+  {
+    "at_seconds": 9.909930458059534,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 403619840,
+        "cpu_pct": 199.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 76021808,
+          "allocated": 83890176
+        }
+      ],
+      "logical": 76021808,
+      "allocated": 83890176
+    }
+  },
+  {
+    "at_seconds": 10.451514666085131,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 403947520,
+        "cpu_pct": 193.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 80478256,
+          "allocated": 83890176
+        }
+      ],
+      "logical": 80478256,
+      "allocated": 83890176
+    }
+  },
+  {
+    "at_seconds": 10.99223333306145,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 403963904,
+        "cpu_pct": 202.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 84934704,
+          "allocated": 100667392
+        }
+      ],
+      "logical": 84934704,
+      "allocated": 100667392
+    },
+    "system_gpu": {
+      "Device Utilization %": 78,
+      "Renderer Utilization %": 77,
+      "Tiler Utilization %": 78,
+      "In use system memory": 770965504,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 11.626577500021085,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 404013056,
+        "cpu_pct": 208.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 90177584,
+          "allocated": 100667392
+        }
+      ],
+      "logical": 90177584,
+      "allocated": 100667392
+    }
+  },
+  {
+    "at_seconds": 12.174617083044723,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 403931136,
+        "cpu_pct": 209.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 94634032,
+          "allocated": 100667392
+        }
+      ],
+      "logical": 94634032,
+      "allocated": 100667392
+    }
+  },
+  {
+    "at_seconds": 12.719694416038692,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 409485312,
+        "cpu_pct": 197.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 99090480,
+          "allocated": 100667392
+        }
+      ],
+      "logical": 99090480,
+      "allocated": 100667392
+    }
+  },
+  {
+    "at_seconds": 13.263596541015431,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 409485312,
+        "cpu_pct": 202.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 103809072,
+          "allocated": 117444608
+        }
+      ],
+      "logical": 103809072,
+      "allocated": 117444608
+    }
+  },
+  {
+    "at_seconds": 13.806215041084215,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 409534464,
+        "cpu_pct": 201.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 108003376,
+          "allocated": 117444608
+        }
+      ],
+      "logical": 108003376,
+      "allocated": 117444608
+    }
+  },
+  {
+    "at_seconds": 14.35020975000225,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 409583616,
+        "cpu_pct": 192.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 112459824,
+          "allocated": 117444608
+        }
+      ],
+      "logical": 112459824,
+      "allocated": 117444608
+    }
+  },
+  {
+    "at_seconds": 14.893273083027452,
+    "tree": [
+      {
+        "pid": 8059,
+        "parent_pid": 6749,
+        "rss_bytes": 409632768,
+        "cpu_pct": 197.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 116916272,
+          "allocated": 117444608
+        }
+      ],
+      "logical": 116916272,
+      "allocated": 117444608
+    }
+  },
+  {
+    "at_seconds": 15.243453125003725,
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-closeout/tiers/matrix/matrix-1440p30-2-1/reference.mp4",
+          "role": "output",
+          "logical": 119723551,
+          "allocated": 134221824
+        }
+      ],
+      "logical": 119723551,
+      "allocated": 134221824
+    },
+    "finalized": true
+  }
+]

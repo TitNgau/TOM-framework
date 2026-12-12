@@ -1,0 +1,18 @@
+{
+  "stopped": true
+}
+[aist#2:0/pcm_s16le @ 0xc22818600] Guessed Channel Layout: stereo
+[aost#0:0/pcm_f32le @ 0x9bd08c000] [vost#0:0/rawvideo @ 0xac904c600] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/rawvideo @ 0xac9018480] Error muxing a packet
+[out#0/rawvideo @ 0xac9018480] Task finished with error code: -32 (Broken pipe)
+[aost#0:0/pcm_f32le @ 0x795008000] [vost#0:0/rawvideo @ 0x92b01c300] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/rawvideo @ 0x92a800480] Error muxing a packet
+[out#0/rawvideo @ 0x92a800480] Task finished with error code: -32 (Broken pipe)
+[out#0/rawvideo @ 0x92a800480] Terminating thread with return code -32 (Broken pipe)
+[aost#0:0/pcm_f32le @ 0x87953c000] [vost#0:0/rawvideo @ 0x7c9068300] [aost#0:0/pcm_f32le @ 0xc6508c000] [in#0/f32le @ 0x947014000] Estimating duration from bitrate, this may be inaccurate
+[aist#2:0/pcm_s16le @ 0xa3f400600] Guessed Channel Layout: stereo
+{
+  "stopped": true
+}

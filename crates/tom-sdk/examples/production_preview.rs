@@ -33,7 +33,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ),
         _ => return Err("expected representation and frame range".into()),
     };
-    let end = first.checked_add(frames).filter(|end| *end > first).ok_or("invalid frame range")?;
+    let end = first
+        .checked_add(frames)
+        .filter(|end| *end > first)
+        .ok_or("invalid frame range")?;
     let project = PathBuf::from(project);
     let evidence = PathBuf::from(evidence);
     fs::create_dir(&evidence)?;

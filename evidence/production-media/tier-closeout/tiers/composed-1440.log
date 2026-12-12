@@ -1,0 +1,2 @@
+usage: program_preview.py [-h] [--mix] [--compressed] tom root
+program_preview.py: error: unrecognized arguments: --height 1440 --daily

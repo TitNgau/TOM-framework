@@ -1,0 +1,8 @@
+{
+  "stopped": true
+}
+[aist#0:0/pcm_s16le @ 0x820c20180] Guessed Channel Layout: mono
+[ipod @ 0x821040280] Warning, extension is not .m4a nor .m4v Quicktime/Ipod might not play the file
+{
+  "stopped": true
+}
