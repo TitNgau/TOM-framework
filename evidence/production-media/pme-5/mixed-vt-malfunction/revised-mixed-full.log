@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/mixed_export.py", line 148, in <module>
+    run(args.tom.resolve(),args.root.resolve(),args.smoke_source.resolve() if args.smoke_source else None,
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/mixed_export.py", line 118, in run
+    output = render(auth,root,file,config,audio,picture,evidence/"mixed-windows.jsonl",
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/adapters/ffmpeg/timeline.py", line 300, in render
+    run_job(timeline.call, timeline.expected, tag, {"video":plan}, keys, str(active.relative_to(root)),
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/adapters/ffmpeg/timeline.py", line 190, in run_job
+    return finish_job(call, expected, tag, cancelled, interactions)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/adapters/ffmpeg/timeline.py", line 207, in finish_job
+    raise RuntimeError(state)
+RuntimeError: {'code': 'failed', 'detail': 'invalid media: encoded frame extent differs from the program', 'state': 'failed'}

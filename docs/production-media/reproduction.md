@@ -78,6 +78,7 @@ python3 "$cli/fast_start_smoke.py" "$tom" "$wordcut_fixture/test-1080p.mp4" "$jo
 python3 "$cli/source_pairs.py" "$tom" "$run" "$jobs/source-pairs" --repetitions 3
 python3 "$cli/derived_media.py" "$tom" "$run" "$jobs/derivatives"
 python3 "$cli/publication.py" "$tom" "$jobs/publication" "$wordcut_fixture/pattern.mp4"
+python3 "$cli/timeline_retry.py" "$tom" "$jobs/window-retry" "$run/reference-4k60/media/original.mp4"
 ```
 
 WordCut 标定脚本会打印生成目录。把该目录赋给 wordcut_fixture。完整重复对照串行执行，长时 UHD30 单侧约需 50 分钟。测量过程中保持 VideoToolbox 会话连续运行。Chromium 选配回归可使用隔离环境中的 puppeteer-core 24.31.0 和 pngjs 7.0.0。磁盘耗尽测试只挂载它创建的临时卷，结果随实际命令一并保留。

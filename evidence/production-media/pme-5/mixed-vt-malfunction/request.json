@@ -1,0 +1,400 @@
+{
+  "program": {
+    "video": {
+      "width": 3840,
+      "height": 2160,
+      "frames": 1800,
+      "rate": [
+        30,
+        1
+      ],
+      "layers": [
+        {
+          "input": 0,
+          "source": [
+            1266,
+            1
+          ],
+          "start_frame": 0,
+          "end_frame": 1800,
+          "target": {
+            "x": 0,
+            "y": 0,
+            "width": 3840,
+            "height": 2160
+          },
+          "sampling": "lanczos",
+          "flip_x": true
+        },
+        {
+          "input": 1,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 90,
+          "end_frame": 210,
+          "target": {
+            "x": 96,
+            "y": 72,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 2,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 750,
+          "end_frame": 870,
+          "target": {
+            "x": 96,
+            "y": 72,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 3,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 1410,
+          "end_frame": 1530,
+          "target": {
+            "x": 96,
+            "y": 72,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 4,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 150,
+          "end_frame": 270,
+          "target": {
+            "x": 276,
+            "y": 97,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 5,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 810,
+          "end_frame": 930,
+          "target": {
+            "x": 276,
+            "y": 97,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 6,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 1470,
+          "end_frame": 1590,
+          "target": {
+            "x": 276,
+            "y": 97,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 7,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 210,
+          "end_frame": 330,
+          "target": {
+            "x": 456,
+            "y": 122,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 8,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 870,
+          "end_frame": 990,
+          "target": {
+            "x": 456,
+            "y": 122,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 9,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 1530,
+          "end_frame": 1650,
+          "target": {
+            "x": 456,
+            "y": 122,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 10,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 270,
+          "end_frame": 390,
+          "target": {
+            "x": 636,
+            "y": 147,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 11,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 930,
+          "end_frame": 1050,
+          "target": {
+            "x": 636,
+            "y": 147,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 12,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 1590,
+          "end_frame": 1710,
+          "target": {
+            "x": 636,
+            "y": 147,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 13,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 330,
+          "end_frame": 450,
+          "target": {
+            "x": 816,
+            "y": 172,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 14,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 990,
+          "end_frame": 1110,
+          "target": {
+            "x": 816,
+            "y": 172,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 15,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 1650,
+          "end_frame": 1770,
+          "target": {
+            "x": 816,
+            "y": 172,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 16,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 390,
+          "end_frame": 510,
+          "target": {
+            "x": 996,
+            "y": 197,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 17,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 1050,
+          "end_frame": 1170,
+          "target": {
+            "x": 996,
+            "y": 197,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 18,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 1710,
+          "end_frame": 1800,
+          "target": {
+            "x": 996,
+            "y": 197,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 19,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 450,
+          "end_frame": 570,
+          "target": {
+            "x": 1176,
+            "y": 222,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 20,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 1110,
+          "end_frame": 1230,
+          "target": {
+            "x": 1176,
+            "y": 222,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        },
+        {
+          "input": 21,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 1770,
+          "end_frame": 1800,
+          "target": {
+            "x": 1176,
+            "y": 222,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        }
+      ],
+      "codec": "h264_videotoolbox",
+      "container": "mp4",
+      "audio": null,
+      "bitrate": 30000000,
+      "hardware_decode": true
+    }
+  },
+  "inputs": [
+    "08821608f660d209f3110466bdefea7d:fd1940afc787c24aaad3625ad027046f@1",
+    "08821608f660d209f3110466bdefea7d:73f728fad74d2f0b737c69c9f586cb9c@1",
+    "08821608f660d209f3110466bdefea7d:d43962b34c04825c9abd56b34c240108@1",
+    "08821608f660d209f3110466bdefea7d:6799fc73abb069bced3b3e6a7b0dd849@1",
+    "08821608f660d209f3110466bdefea7d:5bc21b85cb8a490b0d806d5ba1936bd9@1",
+    "08821608f660d209f3110466bdefea7d:e175bd0af7380a2d6a0072380f09746c@1",
+    "08821608f660d209f3110466bdefea7d:74f66460613ee4de4e54465f520a5342@1",
+    "08821608f660d209f3110466bdefea7d:1709be71d5bb8c48585f4db42778c271@1",
+    "08821608f660d209f3110466bdefea7d:92728a8f143fd17bd1b0876b16703bd4@1",
+    "08821608f660d209f3110466bdefea7d:120bb73d86f082eda78552adf39e49d6@1",
+    "08821608f660d209f3110466bdefea7d:d51566e18804b6a127621268add1ed43@1",
+    "08821608f660d209f3110466bdefea7d:3b9d7054306db1820a275c70b949d8e7@1",
+    "08821608f660d209f3110466bdefea7d:eda75f1a5920a7638c5667b5fc1e4007@1",
+    "08821608f660d209f3110466bdefea7d:126e0a8ed32ca588fa80662dbf503b1f@1",
+    "08821608f660d209f3110466bdefea7d:f1fdb44c0231ab434e99499fd0851ac3@1",
+    "08821608f660d209f3110466bdefea7d:f474f0dbe5cb1ef1b2e148c02430f013@1",
+    "08821608f660d209f3110466bdefea7d:21c46398019b0b6d3b89b823ef78e5e1@1",
+    "08821608f660d209f3110466bdefea7d:ab1b1e4ee9e32ff5e72068ec2d84ffff@1",
+    "08821608f660d209f3110466bdefea7d:8f8155b811e14724f66152d2bda825d0@1",
+    "08821608f660d209f3110466bdefea7d:96b9ae5e21ed399b3779de3b3f761b59@1",
+    "08821608f660d209f3110466bdefea7d:4fef27fb6fc8d34c2bca48c0035133a7@1",
+    "08821608f660d209f3110466bdefea7d:8847dbf634cac372fc3a1863d01183c6@1"
+  ],
+  "expected": "08821608f660d209f3110466bdefea7d:3a90b59fc8aa4a2b753381ce5276533d:3147",
+  "file": "window-21-proof.mp4",
+  "max_bytes": 536870912
+}

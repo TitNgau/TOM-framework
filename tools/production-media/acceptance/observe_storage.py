@@ -28,15 +28,24 @@ def sample(root):
     return out
 
 
-def monitor(root, until, output, limit):
+def monitor(root, until, output, limit, final_file=None, pid=None):
+    from common import output_storage
+    from exports import ps_tree
     started=time.monotonic()
     output=output.open("w",buffering=1)
     try:
         while True:
             elapsed=time.monotonic()-started
             finished=until.is_file()
-            output.write(json.dumps(dict(seconds=elapsed,time_epoch=time.time(),files=sample(root),
-                                        gpu_system=gpu(),completed=finished))+"\n")
+            storage = output_storage(root/final_file,root) if final_file else None
+            report = dict(seconds=elapsed,time_epoch=time.time(),gpu_system=gpu(),completed=finished)
+            if storage is None:
+                report["files"] = sample(root)
+            else:
+                report["output_paths"] = storage
+            if pid is not None:
+                report["tree"] = ps_tree(pid)
+            output.write(json.dumps(report)+"\n")
             if finished:
                 return
             if elapsed>limit:
@@ -51,5 +60,8 @@ if __name__=="__main__":
     for name in ("root","until","output"):
         parser.add_argument(name,type=Path)
     parser.add_argument("--maximum-seconds",type=float,default=14400)
+    parser.add_argument("--final-file")
+    parser.add_argument("--pid",type=int)
     args=parser.parse_args()
-    monitor(args.root.resolve(),args.until.resolve(),args.output.resolve(),args.maximum_seconds)
+    monitor(args.root.resolve(),args.until.resolve(),args.output.resolve(),args.maximum_seconds,
+            args.final_file,args.pid)

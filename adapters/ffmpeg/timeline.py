@@ -182,6 +182,12 @@ class RenderCancelled(RuntimeError):
     pass
 
 
+class WorkerFailed(RuntimeError):
+    def __init__(self, status):
+        super().__init__(status)
+        self.status = status
+
+
 def run_job(call, expected, tag, program, keys, file, limit, cancelled, interactions):
     if cancelled():
         raise RenderCancelled(tag)
@@ -212,6 +218,26 @@ def finish_job(call, expected, tag, cancelled, interactions):
     except RuntimeError:
         call("production_cancel", request=tag)
         raise
+
+
+def run_window(timeline, tag, plan, keys, root, active, limit, cancelled, interactions, retry_log):
+    relative = active.relative_to(root).as_posix()
+    for attempt in (1, 2):
+        request = tag if attempt == 1 else f"{tag}-retry"
+        try:
+            run_job(timeline.call,timeline.expected,request,{"video":plan},keys,relative,limit,
+                    cancelled,interactions)
+            return attempt
+        except WorkerFailed as error:
+            status = error.status
+            if status.get("detail") != "invalid media: encoded frame extent differs from the program":
+                raise
+            progress = timeline.call("production_progress",request=request,role="observer")
+            with retry_log.open("a") as report:
+                report.write(json.dumps(dict(request=request,attempt=attempt,status=status,
+                                             progress=progress,expected_frames=plan["frames"]))+"\n")
+            if attempt == 2 or active.exists() or cancelled():
+                raise
 
 
 def wait_worker(worker, cancelled):
@@ -297,9 +323,10 @@ def render(timeline, root, output, config, audio_tracks, visual_tracks, trace, *
                                 layers=window, codec="h264_videotoolbox", container="mp4", audio=None,
                                 bitrate=config.video_bitrate, hardware_decode=True)
                     tag = f"{request}-window-{tip}"
-                    run_job(timeline.call, timeline.expected, tag, {"video":plan}, keys, str(active.relative_to(root)),
-                            min(cap, max(16*1024**2, config.video_bitrate * config.window_frames //
-                                            int(config.frame_rate) // 4)), cancelled, interactions)
+                    limit = min(cap, max(16*1024**2, config.video_bitrate * config.window_frames //
+                                         int(config.frame_rate) // 4))
+                    attempts = run_window(timeline,tag,plan,keys,root,active,limit,cancelled,interactions,
+                                          Path(trace).with_suffix(".retries.jsonl"))
                     size = active.stat().st_size
                     window_peak = max(window_peak, size)
                     offset = str(tip // config.frame_rate)
@@ -314,7 +341,7 @@ def render(timeline, root, output, config, audio_tracks, visual_tracks, trace, *
                     active.unlink()
                     report.write(json.dumps(dict(start=tip, end=end, input_count=len(keys), bytes=size,
                         intermediate_compressed_bytes=work_bytes, at_seconds=time.monotonic()-begun,
-                        argv=pack, plan=plan, inputs=keys)) + "\n")
+                        argv=pack, plan=plan, inputs=keys, attempts=attempts)) + "\n")
             mux.stdin.close()
             wait_worker(mux,cancelled)
         probe = ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(stage)]

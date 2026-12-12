@@ -24,3 +24,4 @@
 | PME-I20／PME-5／公开适配器 | 原版滚动合成先查询权威修订，再另行发布最终成品。两步之间可插入合法编辑 | 采用宿主拥有的暂存槽和公共结果接入。最终发布由同一控制面检查输入与修订，收据沿用耐久提交 | 已实现，等待专门的冲突、重启和全长复测。 |
 | PME-I21／补充性能／验证 | 快启预检第一帧的 H.264 包摘要不同，严格逐包断言失败 | 定位为编码器自动生成的非注册用户数据 SEI。分别校验实际图像切片、所有 AAC 包、PTS／DTS 及独立解码画面，并保存 SEI 差异 | 60 秒复跑所有编码图像切片和 1,800 个解码画面匹配。[快启核验](../../evidence/production-media/pme-4/fast-start-final/) |
 | PME-I22／性能／计时 | 第一组基准通过采样循环轮询直接后端的退出，对短负载最多约半秒的观测差 | 将实际进程退出和资源采样分开。八种视频场景均重新按新计时各执行三轮，记录两组数据 | UHD 四种短场景复测达到 95% 目标。[正式矩阵](../../evidence/production-media/pme-4/matrix-final-three-pairs/) |
+| PME-I23／PME-5／编码后端 | 新版公共发布的第一次全长复测完成 21 个窗口后，VideoToolbox 报 -12912，输出帧数不完整 | 本机 VTErrors.h 将其登记为 kVTVideoEncoderMalfunctionErr。拒绝缺帧结果且回收暂存。对同一失败窗口用原始输入和原参数重新运行，独立解码得到全部 1,800 帧。增加一次有界硬件重试，并记录失败的实际帧数及最终结果 | 原窗口同条件复测通过，最新全长复测继续验证。[系统错误码](https://developer.apple.com/documentation/videotoolbox/1490398-error-code-constants?changes=_2_3_2&language=objc) [实际故障及同窗复现](../../evidence/production-media/pme-5/mixed-vt-malfunction/) |
