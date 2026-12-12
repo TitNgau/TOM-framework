@@ -2,7 +2,7 @@
 
 ### Theory of Media · 媒体理论
 
-[English](README.md) · [快速开始](#快速开始) · [技术文档](#技术文档) · [v2.0.0 发布页](https://github.com/TitNgau/TOM-framework/releases/tag/v2.0.0)
+[English](README.md) · [快速开始](#快速开始) · [技术文档](#技术文档) · [v3.0.0 发布页](https://github.com/TitNgau/TOM-framework/releases/tag/v3.0.0)
 
 **一个 AI 原生、统一、可组合的开源多媒体开发框架。**
 
@@ -17,7 +17,7 @@ TOM Framework 是这套理论的开放工程实现。它不是另一款视频剪
 
 **Build media products, not media infrastructure.**
 
-当前正式版本 **v2.0.0** · [Apache-2.0](LICENSE) · 验证平台为 Apple Silicon macOS。
+当前正式版本 **v3.0.0** · [Apache-2.0](LICENSE) · 验证平台为 Apple Silicon macOS。
 
 ## 为什么需要 TOM？
 
@@ -148,7 +148,7 @@ TOM 不要求将所有内容转换成自己的文件格式。音频、图像、�
 | 节点工作流及自动化工具 | 使用显式计算端口和依赖组织处理流程，不依赖传统时间线。 |
 | AI 创作与分析应用 | 通过公共接口接入外部智能，登记分析证据、生成成果并执行明确操作。 |
 
-框架不预设哪一种产品形态是标准答案。开发者应依据 [支持范围](docs/2.0/support.md) 选择已实现能力，并通过明确的扩展契约引入自己的计算与适配器。
+框架不预设哪一种产品形态是标准答案。开发者应依据 [支持范围](docs/3.0/support.md) 选择已实现能力，并通过明确的扩展契约引入自己的计算与适配器。
 
 ### TOM Studio：官方的一种参考玩法
 
@@ -156,50 +156,37 @@ TOM Studio 是规划中的官方开源参考应用，具有独立的产品生命
 
 它就像乐高官方提供的一套拼装示例：完整地展示一种玩法，而不是规定所有玩家必须如何拼装。第三方不需要以 Studio 为基础，也不需要使用任何官方界面组件，可以直接使用 TOM Framework 创造自己的应用。
 
-## 2.0 已验证能力
+## v3.0.0 生产级媒体引擎
 
-TOM Framework 采用 Rust 实现，提供 Rust SDK、CLI 和本机 Unix IPC。框架把内容及计算的权威状态、编辑事务、组织视图与 Runtime 执行分开。身份与不可变版本、精确有理数时间、半开范围、原子提交、撤销重做、资源核验及有界执行构成其工程基础。
+通过公共 SDK、CLI、IPC 和可替换的参考适配器，开发者可独立使用原始压缩媒体、精确帧和样本读取、代理、波形和缩略图、可保存重开的计算配置、多轨音频、流式视觉合成和按工程修订核验的发布。公共时间线、素材库、文稿和字符块等可复用界面组件留待后续阶段。
 
-设计遵循七项中立性：来源、去向、存储、执行、组织、算法与应用。它们是长期设计原则，而不是对所有格式、算法或平台的无条件支持承诺。
+| 规格 | 正式定位 |
+| --- | --- |
+| Audio | 高性能生产能力 |
+| 1080p | 高性能生产规格 |
+| 2560×1440 | 高性能生产规格 |
+| 3840×2160 UHD | 基础兼容规格 |
 
-- **原生媒体。** 通过公共提供者登记 S16、S24、S32 和 F32 Audio，保存流与声道来源，显式选择舍入和裁剪。可用读取租约核验固定版本的采样或帧范围。
-- **编辑。** 实例可持有局部参数。编辑可组成原子作用域动作，保存重开后可连续撤销重做。仍然有效的共享引用触发冲突保护。
-- **交换与计算。** 离线读取 Text，在另一工程核验并绑定原始 Audio 或 Visual。通过 `.tomc` 复用原生 Audio 图，明确绑定当前工程的输入。
-- **视觉与资源。** 使用内置或受信任的公开后端执行有限二维合成并复用固化结果。宿主可配置工作内存、任务及会话暂存、工程规范存储和导出额度。
-
-获验收基线已在 Apple Silicon 验证两小时 F32 单声道及 720p 900 帧合成。原生 Audio 复合图支持内置节点、有限离线运行和单一固化输出。`.tom` 的原生媒体绑定覆盖可从源文件重建的内容。完整二维 Computation 配置是后续架构落点。正式包提供 macOS arm64 二进制，本轮 Core Audio 验证覆盖编译。[支持矩阵](docs/2.0/support.md)
-
-[下载 macOS arm64 包](https://github.com/TitNgau/TOM-framework/releases/download/v2.0.0/tom-framework-2.0.0-macos-arm64.tar.gz) · [下载源码包](https://github.com/TitNgau/TOM-framework/releases/download/v2.0.0/tom-framework-2.0.0-source.tar.gz)
+Apple M2／24 GB 环境下，五分钟 1080p30 MP4 导出耗时 43.505 秒。90 分 48 秒 1080p 混合工程发布耗时 1,291.19 秒，并通过全长独立解码。[完整实测、编码条件和验证边界](docs/3.0/support.md) · [最终验收报告](docs/reports/2026-12-12-PME-tier-closeout.md)
 
 ## 快速开始
 
-准备 Rust 1.89.0 或更高版本、Python 3.11、FFmpeg 和 FFprobe。示例使用本机临时目录并自行生成输入，不需要 AI 模型或 TOM Studio。
+安装 macOS arm64 发行包和外部 FFmpeg、LAME 依赖。公开示例会生成自己的素材，完成原始登记和定位、编辑、预览及 MP4、MP3 发布。Rust 示例展示自定义后端。
 
-```sh
-git clone --branch v2.0.0 https://github.com/TitNgau/TOM-framework.git
-cd TOM-framework
-cargo build --locked --release --workspace
-OUT="$(mktemp -d)/ocpr"
-python3 examples/ocpr-quickstart/run.py --tom target/release/tom \
-  --tom-exchange target/release/tom-exchange --out "$OUT"
-```
-
-这个可运行的最小示例会登记 Text、Visual、Audio，查询文字与真实声音采样的映射，构建复合内容，使用独立读写器读取 `.tom`，在两个工程中复用 `.tomc`，并通过公共注册接口执行一个外部 S16LE 计算工作者。
-
-[查看完整快速入门、原生媒体示例和输出](docs/2.0/quickstart.md)。
+[安装与示例](docs/3.0/quickstart.md) · [macOS arm64 发行包](https://github.com/TitNgau/TOM-framework/releases/download/v3.0.0/tom-framework-3.0.0-macos-arm64.tar.gz) · [源码发行包](https://github.com/TitNgau/TOM-framework/releases/download/v3.0.0/tom-framework-3.0.0-source.tar.gz)
 
 ## 技术文档
 
 | 文档 | 内容 |
 | --- | --- |
 | [TOM 基础理论与 OCPR](docs/1.0/foundation.md) | 理论定义、中立性、内容与计算、空间和工具 |
-| [技术架构](docs/2.0/architecture.md) | 权威模型、事务、版本、存储与 Runtime |
-| [Rust SDK、CLI 与 IPC](docs/2.0/api.md) | 正式公共接口及权限 |
+| [技术架构](docs/3.0/architecture.md) | 权威模型、事务、版本、存储与 Runtime |
+| [Rust SDK、CLI 与 IPC](docs/3.0/api.md) | 正式公共接口及权限 |
 | [TOM Text Exchange](docs/2.0/text-exchange.md) | `.tom` 1.1 开放交换规范 |
 | [计算资源与扩展](docs/2.0/computation.md) | `.tomc`、计算端口、复合计算与执行 |
-| [支持范围与限制](docs/2.0/support.md) | 实际支持及验证边界 |
+| [支持范围与限制](docs/3.0/support.md) | 实际支持及验证边界 |
 | [宿主资源政策](docs/2.0/resources.md) | 工作缓冲、暂存、工程规范资源、导出与授权 |
-| [2.0 发布说明](docs/2.0/release-notes.md) | 正式版本、兼容及验收范围 |
+| [3.0 发布说明](docs/3.0/release-notes.md) | 正式版本、兼容及验收范围 |
 
 ## 参与 TOM
 

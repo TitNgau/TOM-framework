@@ -2,7 +2,7 @@
 
 ### Theory of Media
 
-[简体中文](README.zh-CN.md) · [Quickstart](#quickstart) · [Documentation](#documentation) · [v2.0.0 Release](https://github.com/TitNgau/TOM-framework/releases/tag/v2.0.0)
+[简体中文](README.zh-CN.md) · [Quickstart](#quickstart) · [Documentation](#documentation) · [v3.0.0 Release](https://github.com/TitNgau/TOM-framework/releases/tag/v3.0.0)
 
 **An AI-native, unified, and composable open-source framework for building multimedia applications.**
 
@@ -16,7 +16,7 @@ TOM Framework is the open engineering implementation of that theory. It is not a
 
 **Build media products, not media infrastructure.**
 
-Current release: **v2.0.0** · [Apache-2.0](LICENSE) · Verified release platform: Apple Silicon macOS.
+Current release: **v3.0.0** · [Apache-2.0](LICENSE) · Verified release platform: Apple Silicon macOS.
 
 ## Why TOM?
 
@@ -147,7 +147,7 @@ These examples show how different products can use the framework's shared media 
 | Node-based workflows and automation | Use explicit computation ports and dependencies without requiring a conventional timeline. |
 | AI creation and analysis applications | Integrate external intelligence through public contracts, preserve analysis evidence and generated results, and execute explicit operations. |
 
-The framework does not prescribe a preferred product shape. Developers can select implemented capabilities from the [support matrix](docs/2.0/support.md) and introduce their own computations and adapters through explicit extension contracts.
+The framework does not prescribe a preferred product shape. Developers can select implemented capabilities from the [support matrix](docs/3.0/support.md) and introduce their own computations and adapters through explicit extension contracts.
 
 ### TOM Studio: One Official Way to Play
 
@@ -155,50 +155,37 @@ TOM Studio is the planned official open-source reference application, with its o
 
 Think of it as an official LEGO building example: a complete demonstration of one way to play, not a rule that every creator must follow. Third-party developers do not need to build on Studio or use its interface components. They can use TOM Framework directly to create their own applications.
 
-## What is verified in 2.0
+## Production Media Engine in v3.0.0
 
-TOM Framework is implemented in Rust and provides a Rust SDK, CLI, and local Unix IPC. It separates the authoritative state of content and computations, editing transactions, organizational views, and runtime execution. Immutable version references, exact rational time, half-open ranges, atomic commits, undo/redo, resource verification, and bounded execution form its engineering foundation.
+The public SDK, CLI, IPC and reference adapters support compressed original media, precise frame and sample access, proxies, waveforms and thumbnails, saved executable configurations, multitrack Audio, streaming Visual composition and revision-checked output publication. Applications can use these independently of TOM Studio. Reusable timeline, asset, transcript and character-block components are future work.
 
-The design follows seven neutrality principles: source, destination, storage, execution, organization, algorithm, and application. These guide long-term design; they are not unconditional promises of support for every format, algorithm, or platform.
+| Specification | Support |
+| --- | --- |
+| Audio | High-performance production |
+| 1080p | High-performance production |
+| 2560×1440 | High-performance production |
+| 3840×2160 UHD | Basic compatibility |
 
-- **Native media.** Register S16, S24, S32 and F32 Audio through public providers, with stream and channel evidence, explicit rounding and clipping, and verified range reads. A read lease pins an immutable canonical resource.
-- **Editing.** Apply instance parameters and group edits into atomic scoped actions. Continuous undo/redo works after reopening, with conflicts for live shared dependencies.
-- **Exchange and computation.** Read Text offline and reconstruct its source-media bindings in another project. Reuse a versioned native Audio graph by exchanging its definition and configuration and binding new inputs.
-- **Visual and resources.** Compose a finite canvas with the reference renderer or a trusted external backend. Reuse the committed output. Configure scratch, working and persistent resources, export sizes and cancellation through the public host contract.
-
-The approved base verified two-hour F32 mono processing and 720p composition with 900 frames on Apple Silicon. The reference Audio graph executes built-in finite offline nodes and one selected output. Native `.tom` media binding uses verifiable source files. Complete versioned 2D Computation configuration is a future architecture step. The release provides Core Audio compilation coverage and a verified macOS arm64 binary package. The [support matrix](docs/2.0/support.md) details limits and tested behavior.
-
-[macOS arm64 binaries](https://github.com/TitNgau/TOM-framework/releases/download/v2.0.0/tom-framework-2.0.0-macos-arm64.tar.gz) · [Source archive](https://github.com/TitNgau/TOM-framework/releases/download/v2.0.0/tom-framework-2.0.0-source.tar.gz)
+On Apple M2 with 24 GB, a five-minute 1080p30 MP4 exported in 43.505 s. The 90 min 48 s 1080p mixed project published in 1,291.19 s and passed full independent decode. See the qualified workload, settings, preview boundaries and full paired results. [Support, benchmark conditions and evidence](docs/3.0/support.md)
 
 ## Quickstart
 
-Use Rust 1.89.0 or later, Python 3.11, and FFmpeg with FFprobe on the path. The example generates its own inputs in a local temporary directory and requires neither an AI model nor TOM Studio.
+Install the Apple Silicon macOS archive with the external FFmpeg and LAME dependencies. The public example generates its own media, registers and seeks originals, edits, previews and publishes an MP4 and an MP3. A separate Rust example demonstrates a custom backend.
 
-```sh
-git clone --branch v2.0.0 https://github.com/TitNgau/TOM-framework.git
-cd TOM-framework
-cargo build --locked --release --workspace
-OUT="$(mktemp -d)/ocpr"
-python3 examples/ocpr-quickstart/run.py --tom target/release/tom \
-  --tom-exchange target/release/tom-exchange --out "$OUT"
-```
-
-This runnable minimal example registers Text, Visual, and Audio; queries a mapping from text to actual audio samples; builds composite content; reads `.tom` with standalone tools; reuses `.tomc` in two projects; and runs an external S16LE computation worker through the public registration interface.
-
-[Quickstart, native media examples and their outputs](docs/2.0/quickstart.md).
+[Installation and examples](docs/3.0/quickstart.md) · [macOS arm64 package](https://github.com/TitNgau/TOM-framework/releases/download/v3.0.0/tom-framework-3.0.0-macos-arm64.tar.gz) · [Source package](https://github.com/TitNgau/TOM-framework/releases/download/v3.0.0/tom-framework-3.0.0-source.tar.gz)
 
 ## Documentation
 
 | Document | Contents |
 | --- | --- |
 | [TOM theory and OCPR](docs/1.0/foundation.md) | Theory, neutrality, content and computation, spaces and tools |
-| [Technical architecture](docs/2.0/architecture.md) | Authoritative model, transactions, versions, persistence, and runtime |
-| [Rust SDK, CLI, and IPC](docs/2.0/api.md) | Public contracts and permissions |
+| [Technical architecture](docs/3.0/architecture.md) | Authoritative model, transactions, versions, persistence, and runtime |
+| [Rust SDK, CLI, and IPC](docs/3.0/api.md) | Public contracts and permissions |
 | [TOM Text Exchange](docs/2.0/text-exchange.md) | `.tom` 1.1 open exchange specification |
 | [Computation packages and extensions](docs/2.0/computation.md) | `.tomc`, computation ports, composition, and execution |
-| [Support and limitations](docs/2.0/support.md) | Implemented and verified capabilities |
+| [Support and limitations](docs/3.0/support.md) | Implemented and verified capabilities |
 | [Host resource policy](docs/2.0/resources.md) | Work buffers, scratch, canonical storage, export and permissions |
-| [2.0 release notes](docs/2.0/release-notes.md) | Release scope, compatibility, and acceptance |
+| [3.0 release notes](docs/3.0/release-notes.md) | Release scope, compatibility, and acceptance |
 
 ## Contributing to TOM
 

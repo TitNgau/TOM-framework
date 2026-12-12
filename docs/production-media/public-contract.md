@@ -21,11 +21,11 @@
 | 数据或协议 | 并行支持 |
 | --- | --- |
 | 项目快照 `tom.project` | 含原始媒体或流式配置的工程保存为 1.4。其余沿用 1.3。新读取器接受此前 1.1–1.3 的既有项目。 |
-| IPC envelope | 协议 `1` 保留，新增方法及公开资源字段。宿主可通过 discovery 读取候选 `tom.production/1` 接口。 |
-| 单独计算交换 | 新候选 `tom.production.program.1` JSON 文件，包含定义、配置及输入签名，用相同证据显式重新绑定。既有 `.tomc` 及 `.tom` 采用原路径。 |
+| IPC envelope | 协议 `1` 保留，新增方法及公开资源字段。宿主可通过 discovery 读取`tom.production/1` 接口。 |
+| 单独计算交换 | `tom.production.program.1` JSON 文件，包含定义、配置及输入签名，用相同证据显式重新绑定。既有 `.tomc` 及 `.tom` 采用原路径。 |
 | FFmpeg 适配器 | CLI 使用具备 `fd:` 的 FFmpeg。常驻 Visual 读取器需 `tools/production-media/build-frame-reader.sh` 单独构建，并由 `TOM_PRODUCTION_READER` 指定。 |
 
-本分支的能力实现和版本字段留待专项审阅。持续解码、多轨同步预览、平台资源适配和各编码配置可用性以实跑证据为准。
+v3.0.0 的版本对照与迁移见 [公共 API](../3.0/api.md)。实际预览、导出及设备边界见 [支持矩阵](../3.0/support.md)。
 
 ## 执行适配器和发布收据
 

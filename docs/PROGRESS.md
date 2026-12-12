@@ -1,6 +1,6 @@
 # TOM Framework 生产级媒体专项进度
 
-> 2026-12-12 · 本地分支 `codex/tom-production-media`
+> 2026-12-12 · PME-6 正式发布
 
 | 项目 | 状态 |
 | --- | --- |
@@ -16,3 +16,5 @@
 [2026-12-12 验收状态报告](reports/2026-12-12-PME-2-to-PME-5-validation-status.md)
 
 【用户已确定】最终定向收口依据 D-0077。1080p 与 2K 的定向编辑和性能、UHD 代表性兼容以及新版公共发布 1080p 全长验证已完成，提交人工验收。[最终定向收口报告](reports/2026-12-12-PME-tier-closeout.md)
+
+【用户已确定】PME-2 至 PME-5 及定向收口审阅通过。PME-6 以 `6cce3d7079e22fa5a6a550f529aee5f878c539dd` 为冻结基线，交付 v3.0.0。正式发布后停止。应用组件和 TOM Studio 需另行授权。[阶段报告](reports/2026-12-12-PME-6-release.md)

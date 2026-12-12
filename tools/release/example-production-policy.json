@@ -1,0 +1,5 @@
+{
+  "max_tasks": 1,
+  "max_readers": 2,
+  "frame_cache_bytes": 67108864
+}
