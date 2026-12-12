@@ -15,10 +15,11 @@ sys.path.insert(0, str(ROOT / "adapters/ffmpeg"))
 from timeline import RenderCancelled, Settings, Timeline, render, save_configuration, reopen_configuration
 
 
-def configuration(smoke):
-    return Settings(width=3840,height=2160,frame_rate=Fraction(30),sample_rate=48_000,
+def configuration(smoke, height=2160):
+    bitrate = {1080:8_000_000,1440:16_000_000,2160:30_000_000}[height]
+    return Settings(width=height*16//9,height=height,frame_rate=Fraction(30),sample_rate=48_000,
                     frames=8*30 if smoke else SECONDS*30, window_frames=4*30 if smoke else 60*30,
-                    video_bitrate=30_000_000,audio_bitrate=256_000,max_output_bytes=32*2**30)
+                    video_bitrate=bitrate,audio_bitrate=256_000,max_output_bytes=32*2**30)
 
 
 def fixture(binary, root, fixtures):
@@ -82,7 +83,7 @@ def verify(path, expected, evidence):
                                                  audio_sha256=sha.hexdigest(),sha256=digest(path)))
 
 
-def run(binary, root, test_input, cancel_test, file="mixed.mp4", evidence=None):
+def run(binary, root, test_input, cancel_test, file="mixed.mp4", evidence=None, height=2160):
     smoke=test_input is not None
     if smoke:
         fixture(binary, root, test_input)
@@ -90,11 +91,11 @@ def run(binary, root, test_input, cancel_test, file="mixed.mp4", evidence=None):
         evidence = root
     else:
         evidence.mkdir(mode=0o700)
-    config = configuration(smoke)
+    config = configuration(smoke,height)
     audio = {domain:round(.15+.01*(index%7),2) for index,domain in enumerate(DOMAINS[:1 if smoke else 32])}
-    picture = {DOMAINS[32]:dict(target=rect(0,0,3840,2160),sampling="lanczos",flip_x=True)}
+    picture = {DOMAINS[32]:dict(target=rect(0,0,config.width,config.height),sampling="lanczos",flip_x=True)}
     for n, domain in enumerate(DOMAINS[33:34 if smoke else 40]):
-        picture[domain] = dict(target=rect(96+n*180,72+n*25,384,216),sampling="lanczos")
+        picture[domain] = dict(target=rect((96+n*180)*height//2160,(72+n*25)*height//2160,384*height//2160,216*height//2160),sampling="lanczos")
     sdk = Server(binary,root)
     try:
         computation = save_configuration(sdk.call,config,audio,picture)
@@ -142,8 +143,9 @@ if __name__=="__main__":
     parser.add_argument("--cancel-smoke",action="store_true")
     parser.add_argument("--file",default="mixed.mp4")
     parser.add_argument("--evidence",type=Path)
+    parser.add_argument("--height",type=int,choices=(1080,1440,2160),default=2160)
     args=parser.parse_args()
     if args.cancel_smoke and not args.smoke_source:
         parser.error("--cancel-smoke requires --smoke-source")
     run(args.tom.resolve(),args.root.resolve(),args.smoke_source.resolve() if args.smoke_source else None,
-        args.cancel_smoke,args.file,args.evidence.resolve() if args.evidence else None)
+        args.cancel_smoke,args.file,args.evidence.resolve() if args.evidence else None,args.height)

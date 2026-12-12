@@ -17,9 +17,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
 
     let values = std::env::args_os().skip(1).collect::<Vec<_>>();
-    let [project, reader, evidence] = values.as_slice() else {
-        return Err("usage: production_preview FIXTURE_ROOT FRAME_READER EVIDENCE_ROOT".into());
+    let [project, reader, evidence, options @ ..] = values.as_slice() else {
+        return Err("usage: production_preview FIXTURE_ROOT FRAME_READER EVIDENCE_ROOT [original|proxy FIRST FRAMES]".into());
     };
+    let (representation, first, frames): (PreviewChoice, u64, u64) = match options {
+        [] => (PreviewChoice::Proxy, 27_000, 18_000),
+        [mode, first, frames] => (
+            match mode.to_str() {
+                Some("original") => PreviewChoice::Original,
+                Some("proxy") => PreviewChoice::Proxy,
+                _ => return Err("expected original or proxy".into()),
+            },
+            first.to_str().ok_or("invalid first frame")?.parse()?,
+            frames.to_str().ok_or("invalid frame count")?.parse()?,
+        ),
+        _ => return Err("expected representation and frame range".into()),
+    };
+    let end = first.checked_add(frames).filter(|end| *end > first).ok_or("invalid frame range")?;
     let project = PathBuf::from(project);
     let evidence = PathBuf::from(evidence);
     fs::create_dir(&evidence)?;
@@ -38,17 +52,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some(PathBuf::from(reader)),
     )?;
     tom_media::production::interactive_thread();
-    const FIRST: u64 = 27_000;
-    const FRAMES: u64 = 18_000;
     let started = Instant::now();
     let mut preview = session.prepare_preview(
         Access::Read,
         PreviewRequest {
             original: key("picture30.mp4")?.parse()?,
             proxy: Some(key("proxy.mp4")?.parse()?),
-            representation: PreviewChoice::Proxy,
-            first_frame: FIRST,
-            end_frame: FIRST + FRAMES,
+            representation,
+            first_frame: first,
+            end_frame: end,
         },
     )?;
     while preview.stats()?.buffered < 4 {
@@ -59,7 +71,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     let setup_time = started.elapsed();
     let mut custody = BufWriter::new(File::create(evidence.join("rendered-surfaces.jsonl"))?);
-    let mut surface = vec![0; 1280 * 720 * 3];
+    let mut surface = Vec::new();
     preview.control(PreviewControl::Play)?;
     let clock = Instant::now();
     let mut consumed = 0;
@@ -67,7 +79,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut previous = None;
     let mut sample = 0;
     while !preview.stats()?.done {
-        if clock.elapsed() > Duration::from_secs(602) {
+        if clock.elapsed() > Duration::from_secs_f64(frames as f64 / 30.0 + 2.0) {
             return Err("preview exceeded the playback window".into());
         }
         let Some(item) = preview.take_prepared(Duration::from_millis(28))? else {
@@ -76,7 +88,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             );
             continue;
         };
-        let target = Duration::from_nanos((item.ordinal - FIRST) * 1_000_000_000 / 30);
+        let target = Duration::from_nanos((item.ordinal - first) * 1_000_000_000 / 30);
+        surface.resize(item.frame.rgb24.len(), 0);
         surface.copy_from_slice(&item.frame.rgb24);
         tom_media::production::wait_playback_deadline(clock + target);
         let presented = clock.elapsed();
@@ -104,7 +117,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let elapsed = clock.elapsed().as_secs_f64();
     let rate = consumed as f64 / elapsed;
     let status = preview.stats()?;
-    let measured = json!({"consumed":consumed, "frames":FRAMES, "elapsed":elapsed,"consumed_fps":rate,
+    let measured = json!({"consumed":consumed, "frames":frames, "elapsed":elapsed,"consumed_fps":rate,
                           "late_at_display":late,"first_ready_ms":setup_time.as_millis(),
                           "server":status,"surface_sample":sample});
     fs::write(
@@ -112,7 +125,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         serde_json::to_vec_pretty(&measured)?,
     )?;
     println!("{measured}");
-    if rate < 29.97 || (FRAMES - consumed + late) * 1000 > FRAMES {
+    if rate < 29.97 || (frames - consumed + late) * 1000 > frames {
         return Err("preview missed the delivery or lateness threshold".into());
     }
     Ok(())

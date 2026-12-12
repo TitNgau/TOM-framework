@@ -10,19 +10,21 @@ from exports import GIB, layer, rect, verify_video
 from paired_uhd import run_direct, run_tom
 
 
-def inputs(references, root, duration):
+def inputs(references, root, duration, heights):
     root.mkdir(mode=0o700)
     final = {}
     recipes = {}
-    for rate in (30,60):
+    for height, rate in ((h,r) for h in heights for r in (30,60)):
         source = references/f"reference-4k{rate}"/"media/original.mp4"
-        name = f"uhd-{rate}.mp4"
-        final[name]=source
-        prepared = root/f"hd-{rate}.mp4"
+        name = f"{height}-{rate}.mp4"
+        if height == 2160:
+            final[name] = source
+            continue
+        prepared = root/name
         argv=["ffmpeg","-hide_banner","-v","error","-nostdin","-n","-hwaccel","videotoolbox",
               "-i",str(source),"-map","0:v:0","-map","0:a:0","-t",str(duration),
-              "-vf","scale=1920:1080:flags=lanczos","-c:v","h264_videotoolbox","-allow_sw","0","-profile:v","high",
-              "-b:v",str(12_000_000 if rate==60 else 8_000_000),"-pix_fmt","yuv420p",
+              "-vf",f"scale={height*16//9}:{height}:flags=lanczos","-c:v","h264_videotoolbox","-allow_sw","0","-profile:v","high",
+              "-b:v",str(BITRATES[height][rate]),"-pix_fmt","yuv420p",
               "-color_range","tv","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709",
               "-bf","0","-g",str(rate*2),"-c:a","copy",str(prepared)]
         subprocess.run(argv,check=True)
@@ -34,24 +36,29 @@ def inputs(references, root, duration):
     return final
 
 
-def plans(root, duration, rate, hd, dual):
-    size = (1920,1080) if hd else (3840,2160)
+BITRATES = {1080:{30:8_000_000,60:12_000_000},
+            1440:{30:16_000_000,60:24_000_000},
+            2160:{30:30_000_000,60:45_000_000}}
+
+
+def plans(root, duration, rate, height, dual):
+    size = (height*16//9,height)
     frames = duration*rate
-    bitrate = (8_000_000 if rate==30 else 12_000_000) if hd else (30_000_000 if rate==30 else 45_000_000)
-    seek = root/"resources"/f'{"hd" if hd else "uhd"}-{rate}.mp4'
+    bitrate = BITRATES[height][rate]
+    seek = root/"resources"/f"{height}-{rate}.mp4"
     mark = root/"resources"/"overlay.mp4"
     layers = [layer(0,0,frames,rect(0,0,*size),flip_x=True)]
     argv=["ffmpeg","-hide_banner","-loglevel","warning","-nostats","-nostdin","-n",
           "-stats_period","0.25","-progress","pipe:1","-filter_threads","4","-filter_complex_threads","4"]
-    acceleration=[] if hd else ["-hwaccel","videotoolbox"]
+    acceleration=[] if height == 1080 else ["-hwaccel","videotoolbox"]
     argv.extend([*acceleration,"-i",str(seek)])
     if dual:
-        w,h,x,y=(480,270,48,36) if hd else (960,540,96,72)
+        w,h,x,y=(size[0]//4,height//4,size[0]//40,height//30)
         layers.append(layer(1,0,frames,rect(x,y,w,h)))
-        argv.extend([*acceleration,"-i",str(mark)])
+        argv.extend([*(acceleration if height != 1440 else []),"-i",str(mark)])
         shape=[]
-        if hd:
-            shape.append("scale=480:270:flags=lanczos")
+        if height != 2160:
+            shape.append(f"scale={w}:{h}:flags=lanczos")
         if rate==30:
             shape.append("fps=30/1:round=up:eof_action=pass")
         foreground="[1:v]"
@@ -70,12 +77,12 @@ def plans(root, duration, rate, hd, dual):
                  "-bf","0","-g",str(rate*2),"-video_track_timescale","90000","-f","mp4"])
     plan=dict(video=dict(width=size[0],height=size[1],rate=[rate,1],frames=frames,layers=layers,
               audio=dict(input=len(layers),source=[0,1],gain=.8),codec="h264_videotoolbox",
-              container="mp4",bitrate=bitrate,hardware_decode=not hd))
+              container="mp4",bitrate=bitrate,hardware_decode=None if height == 1440 else bool(acceleration)))
     return seek.name, plan, argv
 
 
-def run(binary, references, root, duration, count):
-    fixtures = inputs(references,root.with_name(root.name+"-fixtures"),duration)
+def run(binary, references, root, duration, count, heights=(1080,2160)):
+    fixtures = inputs(references,root.with_name(root.name+"-fixtures"),duration,heights)
     setup(binary,root,fixtures)
     sdk=Server(binary,root)
     keys={}
@@ -85,11 +92,11 @@ def run(binary, references, root, duration, count):
             sound = None if path=="overlay.mp4" else bind(sdk,"audio-"+path,path,channel=0,stream=1)[0]
             keys[path]=(picture,sound)
         records={}
-        for hd in (True,False):
+        for height in heights:
             for rate in (30,60):
                 for dual in (False,True):
-                    tag=f'{1080 if hd else 2160}p{rate}-{2 if dual else 1}'
-                    name, plan, argv=plans(root,duration,rate,hd,dual)
+                    tag=f'{height}p{rate}-{2 if dual else 1}'
+                    name, plan, argv=plans(root,duration,rate,height,dual)
                     picture,sound=keys[name]
                     refs=[picture,*([keys["overlay.mp4"][0]] if dual else []),sound]
                     spec=sdk.call("production_save_program",expected=revision(sdk),spec=dict(program=plan,inputs=refs))
@@ -129,7 +136,7 @@ def run(binary, references, root, duration, count):
             ours=statistics.median(row["seconds"] for row in measurements)
             theirs=statistics.median(row["direct_seconds"] for row in measurements)
             summary[tag]=dict(rounds=measurements,seconds=ours,direct_seconds=theirs,ratio=theirs/ours,
-                              fps=frames/ours,nominal_duration_s=duration)
+                              fps=frames/ours,realtime_ratio=duration/ours,nominal_duration_s=duration)
             record(root/"matrix-summary.json",summary)
     finally:
         sdk.close()
@@ -143,4 +150,4 @@ if __name__=="__main__":
     parser.add_argument("--duration",type=int,default=60)
     parser.add_argument("--rounds",type=int,default=3)
     opts=parser.parse_args()
-    run(opts.tom.resolve(),opts.reference.resolve(),opts.root.resolve(),opts.duration,opts.rounds)
+    run(opts.tom.resolve(),opts.reference.resolve(),opts.root.resolve(),opts.duration,opts.rounds,opts.heights)

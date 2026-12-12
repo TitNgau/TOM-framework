@@ -1,5 +1,6 @@
 """Verify that rendered preview consumes the saved Visual and Audio plan."""
 import argparse
+from fractions import Fraction
 import hashlib
 from pathlib import Path
 import subprocess
@@ -26,16 +27,15 @@ def take_at(sdk, name, ordinal):
     raise TimeoutError("rendered preview did not return a frame")
 
 
-def compare(sdk, name, raw, audio, first, end):
-    frame_size=640*360*3
+def compare(sdk, name, frame_hashes, audio, first, end):
     frames=end-first
-    assert (len(raw),len(audio))==(frames*frame_size,frames*1600*2*4),(len(raw),len(audio))
+    assert (len(frame_hashes),len(audio))==(frames,frames*1600*2*4),(len(frame_hashes),len(audio))
     rows=[]
     audio_size=1600*2*4
     for ordinal in (first,30,44,end-2):
         output=take_at(sdk,name,ordinal)
         n=ordinal-first
-        picture=hashlib.sha256(raw[n*frame_size:(n+1)*frame_size]).hexdigest()
+        picture=frame_hashes[n]
         sound=hashlib.sha256(audio[n*audio_size:(n+1)*audio_size]).hexdigest()
         assert output["sha256"]==picture,(ordinal,output["sha256"],picture)
         assert output["audio"]==dict(first_sample=1600*ordinal,end_sample=1600*(ordinal+1),
@@ -46,19 +46,25 @@ def compare(sdk, name, raw, audio, first, end):
 
 def export(sdk, name, plan, file):
     sdk.call("production_run_program",request=name,spec=dict(computation=plan["key"],file=file,
-        expected=revision(sdk),max_bytes=64*2**20))
+        expected=revision(sdk),max_bytes=768*2**20))
     await_ready(sdk,name)
     commit(sdk,name)
 
 
-def run(binary, root, multi, compressed):
+def decoded_frames(argv):
+    lines = subprocess.check_output(argv,text=True).splitlines()
+    return [row.rsplit(",",1)[1].strip() for row in lines if row and not row.startswith("#")]
+
+
+def run(binary, root, multi, compressed, height=360, daily=False):
+    width=height*16//9
     fixtures = root.with_name(root.name + "-fixtures")
     fixtures.mkdir()
     source = fixtures/"picture.mp4"
     graphic = fixtures/"mark.png"
     wave = fixtures/("sound.m4a" if compressed else "sound.wav")
     picture_argv = ["ffmpeg","-v","error","-nostdin","-f","lavfi","-i",
-                    "testsrc2=size=640x360:rate=30:duration=5","-c:v","libx264","-threads","2","-g","60",
+                    f"testsrc2=size={width}x{height}:rate=30:duration=5","-c:v","libx264","-threads","2","-g","60",
                     "-pix_fmt","yuv420p","-colorspace","bt709",str(source)]
     codec=["-c:a","aac","-b:a","256k"] if compressed else ["-c:a","pcm_s16le"]
     audio_argv = ["ffmpeg","-v","error","-nostdin","-f","lavfi","-i",
@@ -81,9 +87,9 @@ def run(binary, root, multi, compressed):
     sdk=Server(binary,root)
     try:
         keys = [bind(sdk,p.name,channel=0 if p==wave else None)[0] for p in (source,graphic,wave)]
-        layers = [layer(0,0,frames,rect(0,0,640,360),flip_x=True),
+        layers = [layer(0,0,frames,rect(0,0,width,height),flip_x=True),
                   layer(1,0,frames,rect(50,70,160,90),opacity=.7,rotation_degrees=13)]
-        program=dict(video=dict(width=640,height=360,rate=[30,1],frames=frames,layers=layers,
+        program=dict(video=dict(width=width,height=height,rate=[30,1],frames=frames,layers=layers,
             audio=dict(input=2,source=[0,1],gain=.5),codec="ffv1",container="matroska",
             bitrate=2_000_000,hardware_decode=False))
         plan=sdk.call("production_save_program",expected=revision(sdk),spec=dict(program=program,inputs=keys))
@@ -107,9 +113,9 @@ def run(binary, root, multi, compressed):
         name="same-plan"
         export(sdk,name,plan,"saved.mkv")
         read_frames=["ffmpeg","-v","error","-i",str(root/"saved.mkv"),"-map","0:v:0",
-                     "-pix_fmt","rgb24","-c:v","rawvideo","-threads:v","1","-f","rawvideo","-"]
+                     "-pix_fmt","rgb24","-c:v","rawvideo","-threads:v","1","-f","framehash","-hash","sha256","-"]
         read_audio=["ffmpeg","-v","error","-i",str(root/"saved.mkv"),"-map","0:a:0","-f","f32le","-"]
-        raw = subprocess.check_output(read_frames)
+        raw = decoded_frames(read_frames)
         sound = subprocess.check_output(read_audio)
         sdk.call("production_preview_rendered",request=name,
                  spec=dict(computation=plan["key"],first_frame=0,end_frame=frames))
@@ -121,7 +127,7 @@ def run(binary, root, multi, compressed):
             export(sdk,"revised-audio",mix,"mix.wav")
             revised_picture=[str(root/"revised.mkv") if part==str(root/"saved.mkv") else part for part in read_frames]
             revised_sound=[str(root/"mix.wav") if part==str(root/"saved.mkv") else part for part in read_audio]
-            raw=subprocess.check_output(revised_picture)
+            raw=decoded_frames(revised_picture)
             sound=subprocess.check_output(revised_sound)
             refreshed=sdk.call("production_preview_refresh",request=name,
                      spec=dict(computation=revised["key"],mix=mix["key"],first_frame=0,end_frame=frames))
@@ -130,6 +136,38 @@ def run(binary, root, multi, compressed):
             assert all(a["sha256"]!=b["sha256"] and a["audio"]["sha256"]!=b["audio"]["sha256"] for a,b in zip(rows,mixed))
             proof.update(revised=revised,mix=mix,mixed_verifications=mixed,refreshed_transport=refreshed,
                          mixed_verify_commands=[revised_picture,revised_sound],independent_audio_sources=len(stems))
+        if daily:
+            from authority import placement, position
+            from common import p95
+            sdk.call("edit",expected=revision(sdk),edits=[
+                {"CreateDomain":{"id":"interactive","domain":"Timeline"}},
+                {"CreatePlacement":{"id":"preview-edit","spec":placement(
+                    "interactive",keys[0],position(0,1),{"VisualTime":position(0,1)["Time"]})}}])
+            expected=revision(sdk)
+            request="background-before-edit"
+            sdk.call("production_run_program",request=request,spec=dict(computation=plan["key"],
+                file="stale.mkv",expected=expected,max_bytes=768*2**20))
+            edits=[]
+            for offset in range(1,21):
+                state=sdk.call("production_task",request=request,role="observer")["state"]
+                if state!="running":
+                    break
+                began=time.monotonic()
+                at=Fraction(offset,30)
+                sdk.call("edit",expected=revision(sdk),edits=[
+                    {"ChangePlacement":{"id":"preview-edit","spec":placement(
+                        "interactive",keys[0],position(at,at+1),{"VisualTime":position(0,1)["Time"]})}}])
+                edits.append((time.monotonic()-began)*1000)
+            assert edits,"no edit overlapped running work"
+            await_ready(sdk,request)
+            try:
+                commit(sdk,request)
+            except RuntimeError as refused:
+                assert not (root/"stale.mkv").exists()
+                proof.update(background_edit_ms=edits,background_edit_p95_ms=p95(edits),rejection=str(refused))
+            else:
+                raise AssertionError("stale export published")
+            sdk.call("production_cancel",request=request)
         assert sdk.call("production_preview_close",request=name)["closed"]
         record(root/"preview-rendered.json",proof)
     finally:
@@ -144,4 +182,4 @@ if __name__=="__main__":
     cli.add_argument("--mix",action="store_true")
     cli.add_argument("--compressed",action="store_true")
     args=cli.parse_args()
-    run(args.tom.resolve(),args.root.resolve(),args.mix,args.compressed)
+    run(args.tom.resolve(),args.root.resolve(),args.mix,args.compressed,args.height,args.daily)
