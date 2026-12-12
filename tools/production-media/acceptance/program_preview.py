@@ -181,5 +181,7 @@ if __name__=="__main__":
     cli.add_argument("root",type=Path)
     cli.add_argument("--mix",action="store_true")
     cli.add_argument("--compressed",action="store_true")
+    cli.add_argument("--height",type=int,choices=(360,1080,1440),default=360)
+    cli.add_argument("--daily",action="store_true")
     args=cli.parse_args()
     run(args.tom.resolve(),args.root.resolve(),args.mix,args.compressed,args.height,args.daily)
