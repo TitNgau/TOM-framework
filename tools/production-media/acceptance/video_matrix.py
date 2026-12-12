@@ -149,5 +149,6 @@ if __name__=="__main__":
     parser.add_argument("root",type=Path)
     parser.add_argument("--duration",type=int,default=60)
     parser.add_argument("--rounds",type=int,default=3)
+    parser.add_argument("--heights",type=int,nargs="+",choices=(1080,1440,2160),default=(1080,2160))
     opts=parser.parse_args()
     run(opts.tom.resolve(),opts.reference.resolve(),opts.root.resolve(),opts.duration,opts.rounds,opts.heights)
