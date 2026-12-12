@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+import json, subprocess, sys, time
+argv = ['/opt/homebrew/Cellar/ffmpeg/9.0.1_1/bin/ffprobe', *sys.argv[1:]]
+descriptors = (int(argv[argv.index('-fd') + 1]),) if '-fd' in argv else ()
+begin = time.monotonic()
+result = subprocess.call(argv, pass_fds=descriptors)
+end = time.monotonic()
+with open('/private/tmp/tom-pme-dev-20261211/runs/source-pairs-final/probe-trace.jsonl', 'a') as log:
+    log.write(json.dumps(dict(argv=argv, begin=begin, end=end, code=result)) + '\n')
+sys.exit(result)

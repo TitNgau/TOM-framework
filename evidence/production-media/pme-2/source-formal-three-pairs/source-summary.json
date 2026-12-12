@@ -1,0 +1,22 @@
+{
+  "30": {
+    "tom_import_median": 65.68125500000315,
+    "tom_digest_and_dispatch_median": 58.80376695794985,
+    "direct_digest_median": 61.46907504199771,
+    "tom_index_and_publication_median": 6.7655952910427,
+    "direct_index_median": 6.7216856249724515,
+    "digest_ratio": 0.9566398537439056,
+    "index_ratio": 1.0065325378960175,
+    "trials": 3
+  },
+  "60": {
+    "tom_import_median": 11.686670708993915,
+    "tom_digest_and_dispatch_median": 10.642457916983403,
+    "direct_digest_median": 10.878155625017826,
+    "tom_index_and_publication_median": 0.9853622919763438,
+    "direct_index_median": 0.890423875011038,
+    "digest_ratio": 0.9783329347217318,
+    "index_ratio": 1.1066215985775638,
+    "trials": 3
+  }
+}

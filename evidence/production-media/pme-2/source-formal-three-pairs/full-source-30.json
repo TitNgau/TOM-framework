@@ -1,0 +1,635 @@
+[
+  {
+    "trial": 0,
+    "tom": {
+      "seconds": 65.67561125004431,
+      "digest_and_dispatch_seconds": 58.742748916032724,
+      "index_through_publication_seconds": 6.774623417004477,
+      "probe_seconds": 6.618397667014506,
+      "probes": [
+        {
+          "argv": [
+            "/opt/homebrew/Cellar/ffmpeg/9.0.1_1/bin/ffprobe",
+            "-v",
+            "error",
+            "-protocol_whitelist",
+            "fd",
+            "-format_whitelist",
+            "mov,matroska,wav,flac,mp3,png_pipe,jpeg_pipe",
+            "-select_streams",
+            "0",
+            "-show_streams",
+            "-show_format",
+            "-show_program_version",
+            "-show_entries",
+            "program_version=version:format=format_name:stream=index,codec_name,codec_type,time_base,start_pts,duration_ts,avg_frame_rate,has_b_frames,nb_frames,width,height,pix_fmt,color_primaries,color_transfer,color_space,color_range,sample_rate,channels,channel_layout,bits_per_raw_sample:stream_side_data=rotation",
+            "-of",
+            "json=compact=1",
+            "-fd",
+            "10",
+            "-i",
+            "fd:"
+          ],
+          "begin": 518434.290279166,
+          "end": 518434.448518083,
+          "code": 0
+        },
+        {
+          "argv": [
+            "/opt/homebrew/Cellar/ffmpeg/9.0.1_1/bin/ffprobe",
+            "-v",
+            "error",
+            "-protocol_whitelist",
+            "fd",
+            "-format_whitelist",
+            "mov,matroska,wav,flac,mp3,png_pipe,jpeg_pipe",
+            "-select_streams",
+            "0",
+            "-show_packets",
+            "-show_entries",
+            "packet=pts,dts,duration,flags",
+            "-of",
+            "compact=p=0",
+            "-fd",
+            "10",
+            "-i",
+            "fd:"
+          ],
+          "begin": 518434.491134708,
+          "end": 518441.109532375,
+          "code": 0
+        }
+      ],
+      "asset": {
+        "evidence": {
+          "channel": null,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "container_sha256": [
+            137,
+            116,
+            34,
+            240,
+            173,
+            226,
+            164,
+            76,
+            79,
+            4,
+            230,
+            199,
+            157,
+            187,
+            114,
+            244,
+            20,
+            240,
+            178,
+            242,
+            52,
+            209,
+            99,
+            19,
+            116,
+            61,
+            63,
+            254,
+            215,
+            184,
+            111,
+            137
+          ],
+          "implementation": "ffprobe-cli-v1/9.0.1",
+          "interpretation": "source display timestamps",
+          "provider": "tom.ffmpeg.original",
+          "role": null,
+          "stream": {
+            "channel_count": null,
+            "channel_layout": null,
+            "codec": "h264",
+            "source_start": [
+              0,
+              1
+            ],
+            "stream": 0,
+            "time_base": [
+              1,
+              90000
+            ]
+          }
+        },
+        "key": "edddc939fa2a7fca5e8f3a23d9f09eed:d0f932284b9f00d3b39deedffce93ca4@1",
+        "signal": {
+          "visual": {
+            "color_primaries": "bt709",
+            "color_range": "tv",
+            "color_space": "bt709",
+            "color_transfer": "bt709",
+            "constant_rate": [
+              30,
+              1
+            ],
+            "duration": [
+              5460,
+              1
+            ],
+            "frames": 163800,
+            "height": 2160,
+            "index_sha256": [
+              184,
+              158,
+              172,
+              245,
+              236,
+              12,
+              95,
+              73,
+              194,
+              92,
+              17,
+              153,
+              73,
+              30,
+              142,
+              181,
+              28,
+              228,
+              76,
+              124,
+              48,
+              71,
+              230,
+              249,
+              69,
+              176,
+              99,
+              9,
+              100,
+              72,
+              6,
+              8
+            ],
+            "pixel_format": "yuv420p",
+            "rotation": 0,
+            "width": 3840
+          }
+        },
+        "source_bytes": 20748613984
+      }
+    },
+    "direct": {
+      "digest_argv": [
+        "shasum",
+        "-a",
+        "256",
+        "/private/tmp/tom-pme-dev-20261211/runs/source-pairs-final/resources/uhd30.mp4"
+      ],
+      "packet_argv": [
+        "/private/tmp/tom-pme-dev-20261211/runs/source-pairs-final/timed-ffprobe",
+        "-v",
+        "error",
+        "-protocol_whitelist",
+        "fd",
+        "-format_whitelist",
+        "mov,matroska,wav,flac,mp3,png_pipe,jpeg_pipe",
+        "-select_streams",
+        "0",
+        "-show_packets",
+        "-show_entries",
+        "packet=pts,dts,duration,flags",
+        "-of",
+        "compact=p=0",
+        "-fd",
+        "4",
+        "-i",
+        "fd:"
+      ],
+      "sha256": "897422f0ade2a44c4f04e6c79dbb72f414f0b2f234d16313743d3ffed7b86f89",
+      "digest_seconds": 61.46907504199771,
+      "index_seconds": 8.443492749996949,
+      "frames": 163800,
+      "step": 3000
+    }
+  },
+  {
+    "trial": 1,
+    "tom": {
+      "seconds": 65.68125500000315,
+      "digest_and_dispatch_seconds": 58.80376695794985,
+      "index_through_publication_seconds": 6.76148758304771,
+      "probe_seconds": 6.611732582969125,
+      "probes": [
+        {
+          "argv": [
+            "/opt/homebrew/Cellar/ffmpeg/9.0.1_1/bin/ffprobe",
+            "-v",
+            "error",
+            "-protocol_whitelist",
+            "fd",
+            "-format_whitelist",
+            "mov,matroska,wav,flac,mp3,png_pipe,jpeg_pipe",
+            "-select_streams",
+            "0",
+            "-show_streams",
+            "-show_format",
+            "-show_program_version",
+            "-show_entries",
+            "program_version=version:format=format_name:stream=index,codec_name,codec_type,time_base,start_pts,duration_ts,avg_frame_rate,has_b_frames,nb_frames,width,height,pix_fmt,color_primaries,color_transfer,color_space,color_range,sample_rate,channels,channel_layout,bits_per_raw_sample:stream_side_data=rotation",
+            "-of",
+            "json=compact=1",
+            "-fd",
+            "10",
+            "-i",
+            "fd:"
+          ],
+          "begin": 518500.029724666,
+          "end": 518500.145725125,
+          "code": 0
+        },
+        {
+          "argv": [
+            "/opt/homebrew/Cellar/ffmpeg/9.0.1_1/bin/ffprobe",
+            "-v",
+            "error",
+            "-protocol_whitelist",
+            "fd",
+            "-format_whitelist",
+            "mov,matroska,wav,flac,mp3,png_pipe,jpeg_pipe",
+            "-select_streams",
+            "0",
+            "-show_packets",
+            "-show_entries",
+            "packet=pts,dts,duration,flags",
+            "-of",
+            "compact=p=0",
+            "-fd",
+            "10",
+            "-i",
+            "fd:"
+          ],
+          "begin": 518500.18835825,
+          "end": 518506.800090833,
+          "code": 0
+        }
+      ],
+      "asset": {
+        "evidence": {
+          "channel": null,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "container_sha256": [
+            137,
+            116,
+            34,
+            240,
+            173,
+            226,
+            164,
+            76,
+            79,
+            4,
+            230,
+            199,
+            157,
+            187,
+            114,
+            244,
+            20,
+            240,
+            178,
+            242,
+            52,
+            209,
+            99,
+            19,
+            116,
+            61,
+            63,
+            254,
+            215,
+            184,
+            111,
+            137
+          ],
+          "implementation": "ffprobe-cli-v1/9.0.1",
+          "interpretation": "source display timestamps",
+          "provider": "tom.ffmpeg.original",
+          "role": null,
+          "stream": {
+            "channel_count": null,
+            "channel_layout": null,
+            "codec": "h264",
+            "source_start": [
+              0,
+              1
+            ],
+            "stream": 0,
+            "time_base": [
+              1,
+              90000
+            ]
+          }
+        },
+        "key": "edddc939fa2a7fca5e8f3a23d9f09eed:d58ba4c9ec2a118a9f69caaa35ba4f5e@1",
+        "signal": {
+          "visual": {
+            "color_primaries": "bt709",
+            "color_range": "tv",
+            "color_space": "bt709",
+            "color_transfer": "bt709",
+            "constant_rate": [
+              30,
+              1
+            ],
+            "duration": [
+              5460,
+              1
+            ],
+            "frames": 163800,
+            "height": 2160,
+            "index_sha256": [
+              184,
+              158,
+              172,
+              245,
+              236,
+              12,
+              95,
+              73,
+              194,
+              92,
+              17,
+              153,
+              73,
+              30,
+              142,
+              181,
+              28,
+              228,
+              76,
+              124,
+              48,
+              71,
+              230,
+              249,
+              69,
+              176,
+              99,
+              9,
+              100,
+              72,
+              6,
+              8
+            ],
+            "pixel_format": "yuv420p",
+            "rotation": 0,
+            "width": 3840
+          }
+        },
+        "source_bytes": 20748613984
+      }
+    },
+    "direct": {
+      "digest_argv": [
+        "shasum",
+        "-a",
+        "256",
+        "/private/tmp/tom-pme-dev-20261211/runs/source-pairs-final/resources/uhd30.mp4"
+      ],
+      "packet_argv": [
+        "/private/tmp/tom-pme-dev-20261211/runs/source-pairs-final/timed-ffprobe",
+        "-v",
+        "error",
+        "-protocol_whitelist",
+        "fd",
+        "-format_whitelist",
+        "mov,matroska,wav,flac,mp3,png_pipe,jpeg_pipe",
+        "-select_streams",
+        "0",
+        "-show_packets",
+        "-show_entries",
+        "packet=pts,dts,duration,flags",
+        "-of",
+        "compact=p=0",
+        "-fd",
+        "4",
+        "-i",
+        "fd:"
+      ],
+      "sha256": "897422f0ade2a44c4f04e6c79dbb72f414f0b2f234d16313743d3ffed7b86f89",
+      "digest_seconds": 61.18132608401356,
+      "index_seconds": 6.684644875000231,
+      "frames": 163800,
+      "step": 3000
+    }
+  },
+  {
+    "trial": 2,
+    "tom": {
+      "seconds": 66.01444825000362,
+      "digest_and_dispatch_seconds": 59.12977887497982,
+      "index_through_publication_seconds": 6.7655952910427,
+      "probe_seconds": 6.600400207971688,
+      "probes": [
+        {
+          "argv": [
+            "/opt/homebrew/Cellar/ffmpeg/9.0.1_1/bin/ffprobe",
+            "-v",
+            "error",
+            "-protocol_whitelist",
+            "fd",
+            "-format_whitelist",
+            "mov,matroska,wav,flac,mp3,png_pipe,jpeg_pipe",
+            "-select_streams",
+            "0",
+            "-show_streams",
+            "-show_format",
+            "-show_program_version",
+            "-show_entries",
+            "program_version=version:format=format_name:stream=index,codec_name,codec_type,time_base,start_pts,duration_ts,avg_frame_rate,has_b_frames,nb_frames,width,height,pix_fmt,color_primaries,color_transfer,color_space,color_range,sample_rate,channels,channel_layout,bits_per_raw_sample:stream_side_data=rotation",
+            "-of",
+            "json=compact=1",
+            "-fd",
+            "10",
+            "-i",
+            "fd:"
+          ],
+          "begin": 518702.235627416,
+          "end": 518702.3547015,
+          "code": 0
+        },
+        {
+          "argv": [
+            "/opt/homebrew/Cellar/ffmpeg/9.0.1_1/bin/ffprobe",
+            "-v",
+            "error",
+            "-protocol_whitelist",
+            "fd",
+            "-format_whitelist",
+            "mov,matroska,wav,flac,mp3,png_pipe,jpeg_pipe",
+            "-select_streams",
+            "0",
+            "-show_packets",
+            "-show_entries",
+            "packet=pts,dts,duration,flags",
+            "-of",
+            "compact=p=0",
+            "-fd",
+            "10",
+            "-i",
+            "fd:"
+          ],
+          "begin": 518702.397088,
+          "end": 518708.997488208,
+          "code": 0
+        }
+      ],
+      "asset": {
+        "evidence": {
+          "channel": null,
+          "container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "container_sha256": [
+            137,
+            116,
+            34,
+            240,
+            173,
+            226,
+            164,
+            76,
+            79,
+            4,
+            230,
+            199,
+            157,
+            187,
+            114,
+            244,
+            20,
+            240,
+            178,
+            242,
+            52,
+            209,
+            99,
+            19,
+            116,
+            61,
+            63,
+            254,
+            215,
+            184,
+            111,
+            137
+          ],
+          "implementation": "ffprobe-cli-v1/9.0.1",
+          "interpretation": "source display timestamps",
+          "provider": "tom.ffmpeg.original",
+          "role": null,
+          "stream": {
+            "channel_count": null,
+            "channel_layout": null,
+            "codec": "h264",
+            "source_start": [
+              0,
+              1
+            ],
+            "stream": 0,
+            "time_base": [
+              1,
+              90000
+            ]
+          }
+        },
+        "key": "edddc939fa2a7fca5e8f3a23d9f09eed:d1269887769a2becb3f6fd98764e41ec@1",
+        "signal": {
+          "visual": {
+            "color_primaries": "bt709",
+            "color_range": "tv",
+            "color_space": "bt709",
+            "color_transfer": "bt709",
+            "constant_rate": [
+              30,
+              1
+            ],
+            "duration": [
+              5460,
+              1
+            ],
+            "frames": 163800,
+            "height": 2160,
+            "index_sha256": [
+              184,
+              158,
+              172,
+              245,
+              236,
+              12,
+              95,
+              73,
+              194,
+              92,
+              17,
+              153,
+              73,
+              30,
+              142,
+              181,
+              28,
+              228,
+              76,
+              124,
+              48,
+              71,
+              230,
+              249,
+              69,
+              176,
+              99,
+              9,
+              100,
+              72,
+              6,
+              8
+            ],
+            "pixel_format": "yuv420p",
+            "rotation": 0,
+            "width": 3840
+          }
+        },
+        "source_bytes": 20748613984
+      }
+    },
+    "direct": {
+      "digest_argv": [
+        "shasum",
+        "-a",
+        "256",
+        "/private/tmp/tom-pme-dev-20261211/runs/source-pairs-final/resources/uhd30.mp4"
+      ],
+      "packet_argv": [
+        "/private/tmp/tom-pme-dev-20261211/runs/source-pairs-final/timed-ffprobe",
+        "-v",
+        "error",
+        "-protocol_whitelist",
+        "fd",
+        "-format_whitelist",
+        "mov,matroska,wav,flac,mp3,png_pipe,jpeg_pipe",
+        "-select_streams",
+        "0",
+        "-show_packets",
+        "-show_entries",
+        "packet=pts,dts,duration,flags",
+        "-of",
+        "compact=p=0",
+        "-fd",
+        "4",
+        "-i",
+        "fd:"
+      ],
+      "sha256": "897422f0ade2a44c4f04e6c79dbb72f414f0b2f234d16313743d3ffed7b86f89",
+      "digest_seconds": 61.60883899999317,
+      "index_seconds": 6.7216856249724515,
+      "frames": 163800,
+      "step": 3000
+    }
+  }
+]
