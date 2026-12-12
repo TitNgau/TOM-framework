@@ -1,0 +1,2809 @@
+[
+  {
+    "at_seconds": 0.004308500036131591,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 917504,
+        "cpu_pct": 0.0
+      }
+    ],
+    "output_paths": {
+      "files": [],
+      "logical": 0,
+      "allocated": 0
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 49,
+      "Tiler Utilization %": 49,
+      "In use system memory": 666435584,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 0.5571296660345979,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 587087872,
+        "cpu_pct": 55.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 1048624,
+          "allocated": 1052672
+        }
+      ],
+      "logical": 1048624,
+      "allocated": 1052672
+    }
+  },
+  {
+    "at_seconds": 1.0940084580215625,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 637583360,
+        "cpu_pct": 93.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 3932208,
+          "allocated": 4722688
+        }
+      ],
+      "logical": 3932208,
+      "allocated": 4722688
+    }
+  },
+  {
+    "at_seconds": 1.6301947080064565,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 640434176,
+        "cpu_pct": 100.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 6815792,
+          "allocated": 6819840
+        }
+      ],
+      "logical": 6815792,
+      "allocated": 6819840
+    }
+  },
+  {
+    "at_seconds": 2.1755080410512164,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 643825664,
+        "cpu_pct": 102.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 9699376,
+          "allocated": 9965568
+        }
+      ],
+      "logical": 9699376,
+      "allocated": 9965568
+    }
+  },
+  {
+    "at_seconds": 2.7234593750326894,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 648331264,
+        "cpu_pct": 101.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 12582960,
+          "allocated": 13111296
+        }
+      ],
+      "logical": 12582960,
+      "allocated": 13111296
+    }
+  },
+  {
+    "at_seconds": 3.266640665999148,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 664928256,
+        "cpu_pct": 94.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 15466544,
+          "allocated": 16257024
+        }
+      ],
+      "logical": 15466544,
+      "allocated": 16257024
+    }
+  },
+  {
+    "at_seconds": 3.8110590830328874,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 668254208,
+        "cpu_pct": 96.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 18612272,
+          "allocated": 19402752
+        }
+      ],
+      "logical": 18612272,
+      "allocated": 19402752
+    }
+  },
+  {
+    "at_seconds": 4.350136166031007,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 670760960,
+        "cpu_pct": 98.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 21495856,
+          "allocated": 21499904
+        }
+      ],
+      "logical": 21495856,
+      "allocated": 21499904
+    }
+  },
+  {
+    "at_seconds": 4.897119333036244,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 672612352,
+        "cpu_pct": 96.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 24379440,
+          "allocated": 24645632
+        }
+      ],
+      "logical": 24379440,
+      "allocated": 24645632
+    }
+  },
+  {
+    "at_seconds": 5.444704083027318,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 675840000,
+        "cpu_pct": 96.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 27263024,
+          "allocated": 27791360
+        }
+      ],
+      "logical": 27263024,
+      "allocated": 27791360
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 49,
+      "Tiler Utilization %": 49,
+      "In use system memory": 666435584,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 6.02013508300297,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 680411136,
+        "cpu_pct": 98.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 30146608,
+          "allocated": 30937088
+        }
+      ],
+      "logical": 30146608,
+      "allocated": 30937088
+    }
+  },
+  {
+    "at_seconds": 6.558267958054785,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 696090624,
+        "cpu_pct": 96.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 33292336,
+          "allocated": 34082816
+        }
+      ],
+      "logical": 33292336,
+      "allocated": 34082816
+    }
+  },
+  {
+    "at_seconds": 7.102294791024178,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 698269696,
+        "cpu_pct": 99.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 36175920,
+          "allocated": 36179968
+        }
+      ],
+      "logical": 36175920,
+      "allocated": 36179968
+    }
+  },
+  {
+    "at_seconds": 7.646437625051476,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 700891136,
+        "cpu_pct": 96.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 39059504,
+          "allocated": 39325696
+        }
+      ],
+      "logical": 39059504,
+      "allocated": 39325696
+    }
+  },
+  {
+    "at_seconds": 8.190490583016071,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 702513152,
+        "cpu_pct": 99.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 41943088,
+          "allocated": 42471424
+        }
+      ],
+      "logical": 41943088,
+      "allocated": 42471424
+    }
+  },
+  {
+    "at_seconds": 8.730677916028071,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 706199552,
+        "cpu_pct": 101.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 44826672,
+          "allocated": 45617152
+        }
+      ],
+      "logical": 44826672,
+      "allocated": 45617152
+    }
+  },
+  {
+    "at_seconds": 9.278013625007588,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 708526080,
+        "cpu_pct": 96.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 47710256,
+          "allocated": 47714304
+        }
+      ],
+      "logical": 47710256,
+      "allocated": 47714304
+    }
+  },
+  {
+    "at_seconds": 9.824609458039049,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 711393280,
+        "cpu_pct": 99.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 50593840,
+          "allocated": 50860032
+        }
+      ],
+      "logical": 50593840,
+      "allocated": 50860032
+    }
+  },
+  {
+    "at_seconds": 10.367653125023935,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 714997760,
+        "cpu_pct": 100.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 53477424,
+          "allocated": 54005760
+        }
+      ],
+      "logical": 53477424,
+      "allocated": 54005760
+    }
+  },
+  {
+    "at_seconds": 10.913246000010986,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 717258752,
+        "cpu_pct": 95.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 56361008,
+          "allocated": 57151488
+        }
+      ],
+      "logical": 56361008,
+      "allocated": 57151488
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 48,
+      "Tiler Utilization %": 48,
+      "In use system memory": 619020288,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 11.486008916050196,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 722059264,
+        "cpu_pct": 98.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 59506736,
+          "allocated": 60297216
+        }
+      ],
+      "logical": 59506736,
+      "allocated": 60297216
+    }
+  },
+  {
+    "at_seconds": 12.023348583024926,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 725467136,
+        "cpu_pct": 97.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 62390320,
+          "allocated": 62394368
+        }
+      ],
+      "logical": 62390320,
+      "allocated": 62394368
+    }
+  },
+  {
+    "at_seconds": 12.567815540998708,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 730742784,
+        "cpu_pct": 96.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 65273904,
+          "allocated": 65540096
+        }
+      ],
+      "logical": 65273904,
+      "allocated": 65540096
+    }
+  },
+  {
+    "at_seconds": 13.110928000009153,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 733806592,
+        "cpu_pct": 101.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 68419632,
+          "allocated": 84414464
+        }
+      ],
+      "logical": 68419632,
+      "allocated": 84414464
+    }
+  },
+  {
+    "at_seconds": 13.658302541007288,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 735428608,
+        "cpu_pct": 98.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 71303216,
+          "allocated": 84414464
+        }
+      ],
+      "logical": 71303216,
+      "allocated": 84414464
+    }
+  },
+  {
+    "at_seconds": 14.205320541048422,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 740311040,
+        "cpu_pct": 99.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 74186800,
+          "allocated": 84414464
+        }
+      ],
+      "logical": 74186800,
+      "allocated": 84414464
+    }
+  },
+  {
+    "at_seconds": 14.742784500005655,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 744570880,
+        "cpu_pct": 102.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 77070384,
+          "allocated": 84414464
+        }
+      ],
+      "logical": 77070384,
+      "allocated": 84414464
+    }
+  },
+  {
+    "at_seconds": 15.283017541049048,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 748503040,
+        "cpu_pct": 100.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 79953968,
+          "allocated": 84414464
+        }
+      ],
+      "logical": 79953968,
+      "allocated": 84414464
+    }
+  },
+  {
+    "at_seconds": 15.825816500000656,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 752680960,
+        "cpu_pct": 98.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 82837552,
+          "allocated": 84414464
+        }
+      ],
+      "logical": 82837552,
+      "allocated": 84414464
+    }
+  },
+  {
+    "at_seconds": 16.375125291000586,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 754204672,
+        "cpu_pct": 97.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 85721136,
+          "allocated": 101191680
+        }
+      ],
+      "logical": 85721136,
+      "allocated": 101191680
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 48,
+      "Tiler Utilization %": 48,
+      "In use system memory": 642695168,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 16.945831375021953,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 757743616,
+        "cpu_pct": 90.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 88604720,
+          "allocated": 101191680
+        }
+      ],
+      "logical": 88604720,
+      "allocated": 101191680
+    }
+  },
+  {
+    "at_seconds": 17.490814750024583,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 761446400,
+        "cpu_pct": 99.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 91750448,
+          "allocated": 101191680
+        }
+      ],
+      "logical": 91750448,
+      "allocated": 101191680
+    }
+  },
+  {
+    "at_seconds": 18.034027958055958,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 764723200,
+        "cpu_pct": 93.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 94371888,
+          "allocated": 101191680
+        }
+      ],
+      "logical": 94371888,
+      "allocated": 101191680
+    }
+  },
+  {
+    "at_seconds": 18.56830829102546,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 767950848,
+        "cpu_pct": 100.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 97255472,
+          "allocated": 101191680
+        }
+      ],
+      "logical": 97255472,
+      "allocated": 101191680
+    }
+  },
+  {
+    "at_seconds": 19.11314020800637,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 772767744,
+        "cpu_pct": 97.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 100139056,
+          "allocated": 101191680
+        }
+      ],
+      "logical": 100139056,
+      "allocated": 101191680
+    }
+  },
+  {
+    "at_seconds": 19.659095041046385,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 775831552,
+        "cpu_pct": 95.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 103284784,
+          "allocated": 117968896
+        }
+      ],
+      "logical": 103284784,
+      "allocated": 117968896
+    }
+  },
+  {
+    "at_seconds": 20.20382450002944,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 779632640,
+        "cpu_pct": 97.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 106168368,
+          "allocated": 117968896
+        }
+      ],
+      "logical": 106168368,
+      "allocated": 117968896
+    }
+  },
+  {
+    "at_seconds": 20.740942291042302,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 782106624,
+        "cpu_pct": 95.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 109051952,
+          "allocated": 117968896
+        }
+      ],
+      "logical": 109051952,
+      "allocated": 117968896
+    }
+  },
+  {
+    "at_seconds": 21.288421916018706,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 786743296,
+        "cpu_pct": 97.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 112197680,
+          "allocated": 117968896
+        }
+      ],
+      "logical": 112197680,
+      "allocated": 117968896
+    }
+  },
+  {
+    "at_seconds": 21.83599300001515,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 787791872,
+        "cpu_pct": 97.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 114819120,
+          "allocated": 117968896
+        }
+      ],
+      "logical": 114819120,
+      "allocated": 117968896
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 48,
+      "Tiler Utilization %": 48,
+      "In use system memory": 619020288,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 22.4110104580177,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 793165824,
+        "cpu_pct": 96.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 117702704,
+          "allocated": 117968896
+        }
+      ],
+      "logical": 117702704,
+      "allocated": 117968896
+    }
+  },
+  {
+    "at_seconds": 22.943900208047125,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 796164096,
+        "cpu_pct": 93.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 120586288,
+          "allocated": 134746112
+        }
+      ],
+      "logical": 120586288,
+      "allocated": 134746112
+    }
+  },
+  {
+    "at_seconds": 23.487766208010726,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 799866880,
+        "cpu_pct": 101.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 123469872,
+          "allocated": 134746112
+        }
+      ],
+      "logical": 123469872,
+      "allocated": 134746112
+    }
+  },
+  {
+    "at_seconds": 24.026488000003155,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 802160640,
+        "cpu_pct": 91.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 126615600,
+          "allocated": 134746112
+        }
+      ],
+      "logical": 126615600,
+      "allocated": 134746112
+    }
+  },
+  {
+    "at_seconds": 24.57398975000251,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 805158912,
+        "cpu_pct": 101.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 129499184,
+          "allocated": 134746112
+        }
+      ],
+      "logical": 129499184,
+      "allocated": 134746112
+    }
+  },
+  {
+    "at_seconds": 25.11488529102644,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 808173568,
+        "cpu_pct": 100.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 132382768,
+          "allocated": 134746112
+        }
+      ],
+      "logical": 132382768,
+      "allocated": 134746112
+    }
+  },
+  {
+    "at_seconds": 25.651401750044897,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 813039616,
+        "cpu_pct": 98.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 135266352,
+          "allocated": 151523328
+        }
+      ],
+      "logical": 135266352,
+      "allocated": 151523328
+    }
+  },
+  {
+    "at_seconds": 26.196214958035853,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 814579712,
+        "cpu_pct": 96.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 138412080,
+          "allocated": 151523328
+        }
+      ],
+      "logical": 138412080,
+      "allocated": 151523328
+    }
+  },
+  {
+    "at_seconds": 26.74236816604389,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 816365568,
+        "cpu_pct": 100.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 141033520,
+          "allocated": 151523328
+        }
+      ],
+      "logical": 141033520,
+      "allocated": 151523328
+    }
+  },
+  {
+    "at_seconds": 27.289398375025485,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 819920896,
+        "cpu_pct": 99.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 143917104,
+          "allocated": 151523328
+        }
+      ],
+      "logical": 143917104,
+      "allocated": 151523328
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 49,
+      "Tiler Utilization %": 49,
+      "In use system memory": 619020288,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 27.859152708027977,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 823115776,
+        "cpu_pct": 94.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 147062832,
+          "allocated": 151523328
+        }
+      ],
+      "logical": 147062832,
+      "allocated": 151523328
+    }
+  },
+  {
+    "at_seconds": 28.403318333032075,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 826589184,
+        "cpu_pct": 96.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 149684272,
+          "allocated": 151523328
+        }
+      ],
+      "logical": 149684272,
+      "allocated": 151523328
+    }
+  },
+  {
+    "at_seconds": 28.9452774579986,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 830488576,
+        "cpu_pct": 97.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 152830000,
+          "allocated": 168300544
+        }
+      ],
+      "logical": 152830000,
+      "allocated": 168300544
+    }
+  },
+  {
+    "at_seconds": 29.484199166006874,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 834093056,
+        "cpu_pct": 103.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 155713584,
+          "allocated": 168300544
+        }
+      ],
+      "logical": 155713584,
+      "allocated": 168300544
+    }
+  },
+  {
+    "at_seconds": 30.02975200000219,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 837533696,
+        "cpu_pct": 98.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 158597168,
+          "allocated": 168300544
+        }
+      ],
+      "logical": 158597168,
+      "allocated": 168300544
+    }
+  },
+  {
+    "at_seconds": 30.578705041029025,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 839237632,
+        "cpu_pct": 95.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 161480752,
+          "allocated": 168300544
+        }
+      ],
+      "logical": 161480752,
+      "allocated": 168300544
+    }
+  },
+  {
+    "at_seconds": 31.125849333009683,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 841318400,
+        "cpu_pct": 101.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 164364336,
+          "allocated": 168300544
+        }
+      ],
+      "logical": 164364336,
+      "allocated": 168300544
+    }
+  },
+  {
+    "at_seconds": 31.6699405410327,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 846348288,
+        "cpu_pct": 100.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 167247920,
+          "allocated": 168300544
+        }
+      ],
+      "logical": 167247920,
+      "allocated": 168300544
+    }
+  },
+  {
+    "at_seconds": 32.21851062501082,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 851116032,
+        "cpu_pct": 98.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 170393648,
+          "allocated": 185077760
+        }
+      ],
+      "logical": 170393648,
+      "allocated": 185077760
+    }
+  },
+  {
+    "at_seconds": 32.76476208301028,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 853082112,
+        "cpu_pct": 95.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 173277232,
+          "allocated": 185077760
+        }
+      ],
+      "logical": 173277232,
+      "allocated": 185077760
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 48,
+      "Tiler Utilization %": 49,
+      "In use system memory": 605945856,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 33.33486741600791,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 857096192,
+        "cpu_pct": 95.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 176422960,
+          "allocated": 185077760
+        }
+      ],
+      "logical": 176422960,
+      "allocated": 185077760
+    }
+  },
+  {
+    "at_seconds": 33.87847129104193,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 860258304,
+        "cpu_pct": 99.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 179306544,
+          "allocated": 185077760
+        }
+      ],
+      "logical": 179306544,
+      "allocated": 185077760
+    }
+  },
+  {
+    "at_seconds": 34.42264304100536,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 863830016,
+        "cpu_pct": 101.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 182190128,
+          "allocated": 185077760
+        }
+      ],
+      "logical": 182190128,
+      "allocated": 185077760
+    }
+  },
+  {
+    "at_seconds": 34.959946916031186,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 866353152,
+        "cpu_pct": 102.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 184811568,
+          "allocated": 185077760
+        }
+      ],
+      "logical": 184811568,
+      "allocated": 185077760
+    }
+  },
+  {
+    "at_seconds": 35.50480283302022,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 868270080,
+        "cpu_pct": 102.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 187695152,
+          "allocated": 201854976
+        }
+      ],
+      "logical": 187695152,
+      "allocated": 201854976
+    }
+  },
+  {
+    "at_seconds": 36.04829133301973,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 872333312,
+        "cpu_pct": 94.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 190578736,
+          "allocated": 201854976
+        }
+      ],
+      "logical": 190578736,
+      "allocated": 201854976
+    }
+  },
+  {
+    "at_seconds": 36.5942949160235,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 876232704,
+        "cpu_pct": 99.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 193462320,
+          "allocated": 201854976
+        }
+      ],
+      "logical": 193462320,
+      "allocated": 201854976
+    }
+  },
+  {
+    "at_seconds": 37.132459125015885,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 880345088,
+        "cpu_pct": 104.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 196345904,
+          "allocated": 201854976
+        }
+      ],
+      "logical": 196345904,
+      "allocated": 201854976
+    }
+  },
+  {
+    "at_seconds": 37.67306375002954,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 883179520,
+        "cpu_pct": 100.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 199229488,
+          "allocated": 201854976
+        }
+      ],
+      "logical": 199229488,
+      "allocated": 201854976
+    }
+  },
+  {
+    "at_seconds": 38.22203308303142,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 888340480,
+        "cpu_pct": 102.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 202375216,
+          "allocated": 218632192
+        }
+      ],
+      "logical": 202375216,
+      "allocated": 218632192
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 49,
+      "Tiler Utilization %": 49,
+      "In use system memory": 627736576,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 38.79436300002271,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 892387328,
+        "cpu_pct": 97.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 205520944,
+          "allocated": 218632192
+        }
+      ],
+      "logical": 205520944,
+      "allocated": 218632192
+    }
+  },
+  {
+    "at_seconds": 39.33886220800923,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 895975424,
+        "cpu_pct": 97.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 208404528,
+          "allocated": 218632192
+        }
+      ],
+      "logical": 208404528,
+      "allocated": 218632192
+    }
+  },
+  {
+    "at_seconds": 39.88330270803999,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 899858432,
+        "cpu_pct": 96.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 211288112,
+          "allocated": 218632192
+        }
+      ],
+      "logical": 211288112,
+      "allocated": 218632192
+    }
+  },
+  {
+    "at_seconds": 40.42901866603643,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 903823360,
+        "cpu_pct": 97.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 214171696,
+          "allocated": 218632192
+        }
+      ],
+      "logical": 214171696,
+      "allocated": 218632192
+    }
+  },
+  {
+    "at_seconds": 40.97501358302543,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 909836288,
+        "cpu_pct": 99.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 217055280,
+          "allocated": 218632192
+        }
+      ],
+      "logical": 217055280,
+      "allocated": 218632192
+    }
+  },
+  {
+    "at_seconds": 41.513395708054304,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 912490496,
+        "cpu_pct": 96.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 219676720,
+          "allocated": 235409408
+        }
+      ],
+      "logical": 219676720,
+      "allocated": 235409408
+    }
+  },
+  {
+    "at_seconds": 42.055289250041824,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 915095552,
+        "cpu_pct": 99.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 222822448,
+          "allocated": 235409408
+        }
+      ],
+      "logical": 222822448,
+      "allocated": 235409408
+    }
+  },
+  {
+    "at_seconds": 42.590695166029036,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 916127744,
+        "cpu_pct": 96.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 225706032,
+          "allocated": 235409408
+        }
+      ],
+      "logical": 225706032,
+      "allocated": 235409408
+    }
+  },
+  {
+    "at_seconds": 43.135981625004206,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 920027136,
+        "cpu_pct": 92.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 228589616,
+          "allocated": 235409408
+        }
+      ],
+      "logical": 228589616,
+      "allocated": 235409408
+    }
+  },
+  {
+    "at_seconds": 43.68328358302824,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 923664384,
+        "cpu_pct": 99.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 231211056,
+          "allocated": 235409408
+        }
+      ],
+      "logical": 231211056,
+      "allocated": 235409408
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 48,
+      "Tiler Utilization %": 49,
+      "In use system memory": 623427584,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 44.25733875000151,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 926613504,
+        "cpu_pct": 99.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 234356784,
+          "allocated": 235409408
+        }
+      ],
+      "logical": 234356784,
+      "allocated": 235409408
+    }
+  },
+  {
+    "at_seconds": 44.79969070805237,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 931430400,
+        "cpu_pct": 96.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 237240368,
+          "allocated": 252186624
+        }
+      ],
+      "logical": 237240368,
+      "allocated": 252186624
+    }
+  },
+  {
+    "at_seconds": 45.346354125009384,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 933494784,
+        "cpu_pct": 98.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 240386096,
+          "allocated": 252186624
+        }
+      ],
+      "logical": 240386096,
+      "allocated": 252186624
+    }
+  },
+  {
+    "at_seconds": 45.892534958024044,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 934903808,
+        "cpu_pct": 103.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 243269680,
+          "allocated": 252186624
+        }
+      ],
+      "logical": 243269680,
+      "allocated": 252186624
+    }
+  },
+  {
+    "at_seconds": 46.4365176249994,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 938917888,
+        "cpu_pct": 94.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 246415408,
+          "allocated": 252186624
+        }
+      ],
+      "logical": 246415408,
+      "allocated": 252186624
+    }
+  },
+  {
+    "at_seconds": 46.985324000008404,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 941621248,
+        "cpu_pct": 97.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 249036848,
+          "allocated": 252186624
+        }
+      ],
+      "logical": 249036848,
+      "allocated": 252186624
+    }
+  },
+  {
+    "at_seconds": 47.53068862500368,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 943603712,
+        "cpu_pct": 99.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 251920432,
+          "allocated": 252186624
+        }
+      ],
+      "logical": 251920432,
+      "allocated": 252186624
+    }
+  },
+  {
+    "at_seconds": 48.06651441601571,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 946438144,
+        "cpu_pct": 96.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 254804016,
+          "allocated": 268963840
+        }
+      ],
+      "logical": 254804016,
+      "allocated": 268963840
+    }
+  },
+  {
+    "at_seconds": 48.61614112503594,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 951107584,
+        "cpu_pct": 103.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 257687600,
+          "allocated": 268963840
+        }
+      ],
+      "logical": 257687600,
+      "allocated": 268963840
+    }
+  },
+  {
+    "at_seconds": 49.16472245805198,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 954531840,
+        "cpu_pct": 98.8
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 260571184,
+          "allocated": 268963840
+        }
+      ],
+      "logical": 260571184,
+      "allocated": 268963840
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 48,
+      "Tiler Utilization %": 49,
+      "In use system memory": 619036672,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 49.7332557910122,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 957317120,
+        "cpu_pct": 91.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 263716912,
+          "allocated": 268963840
+        }
+      ],
+      "logical": 263716912,
+      "allocated": 268963840
+    }
+  },
+  {
+    "at_seconds": 50.274768083007075,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 959676416,
+        "cpu_pct": 97.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 266600496,
+          "allocated": 268963840
+        }
+      ],
+      "logical": 266600496,
+      "allocated": 268963840
+    }
+  },
+  {
+    "at_seconds": 50.82021029101452,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 962904064,
+        "cpu_pct": 98.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 269484080,
+          "allocated": 285741056
+        }
+      ],
+      "logical": 269484080,
+      "allocated": 285741056
+    }
+  },
+  {
+    "at_seconds": 51.36511283303844,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 967606272,
+        "cpu_pct": 99.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 272629808,
+          "allocated": 285741056
+        }
+      ],
+      "logical": 272629808,
+      "allocated": 285741056
+    }
+  },
+  {
+    "at_seconds": 51.91009129100712,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 970637312,
+        "cpu_pct": 104.3
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 275513392,
+          "allocated": 285741056
+        }
+      ],
+      "logical": 275513392,
+      "allocated": 285741056
+    }
+  },
+  {
+    "at_seconds": 52.447298416052945,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 974553088,
+        "cpu_pct": 100.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 278396976,
+          "allocated": 285741056
+        }
+      ],
+      "logical": 278396976,
+      "allocated": 285741056
+    }
+  },
+  {
+    "at_seconds": 52.99217495805351,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 979697664,
+        "cpu_pct": 97.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 281018416,
+          "allocated": 285741056
+        }
+      ],
+      "logical": 281018416,
+      "allocated": 285741056
+    }
+  },
+  {
+    "at_seconds": 53.53755058301613,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 983072768,
+        "cpu_pct": 102.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 284164144,
+          "allocated": 285741056
+        }
+      ],
+      "logical": 284164144,
+      "allocated": 285741056
+    }
+  },
+  {
+    "at_seconds": 54.08343987504486,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 988823552,
+        "cpu_pct": 95.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 287047728,
+          "allocated": 302518272
+        }
+      ],
+      "logical": 287047728,
+      "allocated": 302518272
+    }
+  },
+  {
+    "at_seconds": 54.627202875039075,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 989888512,
+        "cpu_pct": 99.4
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 289931312,
+          "allocated": 302518272
+        }
+      ],
+      "logical": 289931312,
+      "allocated": 302518272
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 48,
+      "Tiler Utilization %": 48,
+      "In use system memory": 614776832,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 55.19839483301621,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1006583808,
+        "cpu_pct": 94.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 293077040,
+          "allocated": 302518272
+        }
+      ],
+      "logical": 293077040,
+      "allocated": 302518272
+    }
+  },
+  {
+    "at_seconds": 55.74910625000484,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1009598464,
+        "cpu_pct": 95.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 295698480,
+          "allocated": 302518272
+        }
+      ],
+      "logical": 295698480,
+      "allocated": 302518272
+    }
+  },
+  {
+    "at_seconds": 56.292709916015156,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1000226816,
+        "cpu_pct": 97.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 298582064,
+          "allocated": 302518272
+        }
+      ],
+      "logical": 298582064,
+      "allocated": 302518272
+    }
+  },
+  {
+    "at_seconds": 56.82749783300096,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1000849408,
+        "cpu_pct": 96.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 301465648,
+          "allocated": 302518272
+        }
+      ],
+      "logical": 301465648,
+      "allocated": 302518272
+    }
+  },
+  {
+    "at_seconds": 57.37275604100432,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1004175360,
+        "cpu_pct": 97.7
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 304349232,
+          "allocated": 319295488
+        }
+      ],
+      "logical": 304349232,
+      "allocated": 319295488
+    }
+  },
+  {
+    "at_seconds": 57.91639716603095,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1007271936,
+        "cpu_pct": 100.6
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 307232816,
+          "allocated": 319295488
+        }
+      ],
+      "logical": 307232816,
+      "allocated": 319295488
+    }
+  },
+  {
+    "at_seconds": 58.452354125038255,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1010450432,
+        "cpu_pct": 100.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 310378544,
+          "allocated": 319295488
+        }
+      ],
+      "logical": 310378544,
+      "allocated": 319295488
+    }
+  },
+  {
+    "at_seconds": 58.99621966603445,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1012875264,
+        "cpu_pct": 98.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 313262128,
+          "allocated": 319295488
+        }
+      ],
+      "logical": 313262128,
+      "allocated": 319295488
+    }
+  },
+  {
+    "at_seconds": 59.54172658303287,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1014415360,
+        "cpu_pct": 102.9
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 316145712,
+          "allocated": 319295488
+        }
+      ],
+      "logical": 316145712,
+      "allocated": 319295488
+    }
+  },
+  {
+    "at_seconds": 60.0870531660039,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1017561088,
+        "cpu_pct": 97.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 319029296,
+          "allocated": 319295488
+        }
+      ],
+      "logical": 319029296,
+      "allocated": 319295488
+    },
+    "system_gpu": {
+      "Device Utilization %": 49,
+      "Renderer Utilization %": 49,
+      "Tiler Utilization %": 49,
+      "In use system memory": 645300224,
+      "In use system memory (driver)": 0
+    }
+  },
+  {
+    "at_seconds": 60.664380125002936,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1021362176,
+        "cpu_pct": 99.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 321912880,
+          "allocated": 336072704
+        }
+      ],
+      "logical": 321912880,
+      "allocated": 336072704
+    }
+  },
+  {
+    "at_seconds": 61.207623500027694,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1026310144,
+        "cpu_pct": 102.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 325058608,
+          "allocated": 336072704
+        }
+      ],
+      "logical": 325058608,
+      "allocated": 336072704
+    }
+  },
+  {
+    "at_seconds": 61.75024041603319,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1028882432,
+        "cpu_pct": 96.1
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 327680048,
+          "allocated": 336072704
+        }
+      ],
+      "logical": 327680048,
+      "allocated": 336072704
+    }
+  },
+  {
+    "at_seconds": 62.28547391603934,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1031651328,
+        "cpu_pct": 103.0
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 330825776,
+          "allocated": 336072704
+        }
+      ],
+      "logical": 330825776,
+      "allocated": 336072704
+    }
+  },
+  {
+    "at_seconds": 62.83044508303283,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1033355264,
+        "cpu_pct": 99.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 333709360,
+          "allocated": 336072704
+        }
+      ],
+      "logical": 333709360,
+      "allocated": 336072704
+    }
+  },
+  {
+    "at_seconds": 63.3758247080259,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1035681792,
+        "cpu_pct": 95.5
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 336592944,
+          "allocated": 352849920
+        }
+      ],
+      "logical": 336592944,
+      "allocated": 352849920
+    }
+  },
+  {
+    "at_seconds": 63.9193102500285,
+    "tree": [
+      {
+        "pid": 99667,
+        "parent_pid": 96602,
+        "rss_bytes": 1457700864,
+        "cpu_pct": 47.2
+      }
+    ],
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 338690096,
+          "allocated": 352849920
+        }
+      ],
+      "logical": 338690096,
+      "allocated": 352849920
+    }
+  },
+  {
+    "at_seconds": 64.00709000002826,
+    "output_paths": {
+      "files": [
+        {
+          "name": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock/matrix-2160p60-2-0/reference.mp4",
+          "role": "output",
+          "logical": 339797194,
+          "allocated": 352849920
+        }
+      ],
+      "logical": 339797194,
+      "allocated": 352849920
+    },
+    "finalized": true
+  }
+]

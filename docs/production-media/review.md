@@ -12,7 +12,7 @@
 | 交互与代理 | 编辑 P95 0.46 ms，重型项目保存／重开约 0.832／0.735 秒，1000 次代理定位 P95 62.88 ms。最终复测独立消费 18,000 帧，零丢帧、1 帧迟到 | [控制面](../../evidence/production-media/pme-5/authority/) · [实播](../../evidence/production-media/pme-5/preview-final-clock/) |
 | 任务故障与资源 | 实测额度、控制面响应、取消、超时、硬终止、工程重开、幂等发布和独立卷空间耗尽 | [任务原始证据](../../evidence/production-media/pme-5/lifecycle/) |
 | 性能不倒退 | 三项五分钟测试均完成五轮正式隔离配对。中位吞吐分别达 WordCut 2.0.12 的 100.32%、103.75%、107.34%。保留性能倒退首组、修复复测与独立质量证据 | [WordCut 2.0.12 对照](wordcut-baseline.md) |
-| 既有回归 | 38 项常规、使用真 Chromium 的选配取消及持续执行选配通过。记录两次临时依赖不完整和修复 | [回归日志](../../evidence/production-media/pme-5/regression/) |
+| 既有回归 | 最终构建 38 项常规、真 Chromium 取消和连续处理两项选配全部通过，Core Audio 构建通过 | [回归日志](../../evidence/production-media/pme-5/regression/) |
 
 [公共接口与版本](public-contract.md) · [性能门槛](performance-gates.md) · [性能实测](performance-results.md) · [复现脚本](reproduction.md) · [问题登记](issues.md)
 
@@ -24,8 +24,8 @@
 | --- | --- | --- |
 | 源格式与精度 | CFR、分数帧率、VFR、B 帧、编辑列表、HEVC、ProRes 和摄制片段的随机读取。S16/S24/S32/F32 保留原有回归，核验压缩源中的音轨、PCM24 右声道以及 F32 长时输出 | 按实际 Provider 的容器与编码能力。VFR 已核验取帧，首次实时预览适配器采用 CFR |
 | 内容合成 | 任意角度、裁切、缩放、透明图片、基础渐变、图层和兼容音画输出。实际验证保存重开、修改配置版本及绑定交换 | 已测 Apple M2 平台 SDR，独立适配器可声明其他配置与格式。复合状态与变速位置的实时刷新逐项确认 |
-| 文件编码 | H.264、HEVC、ProRes、FFV1、AAC、MP3、F32 WAV 和示例 FLAC 有实际输出 | 1080p／UHD、单双层、30／60 fps 八种命令已冒烟。完整配对与生产规模证据分开登记 |
+| 文件编码 | H.264、HEVC、ProRes、FFV1、AAC、MP3、F32 WAV 和示例 FLAC 有实际输出 | 1080p／UHD、单双层、30／60 fps 八种场景均完成 60 秒三轮配对。超长对照使用实际 90 分 48 秒及 11 分钟的完整源 |
 | 音频连续处理 | 独立轨时间对齐、静态／时变增益、逐轨左右路由、有界处理和保存重开 | PCM16 快速路径需匹配采样时格，其他配置由参考后端处理。VST3 和实时设备链待逐项接入 |
 | 调度和保存 | 输入固定、可预算的并行额度、版本检查、输出原子发布、取消及清理、物理盘满和异常重开 | 宿主资源政策独立配置，系统 GPU 指标含其他应用，专用编解码器使用量未按进程归因 |
 
-[格式和版本](public-contract.md) · [八项脚本验证](../../evidence/production-media/pme-4/matrix-smoke/)
+[格式和版本](public-contract.md) · [八种场景正式配对](../../evidence/production-media/pme-4/matrix-final-three-pairs/)

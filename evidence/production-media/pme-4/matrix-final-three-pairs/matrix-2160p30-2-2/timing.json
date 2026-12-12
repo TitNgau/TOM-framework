@@ -1,0 +1,7 @@
+{
+  "seconds": 32.36616054101614,
+  "direct_seconds": 32.23502816702239,
+  "control_p95_ms": 0.34920801408588886,
+  "throughput_ratio": 0.9959484729791298,
+  "actual_frames": 1800
+}

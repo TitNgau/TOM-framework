@@ -1,0 +1,22 @@
+{
+  "uhd-30.mp4": {
+    "path": "/private/tmp/tom-pme0-20261211/runs/reference-4k30/media/original.mp4",
+    "sha256": "897422f0ade2a44c4f04e6c79dbb72f414f0b2f234d16313743d3ffed7b86f89"
+  },
+  "hd-30.mp4": {
+    "path": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock-fixtures/hd-30.mp4",
+    "sha256": "a5165cfd4ad4bea60a066d72f7f1fc59e31b83754b0898b62447ec7848ff24cb"
+  },
+  "uhd-60.mp4": {
+    "path": "/private/tmp/tom-pme0-20261211/runs/reference-4k60/media/original.mp4",
+    "sha256": "5a1ab33fa2a4e9d7a521f391a1c0f514ab4b28af8d542575f866ca6a3b5c7192"
+  },
+  "hd-60.mp4": {
+    "path": "/private/tmp/tom-pme-dev-20261211/runs/picture-matrix-exit-clock-fixtures/hd-60.mp4",
+    "sha256": "90dfe6bb92b54b434df21584dd791ecf5e2925e4dd58b69f27123b887b43bd45"
+  },
+  "overlay.mp4": {
+    "path": "/private/tmp/tom-pme0-20261211/runs/reference-4k60/media/overlay.mp4",
+    "sha256": "4e2147c8157ef283a786e6a73787e69929a1b602bce38a7b086fc440a503be56"
+  }
+}
