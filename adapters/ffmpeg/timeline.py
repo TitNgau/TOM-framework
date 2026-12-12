@@ -210,7 +210,7 @@ def finish_job(call, expected, tag, cancelled, interactions):
             if stopping:
                 raise RenderCancelled(tag)
             if state["state"] != "ready":
-                raise RuntimeError(state)
+                raise WorkerFailed(state)
             break
         time.sleep(.025)
     try:

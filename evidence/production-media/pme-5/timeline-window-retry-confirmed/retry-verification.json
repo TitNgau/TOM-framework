@@ -1,0 +1,179 @@
+{
+  "injection": {
+    "original": "4.000000",
+    "injection": "3.5",
+    "argv": [
+      "-hide_banner",
+      "-loglevel",
+      "warning",
+      "-nostats",
+      "-stats_period",
+      "0.25",
+      "-progress",
+      "pipe:1",
+      "-nostdin",
+      "-n",
+      "-filter_threads",
+      "4",
+      "-filter_complex_threads",
+      "4",
+      "-hwaccel",
+      "videotoolbox",
+      "-protocol_whitelist",
+      "fd",
+      "-format_whitelist",
+      "mov,matroska,wav,flac,mp3,png_pipe,jpeg_pipe",
+      "-fd",
+      "10",
+      "-i",
+      "fd:",
+      "-protocol_whitelist",
+      "fd",
+      "-format_whitelist",
+      "mov,matroska,wav,flac,mp3,png_pipe,jpeg_pipe",
+      "-fd",
+      "11",
+      "-i",
+      "fd:",
+      "-filter_complex",
+      "[0:0]hflip,fps=30/1:round=up:eof_action=pass[layer0];[1:0]scale=384:216:flags=lanczos,setpts=PTS-STARTPTS+60*1/30/TB[layer1];[layer0][layer1]overlay=x=96:y=72:eof_action=repeat:enable='gte(n,60)*lt(n,120)'[canvas1]",
+      "-map",
+      "[canvas1]",
+      "-t",
+      "3.5",
+      "-c:v",
+      "h264_videotoolbox",
+      "-allow_sw",
+      "0",
+      "-profile:v",
+      "high",
+      "-pix_fmt",
+      "yuv420p",
+      "-b:v",
+      "30000000",
+      "-color_range",
+      "tv",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-colorspace",
+      "bt709",
+      "-bf",
+      "0",
+      "-g",
+      "60",
+      "-video_track_timescale",
+      "90000",
+      "-f",
+      "mp4",
+      "/private/tmp/tom-pme-dev-20261211/runs/timeline-window-retry-confirmed/.tom-stream-47172591c27de2d8aa8dcc62f5a73bb6-8ed66760118c146b2599e2bc7163dc12/output"
+    ]
+  },
+  "rejection": {
+    "request": "timeline-d3ee565d41956b882baa-window-0",
+    "attempt": 1,
+    "status": {
+      "code": "failed",
+      "detail": "invalid media: encoded frame extent differs from the program",
+      "state": "failed"
+    },
+    "progress": {
+      "bytes": 12910037,
+      "frames": 105,
+      "micros": 3466667
+    },
+    "expected_frames": 120
+  },
+  "replacement": {
+    "start": 0,
+    "end": 120,
+    "input_count": 2,
+    "bytes": 14840237,
+    "intermediate_compressed_bytes": 15052587,
+    "at_seconds": 6.210639707976952,
+    "argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-nostdin",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/timeline-window-retry-confirmed/.tom-stream-47172591c27de2d8aa8dcc62f5a73bb6-d4b3c398bdf52b15edfd8d795032f636/output",
+      "-map",
+      "0:v:0",
+      "-c:v",
+      "copy",
+      "-bsf:v",
+      "h264_mp4toannexb",
+      "-output_ts_offset",
+      "0",
+      "-mpegts_copyts",
+      "1",
+      "-mpegts_flags",
+      "+initial_discontinuity",
+      "-muxdelay",
+      "0",
+      "-muxpreload",
+      "0",
+      "-f",
+      "mpegts",
+      "pipe:1"
+    ],
+    "plan": {
+      "width": 3840,
+      "height": 2160,
+      "frames": 120,
+      "rate": [
+        30,
+        1
+      ],
+      "layers": [
+        {
+          "input": 0,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 0,
+          "end_frame": 120,
+          "target": {
+            "x": 0,
+            "y": 0,
+            "width": 3840,
+            "height": 2160
+          },
+          "sampling": "lanczos",
+          "flip_x": true
+        },
+        {
+          "input": 1,
+          "source": [
+            0,
+            1
+          ],
+          "start_frame": 60,
+          "end_frame": 120,
+          "target": {
+            "x": 96,
+            "y": 72,
+            "width": 384,
+            "height": 216
+          },
+          "sampling": "lanczos"
+        }
+      ],
+      "codec": "h264_videotoolbox",
+      "container": "mp4",
+      "audio": null,
+      "bitrate": 30000000,
+      "hardware_decode": true
+    },
+    "inputs": [
+      "47172591c27de2d8aa8dcc62f5a73bb6:6ac9977bb8476e2d2c7c6bfa93c4f795@1",
+      "47172591c27de2d8aa8dcc62f5a73bb6:2560d47247ce41f1a8191ddcf0cd9b4e@1"
+    ],
+    "attempts": 2
+  },
+  "frames": 240,
+  "audio_samples_per_channel": 384000
+}

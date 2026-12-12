@@ -1,0 +1,90 @@
+{
+  "stale": {
+    "argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-nostdin",
+      "-n",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/publication-final/resources/source.mp4",
+      "-map",
+      "0:v:0",
+      "-t",
+      "1",
+      "-c:v",
+      "copy",
+      "-f",
+      "mp4",
+      "/private/tmp/tom-pme-dev-20261211/runs/publication-final/.tom-stream-b9694a9f685f0a7370f50de7bae4959e-429b755172779c73dce9b4769f2f4ffe/output"
+    ],
+    "spec": {
+      "expected": "b9694a9f685f0a7370f50de7bae4959e:049e9168eb20cc76cae4ea4c3374cd1f:1",
+      "inputs": [
+        "b9694a9f685f0a7370f50de7bae4959e:29c76f66b0d5f6291760ac61e4f16e35@1"
+      ],
+      "temporary": ".tom-stream-b9694a9f685f0a7370f50de7bae4959e-429b755172779c73dce9b4769f2f4ffe/output",
+      "file": "stale.mp4",
+      "max_bytes": 33554432
+    },
+    "source_inode": 107991240,
+    "unowned_refusal": "{'code': 'invalid', 'error': 'invalid request: prepared output path', 'ok': False}",
+    "commit_refusal": "{'code': 'conflict', 'error': 'stale revision or conflicting public identity', 'ok': False}"
+  },
+  "correct": {
+    "argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-nostdin",
+      "-n",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/publication-final/resources/source.mp4",
+      "-map",
+      "0:v:0",
+      "-t",
+      "1",
+      "-c:v",
+      "copy",
+      "-f",
+      "mp4",
+      "/private/tmp/tom-pme-dev-20261211/runs/publication-final/.tom-stream-b9694a9f685f0a7370f50de7bae4959e-c5d1b6f59418d0010f73d45d85d26976/output"
+    ],
+    "spec": {
+      "expected": "b9694a9f685f0a7370f50de7bae4959e:049e9168eb20cc76cae4ea4c3374cd1f:2",
+      "inputs": [
+        "b9694a9f685f0a7370f50de7bae4959e:29c76f66b0d5f6291760ac61e4f16e35@1"
+      ],
+      "temporary": ".tom-stream-b9694a9f685f0a7370f50de7bae4959e-c5d1b6f59418d0010f73d45d85d26976/output",
+      "file": "correct.mp4",
+      "max_bytes": 33554432
+    },
+    "source_inode": 107991245,
+    "sha256": "aa035a5ff0c30e0176ffc2ef810908500866c984b24cdd0abb6e33b0bb027aeb"
+  },
+  "recovery": {
+    "removed_argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-nostdin",
+      "-n",
+      "-i",
+      "/private/tmp/tom-pme-dev-20261211/runs/publication-final/resources/source.mp4",
+      "-map",
+      "0:v:0",
+      "-t",
+      "1",
+      "-c:v",
+      "copy",
+      "-f",
+      "mp4",
+      "/private/tmp/tom-pme-dev-20261211/runs/publication-final/.tom-stream-b9694a9f685f0a7370f50de7bae4959e-ec4590398e36f86fc6070971628f1ae8/output"
+    ],
+    "retained_receipt": {
+      "object": null,
+      "state": "committed"
+    },
+    "orphan_removed": true
+  }
+}

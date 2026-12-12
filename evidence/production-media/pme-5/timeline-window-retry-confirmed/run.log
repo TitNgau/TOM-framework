@@ -1,0 +1,2 @@
+{"seconds": 9.026153415965382, "windows": 2, "output_bytes": 30157064, "control_p95_ms": 0.40829204954206944}
+the short real window was rejected, then re-encoded with the same request

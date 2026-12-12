@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/timeline_retry.py", line 50, in <module>
+    recover(opts.tom.resolve(),opts.output.resolve(),opts.fixture.resolve())
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/timeline_retry.py", line 31, in recover
+    run(tom,root,fixture,False)
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/tools/production-media/acceptance/mixed_export.py", line 118, in run
+    output = render(auth,root,file,config,audio,picture,evidence/"mixed-windows.jsonl",
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/adapters/ffmpeg/timeline.py", line 328, in render
+    attempts = run_window(timeline,tag,plan,keys,root,active,limit,cancelled,interactions,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/adapters/ffmpeg/timeline.py", line 228, in run_window
+    run_job(timeline.call,timeline.expected,request,{"video":plan},keys,relative,limit,
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/adapters/ffmpeg/timeline.py", line 196, in run_job
+    return finish_job(call, expected, tag, cancelled, interactions)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tom-pme-dev-20261211/TOM-framework/adapters/ffmpeg/timeline.py", line 213, in finish_job
+    raise RuntimeError(state)
+RuntimeError: {'code': 'failed', 'detail': 'invalid media: encoded frame extent differs from the program', 'state': 'failed'}
