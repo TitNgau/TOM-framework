@@ -1,0 +1,60 @@
+{
+  "revision": "08821608f660d209f3110466bdefea7d:1b26687d7da7c740c8762f5bc0de7ca0:3149",
+  "encoded_revision": "08821608f660d209f3110466bdefea7d:94febdc685f3f7ac97d0d07ae5b79bb2:3149",
+  "request": "timeline-40068dc4ace82ace3468-final",
+  "receipt": {
+    "version": 1,
+    "request": [
+      200,
+      122,
+      28,
+      138,
+      54,
+      22,
+      190,
+      183,
+      44,
+      154,
+      233,
+      225,
+      229,
+      127,
+      187,
+      223,
+      217,
+      208,
+      240,
+      214,
+      186,
+      202,
+      74,
+      123,
+      115,
+      100,
+      233,
+      238,
+      20,
+      2,
+      34,
+      152
+    ],
+    "destination": "closeout-1080.mp4",
+    "source": {
+      "device": 16777231,
+      "inode": 107999336,
+      "bytes": 5354664973,
+      "modified": [
+        1797046771,
+        687926898
+      ]
+    }
+  },
+  "result": {
+    "object": null,
+    "state": "committed"
+  },
+  "pinned_inputs": 500,
+  "video_frames": 163440,
+  "audio_samples_per_channel": 261504000,
+  "no_staged_files": true
+}

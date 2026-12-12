@@ -1,0 +1,17 @@
+{
+  "tom_wall_s": 1291.1895831250004,
+  "output_bytes": 5354664973,
+  "media_s": 5448,
+  "windows": 91,
+  "retries": 0,
+  "control_p95_ms": 0.33441599225625396,
+  "input_versions": 500,
+  "video_frames": 163440,
+  "effective_audio_samples": 261504000,
+  "peak_rss": 652722176,
+  "physical_output_and_stage_peak": 5531774976,
+  "bounded_compressed_intermediate_bytes": 227542442,
+  "luma_max_mse": 1.3594807741769548,
+  "max_audio_rms": 0.00023561800750813863,
+  "telemetry_begins_after_s": 188.8628416659776
+}

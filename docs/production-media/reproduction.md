@@ -93,3 +93,20 @@ python3 "$cli/mixed_export.py" "$tom" "$jobs/heavy" --file mixed-publication.mp4
 python3 "$cli/verify_decode.py" "$jobs/heavy/mixed-publication.mp4" 163440 30 \
   "$jobs/mixed-publication-decode"
 ```
+
+## 最终定向收口复现
+
+使用继承的已准备参考源和隔离综合工程。命令在 Apple M2／24 GB、同一套支持 VideoToolbox 的 FFmpeg 下执行，配对期间避免与另一编码测试争用。先在独立结果目录启动完整混合项目，再串行执行定向案例。
+
+```sh
+export PYTHONDONTWRITEBYTECODE=1 TOM_ACCEPT_SAVED_PROGRAM=1
+t=tools/production-media/acceptance
+python3 "$t/mixed_export.py" "$tom" "$project" --height 1080 \
+  --file closeout-1080.mp4 --evidence "$results/mixed-1080"
+python3 "$t/verify_mixed_receipt.py" "$tom" "$project" "$results/mixed-1080"
+python3 "$t/verify_decode.py" "$project/closeout-1080.mp4" 163440 30 "$results/mixed-independent"
+cargo build --locked --release -p tom-sdk --example production_preview
+bash "$t/tier_checks.sh" "$tom" "$references" "$results/tiers" "$preview_player" "$frame_reader"
+```
+
+`project` 指已经保存且具备全部源绑定的 500 素材综合工程根目录。 `references` 指含 `reference-4k30`、`reference-4k60` 和 `reference-audio32` 的参考根目录。两个预览可执行路径指同一目标机的发布构建。执行树测量由 `observe_storage.py` 提供。已有 WordCut 数据及其复现仍见 [WordCut 产品对照](wordcut-baseline.md)。
